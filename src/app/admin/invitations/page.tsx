@@ -15,13 +15,13 @@ export default async function Invitations({ searchParams }: { searchParams: Prom
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[980px]">
           <thead>
-            <tr className="text-left text-sm text-ink-soft border-b border-[#EADDE0]">
+            <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
               <th className="font-medium p-4">Card</th><th className="font-medium">Customer</th><th className="font-medium">Design</th><th className="font-medium">Plan</th><th className="font-medium">Status</th><th className="font-medium">Opens</th><th className="font-medium">Guests</th><th className="font-medium">Replies</th><th />
             </tr>
           </thead>
           <tbody>
             {list.map(i => (
-              <tr key={String(i.id)} className="border-b border-[#F1E7E9] last:border-0">
+              <tr key={String(i.id)} className="border-b border-[#F3E6E0] last:border-0">
                 <td className="p-4"><p className="font-semibold">{String(i.title)}</p><p className="text-sm text-ink-soft">/i/{String(i.slug)}</p></td>
                 <td><p>{String(i.owner)}</p><p className="text-sm text-ink-soft">{String(i.owner_email)}</p></td>
                 <td>{String(i.template)}</td>

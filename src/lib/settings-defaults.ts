@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS: Record<string, string> = {
-  site_name: "Dawatnama",
-  site_tagline: "Wedding invitations your guests open on their phone",
+  site_name: "Noor-e-Rasm",
+  site_tagline: "Digital wedding invitations your guests open on their phone",
   whatsapp: "923001234567",
   support_email: "hello@example.com",
   instagram: "",

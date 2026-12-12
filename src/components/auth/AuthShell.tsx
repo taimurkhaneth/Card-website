@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSetting } from "@/lib/repo";
-import { Logo } from "@/components/site/Logo";
+import { Logo, LogoFull } from "@/components/site/Logo";
 
 export function AuthShell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   const name = getSetting("site_name");
@@ -21,8 +21,8 @@ export function AuthShell({ title, sub, children }: { title: string; sub: string
         <div className="absolute inset-x-[19%] top-[17%] bottom-[-10%] arch border border-gota/25" />
         <div className="absolute inset-0 grid place-items-center text-center px-16">
           <div>
-            <p className="font-urdu text-gota text-[44px] leading-[2.2]" lang="ur" dir="rtl">دعوت نامہ</p>
-            <p className="font-display text-paper text-[34px] leading-tight mt-2">One link, every guest, every function</p>
+            <LogoFull gold className="w-[min(380px,70%)] h-auto mx-auto" />
+            <p className="font-urdu text-gota/80 text-2xl leading-[2.2] mt-6" lang="ur" dir="rtl">نورِ رسم</p>
           </div>
         </div>
       </div>

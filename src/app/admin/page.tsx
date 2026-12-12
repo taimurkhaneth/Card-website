@@ -49,7 +49,7 @@ export default function AdminHome() {
             <Link href="/admin/orders" className="text-sm text-anaar">All payments</Link>
           </div>
           {pending.length === 0 ? <p className="text-ink-soft text-[15px]">Nothing to check right now.</p> : (
-            <ul className="divide-y divide-[#F1E7E9]">
+            <ul className="divide-y divide-[#F3E6E0]">
               {pending.map(o => (
                 <li key={o.id} className="py-3 flex justify-between gap-3 text-[15px]">
                   <div className="min-w-0">

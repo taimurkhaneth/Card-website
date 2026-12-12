@@ -1,4 +1,4 @@
-# Dawatnama: digital wedding invitations
+# Noor-e-Rasm: digital wedding invitations
 
 A complete business in one app: a shop of animated invitation designs, a customer dashboard where families build their card, personal guest links with RSVPs, manual payment checking (bank transfer, JazzCash, Easypaisa, international), and an admin panel to run it all.
 

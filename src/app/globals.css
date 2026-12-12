@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
-/* Brand tokens -------------------------------------------------
-   kohl   #1E1B3A  deep indigo ink (text, dark bands)
-   paper  #F7EEEE  rose-tinted paper (page)
-   anaar  #A3213F  pomegranate (primary action)
-   mehndi #556B2F  olive green (secondary, small doses)
-   gota   #C8A04A  gold thread (hairlines, stars)
+/* Noor-e-Rasm brand palette ------------------------------------
+   aubergine  #54263F  primary: headings, text, buttons
+   blush      #E8BFC5  romantic accent, florals
+   champagne  #C49A62  metallic details, borders, ornaments
+   pearl      #F7EDE8  main light background
+   dusty rose #F2D9D8  secondary soft accent
+   (token names kohl/anaar/gota/paper are kept so the code stays stable)
    ---------------------------------------------------------------- */
 @theme {
-  --color-kohl: #1E1B3A;
-  --color-kohl-2: #2B2752;
-  --color-paper: #F7EEEE;
-  --color-paper-2: #EFE2E2;
-  --color-anaar: #A3213F;
-  --color-anaar-2: #861733;
-  --color-mehndi: #556B2F;
-  --color-gota: #C8A04A;
-  --color-ink-soft: #5B5670;
-  --font-display: "Rozha One", "Times New Roman", serif;
+  --color-kohl: #54263F;
+  --color-kohl-2: #6A3352;
+  --color-paper: #F7EDE8;
+  --color-paper-2: #F2D9D8;
+  --color-anaar: #54263F;
+  --color-anaar-2: #3F1B2F;
+  --color-blush: #E8BFC5;
+  --color-rose: #F2D9D8;
+  --color-mehndi: #5F7350;
+  --color-gota: #C49A62;
+  --color-ink-soft: #7D6170;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Hind", system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
 }
@@ -30,11 +33,11 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: var(--color-anaar); color: #fff; }
+::selection { background: var(--color-blush); color: var(--color-kohl); }
 
 :focus-visible { outline: 2px solid var(--color-anaar); outline-offset: 3px; }
 
-.font-display { font-family: var(--font-display); font-weight: 400; }
+.font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.005em; }
 .font-urdu { font-family: var(--font-urdu); }
 
 @layer components {
@@ -47,33 +50,33 @@ body {
 
 /* Phone frame */
 .phone {
-  position: relative; border-radius: 46px; padding: 12px; background: #15132A;
-  box-shadow: 0 0 0 1px #2c2950, 0 40px 80px -30px rgba(30, 27, 58, .55), 0 18px 30px -20px rgba(163, 33, 63, .35);
+  position: relative; border-radius: 46px; padding: 12px; background: #2E1424;
+  box-shadow: 0 0 0 1px #C49A62, 0 0 0 5px #F7EDE8, 0 0 0 6px rgba(196, 154, 98, .45), 0 40px 80px -30px rgba(84, 38, 63, .55);
 }
-.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%); background: #15132A; border-radius: 20px; z-index: 5; }
+.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%); background: #2E1424; border-radius: 20px; z-index: 5; }
 .phone-screen { border-radius: 34px; overflow: hidden; background: #000; position: relative; }
 
 /* Admin + dashboard form controls */
 .field { display: grid; gap: 6px; font-size: 14px; }
 .field > span { color: var(--color-ink-soft); font-weight: 500; }
 .input {
-  width: 100%; border: 1px solid #DCCFD2; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--color-kohl);
+  width: 100%; border: 1px solid #DEC8C0; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--color-kohl);
   transition: border-color .15s, box-shadow .15s;
 }
-.input:focus { outline: none; border-color: var(--color-anaar); box-shadow: 0 0 0 3px rgba(163, 33, 63, .14); }
+.input:focus { outline: none; border-color: var(--color-gota); box-shadow: 0 0 0 3px rgba(196, 154, 98, .25); }
 textarea.input { resize: vertical; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 15px; transition: background .15s, color .15s, transform .1s; cursor: pointer; white-space: nowrap; }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--color-anaar); color: #fff; }
+.btn-primary { background: var(--color-anaar); color: #F7EDE8; box-shadow: inset 0 0 0 1px rgba(196, 154, 98, .55); }
 .btn-primary:hover { background: var(--color-anaar-2); }
-.btn-dark { background: var(--color-kohl); color: #fff; }
+.btn-dark { background: var(--color-kohl); color: #F7EDE8; box-shadow: inset 0 0 0 1px rgba(196, 154, 98, .55); }
 .btn-dark:hover { background: var(--color-kohl-2); }
-.btn-ghost { border: 1px solid #D5C6CA; color: var(--color-kohl); background: transparent; }
+.btn-ghost { border: 1px solid #D8BFB6; color: var(--color-kohl); background: transparent; }
 .btn-ghost:hover { border-color: var(--color-kohl); }
 .btn-sm { padding: 7px 14px; font-size: 14px; }
 .btn[disabled] { opacity: .55; cursor: not-allowed; }
 
-.panel { background: #fff; border: 1px solid #EADDE0; border-radius: 16px; }
+.panel { background: #fff; border: 1px solid #ECD9D3; border-radius: 16px; }
 
 }
 

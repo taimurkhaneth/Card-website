@@ -50,7 +50,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
 
       <section className="panel p-5 sm:p-6">
         <h2 className="font-semibold text-lg">Add guests</h2>
-        <p className="text-sm text-ink-soft mb-3">One guest or family per line. Add the seats and a phone number after a comma if you like, for example: <code className="bg-[#F6EEEF] px-1.5 rounded">Rehman family, 4, 0300 1234567</code></p>
+        <p className="text-sm text-ink-soft mb-3">One guest or family per line. Add the seats and a phone number after a comma if you like, for example: <code className="bg-[#F6EBE6] px-1.5 rounded">Rehman family, 4, 0300 1234567</code></p>
         <textarea className="input font-mono text-sm" rows={5} value={text} onChange={e => setText(e.target.value)} placeholder={"Rehman family, 4, 03001234567\nKhala Nasreen, 2\nUsman & Hira"} />
         {savedEvents.length > 1 && (
           <fieldset className="mt-3">
@@ -61,7 +61,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
                 return (
                   <button key={e.id} type="button" aria-pressed={on}
                     onClick={() => setSel(s => { const base = s.length === 0 ? savedEvents.map(x => x.id) : s; return base.includes(e.id) ? base.filter(x => x !== e.id) : [...base, e.id]; })}
-                    className={`px-3 py-1.5 rounded-full text-sm ring-1 ${on ? "bg-kohl text-white ring-kohl" : "ring-[#D5C6CA] text-ink-soft"}`}>{e.name}</button>
+                    className={`px-3 py-1.5 rounded-full text-sm ring-1 ${on ? "bg-kohl text-white ring-kohl" : "ring-[#D8BFB6] text-ink-soft"}`}>{e.name}</button>
                 );
               })}
             </div>
@@ -93,7 +93,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
           <div className="overflow-x-auto -mx-5 sm:-mx-6">
             <table className="w-full text-[15px] min-w-[720px]">
               <thead>
-                <tr className="text-left text-sm text-ink-soft border-b border-[#EADDE0]">
+                <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
                   <th className="font-medium py-2 pl-5 sm:pl-6">Guest</th><th className="font-medium">Seats</th><th className="font-medium">Functions</th><th className="font-medium">Status</th><th className="font-medium pr-5 sm:pr-6 text-right">Send</th>
                 </tr>
               </thead>
@@ -102,7 +102,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
                   <GuestEdit key={g.id} g={g} events={savedEvents} onCancel={() => setEditing(null)} onSave={(v) => start(async () => { await editGuest(inv.id, g.id, v); setEditing(null); router.refresh(); })}
                     onDelete={() => { if (confirm(`Remove ${g.name}?`)) start(async () => { await removeGuest(inv.id, g.id); setEditing(null); router.refresh(); }); }} />
                 ) : (
-                  <tr key={g.id} className="border-b border-[#F1E7E9] align-top">
+                  <tr key={g.id} className="border-b border-[#F3E6E0] align-top">
                     <td className="py-3 pl-5 sm:pl-6">
                       <button type="button" className="font-medium hover:text-anaar text-left" onClick={() => setEditing(g.id)}>{g.name}</button>
                       {g.phone && <p className="text-sm text-ink-soft">{g.phone}</p>}
@@ -137,7 +137,7 @@ function GuestEdit({ g, events, onSave, onCancel, onDelete }: { g: EditorGuest; 
   const [seats, setSeats] = useState(g.seats);
   const [ids, setIds] = useState<string[]>(g.eventIds.length ? g.eventIds : events.map(e => e.id));
   return (
-    <tr className="border-b border-[#F1E7E9] bg-[#FBF7F7]">
+    <tr className="border-b border-[#F3E6E0] bg-[#FBF5F2]">
       <td colSpan={5} className="p-4 sm:px-6">
         <div className="grid sm:grid-cols-[1fr_1fr_100px] gap-3">
           <label className="field"><span>Name</span><input className="input" value={name} onChange={e => setName(e.target.value)} /></label>
@@ -146,7 +146,7 @@ function GuestEdit({ g, events, onSave, onCancel, onDelete }: { g: EditorGuest; 
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {events.map(e => (
-            <label key={e.id} className="flex items-center gap-2 text-sm bg-white ring-1 ring-[#E3D3D6] rounded-full px-3 py-1.5">
+            <label key={e.id} className="flex items-center gap-2 text-sm bg-white ring-1 ring-[#E6D0C9] rounded-full px-3 py-1.5">
               <input type="checkbox" className="accent-anaar" checked={ids.includes(e.id)} onChange={() => setIds(s => s.includes(e.id) ? s.filter(x => x !== e.id) : [...s, e.id])} /> {e.name}
             </label>
           ))}

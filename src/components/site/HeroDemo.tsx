@@ -35,7 +35,7 @@ export function HeroDemo({ templates }: { templates: TemplateRow[] }) {
             <div className="flex items-center gap-2" role="radiogroup" aria-label="Design">
               {templates.map((tp, i) => (
                 <button key={tp.id} type="button" role="radio" aria-checked={i === idx} aria-label={tp.name} title={tp.name} onClick={() => setIdx(i)}
-                  className={`w-9 h-9 rounded-full grid place-items-center transition-shadow ${i === idx ? "ring-2 ring-offset-2 ring-anaar ring-offset-white" : "ring-1 ring-[#DCCFD2]"}`}
+                  className={`w-9 h-9 rounded-full grid place-items-center transition-shadow ${i === idx ? "ring-2 ring-offset-2 ring-anaar ring-offset-white" : "ring-1 ring-[#DEC8C0]"}`}
                   style={{ background: `linear-gradient(135deg, ${tp.palette.bg} 50%, ${tp.palette.accent} 50%)` }} />
               ))}
               <span className="text-sm text-ink-soft ml-2">{t.name}</span>
@@ -47,7 +47,7 @@ export function HeroDemo({ templates }: { templates: TemplateRow[] }) {
       </div>
 
       <div className="relative mx-auto w-full max-w-[340px]" style={{ animation: "rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both" }}>
-        <div aria-hidden className="absolute -inset-x-14 -top-12 -bottom-12 arch -z-10" style={{ background: "linear-gradient(180deg, #EAD3D7, rgba(247,238,238,0) 92%)" }} />
+        <div aria-hidden className="absolute -inset-x-14 -top-12 -bottom-12 arch -z-10" style={{ background: "linear-gradient(180deg, #F2D9D8, rgba(247,238,238,0) 92%)" }} />
         <div className="phone">
           <div className="phone-screen">
             <Scaled height={760}>
@@ -55,7 +55,7 @@ export function HeroDemo({ templates }: { templates: TemplateRow[] }) {
             </Scaled>
           </div>
         </div>
-        <Link href={`/demo/${t.slug}`} target="_blank" className="absolute -right-2 sm:-right-10 bottom-16 bg-white rounded-full pl-4 pr-5 py-2.5 shadow-lg text-[15px] font-medium ring-1 ring-[#EADDE0] hover:ring-anaar transition flex items-center gap-2">
+        <Link href={`/demo/${t.slug}`} target="_blank" className="absolute -right-2 sm:-right-10 bottom-16 bg-white rounded-full pl-4 pr-5 py-2.5 shadow-lg text-[15px] font-medium ring-1 ring-[#ECD9D3] hover:ring-anaar transition flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-anaar animate-pulse" /> Open the live card
         </Link>
       </div>

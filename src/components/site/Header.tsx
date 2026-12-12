@@ -18,7 +18,7 @@ export async function Header() {
       {s.announcement && (
         <div className="bg-kohl text-paper text-center text-sm py-2 px-4">{s.announcement}</div>
       )}
-      <header className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-[#E8D9DC]">
+      <header className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-[#ECD9D3]">
         <div className="mx-auto max-w-[1200px] px-5 h-[68px] flex items-center justify-between gap-6">
           <Link href="/" aria-label={`${s.site_name} home`}><Logo name={s.site_name} /></Link>
           <nav className="hidden md:flex items-center gap-8 text-[15px]">

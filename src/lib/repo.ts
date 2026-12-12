@@ -236,7 +236,7 @@ export type OrderRow = { id: string; ref: string; user_id: string; invitation_id
   method: string; payer_name: string; txn_id: string; receipt: string; status: "pending" | "approved" | "rejected"; admin_note: string; created_at: string; reviewed_at: string | null };
 export function createOrder(o: { userId: string; invitationId: string; plan: Plan; setup: boolean; currency: string; amount: number; method: string; payerName: string; txnId: string; receipt: string }) {
   const id = uid();
-  const ref = "DN-" + token(6).toUpperCase();
+  const ref = "NR-" + token(6).toUpperCase();
   db().prepare("INSERT INTO orders (id, ref, user_id, invitation_id, plan, setup, currency, amount, method, payer_name, txn_id, receipt, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'pending',?)")
     .run(id, ref, o.userId, o.invitationId, o.plan, o.setup ? 1 : 0, o.currency, o.amount, o.method, o.payerName, o.txnId, o.receipt, now());
   return ref;

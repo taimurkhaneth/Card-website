@@ -152,6 +152,8 @@ function seed(db: DatabaseSync) {
   const setIns = db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)");
   for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) setIns.run(k, v);
   setIns.run("auth_secret", crypto.randomBytes(32).toString("hex"));
+  // Rebrand: Dawatnama -> Noor-e-Rasm (only if the admin never renamed it).
+  db.prepare("UPDATE settings SET value = 'Noor-e-Rasm' WHERE key = 'site_name' AND value = 'Dawatnama'").run();
 
   const count = db.prepare("SELECT COUNT(*) AS c FROM templates").get() as { c: number };
   if (count.c === 0) {
@@ -164,6 +166,17 @@ function seed(db: DatabaseSync) {
         t.priceUsd, t.compareUsd ?? null, t.featured ? 1 : 0, i, now(), now());
     });
   }
+
+  // Designs added after the first release: insert them on servers that were seeded earlier.
+  const later = ["rasm", "aubergine-darbar"];
+  const addLater = db.prepare(`INSERT OR IGNORE INTO templates
+    (id, slug, name, tagline, description, category, kind, layout, palette, fonts, price_pkr, compare_pkr, price_usd, compare_usd, featured, active, sort, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`);
+  seedTemplates.filter(t => later.includes(t.slug)).forEach((t, i) => {
+    addLater.run(uid(), t.slug, t.name, t.tagline, t.description, t.category, t.kind, t.layout,
+      JSON.stringify(t.palette), JSON.stringify(t.fonts), t.pricePkr, t.comparePkr ?? null,
+      t.priceUsd, t.compareUsd ?? null, t.featured ? 1 : 0, -10 + i, now(), now());
+  });
 
   const admins = db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get() as { c: number };
   if (admins.c === 0) {

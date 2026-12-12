@@ -11,12 +11,12 @@ export const FAQS: { q: string; a: string }[] = [
 
 export function FaqList({ items = FAQS }: { items?: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-[#E3D3D6] border-y border-[#E3D3D6]">
+    <div className="divide-y divide-[#E6D0C9] border-y border-[#E6D0C9]">
       {items.map((f) => (
         <details key={f.q} className="group py-5">
           <summary className="flex items-start justify-between gap-6 text-lg font-medium">
             <span>{f.q}</span>
-            <span aria-hidden className="mt-1 w-6 h-6 shrink-0 grid place-items-center rounded-full ring-1 ring-[#D5C6CA] transition-transform group-open:rotate-45">
+            <span aria-hidden className="mt-1 w-6 h-6 shrink-0 grid place-items-center rounded-full ring-1 ring-[#D8BFB6] transition-transform group-open:rotate-45">
               <svg viewBox="0 0 12 12" className="w-3 h-3"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" /></svg>
             </span>
           </summary>

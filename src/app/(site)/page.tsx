@@ -8,7 +8,7 @@ import { FaqList, FAQS } from "@/components/site/Faq";
 export default function Home() {
   const s = getSettings();
   const templates = listTemplates({ activeOnly: true });
-  const heroSlugs = ["noor-e-mehrab", "gulnar", "shahi-darbar", "genda-raat", "noor"];
+  const heroSlugs = ["rasm", "aubergine-darbar", "gulnar", "genda-raat", "noor"];
   const hero = heroSlugs.map(sl => templates.find(t => t.slug === sl)).filter(Boolean) as typeof templates;
   const heroList = hero.length ? hero : templates.filter(t => t.kind === "wedding").slice(0, 4);
   const featured = templates.filter(t => t.featured).slice(0, 6);
@@ -25,7 +25,7 @@ export default function Home() {
       </section>
 
       {/* Designs */}
-      <section className="bg-white/60 border-y border-[#EADDE0]">
+      <section className="bg-white/60 border-y border-[#ECD9D3]">
         <div className="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
@@ -55,7 +55,7 @@ export default function Home() {
               { t: "Add your guests", d: "Optional. Paste your list and each family gets their own link with their name and seats." },
               { t: "Send it on WhatsApp", d: "One link for groups, or a personal link per family. Watch replies arrive in your dashboard." },
             ].map((step, i) => (
-              <li key={step.t} className="grid grid-cols-[64px_1fr] gap-5 py-7 border-t border-[#E3D3D6] last:border-b">
+              <li key={step.t} className="grid grid-cols-[64px_1fr] gap-5 py-7 border-t border-[#E6D0C9] last:border-b">
                 <span className="font-display text-[44px] leading-none text-gota">{i + 1}</span>
                 <div>
                   <p className="text-xl font-semibold">{step.t}</p>
@@ -94,15 +94,15 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-3 gap-3 mt-5">
                 {[{ n: "Mehndi", c: 142, t: 180 }, { n: "Baraat", c: 318, t: 400 }, { n: "Walima", c: 266, t: 350 }].map(f => (
-                  <div key={f.n} className="rounded-xl bg-white p-4 ring-1 ring-[#EADDE0]">
+                  <div key={f.n} className="rounded-xl bg-white p-4 ring-1 ring-[#ECD9D3]">
                     <p className="text-sm text-ink-soft">{f.n}</p>
                     <p className="font-display text-[34px] leading-none mt-2">{f.c}</p>
-                    <div className="h-1.5 rounded-full bg-[#F0E4E6] mt-3 overflow-hidden"><div className="h-full bg-anaar rounded-full" style={{ width: `${(f.c / f.t) * 100}%` }} /></div>
+                    <div className="h-1.5 rounded-full bg-[#F2D9D8] mt-3 overflow-hidden"><div className="h-full bg-anaar rounded-full" style={{ width: `${(f.c / f.t) * 100}%` }} /></div>
                     <p className="text-xs text-ink-soft mt-1.5">of {f.t} invited</p>
                   </div>
                 ))}
               </div>
-              <ul className="mt-5 divide-y divide-[#EADDE0] text-[15px]">
+              <ul className="mt-5 divide-y divide-[#ECD9D3] text-[15px]">
                 {[
                   { n: "Rehman family", s: "4 seats", r: "Coming", c: "text-mehndi" },
                   { n: "Khala Nasreen", s: "2 seats", r: "Coming", c: "text-mehndi" },
@@ -135,7 +135,7 @@ export default function Home() {
               { t: "A link per function", d: "Send only the Walima to office colleagues and the full card to family." },
               { t: "Kept as a keepsake", d: "The card stays online after the wedding, ready for anyone who wants to look back." },
             ].map(f => (
-              <div key={f.t} className="py-6 border-t border-[#E3D3D6]">
+              <div key={f.t} className="py-6 border-t border-[#E6D0C9]">
                 <p className="text-xl font-semibold">{f.t}</p>
                 <p className="text-ink-soft mt-1.5 leading-relaxed max-w-[50ch]">{f.d}</p>
               </div>
@@ -145,7 +145,7 @@ export default function Home() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="bg-white/60 border-y border-[#EADDE0] scroll-mt-20">
+      <section id="pricing" className="bg-white/60 border-y border-[#ECD9D3] scroll-mt-20">
         <div className="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
           <div className="text-center mb-10">
             <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.05]">Pay once, no subscription</h2>
@@ -165,13 +165,13 @@ export default function Home() {
       </section>
 
       {/* Closing */}
-      <section className="bg-anaar text-white">
+      <section className="bg-blush text-kohl">
         <div className="mx-auto max-w-[1200px] px-5 py-20 grid md:grid-cols-[1fr_auto] gap-10 items-center">
           <div>
-            <p className="font-urdu text-3xl text-white/85 leading-[2.3] text-left" lang="ur" dir="rtl">شادی مبارک</p>
+            <p className="font-urdu text-3xl text-kohl/80 leading-[2.3] text-left" lang="ur" dir="rtl">شادی مبارک</p>
             <h2 className="font-display text-[38px] sm:text-[52px] leading-[1.05] mt-2 max-w-[20ch]">Your guests are waiting for the card</h2>
           </div>
-          <Link href="/designs" className="btn bg-white text-anaar hover:bg-paper text-lg px-8 py-4">Choose your design</Link>
+          <Link href="/designs" className="btn btn-primary text-lg px-8 py-4">Choose your design</Link>
         </div>
       </section>
     </>

@@ -95,7 +95,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
           <div className="grid sm:grid-cols-2 gap-2" role="radiogroup" aria-label="Layout">
             {LAYOUTS.map(l => (
               <button key={l.v} type="button" role="radio" aria-checked={layout === l.v} onClick={() => { setLayout(l.v); setPreviewKey(k => k + 1); }}
-                className={`text-left rounded-xl p-3 ring-1 ${layout === l.v ? "ring-2 ring-anaar bg-[#FBF3F4]" : "ring-[#E3D3D6] hover:ring-kohl"}`}>
+                className={`text-left rounded-xl p-3 ring-1 ${layout === l.v ? "ring-2 ring-anaar bg-[#FBF2EE]" : "ring-[#E6D0C9] hover:ring-kohl"}`}>
                 <p className="font-semibold">{l.l}</p><p className="text-sm text-ink-soft">{l.d}</p>
               </button>
             ))}
@@ -109,7 +109,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
               <label key={k} className="field">
                 <span>{l}</span>
                 <div className="flex items-center gap-2">
-                  <input type="color" name={k} value={palette[k]} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} className="w-10 h-10 rounded-lg cursor-pointer border border-[#E3D3D6] p-0.5 bg-white" />
+                  <input type="color" name={k} value={palette[k]} onChange={e => setPalette(p => ({ ...p, [k]: e.target.value }))} className="w-10 h-10 rounded-lg cursor-pointer border border-[#E6D0C9] p-0.5 bg-white" />
                   <input className="input font-mono text-sm !py-2" value={palette[k]} onChange={e => /^#[0-9a-fA-F]{0,6}$/.test(e.target.value) && setPalette(p => ({ ...p, [k]: e.target.value }))} aria-label={`${l} hex`} />
                 </div>
               </label>
@@ -130,7 +130,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
           </div>
         </section>
 
-        <div className="flex items-center gap-4 sticky bottom-0 bg-[#F6F2F2]/90 backdrop-blur py-4">
+        <div className="flex items-center gap-4 sticky bottom-0 bg-[#F7EDE8]/90 backdrop-blur py-4">
           <button className="btn btn-primary" disabled={pending}>{pending ? "Saving" : t ? "Save design" : "Create design"}</button>
           {state?.error && <p className="text-anaar" role="alert">{state.error}</p>}
           {state?.ok && <p className="text-mehndi" aria-live="polite">Saved. It is live in the shop{t?.active === false ? " once you switch it on" : ""}.</p>}

@@ -16,7 +16,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
       <PageHead title="Payments" sub="Check each payment against your bank or wallet, then confirm it. The card goes live straight away." />
       <div className="flex gap-2 mb-6 flex-wrap">
         {TABS.map(([k, l]) => (
-          <Link key={k} href={`/admin/orders?s=${k}`} className={`px-4 py-2 rounded-full text-[15px] ${s === k ? "bg-kohl text-white" : "bg-white ring-1 ring-[#E3D3D6]"}`}>{l}</Link>
+          <Link key={k} href={`/admin/orders?s=${k}`} className={`px-4 py-2 rounded-full text-[15px] ${s === k ? "bg-kohl text-white" : "bg-white ring-1 ring-[#E6D0C9]"}`}>{l}</Link>
         ))}
       </div>
       {orders.length === 0 ? <div className="panel p-10 text-center text-ink-soft">No payments here.</div> : (
@@ -43,7 +43,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                   <a href={o.receipt} target="_blank" rel="noreferrer" className="inline-block mt-3">
                     {o.receipt.endsWith(".pdf") ? <span className="text-anaar">Open receipt (PDF)</span>
                       // eslint-disable-next-line @next/next/no-img-element
-                      : <img src={o.receipt} alt="Payment receipt" className="h-32 rounded-lg ring-1 ring-[#EADDE0]" />}
+                      : <img src={o.receipt} alt="Payment receipt" className="h-32 rounded-lg ring-1 ring-[#ECD9D3]" />}
                   </a>
                 )}
               </div>

@@ -23,7 +23,7 @@ export function DesignPanel({ invId, current, templates, content, events, paid, 
             <button key={t.id} type="button" disabled={pending || active}
               onClick={() => start(async () => { setMsg(""); const r = await changeTemplate(invId, t.id); if (r.ok) onChanged(); else setMsg(r.error || "Could not switch design."); })}
               className={`text-left group ${active ? "" : "hover:-translate-y-0.5"} transition`}>
-              <div className={`arch-sm overflow-hidden ring-2 ${active ? "ring-anaar" : "ring-transparent group-hover:ring-[#D5C6CA]"}`}>
+              <div className={`arch-sm overflow-hidden ring-2 ${active ? "ring-anaar" : "ring-transparent group-hover:ring-[#D8BFB6]"}`}>
                 <Scaled height={700}><Invitation mode="cover" template={t} content={content} events={events} /></Scaled>
               </div>
               <p className="mt-2 font-semibold">{t.name}</p>

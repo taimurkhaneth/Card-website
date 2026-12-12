@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import "@fontsource/rozha-one/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/cormorant-garamond/600-italic.css";
 import "@fontsource/hind/400.css";
 import "@fontsource/hind/500.css";
 import "@fontsource/hind/600.css";
@@ -15,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${s.site_name}: digital wedding invitations`, template: `%s | ${s.site_name}` },
     description: "Wedding and celebration invitations as a web page. Mehndi, Nikkah, Baraat and Walima in one link, with personal guest links, RSVPs, directions and Urdu.",
     metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-    openGraph: { siteName: s.site_name, type: "website" },
+    openGraph: { siteName: s.site_name, type: "website", images: ["/brand/og.jpg"] },
   };
 }
 

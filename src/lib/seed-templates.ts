@@ -18,6 +18,20 @@ const F = {
 
 export const seedTemplates: Seed[] = [
   {
+    slug: "rasm", name: "Rasm", tagline: "The house design: pearl, aubergine and champagne",
+    description: "Our signature card. Carved doors open onto a pearl arch traced in champagne gold, with a blush glow behind the names. Made for a Nikkah or a full wedding.",
+    category: "Signature", kind: "wedding", layout: "mehrab", featured: true,
+    palette: { bg: "#F7EDE8", surface: "#FFFFFF", ink: "#54263F", muted: "#8A6A78", accent: "#54263F", accent2: "#E8BFC5", gold: "#C49A62" },
+    fonts: F.mehrab, pricePkr: 6500, comparePkr: 9000, priceUsd: 45, compareUsd: 65,
+  },
+  {
+    slug: "aubergine-darbar", name: "Aubergine Darbar", tagline: "Aubergine velvet and champagne gold",
+    description: "Velvet curtains in deep aubergine draw back on a champagne filigree frame. Regal for a Baraat or Walima evening.",
+    category: "Signature", kind: "wedding", layout: "curtain", featured: true,
+    palette: { bg: "#3A1829", surface: "#4A2237", ink: "#F7EDE8", muted: "#E2C3C8", accent: "#C49A62", accent2: "#6B2F50", gold: "#D2AE7A" },
+    fonts: F.curtain, pricePkr: 9000, comparePkr: 12500, priceUsd: 65, compareUsd: 90,
+  },
+  {
     slug: "noor-e-mehrab", name: "Noor-e-Mehrab", tagline: "Carved doors open onto an emerald arch",
     description: "Two jaali doors swing open onto an arch lined in gold. Bismillah at the top, each function in its own arched panel. Made for Nikkah and full wedding cards.",
     category: "Islamic", kind: "wedding", layout: "mehrab", featured: true,

@@ -14,13 +14,13 @@ export default async function Users() {
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[860px]">
           <thead>
-            <tr className="text-left text-sm text-ink-soft border-b border-[#EADDE0]">
+            <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
               <th className="font-medium p-4">Name</th><th className="font-medium">Contact</th><th className="font-medium">Cards</th><th className="font-medium">Paid</th><th className="font-medium">Joined</th><th className="font-medium">Role</th><th />
             </tr>
           </thead>
           <tbody>
             {users.map(u => (
-              <tr key={String(u.id)} className="border-b border-[#F1E7E9] last:border-0 align-top">
+              <tr key={String(u.id)} className="border-b border-[#F3E6E0] last:border-0 align-top">
                 <td className="p-4 font-semibold">{String(u.name)}</td>
                 <td className="py-4"><p>{String(u.email)}</p>{u.phone ? <p className="text-sm text-ink-soft">{String(u.phone)}</p> : null}</td>
                 <td className="py-4">{Number(u.invitations)}</td>

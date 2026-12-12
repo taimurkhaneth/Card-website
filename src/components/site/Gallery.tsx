@@ -14,7 +14,7 @@ export function Gallery({ templates, initial = "All" }: { templates: TemplateRow
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter designs">
           {cats.map(c => (
             <button key={c} type="button" role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
-              className={`px-4 py-2 rounded-full text-[15px] transition ${cat === c ? "bg-kohl text-white" : "bg-white ring-1 ring-[#E3D3D6] hover:ring-kohl"}`}>
+              className={`px-4 py-2 rounded-full text-[15px] transition ${cat === c ? "bg-kohl text-white" : "bg-white ring-1 ring-[#E6D0C9] hover:ring-kohl"}`}>
               {c}
             </button>
           ))}

@@ -39,7 +39,7 @@ export function RepliesPanel({ events, rsvps, guests }: { events: EventItem[]; r
             <p className="text-sm text-ink-soft">{e.name}</p>
             <p className="font-display text-[40px] leading-none mt-2">{people}</p>
             <p className="text-sm text-ink-soft mt-1">{invited ? `coming, of ${invited} seats invited` : "coming"}</p>
-            {invited > 0 && <div className="h-1.5 rounded-full bg-[#F0E4E6] mt-3 overflow-hidden"><div className="h-full bg-anaar" style={{ width: `${Math.min(100, (people / invited) * 100)}%` }} /></div>}
+            {invited > 0 && <div className="h-1.5 rounded-full bg-[#F2D9D8] mt-3 overflow-hidden"><div className="h-full bg-anaar" style={{ width: `${Math.min(100, (people / invited) * 100)}%` }} /></div>}
           </div>
         ))}
       </div>
@@ -49,7 +49,7 @@ export function RepliesPanel({ events, rsvps, guests }: { events: EventItem[]; r
           {latest.length > 0 && <button type="button" className="btn btn-ghost btn-sm" onClick={exportCsv}>Download as spreadsheet</button>}
         </div>
         {latest.length === 0 ? <p className="text-ink-soft">No replies yet. They appear here as soon as guests answer on the card.</p> : (
-          <ul className="divide-y divide-[#F1E7E9]">
+          <ul className="divide-y divide-[#F3E6E0]">
             {[...latest].reverse().map(r => (
               <li key={r.id} className="py-3 flex flex-wrap justify-between gap-3">
                 <div>

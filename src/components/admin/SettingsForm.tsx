@@ -32,7 +32,7 @@ export function SettingsForm({ s }: { s: Record<string, string> }) {
           </div>
         </section>
       ))}
-      <div className="flex items-center gap-4 sticky bottom-0 bg-[#F6F2F2]/90 backdrop-blur py-4">
+      <div className="flex items-center gap-4 sticky bottom-0 bg-[#F7EDE8]/90 backdrop-blur py-4">
         <button className="btn btn-primary" disabled={pending}>{pending ? "Saving" : "Save settings"}</button>
         {state?.ok && <p className="text-mehndi" aria-live="polite">Saved.</p>}
       </div>

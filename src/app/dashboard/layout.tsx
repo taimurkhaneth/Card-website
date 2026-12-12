@@ -8,8 +8,8 @@ export default async function DashLayout({ children }: { children: React.ReactNo
   const u = await requireUser();
   const name = getSetting("site_name");
   return (
-    <div className="min-h-svh bg-[#F6F0F0]">
-      <header className="bg-white border-b border-[#EADDE0] sticky top-0 z-30">
+    <div className="min-h-svh bg-[#F7EDE8]">
+      <header className="bg-white border-b border-[#ECD9D3] sticky top-0 z-30">
         <div className="mx-auto max-w-[1400px] px-5 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <Link href="/"><Logo name={name} /></Link>

@@ -26,7 +26,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
       {orders.length > 0 && (
         <section className="panel p-5 sm:p-6">
           <h2 className="font-semibold text-lg mb-3">Your payments</h2>
-          <ul className="divide-y divide-[#F1E7E9]">
+          <ul className="divide-y divide-[#F3E6E0]">
             {orders.map(o => (
               <li key={o.ref} className="py-3 flex flex-wrap justify-between gap-2 text-[15px]">
                 <div>
@@ -70,7 +70,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
           <section className="panel p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="font-semibold text-lg">{inv.plan === "none" ? "Choose your plan" : "Upgrade"}</h2>
-              <div className="inline-flex p-1 rounded-full bg-[#F6EEEF]">
+              <div className="inline-flex p-1 rounded-full bg-[#F6EBE6]">
                 {(["PKR", "USD"] as const).map(c => (
                   <button key={c} type="button" onClick={() => { setCur(c); setMethod(c === "USD" ? "intl" : "bank"); }} className={`px-4 py-1.5 rounded-full text-sm ${cur === c ? "bg-white shadow-sm font-semibold" : "text-ink-soft"}`}>{c === "PKR" ? "Paying in Pakistan" : "Paying from abroad"}</button>
                 ))}
@@ -95,10 +95,10 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
                 <div className="grid sm:grid-cols-3 gap-2 mb-4" role="radiogroup" aria-label="Payment method">
                   {[["bank", "Bank transfer"], ["jazzcash", "JazzCash"], ["easypaisa", "Easypaisa"]].map(([k, l]) => (
                     <button key={k} type="button" role="radio" aria-checked={method === k} onClick={() => setMethod(k)}
-                      className={`rounded-xl px-4 py-3 text-[15px] ring-1 text-left ${method === k ? "ring-2 ring-anaar bg-[#FBF3F4] font-semibold" : "ring-[#E3D3D6]"}`}>{l}</button>
+                      className={`rounded-xl px-4 py-3 text-[15px] ring-1 text-left ${method === k ? "ring-2 ring-anaar bg-[#FBF2EE] font-semibold" : "ring-[#E6D0C9]"}`}>{l}</button>
                   ))}
                 </div>
-                <dl className="rounded-xl bg-[#F8F2F3] p-4 grid gap-1.5 text-[15px] mb-5">
+                <dl className="rounded-xl bg-[#F9F0EC] p-4 grid gap-1.5 text-[15px] mb-5">
                   {method === "bank" && <>
                     <Row k="Bank" v={pay.bank_name} /><Row k="Account title" v={pay.bank_title} /><Row k="Account number" v={pay.bank_account} copy /><Row k="IBAN" v={pay.bank_iban} copy />
                   </>}
@@ -114,7 +114,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
               </>
             ) : (
               <>
-                <p className="text-[15px] leading-relaxed bg-[#F8F2F3] rounded-xl p-4">{pay.intl_instructions}</p>
+                <p className="text-[15px] leading-relaxed bg-[#F9F0EC] rounded-xl p-4">{pay.intl_instructions}</p>
                 <label className="field mt-4"><span>Your name</span><input name="payer" className="input" /></label>
                 <label className="field mt-4"><span>Payment reference, if you have already paid (optional)</span><input name="txn" className="input" /></label>
               </>
@@ -133,7 +133,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
 function PlanOption({ checked, onSelect, title, price, desc }: { checked: boolean; onSelect: () => void; title: string; price: string; desc: string }) {
   return (
     <button type="button" role="radio" aria-checked={checked} onClick={onSelect}
-      className={`text-left rounded-2xl p-4 ring-1 transition ${checked ? "ring-2 ring-anaar bg-[#FBF3F4]" : "ring-[#E3D3D6] hover:ring-kohl"}`}>
+      className={`text-left rounded-2xl p-4 ring-1 transition ${checked ? "ring-2 ring-anaar bg-[#FBF2EE]" : "ring-[#E6D0C9] hover:ring-kohl"}`}>
       <p className="font-semibold">{title}</p>
       <p className="text-xl font-semibold mt-1">{price}</p>
       <p className="text-sm text-ink-soft mt-1">{desc}</p>

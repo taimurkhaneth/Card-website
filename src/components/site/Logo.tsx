@@ -1,20 +1,21 @@
-export function LogoMark({ className = "" }: { className?: string }) {
+/* eslint-disable @next/next/no-img-element */
+
+/** The NR monogram from the Noor-e-Rasm logo. `gold` is for dark backgrounds. */
+export function LogoMark({ className = "", gold = false }: { className?: string; gold?: boolean }) {
+  return <img src={gold ? "/brand/monogram-gold.webp" : "/brand/monogram.webp"} alt="" aria-hidden className={className} width={360} height={216} />;
+}
+
+/** Header lockup: monogram plus the business name set like the logo's wordmark. */
+export function Logo({ name, light = false }: { name: string; light?: boolean }) {
   return (
-    <svg viewBox="0 0 32 40" className={className} aria-hidden>
-      <path d="M3 38 V17 C3 9 9 5 16 2 C23 5 29 9 29 17 V38 Z" fill="none" stroke="currentColor" strokeWidth="2" />
-      <g transform="translate(16 22)" fill="#C8A04A">
-        <rect x="-4.5" y="-4.5" width="9" height="9" />
-        <rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" />
-      </g>
-    </svg>
+    <span className={`inline-flex items-center gap-3 ${light ? "text-paper" : "text-kohl"}`}>
+      <LogoMark gold={light} className="h-12 w-auto" />
+      <span className="font-display font-semibold uppercase tracking-[0.2em] text-[18px] leading-none translate-y-[1px] whitespace-nowrap">{name}</span>
+    </span>
   );
 }
 
-export function Logo({ name, light = false }: { name: string; light?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 ${light ? "text-paper" : "text-kohl"}`}>
-      <LogoMark className="h-8 w-7 text-anaar" />
-      <span className="font-display text-[26px] leading-none translate-y-[3px]">{name}</span>
-    </span>
-  );
+/** The full logo with its tagline, for large placements. */
+export function LogoFull({ gold = false, className = "" }: { gold?: boolean; className?: string }) {
+  return <img src={gold ? "/brand/logo-gold.webp" : "/brand/logo.webp"} alt="Noor-e-Rasm, digital wedding invitations" className={className} width={640} height={493} />;
 }

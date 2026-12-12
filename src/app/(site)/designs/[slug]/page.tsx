@@ -62,7 +62,7 @@ export default async function DesignPage({ params }: { params: Promise<{ slug: s
                 ["Guest list", `Add personal guest links for ${money(+s.guest_plan_pkr, "PKR")} more, now or later.`],
                 ["Changes", "Edit any time. Cards you have already sent update by themselves."],
               ].map(([k, v]) => (
-                <div key={k} className="py-4 border-t border-[#E3D3D6]">
+                <div key={k} className="py-4 border-t border-[#E6D0C9]">
                   <dt className="font-semibold">{k}</dt>
                   <dd className="text-ink-soft mt-1 leading-relaxed">{v}</dd>
                 </div>
@@ -72,7 +72,7 @@ export default async function DesignPage({ params }: { params: Promise<{ slug: s
         </div>
       </div>
       {others.length > 0 && (
-        <section className="bg-white/60 border-t border-[#EADDE0]">
+        <section className="bg-white/60 border-t border-[#ECD9D3]">
           <div className="mx-auto max-w-[1200px] px-5 py-20">
             <h2 className="font-display text-[36px] mb-10">You might also like</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">{others.map(o => <DesignCard key={o.id} t={o} />)}</div>

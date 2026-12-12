@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/repo";
-import { Logo } from "./Logo";
+import { LogoFull } from "./Logo";
 import { waLink } from "@/lib/format";
 
 export function Footer() {
@@ -9,9 +9,9 @@ export function Footer() {
     <footer className="bg-kohl text-paper/80 mt-0">
       <div className="mx-auto max-w-[1200px] px-5 pt-16 pb-10 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <Logo name={s.site_name} light />
+          <LogoFull gold className="w-56 h-auto -ml-2" />
           <p className="mt-4 text-[15px] leading-relaxed">{s.site_tagline}.</p>
-          <p className="font-urdu text-gota text-lg mt-4 leading-[2.2]" lang="ur" dir="rtl">آپ کی خوشی، ہر فون تک</p>
+          <p className="font-urdu text-gota text-lg mt-4 leading-[2.2] text-left" lang="ur" dir="rtl">آپ کی خوشی، ہر فون تک</p>
         </div>
         <div>
           <p className="text-paper font-semibold mb-4">Invitations</p>

@@ -12,7 +12,7 @@ export function DesignCard({ t, currency = "PKR" }: { t: TemplateRow; currency?:
   const compare = currency === "USD" ? t.compareUsd : t.comparePkr;
   return (
     <Link href={`/designs/${t.slug}`} className="group block">
-      <div className="arch overflow-hidden bg-white p-2.5 shadow-[0_24px_50px_-30px_rgba(30,27,58,.5)] ring-1 ring-[#EADDE0] transition-transform duration-500 group-hover:-translate-y-1.5">
+      <div className="arch overflow-hidden bg-white p-2.5 shadow-[0_24px_50px_-30px_rgba(84,38,63,.5)] ring-1 ring-[#ECD9D3] transition-transform duration-500 group-hover:-translate-y-1.5">
         <div className="arch overflow-hidden">
           <Scaled height={700}>
             <Invitation mode="cover" template={t} content={content} events={events} />

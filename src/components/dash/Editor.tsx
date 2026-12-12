@@ -93,7 +93,7 @@ export function Editor(p: Props) {
         )}
 
         {/* Tabs */}
-        <div className="flex gap-1 overflow-x-auto border-b border-[#E3D3D6] mb-6 -mx-1 px-1" role="tablist">
+        <div className="flex gap-1 overflow-x-auto border-b border-[#E6D0C9] mb-6 -mx-1 px-1" role="tablist">
           {tabs.map(([k, label]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
               className={`px-4 py-3 text-[15px] whitespace-nowrap border-b-2 -mb-px transition ${tab === k ? "border-anaar text-anaar font-semibold" : "border-transparent text-ink-soft hover:text-kohl"}`}>
@@ -185,7 +185,7 @@ export function Editor(p: Props) {
             {events.map((e, i) => (
               <div key={e.id || i} className="panel p-5">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <input className="font-display text-2xl bg-transparent border-b border-dashed border-[#D5C6CA] focus:border-anaar outline-none w-full max-w-[320px]" list="fn-names" value={e.name} onChange={ev => setEv(i, { name: ev.target.value })} aria-label="Function name" />
+                  <input className="font-display text-2xl bg-transparent border-b border-dashed border-[#D8BFB6] focus:border-anaar outline-none w-full max-w-[320px]" list="fn-names" value={e.name} onChange={ev => setEv(i, { name: ev.target.value })} aria-label="Function name" />
                   <div className="flex gap-1 shrink-0">
                     <IconBtn label="Move up" disabled={i === 0} onClick={() => { setEvents(l => { const c = [...l]; [c[i - 1], c[i]] = [c[i], c[i - 1]]; return c; }); setDirty(true); }}>↑</IconBtn>
                     <IconBtn label="Move down" disabled={i === events.length - 1} onClick={() => { setEvents(l => { const c = [...l]; [c[i + 1], c[i]] = [c[i], c[i + 1]]; return c; }); setDirty(true); }}>↓</IconBtn>
@@ -263,6 +263,6 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 function IconBtn({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
     <button type="button" aria-label={label} title={label} disabled={disabled} onClick={onClick}
-      className="w-9 h-9 rounded-full ring-1 ring-[#E3D3D6] grid place-items-center text-lg hover:ring-kohl disabled:opacity-30">{children}</button>
+      className="w-9 h-9 rounded-full ring-1 ring-[#E6D0C9] grid place-items-center text-lg hover:ring-kohl disabled:opacity-30">{children}</button>
   );
 }
