@@ -1,0 +1,176 @@
+import "server-only";
+import { DatabaseSync } from "node:sqlite";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import bcrypt from "bcryptjs";
+import { seedTemplates } from "./seed-templates";
+import { DEFAULT_SETTINGS } from "./settings-defaults";
+
+export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+export const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
+
+const g = globalThis as unknown as { __db?: DatabaseSync };
+
+function open(): DatabaseSync {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const db = new DatabaseSync(path.join(DATA_DIR, "app.db"));
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
+  migrate(db);
+  seed(db);
+  return db;
+}
+
+export function db(): DatabaseSync {
+  if (!g.__db) g.__db = open();
+  return g.__db;
+}
+
+export const now = () => new Date().toISOString();
+export const uid = () => crypto.randomUUID();
+export function token(len = 10) {
+  const alphabet = "abcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = crypto.randomBytes(len);
+  let out = "";
+  for (let i = 0; i < len; i++) out += alphabet[bytes[i] % alphabet.length];
+  return out;
+}
+
+function migrate(db: DatabaseSync) {
+  db.exec(`
+  CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'customer',
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS templates (
+    id TEXT PRIMARY KEY,
+    slug TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    tagline TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'wedding',
+    layout TEXT NOT NULL,
+    palette TEXT NOT NULL,
+    fonts TEXT NOT NULL,
+    price_pkr INTEGER NOT NULL DEFAULT 0,
+    compare_pkr INTEGER,
+    price_usd INTEGER NOT NULL DEFAULT 0,
+    compare_usd INTEGER,
+    featured INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1,
+    sort INTEGER NOT NULL DEFAULT 100,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS invitations (
+    id TEXT PRIMARY KEY,
+    slug TEXT UNIQUE NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    template_id TEXT NOT NULL REFERENCES templates(id),
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    plan TEXT NOT NULL DEFAULT 'none',
+    status TEXT NOT NULL DEFAULT 'draft',
+    views INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS events (
+    id TEXT PRIMARY KEY,
+    invitation_id TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+    sort INTEGER NOT NULL DEFAULT 0,
+    name TEXT NOT NULL,
+    date TEXT NOT NULL DEFAULT '',
+    start_time TEXT NOT NULL DEFAULT '',
+    end_time TEXT NOT NULL DEFAULT '',
+    venue TEXT NOT NULL DEFAULT '',
+    address TEXT NOT NULL DEFAULT '',
+    map_url TEXT NOT NULL DEFAULT '',
+    dress_code TEXT NOT NULL DEFAULT '',
+    note TEXT NOT NULL DEFAULT ''
+  );
+  CREATE TABLE IF NOT EXISTS guests (
+    id TEXT PRIMARY KEY,
+    invitation_id TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+    token TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL DEFAULT '',
+    seats INTEGER NOT NULL DEFAULT 1,
+    event_ids TEXT NOT NULL DEFAULT '[]',
+    opens INTEGER NOT NULL DEFAULT 0,
+    last_opened_at TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS rsvps (
+    id TEXT PRIMARY KEY,
+    invitation_id TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+    guest_id TEXT REFERENCES guests(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    attending TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 1,
+    event_ids TEXT NOT NULL DEFAULT '[]',
+    message TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS orders (
+    id TEXT PRIMARY KEY,
+    ref TEXT UNIQUE NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    invitation_id TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+    plan TEXT NOT NULL,
+    setup INTEGER NOT NULL DEFAULT 0,
+    currency TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    method TEXT NOT NULL,
+    payer_name TEXT NOT NULL DEFAULT '',
+    txn_id TEXT NOT NULL DEFAULT '',
+    receipt TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    admin_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    reviewed_at TEXT
+  );
+  CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_inv_user ON invitations(user_id);
+  CREATE INDEX IF NOT EXISTS idx_events_inv ON events(invitation_id);
+  CREATE INDEX IF NOT EXISTS idx_guests_inv ON guests(invitation_id);
+  CREATE INDEX IF NOT EXISTS idx_rsvps_inv ON rsvps(invitation_id);
+  CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
+  `);
+}
+
+function seed(db: DatabaseSync) {
+  const setIns = db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)");
+  for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) setIns.run(k, v);
+  setIns.run("auth_secret", crypto.randomBytes(32).toString("hex"));
+
+  const count = db.prepare("SELECT COUNT(*) AS c FROM templates").get() as { c: number };
+  if (count.c === 0) {
+    const ins = db.prepare(`INSERT INTO templates
+      (id, slug, name, tagline, description, category, kind, layout, palette, fonts, price_pkr, compare_pkr, price_usd, compare_usd, featured, active, sort, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`);
+    seedTemplates.forEach((t, i) => {
+      ins.run(uid(), t.slug, t.name, t.tagline, t.description, t.category, t.kind, t.layout,
+        JSON.stringify(t.palette), JSON.stringify(t.fonts), t.pricePkr, t.comparePkr ?? null,
+        t.priceUsd, t.compareUsd ?? null, t.featured ? 1 : 0, i, now(), now());
+    });
+  }
+
+  const admins = db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get() as { c: number };
+  if (admins.c === 0) {
+    const email = (process.env.ADMIN_EMAIL || "admin@example.com").toLowerCase();
+    const pass = process.env.ADMIN_PASSWORD || "change-me-now";
+    db.prepare("INSERT OR IGNORE INTO users (id, email, name, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'admin', ?)")
+      .run(uid(), email, "Admin", bcrypt.hashSync(pass, 10), now());
+    db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run(email);
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/hind": "^5.3.1",
+    "@fontsource/italiana": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource/parisienne": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "motion": "^15.0.2",
+    "next": "15.5.29",
+    "qrcode": "^1.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

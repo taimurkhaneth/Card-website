@@ -1,0 +1,25 @@
+export const DEFAULT_SETTINGS: Record<string, string> = {
+  site_name: "Dawatnama",
+  site_tagline: "Wedding invitations your guests open on their phone",
+  whatsapp: "923001234567",
+  support_email: "hello@example.com",
+  instagram: "",
+  guest_plan_pkr: "2500",
+  guest_plan_usd: "20",
+  setup_pkr: "1500",
+  setup_usd: "15",
+  custom_from_pkr: "25000",
+  custom_from_usd: "150",
+  bank_name: "Meezan Bank",
+  bank_title: "Your Business Name",
+  bank_account: "0000 0000000000",
+  bank_iban: "PK00MEZN0000000000000000",
+  jazzcash: "0300 0000000",
+  jazzcash_title: "Your Name",
+  easypaisa: "0300 0000000",
+  easypaisa_title: "Your Name",
+  intl_instructions: "Pay by Wise or card. Message us on WhatsApp and we will send a payment link within the hour.",
+  announcement: "",
+};
+
+export type Settings = typeof DEFAULT_SETTINGS;

@@ -1,0 +1,10 @@
+import { meta, renderInvite } from "../render";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return meta((await params).slug);
+}
+
+export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ f?: string }> }) {
+  const [{ slug }, { f }] = await Promise.all([params, searchParams]);
+  return renderInvite(slug, { only: f });
+}

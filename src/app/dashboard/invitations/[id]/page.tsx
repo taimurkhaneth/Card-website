@@ -1,0 +1,37 @@
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { eventsFor, getSettings, guestsFor, invitationById, listTemplates, ordersForInvitation, rsvpsFor, templateById } from "@/lib/repo";
+import { Editor } from "@/components/dash/Editor";
+
+export const metadata = { title: "Edit invitation" };
+
+export default async function EditPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; welcome?: string }> }) {
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
+  const u = await requireUser(`/dashboard/invitations/${id}`);
+  const inv = invitationById(id);
+  if (!inv || (inv.userId !== u.id && u.role !== "admin")) notFound();
+  const t = templateById(inv.templateId)!;
+  const s = getSettings();
+  const pay = {
+    bank_name: s.bank_name, bank_title: s.bank_title, bank_account: s.bank_account, bank_iban: s.bank_iban,
+    jazzcash: s.jazzcash, jazzcash_title: s.jazzcash_title, easypaisa: s.easypaisa, easypaisa_title: s.easypaisa_title,
+    intl_instructions: s.intl_instructions, whatsapp: s.whatsapp,
+    guest_plan_pkr: +s.guest_plan_pkr, guest_plan_usd: +s.guest_plan_usd, setup_pkr: +s.setup_pkr, setup_usd: +s.setup_usd,
+  };
+  return (
+    <Editor
+      inv={{ id: inv.id, slug: inv.slug, title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
+      template={t}
+      templates={listTemplates({ activeOnly: true }).filter(x => x.kind === t.kind || inv.content.kind !== "birthday")}
+      events={eventsFor(inv.id)}
+      guests={guestsFor(inv.id)}
+      rsvps={rsvpsFor(inv.id)}
+      orders={ordersForInvitation(inv.id).map(o => ({ ref: o.ref, status: o.status, amount: o.amount, currency: o.currency, plan: o.plan, setup: !!o.setup, created_at: o.created_at, admin_note: o.admin_note }))}
+      pay={pay}
+      siteUrl={process.env.SITE_URL || ""}
+      brand={s.site_name}
+      initialTab={sp.tab}
+      welcome={!!sp.welcome}
+    />
+  );
+}

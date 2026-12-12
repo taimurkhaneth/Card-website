@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    container_name: dawatnama
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"   # put Nginx / Caddy in front for HTTPS
+    volumes:
+      - ./data:/data            # database + uploaded photos, music and receipts
