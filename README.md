@@ -83,7 +83,19 @@ server {
 
 Then `sudo certbot --nginx -d yourdomain.com`.
 
-To update: `git pull && docker compose up -d --build`. Data in `./data` is kept.
+To update by hand: `bash scripts/deploy.sh`. Data in `./data` is kept.
+
+## Automatic deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which connects to the server over SSH and runs `scripts/deploy.sh`:
+
+1. Pulls the new code (`.env` and `data/` are never touched)
+2. Builds the new image. If the build fails, the old version keeps running.
+3. Starts it and waits for the health check. If it does not become healthy within 90 seconds, the previous image and commit are restored.
+
+The SSH key used by GitHub can only run the deploy script. It cannot open a shell. The log is in `/opt/dawatnama/deploy.log`.
+
+Required GitHub secrets (Settings, Secrets and variables, Actions): `DEPLOY_HOST`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`.
 
 ## First things to do after deploying
 
