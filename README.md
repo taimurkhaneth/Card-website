@@ -87,15 +87,15 @@ To update by hand: `bash scripts/deploy.sh`. Data in `./data` is kept.
 
 ## Automatic deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which connects to the server over SSH and runs `scripts/deploy.sh`:
+The server checks GitHub every 30 seconds. When there is a new commit on `main`, it runs `scripts/deploy.sh`:
 
 1. Pulls the new code (`.env` and `data/` are never touched)
-2. Builds the new image. If the build fails, the old version keeps running.
-3. Starts it and waits for the health check. If it does not become healthy within 90 seconds, the previous image and commit are restored.
+2. Builds the new image. If the build fails, the site keeps running the old version.
+3. Starts it and waits for the health check. If it is not healthy within two minutes, the previous version is restored.
+4. A commit that failed is not retried until a newer one is pushed (`bash scripts/deploy.sh --force` retries it).
 
-The SSH key used by GitHub can only run the deploy script. It cannot open a shell. The log is in `/opt/dawatnama/deploy.log`.
-
-Required GitHub secrets (Settings, Secrets and variables, Actions): `DEPLOY_HOST`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`.
+One-time setup on the server: `bash scripts/install-autodeploy.sh`.
+Log: `/opt/dawatnama/deploy.log`. Pause: `systemctl stop dawatnama-deploy.timer`. Resume: `systemctl start dawatnama-deploy.timer`.
 
 ## First things to do after deploying
 

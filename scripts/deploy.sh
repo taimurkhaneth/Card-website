@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Pulls the latest main branch and redeploys the Docker container.
-# If the new version fails its health check, the previous version is restored.
-# Called by GitHub Actions over SSH (see .github/workflows/deploy.yml), or by hand.
+# Deploys the latest commit on main, if it is not already running.
+# Runs every 30 seconds from the systemd timer installed by scripts/install-autodeploy.sh,
+# and can also be run by hand: bash scripts/deploy.sh
 #
-# Everything is inside main() so bash reads the whole script before running it.
-# That matters because "git reset" below can replace this very file mid-run.
+# - Quiet when there is nothing new.
+# - If the build fails, the running site is left alone.
+# - If the new version does not become healthy, the previous version is restored.
+# - A commit that failed is not retried until a newer commit is pushed.
+#
+# Everything is inside main() so bash reads the whole file before running it,
+# because "git reset" below can replace this very file mid-run.
 
 main() {
   set -euo pipefail
@@ -12,58 +17,59 @@ main() {
   BRANCH="main"
   CONTAINER="dawatnama-web"
   LOG="$APP_DIR/deploy.log"
+  STAMP="$APP_DIR/.deployed-commit"
+  FAILED="$APP_DIR/.failed-commit"
 
   cd "$APP_DIR"
-  exec > >(tee -a "$LOG") 2>&1
 
-  # One deploy at a time. A second push waits for the first to finish.
+  # One run at a time.
   exec 9>/tmp/dawatnama-deploy.lock
-  flock 9
+  flock -n 9 || return 0
 
-  echo
-  echo "=== Deploy started $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
-
-  # The commit that is actually running is recorded after every successful deploy.
-  # (Comparing with git HEAD is not enough: someone may have run "git pull" by hand.)
-  STAMP="$APP_DIR/.deployed-commit"
-  PREV_COMMIT=$(git rev-parse HEAD)
-  DEPLOYED=$(cat "$STAMP" 2>/dev/null || echo none)
   git fetch --quiet origin "$BRANCH"
   NEW_COMMIT=$(git rev-parse "origin/$BRANCH")
+  DEPLOYED=$(cat "$STAMP" 2>/dev/null || echo none)
+  LAST_FAILED=$(cat "$FAILED" 2>/dev/null || echo none)
 
   if [ "$DEPLOYED" = "$NEW_COMMIT" ] && docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
-    echo "Already on $NEW_COMMIT and running. Nothing to do."
+    return 0
+  fi
+  if [ "$LAST_FAILED" = "$NEW_COMMIT" ] && [ "${1:-}" != "--force" ]; then
     return 0
   fi
 
-  echo "Updating $PREV_COMMIT -> $NEW_COMMIT"
-  git log --oneline "$PREV_COMMIT..$NEW_COMMIT" 2>/dev/null | head -20 || true
+  exec > >(tee -a "$LOG") 2>&1
+  echo
+  echo "=== Deploy started $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
+  PREV_COMMIT=$(git rev-parse HEAD)
+  echo "Updating $DEPLOYED -> $NEW_COMMIT"
+  git log --oneline -5 "$NEW_COMMIT" || true
 
-  # Keep the image that is running now, so we can go back to it.
   if docker image inspect dawatnama:latest >/dev/null 2>&1; then
     docker tag dawatnama:latest dawatnama:previous
   fi
 
   # Only tracked files change. .env and data/ are never touched.
-  git reset --hard "$NEW_COMMIT"
+  git reset --hard --quiet "$NEW_COMMIT"
 
-  # If the build fails, compose stops before replacing the running container.
-  if ! docker compose build; then
-    echo "!!! Build failed. The old version is still running."
-    git reset --hard "$PREV_COMMIT"
+  if ! docker compose build --quiet; then
+    echo "!!! Build failed. The site keeps running the previous version."
+    echo "$NEW_COMMIT" > "$FAILED"
+    git reset --hard --quiet "$PREV_COMMIT"
     return 1
   fi
 
   docker compose up -d --remove-orphans
 
   echo "Waiting for the new version to become healthy..."
-  for i in $(seq 1 30); do
+  STATUS=starting
+  for i in $(seq 1 40); do
     STATUS=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$CONTAINER" 2>/dev/null || echo missing)
     if [ "$STATUS" = "healthy" ]; then
-      echo "Healthy after $((i * 3))s."
       echo "$NEW_COMMIT" > "$STAMP"
+      rm -f "$FAILED"
       docker image prune -f >/dev/null 2>&1 || true
-      echo "=== Deploy finished: $NEW_COMMIT ==="
+      echo "=== Deploy finished: $NEW_COMMIT (healthy after $((i * 3))s) ==="
       return 0
     fi
     if [ "$STATUS" = "unhealthy" ] || [ "$STATUS" = "exited" ]; then break; fi
@@ -72,11 +78,12 @@ main() {
 
   echo "!!! New version did not become healthy (status: $STATUS). Rolling back."
   docker logs --tail 40 "$CONTAINER" || true
-  git reset --hard "$PREV_COMMIT"
+  echo "$NEW_COMMIT" > "$FAILED"
+  git reset --hard --quiet "$PREV_COMMIT"
   if docker image inspect dawatnama:previous >/dev/null 2>&1; then
     docker tag dawatnama:previous dawatnama:latest
     docker compose up -d --no-build
-    echo "Rolled back to $PREV_COMMIT."
+    echo "Rolled back. The site runs the previous version."
   fi
   return 1
 }
