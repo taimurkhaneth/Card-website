@@ -23,11 +23,15 @@ main() {
   echo
   echo "=== Deploy started $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
 
+  # The commit that is actually running is recorded after every successful deploy.
+  # (Comparing with git HEAD is not enough: someone may have run "git pull" by hand.)
+  STAMP="$APP_DIR/.deployed-commit"
   PREV_COMMIT=$(git rev-parse HEAD)
+  DEPLOYED=$(cat "$STAMP" 2>/dev/null || echo none)
   git fetch --quiet origin "$BRANCH"
   NEW_COMMIT=$(git rev-parse "origin/$BRANCH")
 
-  if [ "$PREV_COMMIT" = "$NEW_COMMIT" ] && docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+  if [ "$DEPLOYED" = "$NEW_COMMIT" ] && docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
     echo "Already on $NEW_COMMIT and running. Nothing to do."
     return 0
   fi
@@ -57,6 +61,7 @@ main() {
     STATUS=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$CONTAINER" 2>/dev/null || echo missing)
     if [ "$STATUS" = "healthy" ]; then
       echo "Healthy after $((i * 3))s."
+      echo "$NEW_COMMIT" > "$STAMP"
       docker image prune -f >/dev/null 2>&1 || true
       echo "=== Deploy finished: $NEW_COMMIT ==="
       return 0
