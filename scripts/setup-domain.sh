@@ -73,6 +73,12 @@ NGINX
 
   CERT_ARGS=(-d "$DOMAIN"); [ "${INCLUDE_WWW:-no}" = "yes" ] && CERT_ARGS+=(-d "www.$DOMAIN")
   if certbot --nginx "${CERT_ARGS[@]}" --non-interactive --agree-tos -m "$CERT_EMAIL" --redirect --keep-until-expiring; then
+    # This server runs an Nginx "stream router" on 443 that hands web traffic to 4434
+    # (the other sites listen on 4434). If so, move our HTTPS block to 4434 as well.
+    if grep -RqsE "ssl_preread|listen[[:space:]]+4434" /etc/nginx/nginx.conf /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ /etc/nginx/streams-enabled/ 2>/dev/null; then
+      sed -i '/listen \[::\]:443 ssl ipv6only=on;/d; s/listen 443 ssl;/listen 4434 ssl;/' "$SITE"
+      echo "Moved HTTPS to port 4434 behind the existing stream router on 443."
+    fi
     nginx -t && systemctl reload nginx
     # The site now runs on HTTPS: update its address and turn on secure cookies.
     sed -i "s#^SITE_URL=.*#SITE_URL=https://$DOMAIN#" "$APP_DIR/.env"
