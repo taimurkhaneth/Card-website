@@ -22,16 +22,18 @@ cat > /etc/systemd/system/dawatnama-deploy.timer <<UNIT
 Description=Noor-e-Rasm: check GitHub for new commits every 30 seconds
 
 [Timer]
-OnBootSec=1min
-OnUnitActiveSec=30s
-AccuracySec=5s
+# Fixed wall-clock schedule: every 30 seconds, always (survives reboots and failed runs).
+OnCalendar=*-*-* *:*:00,30
+AccuracySec=1s
+Persistent=false
 
 [Install]
 WantedBy=timers.target
 UNIT
 
 systemctl daemon-reload
-systemctl enable --now dawatnama-deploy.timer
+systemctl enable dawatnama-deploy.timer
+systemctl restart dawatnama-deploy.timer
 echo "Auto-deploy is on. Running the first deploy now..."
 systemctl start dawatnama-deploy.service || true
 tail -n 20 "$APP_DIR/deploy.log" 2>/dev/null || true
