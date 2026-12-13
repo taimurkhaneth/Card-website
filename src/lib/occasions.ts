@@ -5,7 +5,7 @@ import { defaultContent, defaultEvents } from "./defaults";
  * Occasion registry. Every design can be used for any occasion: the occasion decides the
  * starting wording, sample functions and which fields the editor shows (through `kind`).
  */
-export type OccasionKey = "wedding" | "birthday" | "eid" | "aqiqah" | "baby" | "anniversary" | "corporate" | "celebration";
+export type OccasionKey = "wedding" | "birthday" | "eid" | "milad" | "aqiqah" | "baby" | "anniversary" | "corporate" | "celebration";
 
 export type Occasion = {
   key: OccasionKey;
@@ -38,11 +38,19 @@ export const OCCASIONS: Occasion[] = [
   },
   {
     key: "eid", label: "Eid and religious", group: "Islamic and religious", kind: "event",
-    line: "Eid milan, iftar, Quran khwani and milad",
+    line: "Eid milan, iftar dinners and Quran khwani",
     heading: "Invitations for Eid and the gatherings that matter",
     intro: "Arches, geometric detail and calm colours for Eid milan, iftar dinners, Quran khwani and milad. Add any verse or dua you choose, in your own words.",
     designs: ["haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "sada"],
     preview: "noor-e-mehrab",
+  },
+  {
+    key: "milad", label: "Milad", group: "Islamic and religious", kind: "event",
+    line: "Mehfil-e-Milad, naat evenings and niaz",
+    heading: "Milad invitations, made with care",
+    intro: "Invite family and neighbours to a Mehfil-e-Milad with the date, time, venue and directions in one link, and a place for everyone to leave their duas.",
+    designs: ["haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "neelam"],
+    preview: "haramain",
   },
   {
     key: "aqiqah", label: "Aqiqah", group: "Islamic and religious", kind: "event",
@@ -108,6 +116,11 @@ export function occasionContent(key: OccasionKey): Content {
         message: "Join our family for an evening of food, greetings and good company as we celebrate Eid together.",
         urduMessage: "عید مبارک", closing: "Eid Mubarak", hashtag: "",
         contacts: [{ name: "The Rahman family", relation: "Hosts", phone: "+92 300 1234567" }] };
+    case "milad":
+      return { ...base, ...none, showBismillah: true, eventTitle: "Mehfil-e-Milad", intro: "You are lovingly invited to a",
+        message: "Join us for an evening of naat, durood and dua, followed by niaz. Your presence will make the gathering complete.",
+        urduMessage: "محفلِ میلاد", closing: "JazakAllah khair", hashtag: "",
+        contacts: [{ name: "The Siddiqui family", relation: "Hosts", phone: "+92 300 1234567" }] };
     case "aqiqah":
       return { ...base, ...none, eventTitle: "Aqiqah of baby Aiza", intro: "With gratitude, we invite you to the",
         message: "Please join us to welcome our daughter into the family, and keep her in your prayers.",
@@ -141,6 +154,7 @@ export function occasionContent(key: OccasionKey): Content {
 export function occasionEvents(key: OccasionKey): Omit<EventItem, "id">[] {
   switch (key) {
     case "eid": return [ev("Eid Milan dinner", 20, "19:30", "The Rahman residence", "House 7, Street 12, F-8/3, Islamabad", { dressCode: "Eastern formal" })];
+    case "milad": return [ev("Mehfil-e-Milad", 12, "20:00", "The Siddiqui residence", "Block H, North Nazimabad, Karachi", { note: "Niaz after the dua" })];
     case "aqiqah": return [ev("Aqiqah and lunch", 14, "13:00", "Family home", "Model Town, Lahore", { note: "Quran khwani at 12:00, lunch after Zuhr" })];
     case "baby": return [ev("Baby shower", 21, "16:00", "The Garden Room", "Gulberg III, Lahore", { dressCode: "Pastels" })];
     case "anniversary": return [ev("Anniversary dinner", 30, "20:00", "Monal", "Pir Sohawa, Islamabad", { dressCode: "Formal" })];

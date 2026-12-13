@@ -94,7 +94,7 @@ function PhoneLink({ href, label, className, children, big }: { href: string; la
 /* ------------------------------------------------------------------ */
 export function OccasionTiles({ items }: { items: { o: Occasion; t: TemplateRow }[] }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 max-w-[960px] mx-auto">
       {items.map(({ o, t }) => {
         const d = demoData(o.key);
         return (

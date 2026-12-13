@@ -90,6 +90,7 @@ export function OccasionIcon({ name, className = "w-7 h-7" }: { name: string; cl
     wedding: <><circle cx="9" cy="14" r="5.5" {...stroke} /><circle cx="15" cy="14" r="5.5" {...stroke} /><path d="M10.5 5.5 12 3.5 13.5 5.5 12 7.5Z" {...stroke} /></>,
     birthday: <><path d="M4 20h16M5 20v-6h14v6M7 14v-3h10v3" {...stroke} /><path d="M9 11V8.5M12 11V8.5M15 11V8.5M9 6.5c-.6-.8 0-1.6 0-2.3.8.6 1 1.6 0 2.3ZM12 6.5c-.6-.8 0-1.6 0-2.3.8.6 1 1.6 0 2.3ZM15 6.5c-.6-.8 0-1.6 0-2.3.8.6 1 1.6 0 2.3Z" {...stroke} /></>,
     eid: <><path d="M15.5 4.5a8 8 0 1 0 4 12.8A6.5 6.5 0 1 1 15.5 4.5Z" {...stroke} /><path d="M18 7.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" {...stroke} /></>,
+    milad: <><path d="M12 2.5v2M9 6.5h6l1.5 3v6.5l-2 3.5h-5l-2-3.5V9.5Z" {...stroke} /><path d="M7.5 9.5h9M10 20h4M12 11.5c-1 1.2-1 2.8 0 4 1-1.2 1-2.8 0-4Z" {...stroke} /></>,
     aqiqah: <><path d="M5 20V11a7 7 0 0 1 14 0v9" {...stroke} /><path d="M3.5 20h17M12 4V2.5M9 20v-5a3 3 0 0 1 6 0v5" {...stroke} /></>,
     baby: <><circle cx="12" cy="8" r="4.5" {...stroke} /><path d="M12 12.5v7.5M9 20h6M8.5 5.5 6.5 4M15.5 5.5 17.5 4" {...stroke} /></>,
     anniversary: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" {...stroke} />,

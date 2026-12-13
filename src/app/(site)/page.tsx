@@ -2,7 +2,8 @@ import Link from "next/link";
 import { listTemplates } from "@/lib/repo";
 import { OCCASIONS, type OccasionKey } from "@/lib/occasions";
 import type { TemplateRow } from "@/lib/types";
-import { DesignStrip, Hero, OccasionTiles, StyleRail, WhatsAppMock } from "@/components/site/HomeShowcase";
+import { OccasionTiles, StyleRail, WhatsAppMock } from "@/components/site/HomeShowcase";
+import { HeroWall, OccasionRibbon, OneCardStory, type WallCard } from "@/components/site/HomeHero";
 import { BlossomSprig, SectionTitle, StepIcon } from "@/components/site/Ornaments";
 import { FaqList, FAQS } from "@/components/site/Faq";
 
@@ -29,14 +30,22 @@ export default function Home() {
     line: STYLE_LINES[name]?.line ?? `${list.length} designs`, occasion: STYLE_LINES[name]?.occasion ?? ("wedding" as OccasionKey),
   }));
 
-  const strip: { t: TemplateRow; o: OccasionKey }[] = ([
-    ["aubergine-darbar", "wedding"], ["noor-e-mehrab", "wedding"], ["little-prince", "birthday"], ["haramain", "eid"],
-    ["gul-e-lala", "baby"], ["noor", "anniversary"], ["safed-mehrab", "aqiqah"], ["neelam", "corporate"], ["gulnar", "celebration"],
-  ] as [string, OccasionKey][]).map(([slug, o]) => ({ t: templates.find(t => t.slug === slug)!, o })).filter(x => x.t);
+  const pick = (pairs: [string, OccasionKey][]): WallCard[] =>
+    pairs.map(([slug, o]) => ({ t: templates.find(t => t.slug === slug)!, o })).filter(x => x.t);
+  const wall = [
+    pick([["rasm", "wedding"], ["little-prince", "birthday"], ["noor-e-mehrab", "milad"], ["gul-e-lala", "baby"], ["shahi-darbar", "wedding"]]),
+    pick([["confetti-party", "celebration"], ["aubergine-darbar", "wedding"], ["haramain", "eid"], ["noor", "corporate"], ["genda-raat", "wedding"]]),
+    pick([["gulnar", "wedding"], ["safed-mehrab", "aqiqah"], ["sada", "anniversary"], ["neelam", "milad"], ["dholki-nights", "wedding"]]),
+  ];
+  const storyDesigns = Object.fromEntries(
+    ([["wedding", "aubergine-darbar"], ["birthday", "little-prince"], ["milad", "noor-e-mehrab"], ["eid", "haramain"], ["baby", "gul-e-lala"], ["corporate", "noor"]] as [OccasionKey, string][])
+      .map(([o, slug]) => [o, templates.find(t => t.slug === slug)]).filter(([, t]) => t),
+  );
 
   return (
     <>
-      <Hero left={by("confetti-party")} center={by("rasm")} right={by("haramain")} />
+      <HeroWall cols={wall} />
+      <OccasionRibbon />
 
       {/* Explore by occasion */}
       <section id="occasions" className="scroll-mt-20 relative">
@@ -61,12 +70,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Signature collections */}
+      <OneCardStory designs={storyDesigns} />
+
+      {/* Art styles */}
       <section className="relative overflow-hidden">
         <BlossomSprig className="pointer-events-none absolute -right-14 top-0 w-[280px] opacity-70 -scale-x-100" />
         <div className="relative mx-auto max-w-[1280px] px-5 py-20 lg:py-24">
-          <SectionTitle>Signature collections</SectionTitle>
-          <p className="text-ink-soft text-lg text-center mt-4 max-w-[50ch] mx-auto">Each family has its own opening, ornament and colour. Pick the one that feels like your day.</p>
+          <SectionTitle>Choose an art style</SectionTitle>
+          <p className="text-ink-soft text-lg text-center mt-4 max-w-[50ch] mx-auto">Royal courts, painted florals, sacred arches, bold modern type, bright party colours. Each style has its own opening and ornament.</p>
           <div className="mt-12"><StyleRail groups={groups} /></div>
           <div className="text-center mt-8"><Link href="/designs" className="btn btn-ghost">See all {templates.length} designs</Link></div>
         </div>
@@ -98,15 +109,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Design strip */}
-      <section>
-        <div className="mx-auto max-w-[1280px] px-5 py-20 lg:py-24">
-          <SectionTitle>Made for every celebration</SectionTitle>
-          <p className="text-ink-soft text-lg text-center mt-4 max-w-[52ch] mx-auto">Weddings, birthdays, Eid, baby showers, anniversaries and company events. Tap any card to try it with your details.</p>
-          <div className="mt-12"><DesignStrip items={strip} /></div>
         </div>
       </section>
 
