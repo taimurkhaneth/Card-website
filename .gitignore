@@ -43,3 +43,5 @@ next-env.d.ts
 !.env.example
 /.deployed-commit
 /deploy.log
+/.domain-done-*
+/.domain-last-try

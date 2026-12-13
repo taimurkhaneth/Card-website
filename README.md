@@ -97,6 +97,10 @@ The server checks GitHub every 30 seconds. When there is a new commit on `main`,
 One-time setup on the server: `bash scripts/install-autodeploy.sh`.
 Log: `/opt/dawatnama/deploy.log`. Pause: `systemctl stop dawatnama-deploy.timer`. Resume: `systemctl start dawatnama-deploy.timer`.
 
+## Domain and HTTPS
+
+Set the domain in `deploy/domain.conf` and push. Once the domain's A record points at the server, the auto-deploy timer runs `scripts/setup-domain.sh`, which adds an Nginx site for it, gets a Let's Encrypt certificate (renewed automatically by certbot), switches `.env` to `SITE_URL=https://...` and `COOKIE_SECURE=true`, and restarts the container. Other Nginx sites on the server are not touched.
+
 ## First things to do after deploying
 
 1. Log in with your admin email and change the password (Admin → Customers → Set password).

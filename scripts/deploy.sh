@@ -27,6 +27,14 @@ main() {
   flock -n 9 || return 0
 
   git fetch --quiet origin "$BRANCH"
+
+  # Domain + HTTPS setup (quiet and instant once done). Uses the version on GitHub.
+  mkdir -p "$APP_DIR/deploy"
+  git show "origin/$BRANCH:scripts/setup-domain.sh" > /tmp/dawatnama-setup-domain.sh 2>/dev/null && \
+    git show "origin/$BRANCH:deploy/domain.conf" > "$APP_DIR/deploy/domain.conf.new" 2>/dev/null && \
+    mv -f "$APP_DIR/deploy/domain.conf.new" "$APP_DIR/deploy/domain.conf" && \
+    bash /tmp/dawatnama-setup-domain.sh || true
+
   NEW_COMMIT=$(git rev-parse "origin/$BRANCH")
   DEPLOYED=$(cat "$STAMP" 2>/dev/null || echo none)
   LAST_FAILED=$(cat "$FAILED" 2>/dev/null || echo none)
