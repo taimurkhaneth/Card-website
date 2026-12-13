@@ -7,8 +7,18 @@ import "@fontsource/hind/400.css";
 import "@fontsource/hind/500.css";
 import "@fontsource/hind/600.css";
 import "@fontsource/noto-nastaliq-urdu/400.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/great-vibes/400.css";
 import "./globals.css";
 import { getSettings } from "@/lib/repo";
+import { currentTheme } from "@/lib/theme";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = await currentTheme();
   return (
-    <html lang="en">
+    <html lang="en" data-theme={theme}>
       <body>{children}</body>
     </html>
   );

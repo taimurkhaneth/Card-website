@@ -23,6 +23,11 @@
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Hind", system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
+  --font-script: "Great Vibes", cursive;
+  --color-lavender: #E8BFC5;
+  --color-champagne: #E9D6BA;
+  --color-gold: #C49A62;
+  --color-ivory: #F2D9D8;
 }
 
 html { scroll-behavior: smooth; }
@@ -96,3 +101,55 @@ details > summary::-webkit-details-marker { display: none; }
 .wall-mask { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
 @keyframes ribbon { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .ribbon { animation: ribbon 60s linear infinite; }
+
+/* ------------------------------------------------------------------
+   Purple Royale theme (data-theme="royale")
+   royal purple #35213F · deep plum #59416A · dusty purple #80658C
+   soft lavender #B9A4C2 · warm ivory #F3EBDD · champagne #E8D4A8
+   rich gold #D6B36A · soft cream #F8F5EF
+   The classic token names are remapped so every page follows the theme.
+   ------------------------------------------------------------------ */
+[data-theme="royale"] {
+  --color-kohl: #35213F;
+  --color-kohl-2: #59416A;
+  --color-paper: #F8F5EF;
+  --color-paper-2: #F3EBDD;
+  --color-anaar: #59416A;
+  --color-anaar-2: #35213F;
+  --color-blush: #B9A4C2;
+  --color-rose: #EEE7F0;
+  --color-gota: #C9A458;
+  --color-ink-soft: #6E5579;
+  --color-lavender: #B9A4C2;
+  --color-champagne: #E8D4A8;
+  --color-gold: #D6B36A;
+  --color-ivory: #F3EBDD;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+[data-theme="royale"] .font-display { font-weight: 500; letter-spacing: -0.012em; }
+[data-theme="royale"] .font-script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+[data-theme="royale"] .btn { font-weight: 600; letter-spacing: .01em; }
+[data-theme="royale"] .btn-primary, [data-theme="royale"] .btn-dark { box-shadow: inset 0 0 0 1px rgba(232, 212, 168, .45); }
+[data-theme="royale"] .btn-ghost { border-color: #CDBFD3; }
+[data-theme="royale"] .input { border-color: #D9CEDD; }
+[data-theme="royale"] .panel { border-color: #E6DDE8; }
+[data-theme="royale"] .phone { background: #2A1832; box-shadow: 0 0 0 1px #E8D4A8, 0 0 0 5px #F8F5EF, 0 0 0 6px rgba(214, 179, 106, .4), 0 40px 80px -30px rgba(53, 33, 63, .55); }
+[data-theme="royale"] .phone::before { background: #2A1832; }
+
+/* Frosted glass panel */
+.glass {
+  background: linear-gradient(135deg, rgba(248, 245, 239, .62), rgba(185, 164, 194, .28));
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(232, 212, 168, .75);
+  box-shadow: 0 30px 70px -40px rgba(53, 33, 63, .55), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+.drift { animation: drift 18s ease-in-out infinite; }

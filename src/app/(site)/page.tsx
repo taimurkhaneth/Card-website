@@ -5,6 +5,8 @@ import type { TemplateRow } from "@/lib/types";
 import { OccasionTiles, StyleRail, WhatsAppMock } from "@/components/site/HomeShowcase";
 import { HeroWall, OccasionRibbon, OneCardStory, type WallCard } from "@/components/site/HomeHero";
 import { BlossomSprig, SectionTitle, StepIcon } from "@/components/site/Ornaments";
+import { currentTheme } from "@/lib/theme";
+import { RoyaleHome } from "@/components/site/royale/RoyaleHome";
 import { FaqList, FAQS } from "@/components/site/Faq";
 
 const STYLE_LINES: Record<string, { line: string; occasion: OccasionKey }> = {
@@ -18,7 +20,7 @@ const STYLE_LINES: Record<string, { line: string; occasion: OccasionKey }> = {
   Birthday: { line: "Gift boxes, balloons and confetti", occasion: "birthday" },
 };
 
-export default function Home() {
+export default async function Home() {
   const templates = listTemplates({ activeOnly: true });
   const by = (slug: string, fallback = 0) => templates.find(t => t.slug === slug) ?? templates[fallback];
 
@@ -29,6 +31,10 @@ export default function Home() {
     name, count: list.length, t: list.find(x => x.featured) ?? list[0],
     line: STYLE_LINES[name]?.line ?? `${list.length} designs`, occasion: STYLE_LINES[name]?.occasion ?? ("wedding" as OccasionKey),
   }));
+
+  if ((await currentTheme()) === "royale") {
+    return <RoyaleHome find={slug => templates.find(t => t.slug === slug)} total={templates.length} groups={groups} />;
+  }
 
   const pick = (pairs: [string, OccasionKey][]): WallCard[] =>
     pairs.map(([slug, o]) => ({ t: templates.find(t => t.slug === slug)!, o })).filter(x => x.t);

@@ -5,8 +5,18 @@ import { OCCASIONS } from "@/lib/occasions";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 import { OccasionIcon } from "./Ornaments";
+import { currentTheme } from "@/lib/theme";
 
-const NAV = [
+const NAV_ROYALE = [
+  { href: "/", label: "Home" },
+  { href: "/invitations/wedding", label: "Weddings" },
+  { href: "/designs", label: "All invitations" },
+  { href: "/#occasions", label: "Occasions" },
+  { href: "/#how", label: "How it works" },
+  { href: "/contact", label: "Contact" },
+];
+
+const NAV_CLASSIC = [
   { href: "/", label: "Home" },
   { href: "/designs", label: "Collections" },
   { href: "/#occasions", label: "Occasions" },
@@ -16,13 +26,15 @@ const NAV = [
 ];
 
 export async function Header() {
-  const [user, s] = [await currentUser(), getSettings()];
+  const [user, s, theme] = [await currentUser(), getSettings(), await currentTheme()];
+  const royale = theme === "royale";
+  const NAV = royale ? NAV_ROYALE : NAV_CLASSIC;
   return (
     <>
       {s.announcement && (
         <div className="bg-kohl text-paper text-center text-sm py-2 px-4">{s.announcement}</div>
       )}
-      <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-[#ECD9D3]">
+      <header className={`sticky top-0 z-40 backdrop-blur-md border-b ${royale ? "bg-paper/80 border-champagne/70" : "bg-paper/90 border-[#ECD9D3]"}`}>
         <div className="mx-auto max-w-[1280px] px-5 h-[76px] flex items-center justify-between gap-6">
           <Link href="/" aria-label={`${s.site_name} home`}><Logo name={s.site_name} tagline /></Link>
           <nav className="hidden lg:flex items-center gap-7 text-[15px]">
@@ -53,8 +65,8 @@ export async function Header() {
               </>
             ) : (
               <>
-                <Link href="/login" className="btn btn-ghost btn-sm !px-5 !py-2.5">Sign in</Link>
-                <Link href="/designs" className="btn btn-primary btn-sm !px-5 !py-2.5">Get started</Link>
+                {royale ? <Link href="/login" className="text-[15px] px-2 hover:text-gota">Sign in</Link> : <Link href="/login" className="btn btn-ghost btn-sm !px-5 !py-2.5">Sign in</Link>}
+                <Link href="/designs" className="btn btn-primary btn-sm !px-5 !py-2.5">{royale ? "Explore invitations" : "Get started"}</Link>
               </>
             )}
           </div>
