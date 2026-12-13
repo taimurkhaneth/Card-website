@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const s = getSettings();
   return {
-    title: { default: `${s.site_name}: digital wedding invitations`, template: `%s | ${s.site_name}` },
-    description: "Wedding and celebration invitations as a web page. Mehndi, Nikkah, Baraat and Walima in one link, with personal guest links, RSVPs, directions and Urdu.",
+    title: { default: `${s.site_name}: digital invitations for every occasion`, template: `%s | ${s.site_name}` },
+    description: "Invitations your guests open on their phone, for weddings, birthdays, Eid, baby showers, anniversaries and events. Personal guest links, RSVPs, a wishes wall, directions and Urdu.",
     metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
     openGraph: { siteName: s.site_name, type: "website", images: ["/brand/og.jpg"] },
   };
