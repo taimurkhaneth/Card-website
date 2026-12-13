@@ -31,7 +31,7 @@ export default async function Dashboard() {
             const first = events.find(e => e.date);
             return (
               <Link key={inv.id} href={`/dashboard/invitations/${inv.id}`} className="panel overflow-hidden group hover:ring-2 hover:ring-anaar/40 transition">
-                <div className="h-56 overflow-hidden border-b border-[#ECD9D3] flex items-center">
+                <div className="h-56 overflow-hidden border-b border-[#E2D8C2] flex items-center">
                   <InviteThumb t={t} content={inv.content} events={events} />
                 </div>
                 <div className="p-5">

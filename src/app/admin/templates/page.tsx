@@ -14,7 +14,7 @@ export default function Templates() {
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[860px]">
           <thead>
-            <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
+            <tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]">
               <th className="font-medium p-4">Design</th><th className="font-medium">Category</th><th className="font-medium">Layout</th><th className="font-medium">Price</th><th className="font-medium">Cards</th><th className="font-medium">In shop</th><th className="font-medium">Featured</th><th />
             </tr>
           </thead>

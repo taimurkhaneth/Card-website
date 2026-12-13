@@ -1,4 +1,15 @@
-export type Layout = "mehrab" | "curtain" | "floral" | "mehndi" | "modern" | "reel" | "party";
+export type Layout = "mehrab" | "curtain" | "floral" | "mehndi" | "modern" | "reel" | "party" | "art";
+
+/** An illustrated design: the artwork is a picture, the words are written live over it. */
+export type ArtSpec = {
+  variant: "card" | "full";   // card: picture panel above words on paper; full: words inside the painting
+  image: string;              // /designs/<slug>.webp
+  top: number;                // full: where the words start, % of the card height
+  bottom: number;             // full: where the words end
+  x?: number;                 // full: centre of the words, % of width (default 50)
+  dark?: boolean;             // light words on a dark ground
+  nameColor?: string;         // names; default gold
+};
 export type Kind = "wedding" | "birthday" | "event";
 export type Plan = "none" | "basic" | "guests";
 
@@ -36,6 +47,9 @@ export type TemplateRow = {
   featured: boolean;
   active: boolean;
   sort: number;
+  art: ArtSpec | null;
+  music: string;              // demo soundtrack, /music/<file>.mp3
+  occasion: string;           // the function the artwork was drawn for, e.g. Nikah
 };
 
 export type Contact = { name: string; relation: string; phone: string };

@@ -28,7 +28,7 @@ export function Pricing(p: Props) {
   return (
     <div>
       <div className="flex justify-center mb-10">
-        <div className="inline-flex p-1 rounded-full bg-white ring-1 ring-[#ECD9D3]" role="radiogroup" aria-label="Currency">
+        <div className="inline-flex p-1 rounded-full bg-white ring-1 ring-[#E2D8C2]" role="radiogroup" aria-label="Currency">
           {(["PKR", "USD"] as const).map(c => (
             <button key={c} type="button" role="radio" aria-checked={cur === c} onClick={() => setCur(c)}
               className={`px-5 py-2 rounded-full text-[15px] font-medium transition ${cur === c ? "bg-kohl text-white" : "text-ink-soft"}`}>
@@ -39,7 +39,7 @@ export function Pricing(p: Props) {
       </div>
       <div className="grid lg:grid-cols-3 gap-5 items-stretch">
         {tiers.map(t => (
-          <div key={t.name} className={`relative rounded-[22px] p-7 flex flex-col ${t.strong ? "bg-kohl text-paper lg:-my-4 lg:py-11 shadow-[0_40px_80px_-40px_rgba(84,38,63,.8)]" : "bg-white ring-1 ring-[#ECD9D3]"}`}>
+          <div key={t.name} className={`relative rounded-[22px] p-7 flex flex-col ${t.strong ? "bg-kohl text-paper lg:-my-4 lg:py-11 shadow-[0_40px_80px_-40px_rgba(84,38,63,.8)]" : "bg-white ring-1 ring-[#E2D8C2]"}`}>
             {t.strong && <span className="absolute -top-3 left-7 bg-gota text-kohl text-[13px] font-semibold px-3 py-1 rounded-full">Everything included</span>}
             <p className="font-display text-[26px] leading-tight">{t.name}</p>
             <p className={`mt-3 text-2xl font-semibold ${t.strong ? "text-white" : ""}`}>{t.price}</p>

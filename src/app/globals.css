@@ -153,3 +153,37 @@ details > summary::-webkit-details-marker { display: none; }
 
 @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
 .drift { animation: drift 18s ease-in-out infinite; }
+
+/* ------------------------------------------------------------------
+   Sage theme (data-theme="sage"): the look of the whole site.
+   forest #26301F · sage-deep #2F3B2C · sage #3E4D3A · leaf #4E5E4A
+   ivory #F6F2EA · paper #FBF8F2 · champagne #E8D4A8 · antique gold #B8955A
+   ------------------------------------------------------------------ */
+[data-theme="sage"] {
+  --color-kohl: #2F3B2C;
+  --color-kohl-2: #3E4D3A;
+  --color-paper: #F6F2EA;
+  --color-paper-2: #FBF8F2;
+  --color-anaar: #4E5E4A;
+  --color-anaar-2: #2F3B2C;
+  --color-blush: #E3E8DD;
+  --color-rose: #EFE9DC;
+  --color-gota: #9C7B45;
+  --color-ink-soft: #4E5E4A;
+  --color-lavender: #E3E8DD;
+  --color-champagne: #E8D4A8;
+  --color-gold: #B8955A;
+  --color-ivory: #F6F2EA;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+[data-theme="sage"] body { background: #F6F2EA; color: #2F3B2C; }
+[data-theme="sage"] .font-display { font-weight: 400; letter-spacing: -0.005em; }
+[data-theme="sage"] .btn { border-radius: 999px; font-weight: 600; }
+[data-theme="sage"] .btn-primary, [data-theme="sage"] .btn-dark { background: #2F3B2C; color: #F8F5EF; }
+[data-theme="sage"] .btn-primary:hover, [data-theme="sage"] .btn-dark:hover { background: #26301F; }
+[data-theme="sage"] .btn-ghost { border-color: #A9B5A2; color: #2F3B2C; }
+[data-theme="sage"] .input { border-color: #D8CBAE; background: #FBF8F2; }
+[data-theme="sage"] .input:focus { border-color: #4E5E4A; box-shadow: 0 0 0 3px rgba(78,94,74,.15); }
+[data-theme="sage"] .panel { border-color: #E2D8C2; background: #FBF8F2; }

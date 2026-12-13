@@ -10,7 +10,7 @@ export function SharePanel({ inv, events, content, goActivate }: { inv: EditorIn
   const [copied, setCopied] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
   const main = `${origin}/i/${inv.slug}`;
-  useEffect(() => { if (origin) QRCode.toDataURL(main, { width: 520, margin: 1, color: { dark: "#54263F", light: "#FFFFFF" } }).then(setQr); }, [main, origin]);
+  useEffect(() => { if (origin) QRCode.toDataURL(main, { width: 520, margin: 1, color: { dark: "#2F3B2C", light: "#FFFFFF" } }).then(setQr); }, [main, origin]);
   const copy = (t: string, k: string) => navigator.clipboard.writeText(t).then(() => { setCopied(k); setTimeout(() => setCopied(""), 1800); });
   const message = `${content.kind === "wedding" ? "You are invited to the wedding of" : "You are invited to"} ${inv.title}.\n\n${main}`;
 
@@ -37,7 +37,7 @@ export function SharePanel({ inv, events, content, goActivate }: { inv: EditorIn
         </div>
         <div className="text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {qr ? <img src={qr} alt="QR code for the card" className="w-[180px] h-[180px] rounded-lg ring-1 ring-[#ECD9D3]" /> : <div className="w-[180px] h-[180px]" />}
+          {qr ? <img src={qr} alt="QR code for the card" className="w-[180px] h-[180px] rounded-lg ring-1 ring-[#E2D8C2]" /> : <div className="w-[180px] h-[180px]" />}
           {qr && <a href={qr} download={`${inv.slug}-qr.png`} className="text-sm text-anaar font-medium inline-block mt-2">Download QR code</a>}
           <p className="text-xs text-ink-soft mt-1">Print it on a few paper cards for elders</p>
         </div>

@@ -1,0 +1,201 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import Invitation from "@/components/invite/Invitation";
+import { Scaled } from "@/components/invite/Scaled";
+import { demoData } from "@/lib/demo";
+import { occasionForTemplate } from "@/lib/occasions";
+import { money } from "@/lib/format";
+import type { TemplateRow } from "@/lib/types";
+
+type Occ = "all" | "wedding" | "islamic" | "birthday" | "baby" | "anniversary" | "corporate";
+const OCC: { id: Occ; label: string; img: string }[] = [
+  { id: "all", label: "All occasions", img: "/designs/show/royal-mughal.webp" },
+  { id: "wedding", label: "Weddings", img: "/designs/show/lily-arch.webp" },
+  { id: "islamic", label: "Islamic", img: "/designs/show/sufi-serenity.webp" },
+  { id: "birthday", label: "Birthdays", img: "/designs/show/petal-cake.webp" },
+  { id: "baby", label: "Baby & family", img: "/designs/show/little-lilac-bear.webp" },
+  { id: "anniversary", label: "Anniversaries", img: "/designs/show/golden-bands.webp" },
+  { id: "corporate", label: "Corporate", img: "/designs/show/sealed-with-grace.webp" },
+];
+const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
+
+/** Which occasion group, function, style and colour a design belongs to. */
+function meta(t: TemplateRow) {
+  const o = occasionForTemplate(t);
+  const occ: Occ = ["milad", "eid", "aqiqah"].includes(o) ? "islamic" : o === "birthday" ? "birthday" : ["baby", "bridal"].includes(o) ? "baby"
+    : o === "anniversary" ? "anniversary" : o === "corporate" ? "corporate" : t.kind === "birthday" ? "birthday" : "wedding";
+  const fn = t.occasion || (t.kind === "birthday" ? "Birthday" : t.kind === "event" ? "Celebration" : "Wedding");
+  const style = t.category;
+  return { occ, fn, style, col: colourOf(t.palette.bg) };
+}
+function colourOf(hex: string) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const l = (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
+  if (l < 0.3) return b > r && b > g ? "midnight" : g >= r ? "sage" : "plum";
+  if (r > g + 6 && r > b + 4 && l > .85) return "blush";
+  if (b > g && b >= r - 4) return "lilac";
+  if (g > r && g > b) return "sage";
+  if (r - b > 24 && l < .88) return "gold";
+  return "ivory";
+}
+
+function Thumb({ t }: { t: TemplateRow }) {
+  const d = useMemo(() => demoData(occasionForTemplate(t)), [t]);
+  if (t.art) return <img src={`/designs/show/${t.slug}.webp`} alt="" loading="lazy" className="w-full h-full object-cover" />;
+  return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
+}
+
+export function Catalog({ templates, initialOcc, initialStyle }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string }) {
+  const router = useRouter();
+  const all = useMemo(() => templates.map(t => ({ t, ...meta(t) })), [templates]);
+  const styles = useMemo(() => { const c = new Map<string, number>(); all.forEach(a => c.set(a.style, (c.get(a.style) ?? 0) + (a.t.art ? 3 : 1))); return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 7); }, [all]);
+  const [occ, setOcc] = useState<Occ>((OCC.find(o => o.id === initialOcc)?.id) ?? "all");
+  const [fn, setFn] = useState("All");
+  const [sty, setSty] = useState<string[]>(initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
+  const [cols, setCols] = useState<string[]>([]);
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState<"featured" | "az">("featured");
+  const [limit, setLimit] = useState(12);
+  const [sel, setSel] = useState(all[0]?.t.slug);
+  const [favs, setFavs] = useState<string[]>([]);
+  useEffect(() => { try { setFavs(JSON.parse(localStorage.getItem("nr_favs") || "[]")); } catch { /* private mode */ } }, []);
+  const toggleFav = (slug: string) => setFavs(f => { const n = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug]; try { localStorage.setItem("nr_favs", JSON.stringify(n)); } catch { /* ignore */ } return n; });
+
+  const inOcc = all.filter(a => occ === "all" || a.occ === occ);
+  const fns = ["All", ...Array.from(new Set(inOcc.map(a => a.fn)))];
+  let list = inOcc.filter(a => (fn === "All" || a.fn === fn) && (!sty.length || sty.includes(a.style)) && (!cols.length || cols.includes(a.col))
+    && (!q || `${a.t.name} ${a.fn} ${a.style}`.toLowerCase().includes(q.toLowerCase())));
+  if (sort === "az") list = [...list].sort((a, b) => a.t.name.localeCompare(b.t.name));
+  const filtered = occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
+  const reset = () => { setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
+  const cur = all.find(a => a.t.slug === sel) ?? list[0] ?? all[0];
+  const chip = (on: boolean) => on ? "bg-[#2F3B2C] text-[#F8F5EF] border-[#2F3B2C]" : "border-[#A9B5A2] hover:border-[#2F3B2C]";
+  const tog = (arr: string[], v: string, set: (x: string[]) => void) => { set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]); setLimit(12); };
+
+  return (
+    <>
+      {/* Hero with search and occasion arches */}
+      <section className="relative overflow-hidden text-[#F8F5EF]" style={{ background: "linear-gradient(90deg,#34432F,#4E5E4A 55%,#5F6E58)" }}>
+        <img src="/home/leaves-dark-left.webp" alt="" aria-hidden className="hidden sm:block pointer-events-none absolute left-0 top-0 w-[420px] h-[300px] object-cover opacity-85 nr-fade-corner-tl" />
+        <img src="/home/leaves-dark-right.webp" alt="" aria-hidden className="hidden sm:block pointer-events-none absolute right-0 top-0 w-[420px] h-[300px] object-cover opacity-85 nr-fade-corner-tr" />
+        <div className="relative nr-wrap pt-12 pb-24 text-center">
+          <p className="text-[13px] text-[#E3E8DD]"><Link href="/" className="hover:underline">Home</Link>  /  Invitations</p>
+          <h1 className="nr-serif text-[42px] sm:text-[58px] leading-[1.05] mt-3">Invitation collections</h1>
+          <p className="nr-script text-[34px] sm:text-[40px] text-[#F1E2BE] leading-tight">for every rasm and every celebration</p>
+          <label className="flex items-center gap-3 max-w-[540px] mx-auto mt-6 mb-9 bg-[#F8F5EF] rounded-full px-5 h-[54px] text-[#2F3B2C]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+            <span className="sr-only">Search designs</span>
+            <input type="search" value={q} onChange={e => { setQ(e.target.value); setLimit(12); }} placeholder="Search designs, e.g. Lily Arch" className="flex-1 bg-transparent border-0 outline-none text-[16px] h-[50px] placeholder:text-[#6E7A68]" />
+          </label>
+          <div role="tablist" aria-label="Occasions" className="-mx-6 px-6 overflow-x-auto">
+            <div className="grid grid-cols-7 gap-3.5 min-w-[760px]">
+              {OCC.map(o => (
+                <button key={o.id} role="tab" aria-selected={occ === o.id} onClick={() => { setOcc(o.id); setFn("All"); setLimit(12); }} className="group text-[#F8F5EF]">
+                  <span className="block h-[128px] rounded-t-[70px] rounded-b-[10px] overflow-hidden p-[3px] transition-colors" style={{ background: occ === o.id ? "linear-gradient(180deg,#F1E2BE,#B8955A)" : "rgba(248,245,239,.25)" }}>
+                    <img src={o.img} alt="" className="w-full h-full object-cover object-top rounded-t-[67px] rounded-b-[7px] transition-opacity group-hover:opacity-100" style={{ opacity: occ === o.id ? 1 : .85 }} />
+                  </span>
+                  <span className={`block mt-2 nr-serif text-[16px] ${occ === o.id ? "font-semibold" : ""}`}>{o.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -bottom-px w-full h-[70px]"><path d="M0 45 C240 0 480 80 720 40 C960 0 1200 70 1440 28 L1440 70 L0 70 Z" fill="#F6F2EA" /></svg>
+      </section>
+
+      {/* Filters */}
+      <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2]">
+        <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
+          {occ !== "all" && fns.length > 2 && (
+            <div role="group" aria-label="Function" className="flex flex-wrap gap-1.5">
+              {fns.map(f => <button key={f} aria-pressed={fn === f} onClick={() => { setFn(f); setLimit(12); }} className={`min-h-[40px] px-4 rounded-full border text-[14px] transition-colors ${chip(fn === f)}`}>{f}</button>)}
+            </div>
+          )}
+          <div role="group" aria-label="Style" className="flex flex-wrap gap-1.5">
+            {styles.map(s => <button key={s} aria-pressed={sty.includes(s)} onClick={() => tog(sty, s, setSty)} className={`min-h-[40px] px-3.5 rounded-[10px] border text-[13px] transition-colors ${chip(sty.includes(s))}`}>{s}</button>)}
+          </div>
+          <div role="group" aria-label="Colour" className="flex gap-1.5 items-center">
+            {COLS.map(([id, hex]) => (
+              <button key={id} aria-label={`${id} colours`} aria-pressed={cols.includes(id)} onClick={() => tog(cols, id, setCols)}
+                className="w-[30px] h-[30px] rounded-full border-2 border-[#F8F5EF]" style={{ background: hex, boxShadow: cols.includes(id) ? "0 0 0 2px #2F3B2C" : "0 0 0 1px #C9BFA8" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <section className="nr-wrap pt-8 pb-20 flex flex-wrap gap-9 items-start">
+        <div className="flex-[1_1_640px] min-w-0">
+          <div className="flex flex-wrap gap-3 justify-between items-center mb-5">
+            <p className="text-[15px] text-[#3E4D3A]">Showing {Math.min(list.length, limit)} of {list.length} designs
+              {filtered && <button onClick={reset} className="ml-2 underline text-[14px]">Clear filters</button>}</p>
+            <label className="flex gap-2 items-center text-[14px]">Sort
+              <select value={sort} onChange={e => setSort(e.target.value as "featured" | "az")} className="h-10 border border-[#C9BFA8] rounded-[10px] bg-[#FBF8F2] px-2.5 text-[14px]">
+                <option value="featured">Featured</option><option value="az">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-3 sm:gap-x-5 gap-y-6 sm:gap-y-7">
+            {list.slice(0, limit).map(a => {
+              const on = cur?.t.slug === a.t.slug, fav = favs.includes(a.t.slug);
+              return (
+                <article key={a.t.slug} className="relative bg-[#FBF8F2] border-2 rounded-t-[130px] rounded-b-[16px] p-2 pb-4 transition-shadow"
+                  style={{ borderColor: on ? "#4E5E4A" : "#E2D8C2", boxShadow: on ? "0 20px 40px rgba(47,59,44,.18)" : "0 14px 30px rgba(47,59,44,.06)" }}>
+                  <button onClick={() => setSel(a.t.slug)} aria-pressed={on} aria-label={`Preview ${a.t.name}`} className="nr-zoom block w-full h-[250px] sm:h-[380px] rounded-t-[122px] rounded-b-[10px] overflow-hidden bg-[#E9E2D3]"><Thumb t={a.t} /></button>
+                  <button onClick={() => toggleFav(a.t.slug)} aria-pressed={fav} aria-label={`${fav ? "Remove" : "Save"} ${a.t.name} ${fav ? "from" : "to"} favourites`}
+                    className="nr-glass-light absolute right-3 top-[200px] sm:right-4 sm:top-[328px] w-11 h-11 rounded-full grid place-items-center text-[#2F3B2C]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill={fav ? "#2F3B2C" : "none"} stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg>
+                  </button>
+                  <div className="px-1.5 pt-3 text-center">
+                    <h2 className="nr-serif text-[17px] sm:text-[20px]">{a.t.name}</h2>
+                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {a.style}<span className="hidden sm:inline"> · {money(a.t.pricePkr, "PKR")}</span></p>
+                    <div className="flex flex-col sm:flex-row gap-2 mt-3">
+                      <button onClick={() => { if (window.innerWidth < 1024) { router.push(`/designs/${a.t.slug}`); return; } setSel(a.t.slug); }} className="flex-1 min-h-[40px] border border-[#2F3B2C] rounded-[10px] text-[13px] font-semibold">Preview</button>
+                      <Link href={`/start/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13px] font-semibold">Try free</Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          {list.length > limit && <div className="text-center mt-9"><button onClick={() => setLimit(l => l + 12)} className="min-h-[48px] px-8 rounded-full border border-[#2F3B2C] bg-[#FBF8F2] font-semibold">Show more designs</button></div>}
+          {list.length === 0 && <p className="mt-8 text-center">No designs match these filters. <button onClick={reset} className="underline">Clear filters</button></p>}
+        </div>
+
+        {cur && (
+          <aside aria-label="Selected design preview" className="flex-[0_1_380px] w-full lg:sticky lg:top-[150px] relative overflow-hidden rounded-t-[200px] rounded-b-[26px] px-7 pt-14 pb-7 text-center text-[#F8F5EF]" style={{ background: "linear-gradient(180deg,#4E5E4A,#34432F)" }}>
+            <img src="/home/leaves-dark-right.webp" alt="" aria-hidden className="absolute right-0 top-0 w-[240px] h-[170px] object-cover opacity-50 nr-fade-corner-tr" />
+            <p className="relative text-[11px] tracking-[.24em] font-bold text-[#E8D4A8]">LIVE PREVIEW</p>
+            <div className="relative w-[210px] h-[420px] mx-auto mt-4 rounded-[34px] bg-[#11160E] p-[7px] shadow-[0_30px_60px_rgba(0,0,0,.4)]">
+              <div className="w-full h-full rounded-[28px] overflow-hidden bg-[#E9E2D3]"><Thumb t={cur.t} /></div>
+            </div>
+            <h2 className="relative nr-serif text-[30px] leading-[1.1] mt-5">{cur.t.name}</h2>
+            <p className="relative mt-1.5 text-[12.5px] tracking-[.14em] text-[#E3E8DD]">{`${cur.fn} · ${cur.style}`.toUpperCase()}</p>
+            <p className="relative mt-2 text-[14.5px] leading-relaxed text-[#E3E8DD]">{cur.t.tagline}</p>
+            <p className="relative mt-2.5 nr-serif text-[22px] text-[#F1E2BE]">{money(cur.t.pricePkr, "PKR")}</p>
+            <p className="relative mt-2 text-[13px] leading-[1.7] text-[#E3E8DD]">Replies · Countdown · Venue map · English and Urdu · WhatsApp sharing</p>
+            <Link href={`/start/${cur.t.slug}`} className="relative block mt-5 bg-[#F1E2BE] text-[#26301F] py-3.5 rounded-[12px] font-bold">Personalise, try free</Link>
+            <div className="relative flex gap-2.5 mt-2.5">
+              <Link href={`/demo/${cur.t.slug}`} className="flex-1 border border-[rgba(248,245,239,.6)] py-3 rounded-[12px] text-[14px]">Open live demo</Link>
+              <Link href={`/designs/${cur.t.slug}`} className="flex-1 border border-[rgba(248,245,239,.6)] py-3 rounded-[12px] text-[14px]">Details</Link>
+            </div>
+          </aside>
+        )}
+      </section>
+
+      <section className="relative overflow-hidden bg-[#4E5E4A] text-[#F8F5EF]">
+        <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -top-px w-full h-[70px]"><path d="M0 0 L1440 0 L1440 30 C1200 70 960 10 720 40 C480 70 240 10 0 40 Z" fill="#F6F2EA" /></svg>
+        <img src="/home/leaves-corner.webp" alt="" aria-hidden className="pointer-events-none absolute right-0 bottom-0 w-[260px] h-[220px] object-cover opacity-60 -scale-x-100 nr-fade-corner-bl" />
+        <div className="relative mx-auto max-w-[900px] px-6 pt-28 pb-20 text-center">
+          <p className="nr-script text-[46px] text-[#F1E2BE] leading-none">Can’t find the one?</p>
+          <h2 className="nr-serif text-[36px] sm:text-[44px] mt-2 mb-3.5">We’ll design it around your story</h2>
+          <p className="text-[17px] leading-relaxed text-[#E3E8DD] mb-7">Share your colours, motifs and traditions, and we will create an invitation that is only yours.</p>
+          <Link href="/contact" className="nr-btn bg-[#F8F5EF] text-[#2F3B2C]">Request a custom design</Link>
+        </div>
+      </section>
+    </>
+  );
+}

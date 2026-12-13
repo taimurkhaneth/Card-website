@@ -15,6 +15,7 @@ const LAYOUTS: { v: Layout; l: string; d: string }[] = [
   { v: "modern", l: "Modern", d: "Huge type, film-title opening" },
   { v: "reel", l: "Reel", d: "Customer's photo with slow pan, film leader" },
   { v: "party", l: "Party", d: "Gift box pops, confetti, balloons" },
+  { v: "art", l: "Illustrated", d: "Artwork from the illustrated collection (keeps its picture)" },
 ];
 const COLOR_LABELS: [keyof Palette, string][] = [
   ["bg", "Background"], ["surface", "Panels"], ["ink", "Main text"], ["muted", "Soft text"], ["accent", "Accent"], ["accent2", "Second accent"], ["gold", "Ornament"],
@@ -130,7 +131,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
           </div>
         </section>
 
-        <div className="flex items-center gap-4 sticky bottom-0 bg-[#F7EDE8]/90 backdrop-blur py-4">
+        <div className="flex items-center gap-4 sticky bottom-0 bg-[#F6F2EA]/90 backdrop-blur py-4">
           <button className="btn btn-primary" disabled={pending}>{pending ? "Saving" : t ? "Save design" : "Create design"}</button>
           {state?.error && <p className="text-anaar" role="alert">{state.error}</p>}
           {state?.ok && <p className="text-mehndi" aria-live="polite">Saved. It is live in the shop{t?.active === false ? " once you switch it on" : ""}.</p>}

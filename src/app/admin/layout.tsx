@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const name = getSetting("site_name");
   const s = stats();
   return (
-    <div className="min-h-svh lg:grid lg:grid-cols-[248px_1fr] bg-[#F7EDE8]">
+    <div className="min-h-svh lg:grid lg:grid-cols-[248px_1fr] bg-[#F6F2EA]">
       <aside className="bg-kohl text-paper/80 lg:sticky lg:top-0 lg:h-svh flex flex-col">
         <div className="px-5 h-16 flex items-center justify-between lg:justify-start gap-2.5 border-b border-white/10">
           <Link href="/admin" className="flex items-center gap-2.5 text-paper">

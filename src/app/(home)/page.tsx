@@ -1,11 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
-import { getSettings } from "@/lib/repo";
-import { waLink } from "@/lib/format";
 import { SiteNav } from "@/components/home/SiteNav";
 import { Journey } from "@/components/home/Journey";
 import { InView } from "@/components/home/InView";
+import { SiteFooter } from "@/components/home/SiteFooter";
 
 const ic = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, "aria-hidden": true } as const;
 const OCCASIONS = [
@@ -19,17 +18,17 @@ const OCCASIONS = [
 ];
 
 const COLLECTIONS = [
-  { href: "/invitations/nikah", img: "/home/lily-arch.webp", alt: "An invitation with an A and H monogram framed by an ivory arch", name: "Nikah", line: "Calm, sacred and close to family, with room for a verse of your choice." },
-  { href: "/invitations/wedding", img: "/home/vellum-seal.webp", alt: "A vellum invitation over a sage envelope, sealed in gold wax", name: "The full wedding", line: "Dholki to Walima in one invitation, each function with its own details." },
-  { href: "/invitations/walima", img: "/home/minimal-botanical.webp", alt: "A minimal invitation with white blossoms and leaves", name: "Walima", line: "A quieter, elegant evening to close the celebrations." },
+  { href: "/designs/lily-arch", img: "/designs/show/lily-arch.webp", alt: "The Lily Arch invitation: white lilies and lanterns around an ivory arch", name: "Lily Arch", line: "Nikah · White lilies, lanterns and an ivory arch" },
+  { href: "/designs/vellum-seal", img: "/designs/show/vellum-seal.webp", alt: "The Vellum Seal invitation: sheer ribbon, jasmine and a gold wax seal", name: "Vellum Seal", line: "Engagement · Sheer ribbon, jasmine and a gold seal" },
+  { href: "/designs/minimal-botanical", img: "/designs/show/minimal-botanical.webp", alt: "The Minimal Botanical invitation: a fine gold arch and white lilies", name: "Minimal Botanical", line: "Walima · A fine gold arch and white lilies" },
 ];
 
 const RASMS = [
-  { href: "/invitations/mehndi", img: "/home/mehndi.webp", alt: "Lanterns and marigolds for a Mehndi night", name: "Mehndi", pos: "50% 50%" },
-  { href: "/invitations/nikah", img: "/home/lily-arch.webp", alt: "White lilies and a lantern beside an ivory arch", name: "Nikah", pos: "15% 50%" },
-  { href: "/invitations/baraat", img: "/home/hero.webp", alt: "A glowing garden archway at night", name: "Baraat", pos: "48% 40%" },
-  { href: "/invitations/walima", img: "/home/walima.webp", alt: "Gold leaves on deep sage", name: "Walima", pos: "50% 50%" },
-  { href: "/invitations/milad", img: "/home/milad.webp", alt: "A mosque under a crescent moon", name: "Milad", pos: "50% 50%" },
+  { href: "/invitations/mehndi", img: "/designs/show/mehndi-utsav.webp", alt: "The Mehndi Utsav invitation with marigolds and lanterns", name: "Mehndi", pos: "50% 20%" },
+  { href: "/invitations/nikah", img: "/designs/show/lily-arch.webp", alt: "The Lily Arch invitation for a Nikah", name: "Nikah", pos: "50% 20%" },
+  { href: "/invitations/baraat", img: "/designs/show/night-garden.webp", alt: "The Night Garden invitation for a Baraat", name: "Baraat", pos: "50% 20%" },
+  { href: "/invitations/walima", img: "/designs/show/olive-grove.webp", alt: "The Olive Grove invitation for a Walima", name: "Walima", pos: "50% 20%" },
+  { href: "/invitations/milad", img: "/designs/show/sufi-serenity.webp", alt: "The Sufi Serenity invitation for a Mehfil-e-Milad", name: "Milad", pos: "50% 20%" },
 ];
 
 const STEPS = [
@@ -57,7 +56,7 @@ const FAQ: [string, string][] = [
 ];
 
 export default async function Home() {
-  const [user, s] = [await currentUser(), getSettings()];
+  const user = await currentUser();
 
   return (
     <>
@@ -249,26 +248,7 @@ export default async function Home() {
         <p className="text-center mt-8 text-[15px]"><Link href="/faq" className="underline decoration-[#B8955A] underline-offset-4">More questions</Link></p>
       </section>
 
-      {/* ───────────── Footer ───────────── */}
-      <footer className="relative overflow-hidden bg-[#2F3B2C] text-[#F8F5EF]">
-        <img src="/home/leaves-dark-left.webp" alt="" aria-hidden className="pointer-events-none absolute left-0 top-0 w-[360px] h-[260px] object-cover opacity-70 nr-fade-corner-tl" />
-        <img src="/home/leaves-dark-right.webp" alt="" aria-hidden className="pointer-events-none absolute right-0 top-0 w-[360px] h-[260px] object-cover opacity-70 nr-fade-corner-tr" />
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10 pt-20 pb-9 text-center">
-          <img src="/home/logo-full.webp" alt="Noor-e-Rasm" width={260} height={153} className="mx-auto w-[220px] sm:w-[260px] h-auto" />
-          <p className="nr-urdu text-[20px] leading-[2] text-[#F1E2BE] mt-1" lang="ur">نورِ رسم</p>
-          <p className="mt-3 mb-7 text-[17px] text-[#E3E8DD]">Ready to begin? Try any design free with your own names.</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/designs" className="nr-btn nr-btn-gold">Browse designs</Link>
-            <a href={waLink(s.whatsapp, "Hi, I have a question about an invitation")} target="_blank" rel="noreferrer" className="nr-btn nr-btn-line">Chat on WhatsApp</a>
-          </div>
-          <nav aria-label="Footer" className="mt-14 pt-6 border-t border-[rgba(232,212,168,.25)] flex flex-wrap gap-x-7 gap-y-2.5 justify-center text-[14px] text-[#E3E8DD]">
-            {[["/invitations/wedding", "Weddings"], ["/invitations/nikah", "Nikah"], ["/invitations/mehndi", "Mehndi"], ["/invitations/baraat", "Baraat"], ["/invitations/walima", "Walima"], ["/invitations/milad", "Milad"], ["/invitations/aqiqah", "Aqiqah"], ["/invitations/birthday", "Birthdays"], ["/pricing", "Pricing"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([h, l]) => (
-              <Link key={h} href={h} className="hover:text-[#F1E2BE]">{l}</Link>
-            ))}
-          </nav>
-          <p className="mt-5 text-[13px] text-[#C9D1C3]">© {new Date().getFullYear()} Noor-e-Rasm · noorerasm.com</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

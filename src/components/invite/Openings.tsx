@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Content, Layout } from "@/lib/types";
+import type { ArtSpec, Content, EventItem, Layout } from "@/lib/types";
+import { ArtCard } from "./Art";
 import { Garland, JaaliPattern, Seal, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 
-type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void };
+type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void; art?: ArtSpec | null; first?: EventItem | null; eventCount?: number };
 
-const DURATION: Record<Layout, number> = { mehrab: 1900, curtain: 2000, floral: 2100, mehndi: 1600, modern: 1500, reel: 3300, party: 2300 };
+const DURATION: Record<Layout, number> = { mehrab: 1900, curtain: 2000, floral: 2100, mehndi: 1600, modern: 1500, reel: 3300, party: 2300, art: 1700 };
 
-export function Openings({ layout, content, guestName, onOpen, onDone }: P) {
+export function Openings({ layout, content, guestName, onOpen, onDone, art, first, eventCount }: P) {
   const [phase, setPhase] = useState<"idle" | "opening">("idle");
   const reduce = useRef(false);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
@@ -33,6 +34,17 @@ export function Openings({ layout, content, guestName, onOpen, onDone }: P) {
   };
 
   switch (layout) {
+    case "art":
+      return (
+        <div {...common}>
+          {art && <div className="art-backdrop" style={{ backgroundImage: `url(${art.image})` }} aria-hidden />}
+          {art && <div className="op-art-card"><ArtCard art={art} content={content} first={first ?? null} eventCount={eventCount ?? 0} /></div>}
+          <div className="op-art-veil">
+            <div className="op-art-seal">{n.initials}</div>
+            <p className="op-art-hint">{hint}</p>
+          </div>
+        </div>
+      );
     case "mehrab":
       return (
         <div {...common}>

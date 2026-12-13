@@ -5,6 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { seedTemplates } from "./seed-templates";
+import { artTemplates, ART_FONTS } from "./art-templates";
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -188,6 +189,26 @@ function seed(db: DatabaseSync) {
       JSON.stringify(t.palette), JSON.stringify(t.fonts), t.pricePkr, t.comparePkr ?? null,
       t.priceUsd, t.compareUsd ?? null, t.featured ? 1 : 0, -10 + i, now(), now());
   });
+
+  // The illustrated collection: insert any that are missing, and keep artwork and music in step.
+  for (const col of ["art TEXT NOT NULL DEFAULT ''", "music TEXT NOT NULL DEFAULT ''", "occasion TEXT NOT NULL DEFAULT ''"]) {
+    try { db.exec(`ALTER TABLE templates ADD COLUMN ${col}`); } catch { /* already there */ }
+  }
+  const artIns = db.prepare(`INSERT OR IGNORE INTO templates
+    (id, slug, name, tagline, description, category, kind, layout, palette, fonts, price_pkr, compare_pkr, price_usd, compare_usd, featured, active, sort, created_at, updated_at, art, music, occasion)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 'art', ?, ?, ?, NULL, ?, NULL, ?, 1, ?, ?, ?, ?, ?, ?)`);
+  const artSync = db.prepare("UPDATE templates SET art = ?, music = ?, occasion = ? WHERE slug = ?");
+  artTemplates.forEach((t, i) => {
+    artIns.run(uid(), t.slug, t.name, t.tagline, t.description, t.category, t.kind, JSON.stringify(t.palette), JSON.stringify(ART_FONTS),
+      6500, 45, t.featured ? 1 : 0, -200 + i, now(), now(), JSON.stringify(t.art), t.music, t.occasion);
+    artSync.run(JSON.stringify(t.art), t.music, t.occasion, t.slug);
+  });
+  // Show the illustrated collection first: older designs move after it, once.
+  const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
+  if (!moved) {
+    db.prepare("UPDATE templates SET featured = 0 WHERE layout != 'art'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_art_first', '1')").run();
+  }
 
   const admins = db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get() as { c: number };
   if (admins.c === 0) {

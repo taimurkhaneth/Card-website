@@ -1,11 +1,12 @@
 "use client";
 
-import type { Content, EventItem, Layout } from "@/lib/types";
+import type { ArtSpec, Content, EventItem, Layout } from "@/lib/types";
+import { ArtCover } from "./Art";
 import { dateParts, fmtDate } from "@/lib/format";
 import { ArchFrame, Balloon, Bunting, Filigree, Flourish, Garland, LeafSprig, Marigold, RoseCluster, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 
-type P = { layout: Layout; content: Content; first: EventItem | null; still?: boolean };
+type P = { layout: Layout; content: Content; first: EventItem | null; still?: boolean; art?: ArtSpec | null; eventCount?: number };
 
 export function Covers(p: P) {
   switch (p.layout) {
@@ -16,6 +17,7 @@ export function Covers(p: P) {
     case "modern": return <ModernCover {...p} />;
     case "reel": return <ReelCover {...p} />;
     case "party": return <PartyCover {...p} />;
+    case "art": return <ArtCover art={p.art} content={p.content} first={p.first} eventCount={p.eventCount ?? 0} />;
   }
 }
 

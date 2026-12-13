@@ -44,7 +44,7 @@ export function RepliesPanel({ invId, events, rsvps, guests, wishes }: { invId: 
             <p className="text-sm text-ink-soft">{e.name}</p>
             <p className="font-display text-[40px] leading-none mt-2">{people}</p>
             <p className="text-sm text-ink-soft mt-1">{invited ? `coming, of ${invited} seats invited` : "coming"}</p>
-            {invited > 0 && <div className="h-1.5 rounded-full bg-[#F2D9D8] mt-3 overflow-hidden"><div className="h-full bg-anaar" style={{ width: `${Math.min(100, (people / invited) * 100)}%` }} /></div>}
+            {invited > 0 && <div className="h-1.5 rounded-full bg-[#EFE9DC] mt-3 overflow-hidden"><div className="h-full bg-anaar" style={{ width: `${Math.min(100, (people / invited) * 100)}%` }} /></div>}
           </div>
         ))}
       </div>

@@ -2,18 +2,19 @@
 import Link from "next/link";
 import Invitation from "@/components/invite/Invitation";
 import { Scaled } from "@/components/invite/Scaled";
+import { occasionForTemplate } from "@/lib/occasions";
 import { demoData } from "@/lib/demo";
 import type { TemplateRow } from "@/lib/types";
 import type { OccasionKey } from "@/lib/occasions";
 import { money } from "@/lib/format";
 
 export function DesignCard({ t, currency = "PKR", occasion, showPrice = true }: { t: TemplateRow; currency?: "PKR" | "USD"; occasion?: OccasionKey; showPrice?: boolean }) {
-  const { content, events } = demoData(occasion ?? t.kind);
+  const { content, events } = demoData(occasion ?? occasionForTemplate(t));
   const price = currency === "USD" ? t.priceUsd : t.pricePkr;
   const href = `/designs/${t.slug}${occasion ? `?o=${occasion}` : ""}`;
   return (
     <Link href={href} className="group block">
-      <div className="relative arch overflow-hidden bg-white p-2.5 shadow-[0_24px_50px_-30px_rgba(84,38,63,.5)] ring-1 ring-[#ECD9D3] transition-transform duration-500 group-hover:-translate-y-1.5">
+      <div className="relative arch overflow-hidden bg-white p-2.5 shadow-[0_24px_50px_-30px_rgba(84,38,63,.5)] ring-1 ring-[#E2D8C2] transition-transform duration-500 group-hover:-translate-y-1.5">
         <div className="arch overflow-hidden">
           <Scaled height={700}>
             <Invitation mode="cover" template={t} content={content} events={events} />

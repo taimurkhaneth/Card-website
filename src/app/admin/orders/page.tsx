@@ -43,7 +43,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                   <a href={o.receipt} target="_blank" rel="noreferrer" className="inline-block mt-3">
                     {o.receipt.endsWith(".pdf") ? <span className="text-anaar">Open receipt (PDF)</span>
                       // eslint-disable-next-line @next/next/no-img-element
-                      : <img src={o.receipt} alt="Payment receipt" className="h-32 rounded-lg ring-1 ring-[#ECD9D3]" />}
+                      : <img src={o.receipt} alt="Payment receipt" className="h-32 rounded-lg ring-1 ring-[#E2D8C2]" />}
                   </a>
                 )}
               </div>

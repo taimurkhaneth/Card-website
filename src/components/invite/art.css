@@ -1,0 +1,53 @@
+/* ---------------- Illustrated collection ---------------- */
+.cv-art { padding: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.art-backdrop { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(28px) saturate(1.05); opacity: .55; transform: scale(1.1); }
+.cv-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, color-mix(in srgb, var(--bg) 70%, transparent) 100%); pointer-events: none; }
+.art-card { position: relative; z-index: 1; flex: none; width: min(100%, calc(var(--cover-h, 100svh) * .6667)); aspect-ratio: 2 / 3; container-type: inline-size; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+.inv-thumb .art-card, .inv-embedded .art-card { width: 100%; }
+.art-full .art-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art-slot { position: absolute; display: flex; align-items: center; justify-content: center; }
+
+.art-paper { background: var(--bg); }
+.art-rule { position: absolute; inset: 2.9cqw; border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); box-shadow: inset 0 0 0 .55cqw var(--bg), inset 0 0 0 calc(.55cqw + 1px) color-mix(in srgb, var(--gold) 45%, transparent); pointer-events: none; }
+.art-pic { position: absolute; left: 6.9cqw; right: 6.8cqw; top: 8.3cqw; height: 55.5cqw; border-radius: 2.3cqw; padding: 1cqw; border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent); background: color-mix(in srgb, var(--bg) 92%, #fff); box-shadow: 0 2.2cqw 3.5cqw -1.6cqw rgba(0,0,0,.35); }
+.art-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 1.7cqw; display: block; }
+.art-body { position: absolute; left: 8cqw; right: 8cqw; top: 66cqw; bottom: 6cqw; display: flex; align-items: flex-start; justify-content: center; }
+
+.art-words { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #4A4136; font-family: 'Cormorant Garamond', serif; }
+.is-dark .art-words { color: #EDE3CF; }
+.art-bism { font-family: 'Amiri', serif; font-size: 4.4cqw; line-height: 1.5; margin: 0 0 .8cqw; color: inherit; }
+.art-kicker { margin: 0; font-size: 2.3cqw; letter-spacing: .28em; font-weight: 600; text-transform: uppercase; font-weight: 500; }
+.art-names { margin: 1.2cqw 0 0; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 11.5cqw; line-height: 1.02; display: flex; flex-direction: column; align-items: center;
+  background-image: linear-gradient(175deg, #C99A45 0%, #A97C32 45%, #86601F 72%, #B98D43 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.is-dark .art-names { background-image: linear-gradient(175deg, #F6E3B0 0%, #D9B56E 50%, #B58C47 80%, #EED39A 100%); }
+.art-names.is-long { font-size: 9.6cqw; }
+.art-names.is-single { font-size: 10cqw; }
+.art-names.is-single.is-long { font-size: 8.2cqw; }
+.art-name { display: flex; flex-direction: column; align-items: center; padding: 0 .4em; }
+.art-amp { font-size: .42em; line-height: 1.1; margin: .1em 0 .05em; }
+.art-orn { width: 14.5cqw; margin: 2.2cqw 0 2.6cqw; color: #C9A45C; }
+.art-date { margin: 0; font-size: 2.15cqw; letter-spacing: .2em; white-space: nowrap; text-transform: uppercase; font-weight: 500; }
+.art-venue { margin: 1.6cqw 0 0; font-size: 3.1cqw; font-style: italic; }
+.art-closing { margin: auto 0 0; padding-top: 5cqw; font-size: 2.7cqw; font-style: italic; opacity: .9; }
+.art-star { width: 3.3cqw; margin-top: 4.5cqw; color: #C9A45C; }
+.art-full .art-words { justify-content: center; }
+.art-full .art-names { font-size: 12.2cqw; }
+.art-full .art-names.is-long { font-size: 10cqw; }
+.art-full:not(.is-dark) .art-words { text-shadow: 0 0 1.2cqw rgba(255,248,236,.85); }
+.art-full.is-dark .art-words { text-shadow: 0 .3cqw 1.6cqw rgba(0,0,0,.55); }
+.art-missing { color: var(--muted); font-family: var(--f-display); }
+
+/* Opening: the card under a frosted veil with a gold seal */
+.op-art { background: var(--bg); }
+.op-art .art-backdrop { opacity: .7; }
+.op-art .op-art-card { position: relative; z-index: 1; width: min(100vw, 66.67svh); aspect-ratio: 2 / 3; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .9s ease; }
+.op-art .op-art-card .art-card { width: 100%; height: 100%; }
+.op-art-veil { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; align-content: center; gap: 14px; -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); background: color-mix(in srgb, var(--bg) 18%, transparent); transition: opacity .9s ease, -webkit-backdrop-filter .9s ease, backdrop-filter .9s ease; }
+.op-art-seal { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; color: #6A4A1F; font-family: 'Great Vibes', cursive; font-size: 34px;
+  background: radial-gradient(circle at 35% 30%, #F6E2AE, #D2AE62 55%, #A47C38); box-shadow: inset 0 0 0 5px rgba(255,255,255,.18), inset 0 0 0 6px rgba(120,80,20,.35), 0 14px 30px -10px rgba(0,0,0,.45); animation: art-pulse 2.6s ease-in-out infinite; }
+@keyframes art-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.op-art-hint { font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: .14em; color: var(--ink); background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 6px 16px; border-radius: 999px; }
+.op-art.is-opening .op-art-veil { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+.op-art.is-opening .op-art-seal { animation: none; transform: scale(1.4); opacity: 0; transition: transform .7s ease, opacity .7s ease; }
+.op-art.is-opening .op-art-card { transform: scale(1.04); opacity: 0; transition-delay: .7s; }
+@media (prefers-reduced-motion: reduce) { .op-art-seal { animation: none; } }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import type { Content, EventItem, Fonts, GuestView, Layout, Palette } from "@/lib/types";
+import type { ArtSpec, Content, EventItem, Fonts, GuestView, Layout, Palette } from "@/lib/types";
 import { calendarLink, dateParts, fmtDate, fmtDay, fmtTime, mapLink, parseDate, telLink, waLink } from "@/lib/format";
 import { Openings } from "./Openings";
 import { Covers } from "./Covers";
@@ -9,10 +9,11 @@ import { Flourish, LeafSprig, Marigold, StarDivider, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 import "./fonts";
 import "./invitation.css";
+import "./art.css";
 
 export { namesOf };
 
-export type InviteTemplate = { layout: Layout; palette: Palette; fonts: Fonts };
+export type InviteTemplate = { layout: Layout; palette: Palette; fonts: Fonts; art?: ArtSpec | null; music?: string };
 export type InviteMode = "live" | "demo" | "editor" | "cover";
 
 type Props = {
@@ -70,7 +71,7 @@ export default function Invitation(props: Props) {
   if (mode === "cover") {
     return (
       <div className="inv inv-thumb" data-layout={layout} style={vars}>
-        <Covers layout={layout} content={content} first={first} still />
+        <Covers layout={layout} content={content} first={first} still art={template.art} eventCount={visibleEvents.length} />
       </div>
     );
   }
@@ -80,12 +81,12 @@ export default function Invitation(props: Props) {
   return (
     <div ref={rootRef} className={`inv ${mode === "editor" ? "inv-embedded" : ""}`} data-layout={layout} data-opened={opened} style={vars}>
       {!opened && (
-        <Openings layout={layout} content={content} guestName={guest?.name}
+        <Openings layout={layout} content={content} guestName={guest?.name} art={template.art} first={first} eventCount={visibleEvents.length}
           onOpen={startMusic} onDone={() => setOpened(true)} />
       )}
 
       <div className="inv-page" aria-hidden={!opened}>
-        <Covers layout={layout} content={content} first={first} />
+        <Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} />
 
         <div className="inv-body">
           {guest && (

@@ -15,7 +15,7 @@ export default async function Invitations({ searchParams }: { searchParams: Prom
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[980px]">
           <thead>
-            <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
+            <tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]">
               <th className="font-medium p-4">Card</th><th className="font-medium">Customer</th><th className="font-medium">Design</th><th className="font-medium">Plan</th><th className="font-medium">Status</th><th className="font-medium">Opens</th><th className="font-medium">Guests</th><th className="font-medium">Replies</th><th />
             </tr>
           </thead>

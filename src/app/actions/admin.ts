@@ -22,7 +22,7 @@ export async function rejectOrder(fd: FormData) {
 }
 
 export type TemplateFormState = { error?: string; ok?: boolean } | undefined;
-const LAYOUTS: Layout[] = ["mehrab", "curtain", "floral", "mehndi", "modern", "reel", "party"];
+const LAYOUTS: Layout[] = ["mehrab", "curtain", "floral", "mehndi", "modern", "reel", "party", "art"];
 
 export async function upsertTemplate(_: TemplateFormState, fd: FormData): Promise<TemplateFormState> {
   await requireAdmin();
@@ -38,7 +38,7 @@ export async function upsertTemplate(_: TemplateFormState, fd: FormData): Promis
   const palette: Palette = { bg: hex("bg"), surface: hex("surface"), ink: hex("ink"), muted: hex("muted"), accent: hex("accent"), accent2: hex("accent2"), gold: hex("gold") };
   const fonts: Fonts = { display: String(fd.get("f_display")), script: String(fd.get("f_script")), body: String(fd.get("f_body")) };
   const num = (k: string) => { const v = String(fd.get(k) || "").trim(); return v === "" ? null : Math.max(0, Math.round(Number(v) || 0)); };
-  const t: Omit<TemplateRow, "id"> & { id?: string } = {
+  const t: Omit<TemplateRow, "id" | "art" | "music" | "occasion"> & { id?: string } = {
     id, slug, name,
     tagline: String(fd.get("tagline") || "").trim(), description: String(fd.get("description") || "").trim(),
     category: String(fd.get("category") || "Classic").trim() || "Classic",

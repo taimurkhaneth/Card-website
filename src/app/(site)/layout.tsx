@@ -1,12 +1,16 @@
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
+import "@fontsource/great-vibes/400.css";
+import "../(home)/home.css";
+import { currentUser } from "@/lib/auth";
+import { SiteNav } from "@/components/home/SiteNav";
+import { SiteFooter } from "@/components/home/SiteFooter";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const user = await currentUser();
   return (
-    <>
-      <Header />
+    <div className="nr">
+      <SiteNav solid signedIn={!!user} isAdmin={user?.role === "admin"} />
       <main>{children}</main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </div>
   );
 }

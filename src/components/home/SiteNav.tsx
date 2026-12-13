@@ -3,31 +3,35 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/designs", label: "Invitations" },
-  { href: "#journey", label: "Live demo" },
-  { href: "#how", label: "How it works" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#journey", label: "Live demo" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Custom design" },
 ];
 
 /** Header over the hero image: wordmark, glass link bar, and account actions. */
-export function SiteNav({ signedIn, isAdmin }: { signedIn: boolean; isAdmin: boolean }) {
+export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolean; isAdmin: boolean; solid?: boolean }) {
   const [open, setOpen] = useState(false);
+  const path = usePathname() || "/";
+  const active = LINKS.filter(l => !l.href.includes("#")).map(l => l.href).filter(h => h === "/" ? path === "/" : path.startsWith(h)).pop() ?? "";
   return (
-    <header className="relative z-20">
-      <nav aria-label="Main" className="nr-wrap py-5 flex items-center justify-between gap-6">
+    <header className={solid ? "sticky top-0 z-40 bg-[#34432F] border-b border-[rgba(232,212,168,.3)]" : "relative z-20"}>
+      <nav aria-label="Main" className={`nr-wrap ${solid ? "py-3" : "py-5"} flex items-center justify-between gap-6`}>
         <Link href="/" className="flex items-center gap-3 text-[#F8F5EF] [text-shadow:0_2px_12px_rgba(0,0,0,.45)]" aria-label="Noor-e-Rasm home">
           <img src="/home/monogram.webp" alt="" width={78} height={33} className="w-[54px] sm:w-[78px] h-auto [filter:drop-shadow(0_2px_8px_rgba(0,0,0,.45))_brightness(1.15)]" />
           <span className="nr-serif text-[21px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
-          <span aria-hidden className="hidden sm:block w-px h-6 bg-[#F1E2BE]/50" />
-          <span className="hidden sm:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
+          <span aria-hidden className="hidden xl:block w-px h-6 bg-[#F1E2BE]/50" />
+          <span className="hidden xl:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
         </Link>
 
         <div className="nr-glass hidden lg:flex items-center gap-1 p-1.5 rounded-full text-[14.5px] text-[#F8F5EF]">
-          {LINKS.map((l, i) => (
-            <Link key={l.href} href={l.href} className={`px-5 py-2.5 rounded-full transition-colors hover:bg-white/10 ${i === 0 ? "bg-[rgba(248,245,239,.18)]" : ""}`}>{l.label}</Link>
+          {LINKS.map(l => (
+            <Link key={l.href} href={l.href} aria-current={l.href === active ? "page" : undefined} className={`px-4 xl:px-5 py-2.5 rounded-full transition-colors hover:bg-white/10 ${l.href === active ? "bg-[rgba(248,245,239,.18)]" : ""}`}>{l.label}</Link>
           ))}
         </div>
 

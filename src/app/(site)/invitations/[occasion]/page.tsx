@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listTemplates } from "@/lib/repo";
-import { DesignCard } from "@/components/site/DesignCard";
-import { OCCASIONS, OCCASION_BY_KEY, isOccasion, type OccasionKey } from "@/lib/occasions";
+import { ArchCard } from "@/components/site/ArchCard";
+import { PageHero } from "@/components/site/PageHero";
+import { occasionForTemplate, OCCASIONS, OCCASION_BY_KEY, isOccasion, type OccasionKey } from "@/lib/occasions";
 
 /* Wedding function pages kept from the first version (their links are already shared). */
 const WEDDING_PAGES: Record<string, { title: string; h1: string; intro: string; cats: string[] }> = {
@@ -28,28 +29,29 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
     const o = OCCASION_BY_KEY[k];
     h1 = o.heading; intro = o.intro; occ = o.key;
     const order = o.designs;
-    list = [...all].sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+    list = all.filter(t => !t.art || occasionForTemplate(t) === o.key).sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
   } else if (WEDDING_PAGES[k]) {
     const w = WEDDING_PAGES[k];
     h1 = w.h1; intro = w.intro; occ = "wedding";
-    list = all.filter(t => t.kind === "wedding" && w.cats.includes(t.category));
+    const fn: Record<string, string[]> = { nikah: ["Nikah"], mehndi: ["Mehndi"], baraat: ["Baraat"], walima: ["Walima"], dholki: ["Mehndi"] };
+    list = [...all.filter(t => t.art && fn[k]?.includes(t.occasion)), ...all.filter(t => !t.art && t.kind === "wedding" && w.cats.includes(t.category))];
   } else notFound();
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-24">
-      <nav className="text-sm text-ink-soft mb-6" aria-label="Breadcrumb">
-        <Link href="/designs" className="hover:text-kohl">Invitations</Link> <span aria-hidden>/</span> <span>{OCCASION_BY_KEY[occ].label}</span>
-      </nav>
-      <h1 className="font-display text-[44px] sm:text-[64px] leading-[1] max-w-[18ch]">{h1}</h1>
-      <p className="text-ink-soft text-lg mt-5 max-w-[58ch] leading-relaxed">{intro}</p>
-      <div className="flex flex-wrap gap-2 mt-8">
+    <>
+    <PageHero crumbs={[["Home", "/"], ["Invitations", "/designs"], [OCCASION_BY_KEY[occ].label]]} title={h1}>
+      <p className="text-[17px] text-[#E3E8DD] mt-4 max-w-[60ch] mx-auto leading-relaxed">{intro}</p>
+    </PageHero>
+    <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-24">
+      <div className="flex flex-wrap justify-center gap-2">
         {OCCASIONS.map(o => (
           <Link key={o.key} href={`/invitations/${o.key}`} aria-current={o.key === occ && isOccasion(k) ? "page" : undefined}
-            className={`px-3.5 py-1.5 rounded-full text-[14px] ${o.key === occ && isOccasion(k) ? "bg-kohl text-paper" : "bg-white ring-1 ring-[#E6D0C9] hover:ring-kohl"}`}>{o.label}</Link>
+            className={`px-3.5 py-1.5 rounded-full text-[14px] ${o.key === occ && isOccasion(k) ? "bg-kohl text-paper" : "bg-[#FBF8F2] ring-1 ring-[#D8CBAE] hover:ring-kohl"}`}>{o.label}</Link>
         ))}
       </div>
-      <p className="text-[15px] text-ink-soft mt-10 mb-8">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">{list.map(t => <DesignCard key={t.id} t={t} occasion={occ} />)}</div>
+      <p className="text-[15px] text-ink-soft mt-8 mb-10 text-center">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>
     </div>
+    </>
   );
 }

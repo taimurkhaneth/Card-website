@@ -1,10 +1,12 @@
+import { PageHero } from "@/components/site/PageHero";
 import { getSetting } from "@/lib/repo";
 export const metadata = { title: "Terms and refunds" };
 export default function Terms() {
   const name = getSetting("site_name");
   return (
-    <div className="mx-auto max-w-[760px] px-5 pt-14 pb-24">
-      <h1 className="font-display text-[44px] leading-[1.05]">Terms and refunds</h1>
+    <>
+      <PageHero crumbs={[["Home", "/"], ["Terms and refunds"]]} title="Terms and refunds" />
+    <div className="mx-auto max-w-[760px] px-5 pt-12 pb-24">
       <div className="mt-8 grid gap-6 text-ink-soft leading-relaxed">
         <section><h2 className="text-kohl font-semibold text-xl mb-2">What you buy</h2><p>A one-time payment activates one invitation on {name} with the plan you chose. You can edit it as often as you like. There is no subscription.</p></section>
         <section><h2 className="text-kohl font-semibold text-xl mb-2">Your content</h2><p>You are responsible for the names, photos, music and wording you add, and for having the right to use them. We may remove content that is unlawful or abusive.</p></section>
@@ -12,5 +14,6 @@ export default function Terms() {
         <section><h2 className="text-kohl font-semibold text-xl mb-2">How long invitations stay online</h2><p>Invitations have no expiry date today. Message us to take yours down or keep it for a specific time.</p></section>
       </div>
     </div>
+    </>
   );
 }

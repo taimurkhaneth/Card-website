@@ -14,7 +14,7 @@ export default async function Users() {
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[860px]">
           <thead>
-            <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
+            <tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]">
               <th className="font-medium p-4">Name</th><th className="font-medium">Contact</th><th className="font-medium">Cards</th><th className="font-medium">Paid</th><th className="font-medium">Joined</th><th className="font-medium">Role</th><th />
             </tr>
           </thead>

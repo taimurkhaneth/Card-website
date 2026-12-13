@@ -25,88 +25,88 @@ export const OCCASIONS: Occasion[] = [
     line: "Nikkah, Mehndi, Baraat, Walima and every function between",
     heading: "Wedding invitations, every function in one link",
     intro: "Mehndi, Nikkah, Baraat and Walima in one invitation, with a separate link for each function and a personal link for every family.",
-    designs: ["rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
-    preview: "gulnar",
+    designs: ["lily-arch", "royal-mughal", "shalimar-garden", "night-garden", "vellum-seal", "walima-elegance", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal", "rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
+    preview: "lily-arch",
   },
   {
     key: "birthday", label: "Birthdays", group: "Birthdays", kind: "birthday",
     line: "First birthdays, milestones and themed parties",
     heading: "Birthday invitations that open like a present",
     intro: "A gift box that pops open, a big age number and every party detail. Replies come straight to your dashboard, so you know how much cake to order.",
-    designs: ["confetti-party", "little-prince", "gul-e-lala", "noor", "sada"],
-    preview: "little-prince",
+    designs: ["petal-cake", "confetti-party", "little-prince", "gul-e-lala", "noor", "sada"],
+    preview: "petal-cake",
   },
   {
     key: "eid", label: "Eid and religious", group: "Islamic and religious", kind: "event",
     line: "Eid milan, iftar dinners and Quran khwani",
     heading: "Invitations for Eid and the gatherings that matter",
     intro: "Arches, geometric detail and calm colours for Eid milan, iftar dinners, Quran khwani and milad. Add any verse or dua you choose, in your own words.",
-    designs: ["haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "sada"],
-    preview: "noor-e-mehrab",
+    designs: ["crescent-lanterns", "sufi-serenity", "haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "sada"],
+    preview: "crescent-lanterns",
   },
   {
     key: "milad", label: "Milad", group: "Islamic and religious", kind: "event",
     line: "Mehfil-e-Milad, naat evenings and niaz",
     heading: "Milad invitations, made with care",
     intro: "Invite family and neighbours to a Mehfil-e-Milad with the date, time, venue and directions in one link, and a place for everyone to leave their duas.",
-    designs: ["haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "neelam"],
-    preview: "haramain",
+    designs: ["sufi-serenity", "crescent-lanterns", "celestial-nikah", "haramain", "noor-e-mehrab", "safed-mehrab", "rasm", "neelam"],
+    preview: "sufi-serenity",
   },
   {
     key: "aqiqah", label: "Aqiqah", group: "Islamic and religious", kind: "event",
     line: "Welcoming a new baby with family and prayers",
     heading: "Aqiqah invitations",
     intro: "Share the news and the gathering in one link, with directions, timings and a place for family to send their duas.",
-    designs: ["safed-mehrab", "haramain", "gul-e-lala", "rasm"],
-    preview: "safed-mehrab",
+    designs: ["little-lilac-bear", "sufi-serenity", "safed-mehrab", "haramain", "gul-e-lala", "rasm"],
+    preview: "little-lilac-bear",
   },
   {
     key: "baby", label: "Baby and family", group: "Baby and family", kind: "event",
     line: "Baby showers, naming days and family gatherings",
     heading: "Soft, happy invitations for the newest family member",
     intro: "Baby showers, naming ceremonies and family gatherings, with RSVP so you know who is coming and a wishes wall the parents can keep.",
-    designs: ["gul-e-lala", "little-prince", "confetti-party", "gulnar"],
-    preview: "gul-e-lala",
+    designs: ["little-lilac-bear", "petal-cake", "gul-e-lala", "little-prince", "confetti-party", "gulnar"],
+    preview: "little-lilac-bear",
   },
   {
     key: "bridal", label: "Bridal shower", group: "Weddings", kind: "event",
     line: "A pre-wedding afternoon for the bride and her people",
     heading: "Bridal shower invitations",
     intro: "Tea, games and the bride's favourite people. Share the plan, the dress colour and the address in one link, and collect replies as they come.",
-    designs: ["gul-e-lala", "gulnar", "rasm", "confetti-party"],
-    preview: "gulnar",
+    designs: ["lilac-dreams", "peony-blush", "garden-romance", "gul-e-lala", "gulnar", "rasm", "confetti-party"],
+    preview: "lilac-dreams",
   },
   {
     key: "bachelor", label: "Bachelor and groom night", group: "Weddings", kind: "event",
     line: "One last loud night for the groom and his friends",
     heading: "Bachelor and groom night invitations",
     intro: "A rooftop, a dhol, the groom's friends and one last night out. Send the plan, the place and the dress code in one link, and see who is coming.",
-    designs: ["dholki-nights", "noor", "confetti-party", "neelam"],
-    preview: "dholki-nights",
+    designs: ["burgundy-royal", "night-garden", "desert-oasis", "dholki-nights", "noor", "confetti-party", "neelam"],
+    preview: "burgundy-royal",
   },
   {
     key: "anniversary", label: "Anniversaries", group: "Anniversaries", kind: "wedding",
     line: "Silver, gold and every year worth celebrating",
     heading: "Anniversary invitations for the years that count",
     intro: "Celebrate ten, twenty-five or fifty years with an invitation as considered as the day itself. Family and friends leave their wishes on it, and it stays as a keepsake.",
-    designs: ["sada", "noor", "gulnar", "neelam", "rasm"],
-    preview: "sada",
+    designs: ["golden-bands", "modern-classic", "peony-blush", "sada", "noor", "gulnar", "neelam", "rasm"],
+    preview: "golden-bands",
   },
   {
     key: "corporate", label: "Corporate and events", group: "Corporate and events", kind: "event",
     line: "Launches, dinners, conferences and private events",
     heading: "Event invitations with the polish of a printed card",
     intro: "Launches, dinners and private events: a clean invitation with the agenda, venue map, calendar button and RSVP list you can download as a spreadsheet.",
-    designs: ["noor", "sada", "neelam", "aubergine-darbar"],
-    preview: "noor",
+    designs: ["sealed-with-grace", "modern-classic", "noor", "sada", "neelam", "aubergine-darbar"],
+    preview: "sealed-with-grace",
   },
   {
     key: "celebration", label: "Any celebration", group: "Celebrations", kind: "event",
     line: "Graduations, retirements, homecomings and more",
     heading: "An invitation for whatever you are celebrating",
     intro: "Graduations, retirements, homecomings or a dinner with friends. Pick any design, give it your own title and share it in one link.",
-    designs: ["confetti-party", "noor", "gulnar", "sada"],
-    preview: "confetti-party",
+    designs: ["golden-bands", "sealed-with-grace", "petal-cake", "confetti-party", "noor", "gulnar", "sada"],
+    preview: "golden-bands",
   },
 ];
 
@@ -195,3 +195,13 @@ export function occasionEvents(key: OccasionKey): Omit<EventItem, "id">[] {
 
 /** The occasion a design shows by default, from its own kind. */
 export const occasionForKind = (k: Kind): OccasionKey => (k === "birthday" ? "birthday" : k === "event" ? "celebration" : "wedding");
+
+/** The occasion a design was drawn for, used for its demo wording. */
+export function occasionForTemplate(t: { kind: string; occasion?: string }): OccasionKey {
+  const map: Record<string, OccasionKey> = {
+    Milad: "milad", Eid: "eid", Birthday: "birthday", "Baby shower": "baby", Aqiqah: "aqiqah",
+    Anniversary: "anniversary", "Corporate dinner": "corporate", "Bridal shower": "bridal",
+  };
+  if (t.occasion && map[t.occasion]) return map[t.occasion];
+  return t.kind === "birthday" ? "birthday" : t.kind === "event" ? "celebration" : "wedding";
+}

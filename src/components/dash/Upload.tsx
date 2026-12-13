@@ -21,7 +21,7 @@ export function Upload({ kind, label, hint, value, onChange }: { kind: "image" |
       {value ? (
         kind === "image"
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={value} alt="" className="w-full h-36 object-cover rounded-xl ring-1 ring-[#ECD9D3]" />
+          ? <img src={value} alt="" className="w-full h-36 object-cover rounded-xl ring-1 ring-[#E2D8C2]" />
           : <audio src={value} controls className="w-full" />
       ) : (
         <div className="h-36 rounded-xl border border-dashed border-[#D8BFB6] grid place-items-center text-sm text-ink-soft bg-[#FBF5F2]">

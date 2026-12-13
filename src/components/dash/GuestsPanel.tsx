@@ -93,7 +93,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
           <div className="overflow-x-auto -mx-5 sm:-mx-6">
             <table className="w-full text-[15px] min-w-[720px]">
               <thead>
-                <tr className="text-left text-sm text-ink-soft border-b border-[#ECD9D3]">
+                <tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]">
                   <th className="font-medium py-2 pl-5 sm:pl-6">Guest</th><th className="font-medium">Seats</th><th className="font-medium">Functions</th><th className="font-medium">Status</th><th className="font-medium pr-5 sm:pr-6 text-right">Send</th>
                 </tr>
               </thead>

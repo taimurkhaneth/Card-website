@@ -4,14 +4,14 @@ type P = { className?: string; style?: React.CSSProperties };
 
 /** Five-petal blossom used in the sprigs. */
 function Blossom({ x, y, r, rot = 0, tone = 0 }: { x: number; y: number; r: number; rot?: number; tone?: number }) {
-  const fills = ["#E8BFC5", "#F2D9D8", "#DDA3AE"];
+  const fills = ["#E3E8DD", "#EFE9DC", "#DDA3AE"];
   const petals = Array.from({ length: 5 }, (_, i) => i * 72 + rot);
   return (
     <g transform={`translate(${x} ${y})`}>
       {petals.map(a => (
         <ellipse key={a} cx={0} cy={-r * 0.62} rx={r * 0.42} ry={r * 0.62} fill={fills[tone % 3]} stroke="#C98C9A" strokeOpacity=".35" strokeWidth=".6" transform={`rotate(${a})`} />
       ))}
-      <circle r={r * 0.22} fill="#C49A62" />
+      <circle r={r * 0.22} fill="#B8955A" />
       {petals.map(a => <circle key={`d${a}`} cx={0} cy={-r * 0.34} r={r * 0.06} fill="#A9783F" transform={`rotate(${a + 36})`} />)}
     </g>
   );
@@ -31,7 +31,7 @@ export function BlossomSprig({ className = "", style }: P) {
         [190, 160, 13, 60, 0], [112, 80, 8, 0, 2], [276, 170, 9, 20, 1],
       ].map(([x, y, r, rot, t], i) => <Blossom key={i} x={x} y={y} r={r} rot={rot} tone={t} />)}
       {[[66, 18], [124, 66], [200, 92], [230, 140], [178, 126], [286, 196]].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3.6" fill="#E8BFC5" stroke="#C98C9A" strokeOpacity=".4" strokeWidth=".6" />
+        <circle key={i} cx={x} cy={y} r="3.6" fill="#E3E8DD" stroke="#C98C9A" strokeOpacity=".4" strokeWidth=".6" />
       ))}
     </svg>
   );
@@ -44,7 +44,7 @@ export function Silk({ className = "", style }: P) {
       <defs>
         <linearGradient id="silk-a" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#8E4A6B" />
-          <stop offset=".45" stopColor="#54263F" />
+          <stop offset=".45" stopColor="#2F3B2C" />
           <stop offset=".7" stopColor="#7A3E5C" />
           <stop offset="1" stopColor="#3F1B2F" />
         </linearGradient>
@@ -65,9 +65,9 @@ export function Silk({ className = "", style }: P) {
 export function Flourish({ className = "", flip = false }: P & { flip?: boolean }) {
   return (
     <svg viewBox="0 0 90 14" className={className} style={flip ? { transform: "scaleX(-1)" } : undefined} aria-hidden fill="none">
-      <path d="M2 7 H62" stroke="#C49A62" strokeWidth="1" />
-      <path d="M62 7 C68 1 74 1 78 7 C74 13 68 13 62 7Z" stroke="#C49A62" strokeWidth="1" />
-      <circle cx="85" cy="7" r="2" fill="#C49A62" />
+      <path d="M2 7 H62" stroke="#B8955A" strokeWidth="1" />
+      <path d="M62 7 C68 1 74 1 78 7 C74 13 68 13 62 7Z" stroke="#B8955A" strokeWidth="1" />
+      <circle cx="85" cy="7" r="2" fill="#B8955A" />
     </svg>
   );
 }
