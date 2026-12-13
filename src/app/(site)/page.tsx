@@ -2,8 +2,8 @@ import Link from "next/link";
 import { listTemplates } from "@/lib/repo";
 import { OCCASIONS, type OccasionKey } from "@/lib/occasions";
 import type { TemplateRow } from "@/lib/types";
-import { Hero, OccasionTiles, StyleRail, WhatsAppMock } from "@/components/site/HomeShowcase";
-import { DesignCard } from "@/components/site/DesignCard";
+import { DesignStrip, Hero, OccasionTiles, StyleRail, WhatsAppMock } from "@/components/site/HomeShowcase";
+import { BlossomSprig, SectionTitle, StepIcon } from "@/components/site/Ornaments";
 import { FaqList, FAQS } from "@/components/site/Faq";
 
 const STYLE_LINES: Record<string, { line: string; occasion: OccasionKey }> = {
@@ -20,7 +20,6 @@ const STYLE_LINES: Record<string, { line: string; occasion: OccasionKey }> = {
 export default function Home() {
   const templates = listTemplates({ activeOnly: true });
   const by = (slug: string, fallback = 0) => templates.find(t => t.slug === slug) ?? templates[fallback];
-  const featured = templates.filter(t => t.featured).slice(0, 8);
 
   const tiles = OCCASIONS.map(o => ({ o, t: by(o.preview) })).filter(x => x.t);
   const groups = Object.entries(
@@ -30,48 +29,84 @@ export default function Home() {
     line: STYLE_LINES[name]?.line ?? `${list.length} designs`, occasion: STYLE_LINES[name]?.occasion ?? ("wedding" as OccasionKey),
   }));
 
+  const strip: { t: TemplateRow; o: OccasionKey }[] = ([
+    ["aubergine-darbar", "wedding"], ["noor-e-mehrab", "wedding"], ["little-prince", "birthday"], ["haramain", "eid"],
+    ["gul-e-lala", "baby"], ["noor", "anniversary"], ["safed-mehrab", "aqiqah"], ["neelam", "corporate"], ["gulnar", "celebration"],
+  ] as [string, OccasionKey][]).map(([slug, o]) => ({ t: templates.find(t => t.slug === slug)!, o })).filter(x => x.t);
+
   return (
     <>
-      <Hero left={by("haramain")} center={by("rasm")} right={by("confetti-party")} />
+      <Hero left={by("confetti-party")} center={by("rasm")} right={by("haramain")} />
 
-      {/* Browse by occasion */}
-      <section id="occasions" className="scroll-mt-20 border-t border-gota/30">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 lg:py-28">
-          <div className="grid lg:grid-cols-[1fr_1fr] gap-6 items-end mb-14">
-            <h2 className="font-display text-[40px] sm:text-[56px] leading-[1.02] max-w-[14ch]">One studio, every celebration</h2>
-            <p className="text-ink-soft text-lg max-w-[46ch] lg:justify-self-end">Every design works for any occasion. These are the same invitations you can try, each shown with wording for a different celebration.</p>
+      {/* Explore by occasion */}
+      <section id="occasions" className="scroll-mt-20 relative">
+        <div className="mx-auto max-w-[1180px] px-5 pt-20 pb-14 lg:pt-24">
+          <SectionTitle>Explore by occasion</SectionTitle>
+          <p className="text-ink-soft text-lg text-center mt-4 max-w-[52ch] mx-auto">Every design works for any occasion. Each window below is a real invitation, worded for that celebration.</p>
+          <div className="mt-12"><OccasionTiles items={tiles} /></div>
+        </div>
+        <div className="border-y border-gota/30 bg-rose/50">
+          <div className="mx-auto max-w-[1180px] px-5 py-8 grid sm:grid-cols-3 gap-6 sm:divide-x divide-gota/40">
+            {[
+              ["instant", "Instant and paperless", "Create it and share it the same day"],
+              ["palette", "Fully personalised", "Your names, functions, wording, music and photo"],
+              ["share", "Share on WhatsApp", "A preview with your names when the link is shared"],
+            ].map(([i, h, d]) => (
+              <div key={h} className="flex items-center gap-4 sm:justify-center sm:px-4">
+                <StepIcon name={i} className="w-9 h-9 text-gota shrink-0" />
+                <div><p className="font-display text-[21px] leading-tight">{h}</p><p className="text-[14.5px] text-ink-soft mt-0.5">{d}</p></div>
+              </div>
+            ))}
           </div>
-          <OccasionTiles items={tiles} />
         </div>
       </section>
 
-      {/* Styles */}
-      <section className="bg-kohl text-paper overflow-hidden">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-            <div>
-              <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.02]">Find your style</h2>
-              <p className="text-paper/70 text-lg mt-3 max-w-[48ch]">Each family of designs has its own opening, ornament and colour. Pick the one that feels like your day.</p>
-            </div>
-            <Link href="/designs" className="btn border border-gota/60 text-paper hover:bg-white/5">See every design</Link>
-          </div>
-          <StyleRail groups={groups} />
+      {/* Signature collections */}
+      <section className="relative overflow-hidden">
+        <BlossomSprig className="pointer-events-none absolute -right-14 top-0 w-[280px] opacity-70 -scale-x-100" />
+        <div className="relative mx-auto max-w-[1280px] px-5 py-20 lg:py-24">
+          <SectionTitle>Signature collections</SectionTitle>
+          <p className="text-ink-soft text-lg text-center mt-4 max-w-[50ch] mx-auto">Each family has its own opening, ornament and colour. Pick the one that feels like your day.</p>
+          <div className="mt-12"><StyleRail groups={groups} /></div>
+          <div className="text-center mt-8"><Link href="/designs" className="btn btn-ghost">See all {templates.length} designs</Link></div>
         </div>
       </section>
 
-      {/* Featured designs */}
+      {/* How it works */}
+      <section id="how" className="scroll-mt-20 px-3 sm:px-5">
+        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[28px] bg-kohl text-paper px-6 py-14 lg:py-16 shadow-[0_40px_80px_-40px_rgba(84,38,63,.8)]">
+          <BlossomSprig className="pointer-events-none absolute -right-10 -top-8 w-[240px] opacity-80 -scale-x-100" />
+          <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[22px] border border-gota/35" />
+          <SectionTitle light>How it works</SectionTitle>
+          <ol className="relative mt-12 grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-4 max-w-[1080px] mx-auto">
+            {[
+              ["browse", "Choose a design", "Browse by occasion or style and open any design live"],
+              ["personalise", "Personalise it", "Names, functions, venues, Urdu or English, music and a photo"],
+              ["preview", "Preview it", "See it on a phone before you pay anything"],
+              ["activate", "Activate", "Pay once by bank, JazzCash or Easypaisa"],
+              ["share", "Share on WhatsApp", "One link for groups or a personal link for each guest"],
+            ].map(([i, h, d], n, all) => (
+              <li key={h} className={`relative text-center px-2 ${n === all.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
+                <span className="mx-auto w-[72px] h-[72px] rounded-[20px] bg-paper text-kohl grid place-items-center shadow-[0_10px_24px_-10px_rgba(0,0,0,.5)] ring-1 ring-gota/60">
+                  <StepIcon name={i} />
+                </span>
+                {n < all.length - 1 && (
+                  <svg viewBox="0 0 40 12" className="hidden md:block absolute top-[30px] -right-[22px] w-10 text-gota" aria-hidden><path d="M2 6h32M29 1.5 34 6l-5 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+                )}
+                <p className="font-display text-[21px] leading-tight mt-4">{h}</p>
+                <p className="text-[14px] text-paper/70 mt-1.5 leading-snug max-w-[22ch] mx-auto">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Design strip */}
       <section>
-        <div className="mx-auto max-w-[1240px] px-5 py-20 lg:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.02]">Featured invitations</h2>
-              <p className="text-ink-soft text-lg mt-3 max-w-[50ch]">Every one is a working invitation, not a picture of one. Open it and tap through it the way your guests will.</p>
-            </div>
-            <Link href="/designs" className="btn btn-ghost">All {templates.length} designs</Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-7 gap-y-12">
-            {featured.map(t => <DesignCard key={t.id} t={t} showPrice={false} />)}
-          </div>
+        <div className="mx-auto max-w-[1280px] px-5 py-20 lg:py-24">
+          <SectionTitle>Made for every celebration</SectionTitle>
+          <p className="text-ink-soft text-lg text-center mt-4 max-w-[52ch] mx-auto">Weddings, birthdays, Eid, baby showers, anniversaries and company events. Tap any card to try it with your details.</p>
+          <div className="mt-12"><DesignStrip items={strip} /></div>
         </div>
       </section>
 
@@ -105,28 +140,6 @@ export default function Home() {
             </ul>
             <Link href="/designs" className="btn btn-primary mt-10">Try a design with your details</Link>
           </div>
-        </div>
-      </section>
-
-      {/* How it works: a real sequence */}
-      <section id="how" className="scroll-mt-20">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 lg:py-28">
-          <h2 className="font-display text-[40px] sm:text-[56px] leading-[1.02] max-w-[16ch]">From first idea to every phone in the family</h2>
-          <ol className="mt-14 grid md:grid-cols-5 gap-8 md:gap-6">
-            {[
-              ["Choose a design", "Browse by occasion or style and open any design live."],
-              ["Add your details", "Names, functions, venues, wording in English or Urdu, music and a photo."],
-              ["Preview it", "See the finished invitation on a phone before you pay anything."],
-              ["Activate", "Pay once by bank, JazzCash or Easypaisa, or request a link from abroad."],
-              ["Share it", "One link for groups, a link per function, or a personal link for every guest."],
-            ].map(([h, d], i) => (
-              <li key={h} className="relative pt-6 border-t border-kohl/20">
-                <span className="font-display text-[52px] leading-none text-gota">{i + 1}</span>
-                <p className="text-lg font-semibold mt-3">{h}</p>
-                <p className="text-ink-soft text-[15px] mt-1.5 leading-relaxed">{d}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
