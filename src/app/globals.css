@@ -54,7 +54,7 @@ body {
   box-shadow: 0 0 0 1px #C49A62, 0 0 0 5px #F7EDE8, 0 0 0 6px rgba(196, 154, 98, .45), 0 40px 80px -30px rgba(84, 38, 63, .55);
 }
 .phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%); background: #2E1424; border-radius: 20px; z-index: 5; }
-.phone-screen { border-radius: 34px; overflow: hidden; background: #000; position: relative; }
+.phone-screen { border-radius: 34px; overflow: hidden; background: #F7EDE8; position: relative; }
 
 /* Admin + dashboard form controls */
 .field { display: grid; gap: 6px; font-size: 14px; }
