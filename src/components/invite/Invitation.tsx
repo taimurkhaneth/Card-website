@@ -24,6 +24,7 @@ type Props = {
   slug?: string;
   notice?: string;
   brand?: string;
+  wishes?: { name: string; message: string }[];
 };
 
 export function inviteVars(t: InviteTemplate): CSSProperties {
@@ -36,7 +37,7 @@ export function inviteVars(t: InviteTemplate): CSSProperties {
 }
 
 export default function Invitation(props: Props) {
-  const { template, content, events, guest, mode, slug, notice, brand } = props;
+  const { template, content, events, guest, mode, slug, notice, brand, wishes } = props;
   const layout = template.layout;
   const visibleEvents = useMemo(() => {
     const list = guest && guest.eventIds.length ? events.filter(e => guest.eventIds.includes(e.id)) : events;
@@ -141,6 +142,8 @@ export default function Invitation(props: Props) {
           )}
 
           {content.showRsvp && <Rsvp mode={mode} slug={slug} guest={guest} events={visibleEvents} rsvpBy={content.rsvpBy} />}
+
+          {content.showWishes !== false && <Wishes mode={mode} slug={slug} guest={guest} initial={wishes} kind={content.kind} />}
 
           {content.contacts.filter(c => c.name || c.phone).length > 0 && (
             <section className="inv-sec rv">
@@ -342,6 +345,66 @@ function Rsvp({ mode, slug, guest, events, rsvpBy }: { mode: InviteMode; slug?: 
         {state === "error" && <p className="inv-error" role="alert">{err}</p>}
         <button className="inv-btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send reply"}</button>
       </form>
+    </section>
+  );
+}
+
+const SAMPLE_WISHES = {
+  wedding: [
+    { name: "Khala Nasreen", message: "So much happiness for you both. May Allah bless this new beginning." },
+    { name: "Bilal and Sara", message: "We cannot wait to celebrate with you. Counting the days." },
+  ],
+  other: [
+    { name: "Ayesha", message: "Wishing you a wonderful day. We will be there." },
+    { name: "The Siddiqui family", message: "Congratulations and lots of love from all of us." },
+  ],
+};
+
+function Wishes({ mode, slug, guest, initial, kind }: { mode: InviteMode; slug?: string; guest?: GuestView | null; initial?: { name: string; message: string }[]; kind: Content["kind"] }) {
+  const [list, setList] = useState(initial ?? (mode === "live" ? [] : kind === "wedding" ? SAMPLE_WISHES.wedding : SAMPLE_WISHES.other));
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [err, setErr] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const title = kind === "wedding" ? "Wishes and duas" : "Wishes";
+
+  async function submit(form: HTMLFormElement) {
+    const fd = new FormData(form);
+    const name = String(fd.get("name") || guest?.name || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    if (!name || message.length < 2) { setErr("Add your name and a few words."); setState("error"); return; }
+    if (mode !== "live" || !slug) { setList(l => [{ name, message }, ...l]); setState("done"); form.reset(); return; }
+    setState("sending");
+    const res = await fetch("/api/wishes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, token: guest?.token, name, message }) });
+    if (res.ok) { setList(l => [{ name, message }, ...l]); setState("done"); form.reset(); }
+    else { const j = await res.json().catch(() => ({})); setErr(j.error || "Could not send your wish. Try again."); setState("error"); }
+  }
+
+  const shown = showAll ? list : list.slice(0, 6);
+  return (
+    <section className="inv-sec inv-wishes rv">
+      <h2 className="inv-h2">{title}</h2>
+      <p className="inv-small" style={{ marginTop: -16, marginBottom: 22 }}>Leave a message for the family. It stays on this invitation as a keepsake.</p>
+      {shown.length > 0 && (
+        <ul className="inv-wish-list">
+          {shown.map((w, i) => (
+            <li key={`${w.name}-${i}`}>
+              <p className="inv-wish-msg">{w.message}</p>
+              <p className="inv-wish-name">{w.name}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {list.length > 6 && !showAll && <button type="button" className="inv-linkbtn" onClick={() => setShowAll(true)}>Show all {list.length} wishes</button>}
+      {state === "done" ? (
+        <p className="inv-text" style={{ marginTop: 18 }}>Thank you. Your wish has been added.{mode !== "live" ? " (Preview only: wishes are saved once the invitation is live.)" : ""}</p>
+      ) : (
+        <form className="inv-form" style={{ marginTop: 22 }} onSubmit={(e) => { e.preventDefault(); submit(e.currentTarget); }}>
+          {!guest && <label className="inv-field"><span>Your name</span><input name="name" maxLength={80} autoComplete="name" /></label>}
+          <label className="inv-field"><span>Your message</span><textarea name="message" rows={3} maxLength={500} /></label>
+          {state === "error" && <p className="inv-error" role="alert">{err}</p>}
+          <button className="inv-btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Leave a wish"}</button>
+        </form>
+      )}
     </section>
   );
 }

@@ -14,7 +14,7 @@ export function defaultContent(kind: Kind): Content {
       hashtag: "#ZoyaTurns5",
       coverPhoto: "", musicUrl: "",
       contacts: [{ name: "Sana", relation: "Mother", phone: "+92 300 1234567" }],
-      showCountdown: true, showRsvp: true, rsvpBy: "",
+      showCountdown: true, showRsvp: true, showWishes: true, rsvpBy: "",
     };
   }
   return {
@@ -36,7 +36,7 @@ export function defaultContent(kind: Kind): Content {
       { name: "Tariq Mehmood", relation: "Bride's family", phone: "+92 300 1234567" },
       { name: "Khalid Rasheed", relation: "Groom's family", phone: "+92 321 7654321" },
     ],
-    showCountdown: true, showRsvp: true, rsvpBy: "",
+    showCountdown: true, showRsvp: true, showWishes: true, rsvpBy: "",
   };
 }
 

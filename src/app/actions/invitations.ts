@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { currentUser, requireUser } from "@/lib/auth";
 import {
   addGuests, createOrder, deleteGuest, deleteInvitation, getSettings, invitationById, replaceEvents, setInvitationStatus,
-  templateById, templateBySlug, updateGuest, updateInvitationContent, updateInvitationTemplate, eventsFor,
+  templateById, templateBySlug, updateGuest, updateInvitationContent, updateInvitationTemplate, eventsFor, setWishHidden,
 } from "@/lib/repo";
 import { mergeContent } from "@/lib/defaults";
 import type { Content, EventItem, Plan } from "@/lib/types";
@@ -19,10 +19,12 @@ async function own(id: string) {
 
 export async function startWithTemplate(fd: FormData) {
   const slug = String(fd.get("slug") || "");
+  const o = String(fd.get("o") || "");
   if (!templateBySlug(slug)) notFound();
+  const target = `/start/${slug}${/^[a-z]+$/.test(o) ? `?o=${o}` : ""}`;
   const u = await currentUser();
-  if (!u) redirect(`/signup?next=${encodeURIComponent(`/start/${slug}`)}`);
-  redirect(`/start/${slug}`);
+  if (!u) redirect(`/signup?next=${encodeURIComponent(target)}`);
+  redirect(target);
 }
 
 export async function saveInvitation(id: string, payload: { content: Content; events: EventItem[] }) {
@@ -96,6 +98,14 @@ export async function editGuest(id: string, guestId: string, g: { name: string; 
 export async function removeGuest(id: string, guestId: string) {
   await own(id);
   deleteGuest(id, guestId);
+  revalidatePath(`/dashboard/invitations/${id}`);
+  return { ok: true };
+}
+
+/* wishes */
+export async function setWishVisibility(id: string, wishId: string, hidden: boolean) {
+  await own(id);
+  setWishHidden(id, wishId, hidden);
   revalidatePath(`/dashboard/invitations/${id}`);
   return { ok: true };
 }

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Invitation from "@/components/invite/Invitation";
 import { currentUser } from "@/lib/auth";
-import { bumpViews, eventsFor, getSetting, guestByToken, invitationBySlug, markGuestOpened, templateById } from "@/lib/repo";
+import { bumpViews, eventsFor, getSetting, guestByToken, invitationBySlug, markGuestOpened, templateById, wishesFor } from "@/lib/repo";
 import { namesOf } from "@/components/invite/names";
 
 export async function meta(slug: string) {
@@ -42,7 +42,8 @@ export async function renderInvite(slug: string, opts: { token?: string; only?: 
   const notice = inv.plan === "none" ? "Preview. Only you can see this until the card is activated." : inv.status === "paused" ? "Paused. Guests cannot see this card." : undefined;
   return (
     <Invitation mode={inv.plan === "none" ? "demo" : "live"} template={t} content={inv.content} events={events}
-      guest={guest} slug={inv.slug} notice={notice} brand={brand} />
+      guest={guest} slug={inv.slug} notice={notice} brand={brand}
+      wishes={inv.plan === "none" ? undefined : wishesFor(inv.id).map(w => ({ name: w.name, message: w.message }))} />
   );
 }
 

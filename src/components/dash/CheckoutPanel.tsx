@@ -45,7 +45,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
       {state?.ref ? (
         <section className="panel p-8 text-center">
           <p className="font-display text-3xl">Payment sent for checking</p>
-          <p className="text-ink-soft mt-3 max-w-[48ch] mx-auto">Your reference is <strong className="text-kohl">{state.ref}</strong>. We usually confirm within an hour during the day, and your card goes live as soon as we do.</p>
+          <p className="text-ink-soft mt-3 max-w-[48ch] mx-auto">Your reference is <strong className="text-kohl">{state.ref}</strong>. We check every payment by hand, and your card goes live as soon as it is confirmed.</p>
           <a className="btn btn-sm bg-[#1FAF5A] text-white mt-5" target="_blank" rel="noreferrer" href={waLink(pay.whatsapp, `Hi, I have paid for my invitation. Reference ${state.ref}`)}>Let us know on WhatsApp</a>
         </section>
       ) : inv.plan === "guests" && !canBuy && !pendingOrder ? (

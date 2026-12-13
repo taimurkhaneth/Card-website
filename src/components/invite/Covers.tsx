@@ -124,7 +124,7 @@ function ModernCover({ content, first }: P) {
   return (
     <section className="cv cv-modern">
       <p className="cv-lead">{content.kind === "birthday" ? content.intro : content.intro || "The wedding of"}</p>
-      <h1 className="cv-modern-names">
+      <h1 className={`cv-modern-names ${(n.a + n.b).replace(/\s/g, "").length > 12 || Math.max(...(n.a + " " + n.b).split(/\s+/).map(w => w.length)) > 8 ? "is-long" : ""}`}>
         <span>{n.a}</span>
         {n.b && <span className="cv-modern-amp" aria-hidden>&amp;</span>}
         {n.b && <span>{n.b}</span>}

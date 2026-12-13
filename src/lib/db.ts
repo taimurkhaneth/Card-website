@@ -136,6 +136,16 @@ function migrate(db: DatabaseSync) {
     created_at TEXT NOT NULL,
     reviewed_at TEXT
   );
+  CREATE TABLE IF NOT EXISTS wishes (
+    id TEXT PRIMARY KEY,
+    invitation_id TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+    guest_id TEXT REFERENCES guests(id) ON DELETE SET NULL,
+    name TEXT NOT NULL,
+    message TEXT NOT NULL,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_wishes_inv ON wishes(invitation_id);
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -154,6 +164,7 @@ function seed(db: DatabaseSync) {
   setIns.run("auth_secret", crypto.randomBytes(32).toString("hex"));
   // Rebrand: Dawatnama -> Noor-e-Rasm (only if the admin never renamed it).
   db.prepare("UPDATE settings SET value = 'Noor-e-Rasm' WHERE key = 'site_name' AND value = 'Dawatnama'").run();
+  db.prepare("UPDATE settings SET value = 'Digital invitations for every occasion, opened on any phone' WHERE key = 'site_tagline' AND value IN ('Wedding invitations your guests open on their phone', 'Digital wedding invitations your guests open on their phone')").run();
 
   const count = db.prepare("SELECT COUNT(*) AS c FROM templates").get() as { c: number };
   if (count.c === 0) {

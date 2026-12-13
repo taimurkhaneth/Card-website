@@ -2,7 +2,8 @@ import "server-only";
 import { db, now, token, uid } from "./db";
 import type { Content, EventItem, Fonts, Kind, Palette, Plan, TemplateRow } from "./types";
 import { DEFAULT_SETTINGS } from "./settings-defaults";
-import { defaultContent, defaultEvents, mergeContent } from "./defaults";
+import { mergeContent } from "./defaults";
+import { occasionContent, occasionEvents, occasionForKind, type OccasionKey } from "./occasions";
 
 type R = Record<string, unknown>;
 const J = <T,>(s: unknown, fb: T): T => { try { return JSON.parse(String(s)) as T; } catch { return fb; } };
@@ -111,16 +112,17 @@ function mapInv(r: R): InvitationRow {
     createdAt: String(r.created_at), updatedAt: String(r.updated_at),
   };
 }
-export function createInvitation(userId: string, template: TemplateRow) {
+export function createInvitation(userId: string, template: TemplateRow, occasion?: OccasionKey) {
   const id = uid();
-  const content = defaultContent(template.kind);
-  const title = template.kind === "birthday" ? `${content.personName}'s birthday` : `${content.groomName} & ${content.brideName}`;
+  const occ = occasion ?? occasionForKind(template.kind);
+  const content = occasionContent(occ);
+  const title = content.kind === "birthday" ? `${content.personName}'s birthday` : content.kind === "event" ? content.eventTitle : `${content.groomName} & ${content.brideName}`;
   let slug = token(8);
   while (db().prepare("SELECT 1 FROM invitations WHERE slug = ?").get(slug)) slug = token(8);
   db().prepare("INSERT INTO invitations (id, slug, user_id, template_id, title, content, plan, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'none', 'draft', ?, ?)")
     .run(id, slug, userId, template.id, title, JSON.stringify(content), now(), now());
   const ins = db().prepare("INSERT INTO events (id, invitation_id, sort, name, date, start_time, end_time, venue, address, map_url, dress_code, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
-  defaultEvents(template.kind).forEach((e, i) => ins.run(uid(), id, i, e.name, e.date, e.startTime, e.endTime, e.venue, e.address, e.mapUrl, e.dressCode, e.note));
+  occasionEvents(occ).forEach((e, i) => ins.run(uid(), id, i, e.name, e.date, e.startTime, e.endTime, e.venue, e.address, e.mapUrl, e.dressCode, e.note));
   return id;
 }
 export function invitationById(id: string) {
@@ -229,6 +231,22 @@ export function rsvpsFor(invitationId: string) {
     id: String(r.id), guestId: (r.guest_id as string) ?? null, name: String(r.name), attending: String(r.attending), count: Number(r.count),
     eventIds: J<string[]>(r.event_ids, []), message: String(r.message), createdAt: String(r.created_at),
   }));
+}
+
+/* ---------------- wishes ---------------- */
+export type WishRow = { id: string; name: string; message: string; hidden: boolean; createdAt: string };
+export function addWish(w: { invitationId: string; guestId?: string; name: string; message: string }) {
+  const id = uid();
+  db().prepare("INSERT INTO wishes (id, invitation_id, guest_id, name, message, hidden, created_at) VALUES (?,?,?,?,?,0,?)")
+    .run(id, w.invitationId, w.guestId ?? null, w.name.slice(0, 80), w.message.slice(0, 500), now());
+  return id;
+}
+export function wishesFor(invitationId: string, includeHidden = false): WishRow[] {
+  const rows = db().prepare(`SELECT * FROM wishes WHERE invitation_id = ? ${includeHidden ? "" : "AND hidden = 0"} ORDER BY created_at DESC LIMIT 300`).all(invitationId) as R[];
+  return rows.map(r => ({ id: String(r.id), name: String(r.name), message: String(r.message), hidden: !!r.hidden, createdAt: String(r.created_at) }));
+}
+export function setWishHidden(invitationId: string, id: string, hidden: boolean) {
+  db().prepare("UPDATE wishes SET hidden = ? WHERE id = ? AND invitation_id = ?").run(hidden ? 1 : 0, id, invitationId);
 }
 
 /* ---------------- orders ---------------- */

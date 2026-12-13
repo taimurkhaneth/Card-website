@@ -11,7 +11,7 @@ export function Pricing(p: Props) {
   const tiers = [
     {
       name: "Invitation", price: `from ${v(p.fromPkr, p.fromUsd)}`, note: "Price depends on the design",
-      points: ["Every function on one card, plus a link for each", "Directions, calendar and countdown", "RSVP form with replies in your dashboard", "English and Urdu wording", "Your own music", "Edit any time, links update themselves"],
+      points: ["Every function in one invitation, plus a link for each", "Directions, calendar and countdown", "RSVP form with replies in your dashboard", "English and Urdu wording", "Your own music", "Edit any time, links update themselves"],
       cta: "Choose a design", href: "/designs", strong: false,
     },
     {
@@ -20,8 +20,8 @@ export function Pricing(p: Props) {
       cta: "Choose a design", href: "/designs", strong: true,
     },
     {
-      name: "Made for you", price: `from ${v(p.customPkr, p.customUsd)}`, note: "A design drawn from scratch",
-      points: ["A card designed around your wedding colours", "Your own wording, monogram and photos", "Set up by us, including your guest list", "Two rounds of changes", "Ready in 3 to 5 days"],
+      name: "Made for you", price: "Price on request", note: "A design drawn from scratch",
+      points: ["An invitation designed around your colours and theme", "Your own wording, monogram and photos", "Set up by us, including your guest list", "Price and timing agreed with you before work starts"],
       cta: "Talk to us", href: "/contact", strong: false,
     },
   ];
@@ -40,7 +40,7 @@ export function Pricing(p: Props) {
       <div className="grid lg:grid-cols-3 gap-5 items-stretch">
         {tiers.map(t => (
           <div key={t.name} className={`relative rounded-[22px] p-7 flex flex-col ${t.strong ? "bg-kohl text-paper lg:-my-4 lg:py-11 shadow-[0_40px_80px_-40px_rgba(84,38,63,.8)]" : "bg-white ring-1 ring-[#ECD9D3]"}`}>
-            {t.strong && <span className="absolute -top-3 left-7 bg-gota text-kohl text-[13px] font-semibold px-3 py-1 rounded-full">Most families pick this</span>}
+            {t.strong && <span className="absolute -top-3 left-7 bg-gota text-kohl text-[13px] font-semibold px-3 py-1 rounded-full">Everything included</span>}
             <p className="font-display text-[26px] leading-tight">{t.name}</p>
             <p className={`mt-3 text-2xl font-semibold ${t.strong ? "text-white" : ""}`}>{t.price}</p>
             <p className={`text-sm mt-1 ${t.strong ? "text-paper/60" : "text-ink-soft"}`}>{t.note}</p>

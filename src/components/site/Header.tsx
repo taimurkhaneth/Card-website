@@ -5,10 +5,11 @@ import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 
 const NAV = [
-  { href: "/designs", label: "Designs" },
+  { href: "/designs", label: "Invitations" },
+  { href: "/#occasions", label: "Occasions" },
+  { href: "/#live-demo", label: "Live demo" },
   { href: "/#how", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "Questions" },
 ];
 
 export async function Header() {
@@ -33,7 +34,7 @@ export async function Header() {
             ) : (
               <>
                 <Link href="/login" className="text-[15px] hover:text-anaar">Log in</Link>
-                <Link href="/designs" className="btn btn-primary btn-sm">Start free</Link>
+                <Link href="/designs" className="btn btn-primary btn-sm">Explore invitations</Link>
               </>
             )}
           </div>

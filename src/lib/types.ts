@@ -62,6 +62,7 @@ export type Content = {
   contacts: Contact[];
   showCountdown: boolean;
   showRsvp: boolean;
+  showWishes: boolean;
   rsvpBy: string;
 };
 

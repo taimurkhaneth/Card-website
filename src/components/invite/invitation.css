@@ -327,6 +327,8 @@
 .cv-modern .cv-lead { letter-spacing: .02em; font-family: var(--f-body); font-size: 15px; padding-top: 16px; border-top: 1px solid var(--gold); width: 100%; }
 .cv-modern-names { font-family: var(--f-display); font-weight: 400; font-size: clamp(64px, 19vw, 96px); line-height: .92; letter-spacing: -.02em; display: flex; flex-direction: column; color: var(--ink); width: 100%; }
 .inv-thumb .cv-modern-names, .inv-embedded .cv-modern-names { font-size: 84px; }
+.cv-modern-names.is-long { font-size: clamp(44px, 12vw, 60px); }
+.inv-thumb .cv-modern-names.is-long, .inv-embedded .cv-modern-names.is-long { font-size: 58px; }
 .cv-modern-amp { font-family: var(--f-script); color: var(--accent); font-size: 1.15em; line-height: .8; align-self: center; }
 .cv-modern-names span:last-child { align-self: flex-end; text-align: right; }
 .cv-modern-date { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: end; width: 100%; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--f-display); }
@@ -465,3 +467,15 @@
 .op-party.is-opening { animation: opfade .5s ease 1.8s forwards; }
 
 .inv[data-layout="curtain"], .inv[data-layout="floral"] { font-size: 18.5px; }
+
+/* wishes wall ----------------------------------------------- */
+.inv-wish-list { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; text-align: left; }
+.inv-wish-list li { padding: 16px 18px; background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--line); border-radius: 4px; }
+.inv-wish-msg { font-size: 16px; line-height: 1.6; color: var(--ink); }
+.inv-wish-name { margin-top: 8px; font-family: var(--f-script); font-size: 24px; line-height: 1.1; color: var(--accent); }
+[data-layout="modern"] .inv-wish-list { margin-left: 0; }
+[data-layout="modern"] .inv-wish-name { font-family: var(--f-display); font-size: 17px; font-style: italic; }
+[data-layout="party"] .inv-wish-list li { border-radius: 16px; border: 0; background: var(--surface); }
+[data-layout="party"] .inv-wish-name { font-family: var(--f-display); font-weight: 600; font-size: 17px; }
+[data-layout="curtain"] .inv-wish-name, [data-layout="reel"] .inv-wish-name { color: var(--gold); }
+.inv-linkbtn { margin-top: 14px; background: none; border: 0; font: inherit; font-size: 15px; color: var(--accent); text-decoration: underline; cursor: pointer; }

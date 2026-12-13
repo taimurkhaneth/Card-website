@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Invitation from "@/components/invite/Invitation";
 import type { Content, Contact, EventItem, TemplateRow } from "@/lib/types";
 import { saveInvitation } from "@/app/actions/invitations";
-import type { EditorGuest, EditorInv, EditorOrder, EditorRsvp, PayInfo } from "./types";
+import type { EditorGuest, EditorInv, EditorOrder, EditorRsvp, EditorWish, PayInfo } from "./types";
 import { GuestsPanel } from "./GuestsPanel";
 import { RepliesPanel } from "./RepliesPanel";
 import { SharePanel } from "./SharePanel";
@@ -15,7 +15,7 @@ import { DesignPanel } from "./DesignPanel";
 import { Upload } from "./Upload";
 
 type Props = {
-  inv: EditorInv; template: TemplateRow; templates: TemplateRow[]; events: EventItem[]; guests: EditorGuest[]; rsvps: EditorRsvp[];
+  inv: EditorInv; template: TemplateRow; templates: TemplateRow[]; events: EventItem[]; guests: EditorGuest[]; rsvps: EditorRsvp[]; wishes: EditorWish[];
   orders: EditorOrder[]; pay: PayInfo; siteUrl: string; brand: string; initialTab?: string; welcome?: boolean;
 };
 
@@ -98,7 +98,7 @@ export function Editor(p: Props) {
             <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
               className={`px-4 py-3 text-[15px] whitespace-nowrap border-b-2 -mb-px transition ${tab === k ? "border-anaar text-anaar font-semibold" : "border-transparent text-ink-soft hover:text-kohl"}`}>
               {label}
-              {k === "replies" && p.rsvps.length > 0 && <span className="ml-1.5 text-xs bg-anaar text-white rounded-full px-1.5 py-0.5">{p.rsvps.length}</span>}
+              {k === "replies" && p.rsvps.length + p.wishes.length > 0 && <span className="ml-1.5 text-xs bg-anaar text-white rounded-full px-1.5 py-0.5">{p.rsvps.length + p.wishes.length}</span>}
             </button>
           ))}
         </div>
@@ -171,6 +171,7 @@ export function Editor(p: Props) {
               <div className="grid gap-3 text-[15px]">
                 <label className="flex items-center gap-3"><input type="checkbox" className="w-4 h-4 accent-anaar" checked={content.showCountdown} onChange={e => set("showCountdown", e.target.checked)} /> Countdown to the first function</label>
                 <label className="flex items-center gap-3"><input type="checkbox" className="w-4 h-4 accent-anaar" checked={content.showRsvp} onChange={e => set("showRsvp", e.target.checked)} /> Ask guests to reply (RSVP)</label>
+                <label className="flex items-center gap-3"><input type="checkbox" className="w-4 h-4 accent-anaar" checked={content.showWishes !== false} onChange={e => set("showWishes", e.target.checked)} /> Wishes wall, where guests leave messages for you</label>
                 {content.showRsvp && (
                   <Field label="Reply by (optional)"><input type="date" className="input max-w-[220px]" value={content.rsvpBy} onChange={e => set("rsvpBy", e.target.value)} /></Field>
                 )}
@@ -214,7 +215,7 @@ export function Editor(p: Props) {
 
         {tab === "design" && <DesignPanel invId={p.inv.id} current={p.template} templates={p.templates} content={content} events={events} paid={p.inv.plan !== "none"} onChanged={() => { setPreviewKey(k => k + 1); router.refresh(); }} />}
         {tab === "guests" && <GuestsPanel inv={p.inv} events={events} guests={p.guests} goActivate={() => setTab("activate")} dirty={dirty} />}
-        {tab === "replies" && <RepliesPanel events={events} rsvps={p.rsvps} guests={p.guests} />}
+        {tab === "replies" && <RepliesPanel invId={p.inv.id} events={events} rsvps={p.rsvps} guests={p.guests} wishes={p.wishes} />}
         {tab === "share" && <SharePanel inv={p.inv} events={events} content={content} goActivate={() => setTab("activate")} />}
         {tab === "activate" && <CheckoutPanel inv={p.inv} template={p.template} pay={p.pay} orders={p.orders} />}
       </div>

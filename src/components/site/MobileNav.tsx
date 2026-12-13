@@ -21,7 +21,7 @@ export function MobileNav({ nav, loggedIn, isAdmin }: { nav: { href: string; lab
             {loggedIn ? <Link href="/dashboard" className="btn btn-dark flex-1">My invitations</Link> : (
               <>
                 <Link href="/login" className="btn btn-ghost flex-1">Log in</Link>
-                <Link href="/designs" className="btn btn-primary flex-1">Start free</Link>
+                <Link href="/designs" className="btn btn-primary flex-1">Explore invitations</Link>
               </>
             )}
           </div>

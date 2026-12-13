@@ -1,6 +1,9 @@
 "use client";
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import type { EventItem } from "@/lib/types";
-import type { EditorGuest, EditorRsvp } from "./types";
+import type { EditorGuest, EditorRsvp, EditorWish } from "./types";
+import { setWishVisibility } from "@/app/actions/invitations";
 
 /** The latest reply per guest wins; replies from the open link are counted as they come. */
 export function latestReplies(rsvps: EditorRsvp[]) {
@@ -12,7 +15,9 @@ export function latestReplies(rsvps: EditorRsvp[]) {
   return [...byGuest.values(), ...open];
 }
 
-export function RepliesPanel({ events, rsvps, guests }: { events: EventItem[]; rsvps: EditorRsvp[]; guests: EditorGuest[] }) {
+export function RepliesPanel({ invId, events, rsvps, guests, wishes }: { invId: string; events: EventItem[]; rsvps: EditorRsvp[]; guests: EditorGuest[]; wishes: EditorWish[] }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
   const latest = latestReplies(rsvps);
   const yes = latest.filter(r => r.attending === "yes");
   const perEvent = events.filter(e => !e.id.startsWith("new-")).map(e => ({
@@ -61,6 +66,24 @@ export function RepliesPanel({ events, rsvps, guests }: { events: EventItem[]; r
                   {r.attending === "yes" ? <p className="text-mehndi font-semibold">Coming, {r.count}</p> : <p className="text-anaar font-semibold">Not coming</p>}
                   {r.attending === "yes" && <p className="text-sm text-ink-soft">{r.eventIds.length ? r.eventIds.map(id => events.find(e => e.id === id)?.name).filter(Boolean).join(", ") : "All functions"}</p>}
                 </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section className="panel p-5 sm:p-6">
+        <h2 className="font-semibold text-lg mb-1">Wishes wall <span className="text-ink-soft font-normal">({wishes.length})</span></h2>
+        <p className="text-sm text-ink-soft mb-4">Messages guests leave on your invitation. Hide any you do not want shown; hidden wishes stay here for you.</p>
+        {wishes.length === 0 ? <p className="text-ink-soft">No wishes yet.</p> : (
+          <ul className="divide-y divide-[#F3E6E0]">
+            {wishes.map(w => (
+              <li key={w.id} className={`py-3 flex justify-between gap-4 ${w.hidden ? "opacity-55" : ""}`}>
+                <div>
+                  <p className="text-[15px]">{w.message}</p>
+                  <p className="text-sm text-ink-soft mt-1">{w.name}, {new Date(w.createdAt).toLocaleDateString("en-GB", { dateStyle: "medium" })}{w.hidden ? ". Hidden" : ""}</p>
+                </div>
+                <button type="button" disabled={pending} className="btn btn-ghost btn-sm shrink-0"
+                  onClick={() => start(async () => { await setWishVisibility(invId, w.id, !w.hidden); router.refresh(); })}>{w.hidden ? "Show" : "Hide"}</button>
               </li>
             ))}
           </ul>

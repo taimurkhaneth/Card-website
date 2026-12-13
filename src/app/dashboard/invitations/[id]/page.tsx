@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { eventsFor, getSettings, guestsFor, invitationById, listTemplates, ordersForInvitation, rsvpsFor, templateById } from "@/lib/repo";
+import { eventsFor, getSettings, guestsFor, invitationById, listTemplates, ordersForInvitation, rsvpsFor, templateById, wishesFor } from "@/lib/repo";
 import { Editor } from "@/components/dash/Editor";
 
 export const metadata = { title: "Edit invitation" };
@@ -22,10 +22,11 @@ export default async function EditPage({ params, searchParams }: { params: Promi
     <Editor
       inv={{ id: inv.id, slug: inv.slug, title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
       template={t}
-      templates={listTemplates({ activeOnly: true }).filter(x => x.kind === t.kind || inv.content.kind !== "birthday")}
+      templates={listTemplates({ activeOnly: true })}
       events={eventsFor(inv.id)}
       guests={guestsFor(inv.id)}
       rsvps={rsvpsFor(inv.id)}
+      wishes={wishesFor(inv.id, true)}
       orders={ordersForInvitation(inv.id).map(o => ({ ref: o.ref, status: o.status, amount: o.amount, currency: o.currency, plan: o.plan, setup: !!o.setup, created_at: o.created_at, admin_note: o.admin_note }))}
       pay={pay}
       siteUrl={process.env.SITE_URL || ""}
