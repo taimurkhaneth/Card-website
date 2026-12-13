@@ -1,0 +1,86 @@
+/* Noor-e-Rasm homepage. Its own tokens, independent of the rest of the site.
+   chalk   #F3F2EE  marble-white ground
+   lapis   #1F2B5C  ink and the main colour field
+   deep    #141B3D  night lapis for the footer
+   leaf    #B8893A  gold leaf, hairlines only
+   sindoor #C2402A  the seal, used once or twice per screen
+   petal   #E8C9C2  a blush note for small moments */
+.nr {
+  --chalk: #F3F2EE; --chalk-2: #E9E7E0; --chalk-3: #DEDBD2;
+  --lapis: #1F2B5C; --lapis-2: #2C3A73; --deep: #141B3D;
+  --leaf: #B8893A; --sindoor: #C2402A; --petal: #E8C9C2;
+  --ink: #1A1F38; --mute: #575E7E; --line: #CFCBC0;
+  background: var(--chalk); color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.nr ::selection { background: var(--lapis); color: var(--chalk); }
+.nr :focus-visible { outline: 2px solid var(--sindoor); outline-offset: 3px; }
+.nr-serif { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; }
+.nr-urdu { font-family: "Noto Nastaliq Urdu", serif; }
+
+/* Buttons: squared, quiet, deliberate */
+.nr-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.4rem; border-radius: 2px; font-weight: 500; font-size: 15px; letter-spacing: .01em; transition: background .25s, color .25s, border-color .25s; white-space: nowrap; }
+.nr-btn-ink { background: var(--lapis); color: var(--chalk); }
+.nr-btn-ink:hover { background: var(--deep); }
+.nr-btn-line { border: 1px solid currentColor; }
+.nr-btn-line:hover { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+.nr-link { background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 2px; transition: background-size .35s; }
+.nr-link:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+/* Girih (eight-point star) lattice in gold leaf, drawn as a repeating tile */
+.nr-girih {
+  background-color: var(--lapis);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B8893A' stroke-opacity='.32' stroke-width='.8'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Cpath d='M24 24h48v48H24Z' transform='rotate(45 48 48)'/%3E%3Cpath d='M24 24h48v48H24Z'/%3E%3Cpath d='M0 0 14 14M96 0 82 14M0 96 14 82M96 96 82 82M48 0v14M48 96V82M0 48h14M96 48H82'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Phone frame of its own */
+.nr-phone { position: relative; border-radius: 40px; padding: 9px; background: #0E1330; box-shadow: 0 0 0 1px rgba(184,137,58,.55), 0 50px 90px -40px rgba(10,14,40,.85); }
+.nr-phone::after { content: ""; position: absolute; top: 17px; left: 50%; width: 82px; height: 22px; transform: translateX(-50%); background: #0E1330; border-radius: 14px; z-index: 3; }
+.nr-screen { border-radius: 31px; overflow: hidden; position: relative; background: #fff; }
+
+/* Stage crossfade */
+.nr-frame { position: absolute; inset: 0; opacity: 0; transform: scale(.985); transition: opacity .8s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.nr-frame.is-on { opacity: 1; transform: none; }
+
+/* Occasion index */
+.nr-index button { text-align: left; width: 100%; }
+.nr-index .nr-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sindoor); transform: scale(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.nr-index [aria-current="true"] .nr-dot { transform: scale(1); }
+
+/* Worlds: strips that open */
+.nr-worlds { display: flex; gap: 6px; height: 560px; }
+.nr-world { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 2px; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); cursor: pointer; }
+.nr-world.is-open { flex-grow: 6.5; cursor: default; }
+.nr-world-spine { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 22px 0; transition: opacity .4s; }
+.nr-world.is-open .nr-world-spine { opacity: 0; pointer-events: none; }
+.nr-world-spine .nr-vert { writing-mode: vertical-rl; transform: rotate(180deg); }
+.nr-world-body { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 36px; align-items: end; padding: 32px; opacity: 0; transition: opacity .5s .15s; pointer-events: none; }
+.nr-world.is-open .nr-world-body { opacity: 1; pointer-events: auto; }
+@media (max-width: 899px) {
+  .nr-worlds { height: auto; flex-direction: column; }
+  .nr-world { flex: none; height: 76px; transition: height .7s cubic-bezier(.2,.7,.2,1); }
+  .nr-world.is-open { height: 520px; }
+  .nr-world-spine { flex-direction: row; padding: 0 22px; }
+  .nr-world-spine .nr-vert { writing-mode: horizontal-tb; transform: none; }
+  .nr-world-body { grid-template-columns: 150px 1fr; gap: 18px; padding: 18px; align-items: end; }
+  .nr-world-body h3 { font-size: 38px; }
+}
+
+/* Gentle entrance for sections */
+.nr-in { opacity: 0; transform: translateY(18px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+.nr-in.is-in { opacity: 1; transform: none; }
+
+/* The seal */
+.nr-seal { position: relative; width: 168px; height: 168px; border-radius: 50%; display: grid; place-items: center; color: #F6E9DF;
+  background: radial-gradient(circle at 35% 30%, #D9543C 0%, #C2402A 45%, #9A2E1D 100%);
+  box-shadow: inset 0 0 0 6px rgba(0,0,0,.08), inset 0 0 0 7px rgba(255,255,255,.12), 0 18px 30px -14px rgba(120,30,15,.6);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.nr-seal::before { content: ""; position: absolute; inset: -7px; border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%; background: inherit; z-index: -1; filter: brightness(.92); }
+.nr-seal:hover { transform: rotate(-6deg) scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nr *, .nr *::before, .nr *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .nr-in { opacity: 1; transform: none; }
+}

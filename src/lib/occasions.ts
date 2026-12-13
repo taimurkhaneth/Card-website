@@ -5,7 +5,7 @@ import { defaultContent, defaultEvents } from "./defaults";
  * Occasion registry. Every design can be used for any occasion: the occasion decides the
  * starting wording, sample functions and which fields the editor shows (through `kind`).
  */
-export type OccasionKey = "wedding" | "birthday" | "eid" | "milad" | "aqiqah" | "baby" | "bridal" | "anniversary" | "corporate" | "celebration";
+export type OccasionKey = "wedding" | "birthday" | "eid" | "milad" | "aqiqah" | "baby" | "bridal" | "bachelor" | "anniversary" | "corporate" | "celebration";
 
 export type Occasion = {
   key: OccasionKey;
@@ -77,6 +77,14 @@ export const OCCASIONS: Occasion[] = [
     preview: "gulnar",
   },
   {
+    key: "bachelor", label: "Bachelor and groom night", group: "Weddings", kind: "event",
+    line: "One last loud night for the groom and his friends",
+    heading: "Bachelor and groom night invitations",
+    intro: "A rooftop, a dhol, the groom's friends and one last night out. Send the plan, the place and the dress code in one link, and see who is coming.",
+    designs: ["dholki-nights", "noor", "confetti-party", "neelam"],
+    preview: "dholki-nights",
+  },
+  {
     key: "anniversary", label: "Anniversaries", group: "Anniversaries", kind: "wedding",
     line: "Silver, gold and every year worth celebrating",
     heading: "Anniversary invitations for the years that count",
@@ -144,6 +152,11 @@ export function occasionContent(key: OccasionKey): Content {
         message: "An afternoon of chai, games and good stories before the big day. Wear something pink.",
         closing: "With love, the bridesmaids", hashtag: "#AreebaKiShaadi",
         contacts: [{ name: "Zara", relation: "Best friend", phone: "+92 300 1234567" }] };
+    case "bachelor":
+      return { ...base, ...none, eventTitle: "Hamza's last night out", intro: "The boys are invited to",
+        message: "Before the sehra and the speeches: one night of dhol, barbecue and bad singing on the roof. Be there.",
+        closing: "No excuses", hashtag: "#HamzaKiBaraatSePehle",
+        contacts: [{ name: "Saad", relation: "Best man", phone: "+92 300 1234567" }] };
     case "anniversary":
       return { ...base, ...none, groomName: "Imran", brideName: "Nadia", intro: "Celebrating twenty-five years of",
         message: "Twenty-five years, three children and countless cups of chai. Please celebrate with us.",
@@ -171,6 +184,7 @@ export function occasionEvents(key: OccasionKey): Omit<EventItem, "id">[] {
     case "aqiqah": return [ev("Aqiqah and lunch", 14, "13:00", "Family home", "Model Town, Lahore", { note: "Quran khwani at 12:00, lunch after Zuhr" })];
     case "baby": return [ev("Baby shower", 21, "16:00", "The Garden Room", "Gulberg III, Lahore", { dressCode: "Pastels" })];
     case "bridal": return [ev("Bridal shower", 24, "15:00", "Cafe Aylanto", "MM Alam Road, Lahore", { dressCode: "Shades of pink" })];
+    case "bachelor": return [ev("Groom night", 26, "21:00", "Rooftop at Saad's", "DHA Phase 6, Lahore", { dressCode: "Black kurta" })];
     case "anniversary": return [ev("Anniversary dinner", 30, "20:00", "Monal", "Pir Sohawa, Islamabad", { dressCode: "Formal" })];
     case "corporate": return [ev("Launch evening", 25, "18:30", "Studio 9", "Clifton Block 5, Karachi", { endTime: "21:30", note: "Doors at 18:00, talk at 19:00, dinner at 20:00" })];
     case "celebration": return [ev("Graduation dinner", 18, "19:00", "Andaaz", "Food Street, Lahore")];
