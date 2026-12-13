@@ -24,7 +24,7 @@ export function Worlds({ worlds }: { worlds: World[] }) {
               <span className="nr-vert nr-serif text-[26px] leading-none whitespace-nowrap">{w.name}</span>
             </button>
             <div className="nr-world-body">
-              <div className="rounded-[3px] overflow-hidden shadow-[0_30px_50px_-30px_rgba(0,0,0,.6)]" style={{ boxShadow: `0 0 0 1px ${p.gold}66, 0 30px 50px -30px rgba(0,0,0,.6)` }}>
+              <div className="rounded-[4px] overflow-hidden shadow-[0_30px_50px_-30px_rgba(0,0,0,.6)]" style={{ boxShadow: `0 0 0 1px ${p.gold}66, 0 30px 50px -30px rgba(0,0,0,.6)` }}>
                 {isOpen && <Cover t={w.t} o={w.o} height={720} />}
               </div>
               <div className="pb-2 max-w-[38ch]">
