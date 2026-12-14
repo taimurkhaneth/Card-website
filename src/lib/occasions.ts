@@ -201,6 +201,7 @@ export function occasionForTemplate(t: { kind: string; occasion?: string }): Occ
   const map: Record<string, OccasionKey> = {
     Milad: "milad", Eid: "eid", Birthday: "birthday", "Baby shower": "baby", Aqiqah: "aqiqah",
     Anniversary: "anniversary", "Corporate dinner": "corporate", "Bridal shower": "bridal",
+    "Gender reveal": "baby", Islamic: "eid",
   };
   if (t.occasion && map[t.occasion]) return map[t.occasion];
   return t.kind === "birthday" ? "birthday" : t.kind === "event" ? "celebration" : "wedding";

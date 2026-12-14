@@ -26,7 +26,7 @@ const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["b
 /** Which occasion group, function, style and colour a design belongs to. */
 function meta(t: TemplateRow) {
   const o = occasionForTemplate(t);
-  const occ: Occ = ["milad", "eid", "aqiqah"].includes(o) ? "islamic" : o === "birthday" ? "birthday" : ["baby", "bridal"].includes(o) ? "baby"
+  const occ: Occ = ["milad", "eid"].includes(o) ? "islamic" : o === "birthday" ? "birthday" : ["baby", "bridal", "aqiqah"].includes(o) ? "baby"
     : o === "anniversary" ? "anniversary" : o === "corporate" ? "corporate" : t.kind === "birthday" ? "birthday" : "wedding";
   const fn = t.occasion || (t.kind === "birthday" ? "Birthday" : t.kind === "event" ? "Celebration" : "Wedding");
   const style = t.category;
@@ -94,7 +94,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
           </label>
           <div role="tablist" aria-label="Occasions" className="-mx-6 px-6 overflow-x-auto">
             <div className="grid grid-cols-7 gap-3.5 min-w-[760px]">
-              {OCC.map(o => (
+              {OCC.filter(o => o.id === "all" || all.some(a => a.occ === o.id)).map(o => (
                 <button key={o.id} role="tab" aria-selected={occ === o.id} onClick={() => { setOcc(o.id); setFn("All"); setLimit(12); }} className="group text-[#F8F5EF]">
                   <span className="block h-[128px] rounded-t-[70px] rounded-b-[10px] overflow-hidden p-[3px] transition-colors" style={{ background: occ === o.id ? "linear-gradient(180deg,#F1E2BE,#B8955A)" : "rgba(248,245,239,.25)" }}>
                     <img src={o.img} alt="" className="w-full h-full object-cover object-top rounded-t-[67px] rounded-b-[7px] transition-opacity group-hover:opacity-100" style={{ opacity: occ === o.id ? 1 : .85 }} />

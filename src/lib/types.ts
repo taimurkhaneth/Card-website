@@ -15,6 +15,12 @@ export type ArtSpec = {
   x?: number;                 // full: centre of the words, % of width (default 50)
   dark?: boolean;             // light words on a dark ground
   nameColor?: string;         // names; default gold
+  w?: number;                 // full: width of the words, % of the card (default 72)
+  style?: "wedding" | "anniv" | "islamic" | "kids" | "adult" | "aqiqah" | "gender"; // word layout drawn on the artwork
+  ink?: string;               // small text colour sampled from the artwork
+  accent?: string;            // highlight colour (kids badge and names, Aqiqah baby name)
+  bg?: string;                // ground colour of the word area
+  sample?: { kicker?: string; title?: string; sub?: string; name?: string; age?: string; urdu?: string; venue?: string; closing?: string };
 };
 export type Kind = "wedding" | "birthday" | "event";
 export type Plan = "none" | "basic" | "guests";

@@ -3,7 +3,8 @@ import { db, now, token, uid } from "./db";
 import type { Content, EventItem, Fonts, Kind, Palette, Plan, TemplateRow, ArtSpec, Format } from "./types";
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 import { mergeContent } from "./defaults";
-import { occasionContent, occasionEvents, occasionForKind, type OccasionKey } from "./occasions";
+import { occasionContent, occasionEvents, occasionForTemplate, type OccasionKey } from "./occasions";
+import { applyArtSample } from "./art-sample";
 
 type R = Record<string, unknown>;
 const J = <T,>(s: unknown, fb: T): T => { try { return JSON.parse(String(s)) as T; } catch { return fb; } };
@@ -115,15 +116,16 @@ function mapInv(r: R): InvitationRow {
 }
 export function createInvitation(userId: string, template: TemplateRow, occasion?: OccasionKey) {
   const id = uid();
-  const occ = occasion ?? occasionForKind(template.kind);
-  const content = occasionContent(occ);
+  const occ = occasion ?? occasionForTemplate(template);
+  const seeded = applyArtSample(occasionContent(occ), occasionEvents(occ), template.art);
+  const content = seeded.content;
   const title = content.kind === "birthday" ? `${content.personName}'s birthday` : content.kind === "event" ? content.eventTitle : `${content.groomName} & ${content.brideName}`;
   let slug = token(8);
   while (db().prepare("SELECT 1 FROM invitations WHERE slug = ?").get(slug)) slug = token(8);
   db().prepare("INSERT INTO invitations (id, slug, user_id, template_id, title, content, plan, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'none', 'draft', ?, ?)")
     .run(id, slug, userId, template.id, title, JSON.stringify(content), now(), now());
   const ins = db().prepare("INSERT INTO events (id, invitation_id, sort, name, date, start_time, end_time, venue, address, map_url, dress_code, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
-  occasionEvents(occ).forEach((e, i) => ins.run(uid(), id, i, e.name, e.date, e.startTime, e.endTime, e.venue, e.address, e.mapUrl, e.dressCode, e.note));
+  seeded.events.forEach((e, i) => ins.run(uid(), id, i, e.name, e.date, e.startTime, e.endTime, e.venue, e.address, e.mapUrl, e.dressCode, e.note));
   return id;
 }
 export function invitationById(id: string) {

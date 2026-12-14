@@ -5,14 +5,14 @@ import type { ArtSpec, Fonts, Kind, Palette } from "./types";
 
 export const ART_FONTS: Fonts = { display: "'Cormorant Garamond', serif", script: "'Great Vibes', cursive", body: "'Cormorant Garamond', serif" };
 
-function light(bg: string, ink = "#3F382E"): Palette {
+export function light(bg: string, ink = "#3F382E"): Palette {
   return { bg, surface: "#FFFDF8", ink, muted: "#6F6656", accent: "#4E5E4A", accent2: "#E8D4A8", gold: "#B8924A" };
 }
-function dark(bg: string, surface: string): Palette {
+export function dark(bg: string, surface: string): Palette {
   return { bg, surface, ink: "#F3EADB", muted: "#CDBFA6", accent: "#E8D4A8", accent2: "#B8924A", gold: "#D9B56E" };
 }
 
-type ArtSeed = {
+export type ArtSeed = {
   slug: string; name: string; occasion: string; kind: Kind; category: string;
   tagline: string; description: string; palette: Palette; art: ArtSpec; music: string; featured?: boolean;
 };

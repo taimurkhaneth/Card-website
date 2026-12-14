@@ -51,3 +51,49 @@
 .op-art.is-opening .op-art-seal { animation: none; transform: scale(1.4); opacity: 0; transition: transform .7s ease, opacity .7s ease; }
 .op-art.is-opening .op-art-card { transform: scale(1.04); opacity: 0; transition-delay: .7s; }
 @media (prefers-reduced-motion: reduce) { .op-art-seal { animation: none; } }
+
+/* ---------------- Second collection: styled word layouts ---------------- */
+.has-style .art-slot { align-items: stretch; }
+.aw { --aw-ink: #4A4136; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; color: var(--aw-ink); font-family: 'Cormorant Garamond', serif; padding: 1.5cqw 0 1cqw; }
+.is-dark .aw { --aw-ink: #F1E6D2; }
+.aw > * { margin: 0; }
+.aw-k { font-size: 2.05cqw; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
+.aw-bism, .aw-urdu { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 3.6cqw; line-height: 1.9; }
+.aw-bism { font-family: 'Amiri', serif; font-size: 4.2cqw; line-height: 1.5; }
+.aw-script { font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.12; padding: 0 .2em;
+  background-image: linear-gradient(175deg, #C99A45 0%, #A97C32 45%, #86601F 72%, #B98D43 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.is-dark .aw-script { background-image: linear-gradient(175deg, #F6E3B0 0%, #D9B56E 50%, #B58C47 80%, #EED39A 100%); }
+.aw-names { font-size: 8.6cqw; white-space: nowrap; }
+.aw-names.is-long { font-size: 7cqw; }
+.aw-amp { font-size: .55em; }
+.aw-title { font-size: 9.6cqw; white-space: nowrap; }
+.aw-title.is-long { font-size: 7.4cqw; }
+.aw-big { font-size: 12cqw; }
+.aw-big.is-long { font-size: 9.6cqw; }
+.aw-serif { font-family: 'Playfair Display', serif; font-style: italic; font-size: 4.6cqw; color: var(--aw-ink); }
+.aw-sub { font-style: italic; font-size: 2.9cqw; }
+.aw-sub-tight { margin-top: -1cqw; }
+.aw-baby { font-family: 'Great Vibes', cursive; font-size: 7.2cqw; line-height: 1.15; color: var(--aw-accent, #8A6A3A); white-space: nowrap; }
+.aw-baby.is-long { font-size: 6cqw; }
+.is-dark .aw-baby { color: #F1E6D2; }
+.aw-orn { width: 14cqw; color: #C9A45C; flex: none; }
+.aw-date { font-size: 2.1cqw; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.aw-venue { font-size: 3cqw; font-style: italic; }
+.aw-close { font-size: 2.5cqw; font-style: italic; opacity: .88; }
+.aws-adult .aw, .aws-aqiqah .aw { justify-content: space-around; }
+
+/* kids */
+.aw-kids { font-family: 'Fredoka', system-ui, sans-serif; justify-content: space-around; padding-top: 2cqw; }
+.aw-kids .aw-k { font-weight: 600; letter-spacing: .24em; font-size: 2.2cqw; }
+.aw-kname { font-family: 'Pacifico', cursive; font-weight: 400; font-size: 10.5cqw; line-height: 1.25; color: var(--aw-accent); white-space: nowrap; }
+.aw-kname.is-long { font-size: 8cqw; }
+.aw-turn { font-weight: 600; font-size: 3.7cqw; }
+.aw-pill { background: var(--aw-accent); color: #fff; font-weight: 600; font-size: 2.6cqw; letter-spacing: .04em; text-transform: uppercase; padding: 1.2cqw 3.4cqw; border-radius: 99px; white-space: nowrap; }
+.aw-kvenue { font-weight: 600; font-size: 2.9cqw; }
+.aw-knote { font-size: 2.3cqw; opacity: .8; font-weight: 500; }
+.aw-badge { position: absolute; z-index: 2; left: 50%; top: 40.6%; width: 13.4cqw; height: 13.4cqw; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 7.4cqw; line-height: 1; border: .75cqw solid #fff; box-shadow: 0 .8cqw 2cqw rgba(0,0,0,.18); }
+.has-style.art-full .aw { text-shadow: none; }
+/* light cards: deepen sampled ink so small lines stay legible */
+.aw, .aw-serif { color: color-mix(in srgb, var(--aw-ink) 42%, #2F271D); }
+.is-dark .aw, .is-dark .aw-serif { color: var(--aw-ink); }

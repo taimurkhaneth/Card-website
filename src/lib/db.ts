@@ -5,7 +5,9 @@ import path from "node:path";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { seedTemplates } from "./seed-templates";
-import { artTemplates, ART_FONTS } from "./art-templates";
+import { artTemplates as artTemplates1, ART_FONTS } from "./art-templates";
+import { artTemplates2 } from "./art-templates-2";
+const artTemplates = [...artTemplates1, ...artTemplates2];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
