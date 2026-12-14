@@ -8,7 +8,7 @@ import {
 } from "@/lib/repo";
 import { DEFAULT_SETTINGS } from "@/lib/settings-defaults";
 import { slugify } from "@/lib/format";
-import type { Fonts, Kind, Layout, Palette, Plan, TemplateRow } from "@/lib/types";
+import type { Fonts, Format, Kind, Layout, Palette, Plan, TemplateRow } from "@/lib/types";
 
 export async function approveOrder(fd: FormData) {
   await requireAdmin();
@@ -46,6 +46,7 @@ export async function upsertTemplate(_: TemplateFormState, fd: FormData): Promis
     layout, palette, fonts,
     pricePkr: num("price_pkr") ?? 0, comparePkr: num("compare_pkr"), priceUsd: num("price_usd") ?? 0, compareUsd: num("compare_usd"),
     featured: fd.get("featured") === "on", active: fd.get("active") === "on", sort: num("sort") ?? 100,
+    format: (["static", "animated", "video"].includes(String(fd.get("format"))) ? fd.get("format") : "static") as Format,
   };
   const newId = saveTemplate(t);
   revalidatePath("/", "layout");

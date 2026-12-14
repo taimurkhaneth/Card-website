@@ -203,6 +203,13 @@ function seed(db: DatabaseSync) {
       6500, 45, t.featured ? 1 : 0, -200 + i, now(), now(), JSON.stringify(t.art), t.music, t.occasion);
     artSync.run(JSON.stringify(t.art), t.music, t.occasion, t.slug);
   });
+  try { db.exec("ALTER TABLE templates ADD COLUMN format TEXT NOT NULL DEFAULT 'static'"); } catch { /* exists */ }
+  // The first-version sample designs are retired from the shop (kept so cards already made with them still work).
+  const hid = db.prepare("SELECT value FROM settings WHERE key = 'migr_hide_samples'").get() as { value: string } | undefined;
+  if (!hid) {
+    db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE layout != 'art'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_samples', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

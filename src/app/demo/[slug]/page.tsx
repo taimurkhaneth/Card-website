@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Demo({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ embed?: string; o?: string }> }) {
   const [{ slug }, { embed, o }] = await Promise.all([params, searchParams]);
   const t = templateBySlug(slug);
-  if (!t) notFound();
+  if (!t || !t.active) notFound();
   const demo = demoData(isOccasion(o) ? o : occasionForTemplate(t));
   const events = demo.events;
   const content = { ...demo.content, musicUrl: demo.content.musicUrl || t.music || "" };

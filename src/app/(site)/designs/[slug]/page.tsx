@@ -36,7 +36,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
             <p className="text-center text-sm text-ink-soft mt-4">This is the real card. Tap it, scroll it, try the RSVP.</p>
           </div>
           <div>
-            <p className="text-[12.5px] tracking-[.18em] text-[#4E5E4A]">{`${fn} · ${t.category}`.toUpperCase()}</p>
+            <p className="text-[12.5px] tracking-[.18em] text-[#4E5E4A]">{`${fn} · ${t.category} · ${t.format}`.toUpperCase()}</p>
             <h1 className="font-display text-[48px] sm:text-[64px] leading-[1] mt-2">{t.name}</h1>
             <p className="font-script text-[34px] text-[#9C7B45] leading-tight mt-1">{t.tagline}</p>
             <p className="text-[18px] mt-4 max-w-[50ch] leading-relaxed text-[#3E4D3A]">{t.description}</p>

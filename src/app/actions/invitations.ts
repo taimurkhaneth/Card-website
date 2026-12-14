@@ -20,7 +20,7 @@ async function own(id: string) {
 export async function startWithTemplate(fd: FormData) {
   const slug = String(fd.get("slug") || "");
   const o = String(fd.get("o") || "");
-  if (!templateBySlug(slug)) notFound();
+  if (!templateBySlug(slug)?.active) notFound();
   const target = `/start/${slug}${/^[a-z]+$/.test(o) ? `?o=${o}` : ""}`;
   const u = await currentUser();
   if (!u) redirect(`/signup?next=${encodeURIComponent(target)}`);

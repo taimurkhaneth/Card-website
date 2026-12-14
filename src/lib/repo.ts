@@ -1,6 +1,6 @@
 import "server-only";
 import { db, now, token, uid } from "./db";
-import type { Content, EventItem, Fonts, Kind, Palette, Plan, TemplateRow, ArtSpec } from "./types";
+import type { Content, EventItem, Fonts, Kind, Palette, Plan, TemplateRow, ArtSpec, Format } from "./types";
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 import { mergeContent } from "./defaults";
 import { occasionContent, occasionEvents, occasionForKind, type OccasionKey } from "./occasions";
@@ -60,7 +60,7 @@ function mapTemplate(r: R): TemplateRow {
     pricePkr: Number(r.price_pkr), comparePkr: r.compare_pkr == null ? null : Number(r.compare_pkr),
     priceUsd: Number(r.price_usd), compareUsd: r.compare_usd == null ? null : Number(r.compare_usd),
     featured: !!r.featured, active: !!r.active, sort: Number(r.sort),
-    art: r.art ? J<ArtSpec | null>(r.art, null) : null, music: String(r.music ?? ""), occasion: String(r.occasion ?? ""),
+    art: r.art ? J<ArtSpec | null>(r.art, null) : null, music: String(r.music ?? ""), occasion: String(r.occasion ?? ""), format: (["static", "animated", "video"].includes(String(r.format)) ? r.format : "static") as Format,
   };
 }
 export function listTemplates(opts: { activeOnly?: boolean } = {}) {
@@ -77,16 +77,16 @@ export function templateById(id: string) {
 }
 export function saveTemplate(t: Omit<TemplateRow, "id" | "art" | "music" | "occasion"> & { id?: string }) {
   const params = [t.slug, t.name, t.tagline, t.description, t.category, t.kind, t.layout, JSON.stringify(t.palette), JSON.stringify(t.fonts),
-    t.pricePkr, t.comparePkr, t.priceUsd, t.compareUsd, t.featured ? 1 : 0, t.active ? 1 : 0, t.sort] as const;
+    t.pricePkr, t.comparePkr, t.priceUsd, t.compareUsd, t.featured ? 1 : 0, t.active ? 1 : 0, t.sort, t.format] as const;
   if (t.id) {
     db().prepare(`UPDATE templates SET slug=?, name=?, tagline=?, description=?, category=?, kind=?, layout=?, palette=?, fonts=?,
-      price_pkr=?, compare_pkr=?, price_usd=?, compare_usd=?, featured=?, active=?, sort=?, updated_at=? WHERE id=?`).run(...params, now(), t.id);
+      price_pkr=?, compare_pkr=?, price_usd=?, compare_usd=?, featured=?, active=?, sort=?, format=?, updated_at=? WHERE id=?`).run(...params, now(), t.id);
     return t.id;
   }
   const id = uid();
   db().prepare(`INSERT INTO templates (slug, name, tagline, description, category, kind, layout, palette, fonts,
-      price_pkr, compare_pkr, price_usd, compare_usd, featured, active, sort, id, created_at, updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(...params, id, now(), now());
+      price_pkr, compare_pkr, price_usd, compare_usd, featured, active, sort, format, id, created_at, updated_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(...params, id, now(), now());
   return id;
 }
 export function deleteTemplate(id: string) {

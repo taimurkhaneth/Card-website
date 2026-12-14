@@ -9,7 +9,7 @@ import { Scaled } from "@/components/invite/Scaled";
 import { demoData } from "@/lib/demo";
 import { occasionForTemplate } from "@/lib/occasions";
 import { money } from "@/lib/format";
-import type { TemplateRow } from "@/lib/types";
+import { FORMATS, type Format, type TemplateRow } from "@/lib/types";
 
 type Occ = "all" | "wedding" | "islamic" | "birthday" | "baby" | "anniversary" | "corporate";
 const OCC: { id: Occ; label: string; img: string }[] = [
@@ -49,7 +49,7 @@ function Thumb({ t }: { t: TemplateRow }) {
   return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
 }
 
-export function Catalog({ templates, initialOcc, initialStyle }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string }) {
+export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string; initialFormat?: string }) {
   const router = useRouter();
   const all = useMemo(() => templates.map(t => ({ t, ...meta(t) })), [templates]);
   const styles = useMemo(() => { const c = new Map<string, number>(); all.forEach(a => c.set(a.style, (c.get(a.style) ?? 0) + (a.t.art ? 3 : 1))); return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 7); }, [all]);
@@ -58,6 +58,7 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
   const [sty, setSty] = useState<string[]>(initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
   const [cols, setCols] = useState<string[]>([]);
   const [q, setQ] = useState("");
+  const [fmt, setFmt] = useState<Format | "all">((FORMATS.find(f => f.id === initialFormat)?.id) ?? "all");
   const [sort, setSort] = useState<"featured" | "az">("featured");
   const [limit, setLimit] = useState(12);
   const [sel, setSel] = useState(all[0]?.t.slug);
@@ -65,13 +66,13 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
   useEffect(() => { try { setFavs(JSON.parse(localStorage.getItem("nr_favs") || "[]")); } catch { /* private mode */ } }, []);
   const toggleFav = (slug: string) => setFavs(f => { const n = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug]; try { localStorage.setItem("nr_favs", JSON.stringify(n)); } catch { /* ignore */ } return n; });
 
-  const inOcc = all.filter(a => occ === "all" || a.occ === occ);
+  const inOcc = all.filter(a => (occ === "all" || a.occ === occ) && (fmt === "all" || a.t.format === fmt));
   const fns = ["All", ...Array.from(new Set(inOcc.map(a => a.fn)))];
   let list = inOcc.filter(a => (fn === "All" || a.fn === fn) && (!sty.length || sty.includes(a.style)) && (!cols.length || cols.includes(a.col))
     && (!q || `${a.t.name} ${a.fn} ${a.style}`.toLowerCase().includes(q.toLowerCase())));
   if (sort === "az") list = [...list].sort((a, b) => a.t.name.localeCompare(b.t.name));
-  const filtered = occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
-  const reset = () => { setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
+  const filtered = fmt !== "all" || occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
+  const reset = () => { setFmt("all"); setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
   const cur = all.find(a => a.t.slug === sel) ?? list[0] ?? all[0];
   const chip = (on: boolean) => on ? "bg-[#2F3B2C] text-[#F8F5EF] border-[#2F3B2C]" : "border-[#A9B5A2] hover:border-[#2F3B2C]";
   const tog = (arr: string[], v: string, set: (x: string[]) => void) => { set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]); setLimit(12); };
@@ -107,8 +108,27 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -bottom-px w-full h-[70px]"><path d="M0 45 C240 0 480 80 720 40 C960 0 1200 70 1440 28 L1440 70 L0 70 Z" fill="#F6F2EA" /></svg>
       </section>
 
+      {/* Formats: static, animated and video */}
+      <section aria-label="Invitation formats" className="nr-wrap pt-8">
+        <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {([{ id: "all", label: "All formats", blurb: "Every design in the studio" }, ...FORMATS] as { id: Format | "all"; label: string; blurb: string }[]).map(f => {
+            const n = f.id === "all" ? all.length : all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
+            return (
+              <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
+                className={`text-left rounded-[16px] border px-5 py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="nr-serif text-[21px]">{f.label}</span>
+                  <span className={`text-[13px] ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon"}</span>
+                </span>
+                <span className={`block text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Filters */}
-      <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2]">
+      <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
         <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
           {occ !== "all" && fns.length > 2 && (
             <div role="group" aria-label="Function" className="flex flex-wrap gap-1.5">
@@ -151,7 +171,7 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
                   </button>
                   <div className="px-1.5 pt-3 text-center">
                     <h2 className="nr-serif text-[17px] sm:text-[20px]">{a.t.name}</h2>
-                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {a.style}<span className="hidden sm:inline"> · {money(a.t.pricePkr, "PKR")}</span></p>
+                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {FORMATS.find(f => f.id === a.t.format)?.label}<span className="hidden sm:inline"> · {money(a.t.pricePkr, "PKR")}</span></p>
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
                       <button onClick={() => { if (window.innerWidth < 1024) { router.push(`/designs/${a.t.slug}`); return; } setSel(a.t.slug); }} className="flex-1 min-h-[40px] border border-[#2F3B2C] rounded-[10px] text-[13px] font-semibold">Preview</button>
                       <Link href={`/start/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13px] font-semibold">Try free</Link>
@@ -162,10 +182,17 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
             })}
           </div>
           {list.length > limit && <div className="text-center mt-9"><button onClick={() => setLimit(l => l + 12)} className="min-h-[48px] px-8 rounded-full border border-[#2F3B2C] bg-[#FBF8F2] font-semibold">Show more designs</button></div>}
-          {list.length === 0 && <p className="mt-8 text-center">No designs match these filters. <button onClick={reset} className="underline">Clear filters</button></p>}
+          {list.length === 0 && (fmt !== "all" && !all.some(a => a.t.format === fmt)
+            ? <div className="mt-2 rounded-[20px] border border-dashed border-[#C9BFA8] bg-[#FBF8F2] px-6 py-14 text-center">
+                <p className="nr-script text-[40px] text-[#9C7B45] leading-none">Coming soon</p>
+                <p className="nr-serif text-[24px] mt-2">{FORMATS.find(f => f.id === fmt)?.label} invitations are being made</p>
+                <p className="text-[15px] text-[#4E5E4A] mt-2 max-w-[46ch] mx-auto">New designs will appear here as they are ready. Want one made for your event now?</p>
+                <Link href="/contact" className="nr-btn nr-btn-dark mt-5 inline-flex">Request a custom design</Link>
+              </div>
+            : <p className="mt-8 text-center">No designs match these filters. <button onClick={reset} className="underline">Clear filters</button></p>)}
         </div>
 
-        {cur && (
+        {cur && list.length > 0 && (
           <aside aria-label="Selected design preview" className="flex-[0_1_380px] w-full lg:sticky lg:top-[150px] relative overflow-hidden rounded-t-[200px] rounded-b-[26px] px-7 pt-14 pb-7 text-center text-[#F8F5EF]" style={{ background: "linear-gradient(180deg,#4E5E4A,#34432F)" }}>
             <img src="/home/leaves-dark-right.webp" alt="" aria-hidden className="absolute right-0 top-0 w-[240px] h-[170px] object-cover opacity-50 nr-fade-corner-tr" />
             <p className="relative text-[11px] tracking-[.24em] font-bold text-[#E8D4A8]">LIVE PREVIEW</p>
@@ -173,7 +200,7 @@ export function Catalog({ templates, initialOcc, initialStyle }: { templates: Te
               <div className="w-full h-full rounded-[28px] overflow-hidden bg-[#E9E2D3]"><Thumb t={cur.t} /></div>
             </div>
             <h2 className="relative nr-serif text-[30px] leading-[1.1] mt-5">{cur.t.name}</h2>
-            <p className="relative mt-1.5 text-[12.5px] tracking-[.14em] text-[#E3E8DD]">{`${cur.fn} · ${cur.style}`.toUpperCase()}</p>
+            <p className="relative mt-1.5 text-[12.5px] tracking-[.14em] text-[#E3E8DD]">{`${cur.fn} · ${cur.style} · ${FORMATS.find(f => f.id === cur.t.format)?.label}`.toUpperCase()}</p>
             <p className="relative mt-2 text-[14.5px] leading-relaxed text-[#E3E8DD]">{cur.t.tagline}</p>
             <p className="relative mt-2.5 nr-serif text-[22px] text-[#F1E2BE]">{money(cur.t.pricePkr, "PKR")}</p>
             <p className="relative mt-2 text-[13px] leading-[1.7] text-[#E3E8DD]">Replies · Countdown · Venue map · English and Urdu · WhatsApp sharing</p>
