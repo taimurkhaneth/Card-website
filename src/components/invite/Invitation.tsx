@@ -195,6 +195,7 @@ export default function Invitation(props: Props) {
       )}
 
       {notice && <div className="inv-notice">{notice}</div>}
+      {mode === "demo" && <Watermark />}
     </div>
   );
 }
@@ -407,5 +408,21 @@ function Wishes({ mode, slug, guest, initial, kind }: { mode: InviteMode; slug?:
         </form>
       )}
     </section>
+  );
+}
+
+/** Faint diagonal Noor-e-Rasm marks over sample and unpaid cards. Paid, live cards never show it. */
+function Watermark() {
+  const rows = Array.from({ length: 14 }, (_, r) => r);
+  return (
+    <div className="nr-wm" aria-hidden>
+      <div className="nr-wm-grid">
+        {rows.map(r => (
+          <div key={r} className="nr-wm-row" style={{ marginLeft: r % 2 ? "-9em" : 0 }}>
+            {Array.from({ length: 6 }, (_, i) => <span key={i}>{(r + i) % 2 ? "noorerasm.com" : "NOOR-E-RASM"}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
