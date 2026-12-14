@@ -8,6 +8,15 @@ import { namesOf } from "./names";
 
 type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void; art?: ArtSpec | null; first?: EventItem | null; eventCount?: number };
 
+type ArtOpener = "doors" | "envelope" | "gift";
+const ART_DURATION: Record<ArtOpener, number> = { doors: 1750, envelope: 2300, gift: 1500 };
+function openerFor(art?: ArtSpec | null): ArtOpener {
+  const st = art?.style;
+  if (st === "kids") return "gift";
+  if (st === "anniv" || st === "adult" || st === "gender") return "envelope";
+  return "doors";
+}
+
 const DURATION: Record<Layout, number> = { mehrab: 1900, curtain: 2000, floral: 2100, mehndi: 1600, modern: 1500, reel: 3300, party: 2300, art: 1700 };
 
 export function Openings({ layout, content, guestName, onOpen, onDone, art, first, eventCount }: P) {
@@ -16,11 +25,12 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
   const n = namesOf(content);
 
+  const kind = layout === "art" ? openerFor(art) : null;
   const open = () => {
     if (phase !== "idle") return;
     onOpen();
     setPhase("opening");
-    setTimeout(onDone, reduce.current ? 250 : DURATION[layout]);
+    setTimeout(onDone, reduce.current ? 250 : kind ? ART_DURATION[kind] : DURATION[layout]);
   };
 
   const hint = guestName ? `${guestName}, tap to open` : "Tap to open";
@@ -34,17 +44,51 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
   };
 
   switch (layout) {
-    case "art":
-      return (
-        <div {...common}>
-          {art && <div className="art-backdrop" style={{ backgroundImage: `url(${art.image})` }} aria-hidden />}
-          {art && <div className="op-art-card"><ArtCard art={art} content={content} first={first ?? null} eventCount={eventCount ?? 0} /></div>}
-          <div className="op-art-veil">
-            <div className="op-art-seal">{n.initials}</div>
-            <p className="op-art-hint">{hint}</p>
+    case "art": {
+      if (!art) return <div {...common}><p className="op-art-hint">{hint}</p></div>;
+      const card = <ArtCard art={art} content={content} first={first ?? null} eventCount={eventCount ?? 0} bare />;
+      const backdrop = <div className="art-backdrop" style={{ backgroundImage: `url(${art.image})` }} aria-hidden />;
+      if (kind === "doors") return (
+        <div {...common} className={`${common.className} opx opx-doors ${art.dark ? "is-dark" : ""}`}>
+          {backdrop}
+          <div className="opx-light" aria-hidden />
+          {(["l", "r"] as const).map(side => (
+            <div key={side} className={`opx-door ${side}`} aria-hidden>
+              <JaaliPattern id={`opx-j${side}`} />
+              <span className="opx-arch" /><span className="opx-ring" />
+            </div>
+          ))}
+          <div className="opx-center">
+            <div className="opx-seal"><span>{n.initials}</span></div>
+            <p className="opx-hint">{hint}</p>
           </div>
         </div>
       );
+      if (kind === "envelope") return (
+        <div {...common} className={`${common.className} opx opx-env ${art.dark ? "is-dark" : ""}`} style={{ ["--env" as string]: art.bg ?? "#EFE4D2" }}>
+          {backdrop}
+          <div className="opx-env-stage">
+            <div className="opx-env-back" aria-hidden />
+            <div className="opx-env-pocket"><div className="opx-env-card">{card}</div></div>
+            <div className="opx-env-front" aria-hidden />
+            <div className="opx-env-flap" aria-hidden />
+            <div className="opx-seal opx-env-seal"><span>{n.initials}</span></div>
+          </div>
+          <p className="opx-hint">{hint}</p>
+        </div>
+      );
+      return (
+        <div {...common} className={`${common.className} opx opx-gift`} style={{ ["--gift" as string]: art.accent ?? "#E98AA6" }}>
+          {backdrop}
+          <div className="opx-gift-stage">
+            <div className="opx-burst" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 20}deg`, ["--c" as string]: ["#F28BA8", "#7CC3F0", "#F7CF5D", "#8BD3A1", "#B69CF0", "#F59E6B"][i % 6] }} />)}</div>
+            <div className="opx-gift-box" aria-hidden><span className="opx-gift-ribbon" /></div>
+            <div className="opx-gift-lid" aria-hidden><span className="opx-gift-ribbon" /><span className="opx-gift-bow l" /><span className="opx-gift-bow r" /></div>
+          </div>
+          <p className="opx-hint">{hint}</p>
+        </div>
+      );
+    }
     case "mehrab":
       return (
         <div {...common}>

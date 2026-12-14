@@ -177,3 +177,124 @@
 .art-card .art-kicker { font-size: max(2.3cqw, 8.5px); }
 .art-card .art-date { font-size: max(2.15cqw, 9px); }
 .art-card .art-venue { font-size: max(3.1cqw, 11.5px); }
+
+/* ═════════ Living cards: choreography after the card opens ═════════ */
+.art-ambient { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.art-full .art-slot { z-index: 2; }
+.is-live { --ease: cubic-bezier(.2,.7,.2,1); }
+/* camera: settle in, then breathe */
+.is-live .art-img { animation: lv-kb-in 2.8s var(--ease) both, lv-kb-breathe 18s ease-in-out 2.8s infinite alternate; transform-origin: 50% 35%; }
+@keyframes lv-kb-in { from { transform: scale(1.14); filter: blur(5px) saturate(1.1); } to { transform: scale(1); filter: none; } }
+@keyframes lv-kb-breathe { from { transform: scale(1); } to { transform: scale(1.05) translateY(-.8%); } }
+/* words arrive one by one */
+.is-live .aw > *, .is-live .art-words > * { --d: .5s; animation: lv-in 1s var(--ease) var(--d) both; }
+.is-live :is(.aw, .art-words) > :nth-child(2) { --d: .68s; }
+.is-live :is(.aw, .art-words) > :nth-child(3) { --d: .86s; }
+.is-live :is(.aw, .art-words) > :nth-child(4) { --d: 1.04s; }
+.is-live :is(.aw, .art-words) > :nth-child(5) { --d: 1.6s; }
+.is-live :is(.aw, .art-words) > :nth-child(6) { --d: 1.85s; }
+.is-live :is(.aw, .art-words) > :nth-child(7) { --d: 2.05s; }
+.is-live :is(.aw, .art-words) > :nth-child(8) { --d: 2.25s; }
+.is-live :is(.aw, .art-words) > :nth-child(9) { --d: 2.45s; }
+.is-live :is(.aw, .art-words) > :nth-child(n+10) { --d: 2.6s; }
+@keyframes lv-in { from { opacity: 0; transform: translateY(1.8cqw); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+/* names write themselves in, left to right */
+.is-live :is(.aw-names, .aw-title, .aw-big, .aw-kname, .aw-baby, .art-names) {
+  -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: lv-write 1.9s cubic-bezier(.45,.1,.3,1) var(--d) both; }
+@keyframes lv-write { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+/* gold foil names catch the light now and then */
+.is-live :is(.awt-royal, .awt-copper, .awt-italianno) .aw-script, .is-live .aw:not([class*="awt-"]) .aw-script {
+  background-image: linear-gradient(100deg, transparent 40%, rgba(255,251,236,.9) 50%, transparent 60%), linear-gradient(175deg, #C99A45 0%, #A97C32 45%, #86601F 72%, #B98D43 100%);
+  background-size: 320% 100%, 100% 100%; background-repeat: no-repeat; background-position: 130% 0, 0 0; }
+.is-live.is-dark :is(.awt-royal, .awt-copper, .awt-italianno) .aw-script, .is-live.is-dark .aw:not([class*="awt-"]) .aw-script {
+  background-image: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%), linear-gradient(175deg, #F6E3B0 0%, #D9B56E 50%, #B58C47 80%, #EED39A 100%); }
+.is-live :is(.awt-royal, .awt-copper, .awt-italianno) :is(.aw-names, .aw-title, .aw-big, .aw-baby), .is-live .aw:not([class*="awt-"]) :is(.aw-names, .aw-title, .aw-big, .aw-baby) {
+  animation: lv-write 1.9s cubic-bezier(.45,.1,.3,1) var(--d) both, lv-shine 7s ease-in-out calc(var(--d) + 2s) infinite; }
+@keyframes lv-shine { 0%, 62% { background-position: 130% 0, 0 0; } 100% { background-position: -30% 0, 0 0; } }
+/* ornaments draw out from the centre */
+.is-live .aw-orn { animation: lv-orn 1.2s var(--ease) var(--d) both; }
+@keyframes lv-orn { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+/* kids: bouncy entrances */
+.is-live .aw-kname { animation: lv-write 1.3s cubic-bezier(.45,.1,.3,1) var(--d) both, lv-wiggle 4s ease-in-out calc(var(--d) + 1.6s) infinite; }
+@keyframes lv-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-2.5deg) scale(1.03); } 90% { transform: rotate(2deg) scale(1.03); } 95% { transform: rotate(-1deg); } }
+.is-live :is(.aw-pill, .aw-ticket) { animation: lv-pop .8s cubic-bezier(.3,1.7,.5,1) var(--d) both; }
+.is-live .aw-badge { animation: lv-badge .9s cubic-bezier(.3,1.7,.5,1) .35s both, lv-float 3.6s ease-in-out 1.4s infinite; }
+@keyframes lv-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes lv-badge { from { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-40deg); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes lv-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -58%); } }
+/* hold everything at its first frame until the guest opens the card */
+.inv[data-opened="false"] .is-live, .inv[data-opened="false"] .is-live * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .is-live .art-img, .is-live .aw > *, .is-live .art-words > *, .is-live :is(.aw-names, .aw-title, .aw-big, .aw-kname, .aw-baby, .art-names), .is-live .aw-badge, .is-live .aw-orn { animation: none !important; -webkit-mask: none; mask: none; }
+}
+
+/* ═════════ Themed openings ═════════ */
+.opx { background: var(--bg); }
+.opx .art-backdrop { opacity: .75; transition: transform 1.8s var(--ease, ease); }
+.opx.is-opening { animation: opx-out .5s ease var(--out, 1.25s) forwards; }
+@keyframes opx-out { to { opacity: 0; } }
+.opx-center, .opx-hint { position: relative; z-index: 6; }
+.opx-center { display: grid; justify-items: center; gap: 16px; }
+.opx-hint { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #3A3024; background: rgba(250, 244, 232, .86);
+  padding: 8px 18px; border-radius: 999px; box-shadow: 0 8px 20px -10px rgba(0,0,0,.35); animation: hint 2.4s ease-in-out infinite; }
+.opx.is-opening .opx-hint { animation: none; opacity: 0; transition: opacity .25s; }
+.opx-seal { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #6A4A1F; font-family: 'Great Vibes', cursive; font-size: 36px;
+  background: radial-gradient(circle at 35% 30%, #F8E6B4, #D6B266 55%, #A57D39); box-shadow: inset 0 0 0 5px rgba(255,255,255,.2), inset 0 0 0 6px rgba(120,80,20,.35), 0 16px 34px -12px rgba(0,0,0,.5);
+  animation: art-pulse 2.6s ease-in-out infinite; }
+.opx-seal span { transform: translateY(2px); }
+.opx.is-opening .opx-seal { animation: none; transform: scale(1.5); opacity: 0; transition: transform .5s ease, opacity .45s ease; }
+
+/* palace doors */
+.opx-doors { perspective: 1800px; --door: linear-gradient(180deg, #F6EDDD, #E6D3B1); --door-ink: #B08A4E; }
+.opx-doors.is-dark { --door: linear-gradient(180deg, #4D2D25, #2C1814); --door-ink: #D8B36A; }
+.opx-light { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 45% 60% at 50% 50%, rgba(255,236,190,.95), rgba(255,220,160,.35) 45%, transparent 75%); opacity: 0; transition: opacity 1s ease .4s; }
+.opx-doors.is-opening .opx-light { opacity: 1; }
+.opx-door { position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 3; background: var(--door); color: var(--door-ink); overflow: hidden;
+  box-shadow: inset 0 0 60px rgba(0,0,0,.12); transition: transform 1.3s cubic-bezier(.6,.04,.3,1) .32s, filter 1.3s ease .32s; backface-visibility: hidden; }
+.opx-door.l { left: 0; transform-origin: 0 50%; border-right: 2px solid var(--door-ink); }
+.opx-door.r { right: 0; transform-origin: 100% 50%; border-left: 2px solid var(--door-ink); }
+.opx-door svg { opacity: .55; }
+.opx-arch { position: absolute; inset: 8% 14% 6%; border: 2px solid currentColor; border-radius: 50% 50% 6px 6px / 24% 24% 1% 1%; opacity: .85;
+  box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px color-mix(in srgb, currentColor 45%, transparent); }
+.opx-ring { position: absolute; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; border: 3px solid currentColor; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.opx-door.l .opx-ring { right: 9%; } .opx-door.r .opx-ring { left: 9%; }
+.opx-doors.is-opening .opx-door.l { transform: rotateY(-106deg); filter: brightness(.7); }
+.opx-doors.is-opening .opx-door.r { transform: rotateY(106deg); filter: brightness(.7); }
+.opx-doors.is-opening .art-backdrop { transform: scale(1.2); }
+
+/* envelope */
+.opx-env { --out: 1.85s; align-content: center; gap: 26px; }
+.opx-env-stage { position: relative; z-index: 2; width: min(84vw, 400px); aspect-ratio: 1.42; transition: transform .9s var(--ease, ease) 1.45s, opacity .6s ease 1.5s; }
+.opx-env-back { position: absolute; inset: 0; z-index: 1; border-radius: 10px; background: color-mix(in srgb, var(--env) 84%, #000); box-shadow: 0 34px 60px -26px rgba(0,0,0,.55); }
+.opx-env-pocket { position: absolute; left: 7%; right: 7%; bottom: 0; top: -200%; z-index: 2; overflow: hidden; }
+.opx-env-card { position: absolute; left: 0; right: 0; bottom: 3%; aspect-ratio: 2 / 3; transform: translateY(56%); transition: transform 1s cubic-bezier(.3,.7,.2,1) .8s; box-shadow: 0 16px 34px -18px rgba(0,0,0,.5); }
+.opx-env-card .art-card { width: 100%; height: 100%; }
+.opx-env-front { position: absolute; inset: 0; z-index: 3; border-radius: 0 0 10px 10px; clip-path: polygon(0 26%, 50% 64%, 100% 26%, 100% 100%, 0 100%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--env) 96%, #fff), color-mix(in srgb, var(--env) 90%, #000)); }
+.opx-env-flap { position: absolute; left: 0; right: 0; top: 0; height: 64%; z-index: 4; transform-origin: 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--env) 92%, #000), color-mix(in srgb, var(--env) 98%, #fff)); transition: transform .7s cubic-bezier(.5,0,.3,1) .3s, z-index 0s .7s; }
+.opx-env-seal { position: absolute; left: 50%; top: 64%; z-index: 5; width: 74px; height: 74px; margin: -37px 0 0 -37px; font-size: 28px; }
+.opx-env.is-opening .opx-env-flap { transform: rotateX(180deg); z-index: 1; }
+.opx-env.is-opening .opx-env-card { transform: translateY(-14%); }
+.opx-env.is-opening .opx-env-stage { transform: translateY(8%) scale(1.06); }
+
+/* gift box */
+.opx-gift { --out: 1.05s; align-content: center; gap: 30px; }
+.opx-gift-stage { position: relative; z-index: 2; width: min(56vw, 250px); aspect-ratio: 1 / 1.08; }
+.opx-gift-box { position: absolute; left: 7%; right: 7%; bottom: 0; height: 62%; border-radius: 10px; background: linear-gradient(180deg, var(--gift), color-mix(in srgb, var(--gift) 78%, #000)); box-shadow: 0 26px 44px -22px rgba(0,0,0,.5); }
+.opx-gift-lid { position: absolute; left: 0; right: 0; top: 26%; height: 17%; border-radius: 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--gift) 85%, #fff), var(--gift)); box-shadow: 0 8px 14px -8px rgba(0,0,0,.4);
+  animation: opx-lid 2.2s ease-in-out infinite; }
+.opx-gift-ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 15%; transform: translateX(-50%); background: #FFF4DA; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+.opx-gift-bow { position: absolute; bottom: 88%; width: 34%; height: 70%; border: 9px solid #FFF4DA; border-radius: 50%; }
+.opx-gift-bow.l { right: 50%; transform: rotate(-24deg); transform-origin: 100% 100%; } .opx-gift-bow.r { left: 50%; transform: rotate(24deg); transform-origin: 0 100%; }
+@keyframes opx-lid { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-7%) rotate(-3deg); } 84% { transform: translateY(-3%) rotate(2deg); } }
+.opx-gift.is-opening .opx-gift-stage { animation: opx-shake .3s ease 2; }
+@keyframes opx-shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.opx-gift.is-opening .opx-gift-lid { animation: opx-lid-off .7s cubic-bezier(.3,.6,.4,1) .45s forwards; }
+@keyframes opx-lid-off { to { transform: translate(30%, -240%) rotate(32deg); opacity: 0; } }
+.opx-burst i { position: absolute; left: 50%; top: 52%; width: 10px; height: 15px; margin: -7px 0 0 -5px; border-radius: 2px; background: var(--c); opacity: 0; }
+.opx-gift.is-opening .opx-burst i { animation: opx-burst 1s cubic-bezier(.1,.75,.3,1) .5s forwards; }
+@keyframes opx-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.4); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-46vmin) rotate(300deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .opx *, .opx { animation: none !important; transition: none !important; } }

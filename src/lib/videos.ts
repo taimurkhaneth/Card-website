@@ -39,6 +39,12 @@ export const VIDEOS: VideoDesign[] = [
     description: "Rose petals drift as the palace doors part, and your card settles into view with the couple's names, a dua and your RSVP number.",
     songs: WEDDING_SONGS,
   }),
+  v("two-hearts-nikah", {
+    name: "Two Hearts, One Promise", occasion: "Nikah", tab: "wedding", occasionKeys: ["nikah", "wedding"], seconds: 29,
+    tagline: "From the palace gate to your nikah card",
+    description: "Petals fall through a palace gateway, a verse on pairs rests on a carved Quran stand, the couple sit beneath a floral jharokha, and the card unfolds with the families' names, date, venue and RSVP.",
+    songs: [{ id: "original", label: "Original score" }, ...WEDDING_SONGS.map(x => x.id === "bismillah" ? { ...x, src: "/music/bismillah.mp3" } : x)],
+  }),
   v("gingerbread-wonderland", {
     name: "Gingerbread Wonderland", occasion: "Birthday", tab: "birthday", occasionKeys: ["birthday"], seconds: 24,
     tagline: "A sugar-frosted castle for a sweet celebration",

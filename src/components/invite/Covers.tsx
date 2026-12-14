@@ -17,7 +17,7 @@ export function Covers(p: P) {
     case "modern": return <ModernCover {...p} />;
     case "reel": return <ReelCover {...p} />;
     case "party": return <PartyCover {...p} />;
-    case "art": return <ArtCover art={p.art} content={p.content} first={p.first} eventCount={p.eventCount ?? 0} />;
+    case "art": return <ArtCover art={p.art} content={p.content} first={p.first} eventCount={p.eventCount ?? 0} still={p.still} />;
   }
 }
 

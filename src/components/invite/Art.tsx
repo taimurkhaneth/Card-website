@@ -6,6 +6,7 @@ import type { ArtSpec, Content, EventItem } from "@/lib/types";
 import { dateParts } from "@/lib/format";
 import { namesOf } from "./names";
 import { phArt } from "@/lib/ph";
+import { Ambient, themeFor } from "./Ambient";
 import "@fontsource/pacifico/400.css";
 import "@fontsource/fredoka/500.css";
 import "@fontsource/fredoka/600.css";
@@ -204,7 +205,7 @@ function StyledWords({ art, content, first, eventCount }: { art: ArtSpec; conten
 }
 
 /** The card itself, at a fixed 2:3 ratio so words sit exactly where the artwork leaves room. */
-export function ArtCard({ art, content, first, eventCount }: { art: ArtSpec; content: Content; first: EventItem | null; eventCount: number }) {
+export function ArtCard({ art, content, first, eventCount, still, bare }: { art: ArtSpec; content: Content; first: EventItem | null; eventCount: number; still?: boolean; bare?: boolean }) {
   if (art.variant === "card") {
     return (
       <div className={`art-card art-paper ${art.dark ? "is-dark" : ""}`}>
@@ -217,25 +218,28 @@ export function ArtCard({ art, content, first, eventCount }: { art: ArtSpec; con
   const x = art.x ?? 50;
   const w = art.w ?? (art.style ? 84 : 72);
   return (
-    <div className={`art-card art-full ${art.dark ? "is-dark" : ""} ${art.style ? `has-style aws-${art.style}` : ""}`}>
+    <div className={`art-card art-full ${art.dark ? "is-dark" : ""} ${art.style ? `has-style aws-${art.style}` : ""} ${still || bare ? "" : "is-live"}`}>
       <img className="art-img" src={art.image} alt="" draggable={false} fetchPriority="high" style={{ background: phArt(art.image) }} />
+      {!still && !bare && <Ambient theme={themeFor(art.style, art.image, art.dark)} />}
+      {bare ? null : <>
       {art.style === "kids" && (content.ageText || art.sample?.age) && (
         <span className="aw-badge" style={{ background: art.accent }} aria-hidden>{(content.ageText || art.sample?.age || "").slice(0, 2)}</span>
       )}
       <div className="art-slot" style={{ top: `${art.top}%`, height: `${art.bottom - art.top}%`, left: `${x - w / 2}%`, width: `${w}%` }}>
         {art.style ? <StyledWords art={art} content={content} first={first} eventCount={eventCount} /> : <Words content={content} first={first} eventCount={eventCount} art={art} card={false} />}
       </div>
+      </>}
     </div>
   );
 }
 
 /** Cover: the card on a softly blurred copy of its own artwork. */
-export function ArtCover({ art, content, first, eventCount }: { art?: ArtSpec | null; content: Content; first: EventItem | null; eventCount: number }) {
+export function ArtCover({ art, content, first, eventCount, still }: { art?: ArtSpec | null; content: Content; first: EventItem | null; eventCount: number; still?: boolean }) {
   if (!art) return <section className="cv cv-art"><p className="art-missing">Artwork appears here</p></section>;
   return (
     <section className={`cv cv-art ${art.dark ? "is-dark" : ""}`}>
       <div className="art-backdrop" style={{ backgroundImage: `url(${art.image}), ${phArt(art.image) ?? "none"}` }} aria-hidden />
-      <ArtCard art={art} content={content} first={first} eventCount={eventCount} />
+      <ArtCard art={art} content={content} first={first} eventCount={eventCount} still={still} />
     </section>
   );
 }
