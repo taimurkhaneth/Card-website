@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
       source: "/designs/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
     }, {
+      source: "/videos/:file(.+\\.(?:mp4|webp))",
+      headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+    }, {
       source: "/music/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
     }, {

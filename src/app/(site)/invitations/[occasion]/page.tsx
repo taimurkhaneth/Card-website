@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listTemplates } from "@/lib/repo";
 import { ArchCard } from "@/components/site/ArchCard";
+import { VideoCard } from "@/components/site/VideoCard";
+import { VIDEOS } from "@/lib/videos";
 import { PageHero } from "@/components/site/PageHero";
 import { occasionForTemplate, OCCASIONS, OCCASION_BY_KEY, isOccasion, type OccasionKey } from "@/lib/occasions";
 
@@ -25,6 +27,7 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
   const k = (await params).occasion;
   const all = listTemplates({ activeOnly: true });
   let h1: string, intro: string, occ: OccasionKey, list = all;
+  const vids = VIDEOS.filter(v => v.occasionKeys.includes(k));
   if (isOccasion(k)) {
     const o = OCCASION_BY_KEY[k];
     h1 = o.heading; intro = o.intro; occ = o.key;
@@ -61,6 +64,16 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
         ))}
       </div>
       <p className="text-[15px] text-ink-soft mt-8 mb-10 text-center">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>
+      {vids.length > 0 && (
+        <div className="mb-10 sm:mb-14">
+          <div className="flex items-end justify-between gap-3 mb-4">
+            <h2 className="nr-serif text-[24px] sm:text-[30px] text-[#2F3B2C]">Video invitations</h2>
+            <Link href="/designs?f=video" className="text-[14px] underline shrink-0">All videos</Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6">{vids.map(v => <VideoCard key={v.slug} v={v} compact />)}</div>
+          <h2 className="nr-serif text-[24px] sm:text-[30px] text-[#2F3B2C] mt-12 sm:mt-16 mb-4">Card invitations</h2>
+        </div>
+      )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>
     </div>
     </>

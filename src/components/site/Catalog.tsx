@@ -9,6 +9,8 @@ import { Scaled } from "@/components/invite/Scaled";
 import { demoData } from "@/lib/demo";
 import { occasionForTemplate } from "@/lib/occasions";
 import { phShow } from "@/lib/ph";
+import type { VideoDesign } from "@/lib/videos";
+import { VideoCard } from "@/components/site/VideoCard";
 import { money } from "@/lib/format";
 import { FORMATS, type Format, type TemplateRow } from "@/lib/types";
 
@@ -50,7 +52,7 @@ function Thumb({ t }: { t: TemplateRow }) {
   return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
 }
 
-export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string; initialFormat?: string }) {
+export function Catalog({ templates, videos = [], initialOcc, initialStyle, initialFormat }: { templates: TemplateRow[]; videos?: VideoDesign[]; initialOcc?: string; initialStyle?: string; initialFormat?: string }) {
   const router = useRouter();
   const all = useMemo(() => templates.map(t => ({ t, ...meta(t) })), [templates]);
   const styles = useMemo(() => { const c = new Map<string, number>(); all.forEach(a => c.set(a.style, (c.get(a.style) ?? 0) + (a.t.art ? 3 : 1))); return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 7); }, [all]);
@@ -74,6 +76,8 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   if (sort === "az") list = [...list].sort((a, b) => a.t.name.localeCompare(b.t.name));
   const filtered = fmt !== "all" || occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
   const reset = () => { setFmt("all"); setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
+  const vids = videos.filter(v => (occ === "all" || v.tab === occ) && (!q || `${v.name} ${v.occasion}`.toLowerCase().includes(q.toLowerCase())));
+  const isVideo = fmt === "video";
   const cur = all.find(a => a.t.slug === sel) ?? list[0] ?? all[0];
   const chip = (on: boolean) => on ? "bg-[#2F3B2C] text-[#F8F5EF] border-[#2F3B2C]" : "border-[#A9B5A2] hover:border-[#2F3B2C]";
   const tog = (arr: string[], v: string, set: (x: string[]) => void) => { set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]); setLimit(12); };
@@ -95,7 +99,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
           </label>
           <div role="tablist" aria-label="Occasions" className="-mx-6 px-6 overflow-x-auto">
             <div className="grid grid-cols-7 gap-3.5 min-w-[760px]">
-              {OCC.filter(o => o.id === "all" || all.some(a => a.occ === o.id)).map(o => (
+              {OCC.filter(o => o.id === "all" || all.some(a => a.occ === o.id) || videos.some(v => v.tab === o.id)).map(o => (
                 <button key={o.id} role="tab" aria-selected={occ === o.id} onClick={() => { setOcc(o.id); setFn("All"); setLimit(12); }} className="group text-[#F8F5EF]">
                   <span className="block h-[128px] rounded-t-[70px] rounded-b-[10px] overflow-hidden p-[3px] transition-colors" style={{ background: occ === o.id ? "linear-gradient(180deg,#F1E2BE,#B8955A)" : "rgba(248,245,239,.25)" }}>
                     <img src={o.img} alt="" className="w-full h-full object-cover object-top rounded-t-[67px] rounded-b-[7px] transition-opacity group-hover:opacity-100" style={{ opacity: occ === o.id ? 1 : .85 }} />
@@ -113,15 +117,15 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
       <section aria-label="Invitation formats" className="nr-wrap pt-8">
         <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {([{ id: "all", label: "All formats", blurb: "Every design in the studio" }, ...FORMATS] as { id: Format | "all"; label: string; blurb: string }[]).map(f => {
-            const n = f.id === "all" ? all.length : all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
+            const n = f.id === "all" ? all.length + videos.length : f.id === "video" ? videos.length : all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
-                className={`text-left rounded-[16px] border px-5 py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="nr-serif text-[21px]">{f.label}</span>
-                  <span className={`text-[13px] ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon"}</span>
+                className={`text-left rounded-[14px] sm:rounded-[16px] border px-3.5 py-3 sm:px-5 sm:py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
+                <span className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span className="nr-serif text-[19px] sm:text-[21px] leading-tight">{f.label}</span>
+                  <span className={`text-[12.5px] sm:text-[13px] whitespace-nowrap ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon"}</span>
                 </span>
-                <span className={`block text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
+                <span className={`hidden sm:block text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
               </button>
             );
           })}
@@ -129,7 +133,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
       </section>
 
       {/* Filters */}
-      <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
+      {!isVideo && <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
         <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
           {occ !== "all" && fns.length > 2 && (
             <div role="group" aria-label="Function" className="flex flex-wrap gap-1.5">
@@ -142,13 +146,33 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
           <div role="group" aria-label="Colour" className="flex gap-1.5 items-center">
             {COLS.map(([id, hex]) => (
               <button key={id} aria-label={`${id} colours`} aria-pressed={cols.includes(id)} onClick={() => tog(cols, id, setCols)}
-                className="w-[30px] h-[30px] rounded-full border-2 border-[#F8F5EF]" style={{ background: hex, boxShadow: cols.includes(id) ? "0 0 0 2px #2F3B2C" : "0 0 0 1px #C9BFA8" }} />
+                className="w-9 h-9 sm:w-[30px] sm:h-[30px] rounded-full border-2 border-[#F8F5EF]" style={{ background: hex, boxShadow: cols.includes(id) ? "0 0 0 2px #2F3B2C" : "0 0 0 1px #C9BFA8" }} />
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
+      {isVideo ? (
+        <section className="nr-wrap pt-8 pb-20">
+          <p className="text-[15px] text-[#3E4D3A] mb-5">{vids.length} video invitation{vids.length === 1 ? "" : "s"}. Tap one to watch it with sound.
+            {(occ !== "all" || !!q) && <button onClick={() => { setOcc("all"); setQ(""); }} className="ml-2 underline text-[14px]">Show all videos</button>}</p>
+          {vids.length
+            ? <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-3 sm:gap-x-5 gap-y-6 sm:gap-y-7">{vids.map(v => <VideoCard key={v.slug} v={v} />)}</div>
+            : <p className="mt-8 text-center">No video invitations for this occasion yet. <button onClick={() => setOcc("all")} className="underline">See all videos</button></p>}
+        </section>
+      ) : (
       <section className="nr-wrap pt-8 pb-20 flex flex-wrap gap-9 items-start">
+        {fmt === "all" && vids.length > 0 && !q && (
+          <div className="basis-full w-full min-w-0 -mb-2">
+            <div className="flex items-end justify-between gap-3 mb-4">
+              <h2 className="nr-serif text-[24px] sm:text-[28px] text-[#2F3B2C]">Video invitations</h2>
+              <button onClick={() => { setFmt("video"); setLimit(12); }} className="text-[14px] underline text-[#2F3B2C] shrink-0">See all {vids.length}</button>
+            </div>
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+              <div className="flex gap-3 sm:gap-5 w-max">{vids.map(v => <div key={v.slug} className="w-[168px] min-[400px]:w-[180px] sm:w-[230px] snap-start"><VideoCard v={v} /></div>)}</div>
+            </div>
+          </div>
+        )}
         <div className="flex-[1_1_640px] min-w-0">
           <div className="flex flex-wrap gap-3 justify-between items-center mb-5">
             <p className="text-[15px] text-[#3E4D3A]">Showing {Math.min(list.length, limit)} of {list.length} designs
@@ -213,6 +237,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
           </aside>
         )}
       </section>
+      )}
 
       <section className="relative overflow-hidden bg-[#4E5E4A] text-[#F8F5EF]">
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -top-px w-full h-[70px]"><path d="M0 0 L1440 0 L1440 30 C1200 70 960 10 720 40 C480 70 240 10 0 40 Z" fill="#F6F2EA" /></svg>

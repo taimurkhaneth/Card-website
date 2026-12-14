@@ -86,7 +86,7 @@ export function Editor(p: Props) {
           <div className="panel p-5 mb-5 border-l-4 border-l-gota flex gap-4 items-start">
             <div className="flex-1">
               <p className="font-semibold">Your card is ready to fill in</p>
-              <p className="text-ink-soft text-[15px] mt-1">We have put sample names and functions in so you can see how it looks. Replace them with your own, press Save, and watch the preview on the right. When you are happy, activate it from the last tab.</p>
+              <p className="text-ink-soft text-[15px] mt-1">We have put sample names and functions in so you can see how it looks. Replace them with your own, press Save, and watch the preview <span className="hidden lg:inline">on the right</span><span className="lg:hidden">with the Preview button</span>. When you are happy, activate it from the last tab.</p>
             </div>
             <button type="button" onClick={() => setWelcome(false)} className="text-ink-soft hover:text-kohl text-sm">Close</button>
           </div>
