@@ -8,6 +8,7 @@ import Invitation from "@/components/invite/Invitation";
 import { Scaled } from "@/components/invite/Scaled";
 import { demoData } from "@/lib/demo";
 import { occasionForTemplate } from "@/lib/occasions";
+import { phShow } from "@/lib/ph";
 import { money } from "@/lib/format";
 import { FORMATS, type Format, type TemplateRow } from "@/lib/types";
 
@@ -45,7 +46,7 @@ function colourOf(hex: string) {
 
 function Thumb({ t }: { t: TemplateRow }) {
   const d = useMemo(() => demoData(occasionForTemplate(t)), [t]);
-  if (t.art) return <img src={`/designs/show/${t.slug}.webp`} alt="" loading="lazy" className="w-full h-full object-cover" />;
+  if (t.art) return <img src={`/designs/show/${t.slug}.webp`} alt="" loading="lazy" decoding="async" style={{ background: phShow(t.slug) }} className="w-full h-full object-cover" />;
   return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
 }
 

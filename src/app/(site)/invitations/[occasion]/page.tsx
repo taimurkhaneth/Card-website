@@ -29,7 +29,18 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
     const o = OCCASION_BY_KEY[k];
     h1 = o.heading; intro = o.intro; occ = o.key;
     const order = o.designs;
-    list = all.filter(t => !t.art || occasionForTemplate(t) === o.key).sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+    list = all.filter(t => t.art && occasionForTemplate(t) === o.key).sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+    /* Occasions without designs of their own borrow the closest ones, so no page is ever empty. */
+    if (list.length < 8) {
+      const near: Partial<Record<OccasionKey, string[]>> = {
+        bridal: ["Engagement", "Anniversary", "Wedding"], bachelor: ["Baraat", "Engagement"],
+        celebration: ["Birthday", "Anniversary", "Engagement", "Eid"], corporate: ["Anniversary", "Engagement"], milad: ["Islamic", "Eid"],
+      };
+      const fns = near[o.key] ?? [];
+      const own = new Set(list.map(t => t.id));
+      list = [...list, ...all.filter(t => t.art && !own.has(t.id) && fns.includes(t.occasion)).sort((a, b) => fns.indexOf(a.occasion) - fns.indexOf(b.occasion))];
+      if (!list.length) list = all.filter(t => t.art);
+    }
   } else if (WEDDING_PAGES[k]) {
     const w = WEDDING_PAGES[k];
     h1 = w.h1; intro = w.intro; occ = "wedding";
@@ -50,7 +61,7 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
         ))}
       </div>
       <p className="text-[15px] text-ink-soft mt-8 mb-10 text-center">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>
     </div>
     </>
   );

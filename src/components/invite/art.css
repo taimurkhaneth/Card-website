@@ -54,27 +54,27 @@
 
 /* ---------------- Second collection: styled word layouts ---------------- */
 .has-style .art-slot { align-items: stretch; }
-.aw { --aw-ink: #4A4136; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; color: var(--aw-ink); font-family: 'Cormorant Garamond', serif; padding: 1.5cqw 0 1cqw; }
+.aw { --aw-ink: #4A4136; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; color: var(--aw-ink); font-family: var(--f-body, 'Cormorant Garamond'), serif; padding: 1.5cqw 0 1cqw; }
 .is-dark .aw { --aw-ink: #F1E6D2; }
 .aw > * { margin: 0; }
-.aw-k { font-size: 2.05cqw; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
+.aw-k { font-family: var(--f-kick, inherit); font-size: calc(2.05cqw * var(--km, 1)); letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
 .aw-bism, .aw-urdu { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 3.6cqw; line-height: 1.9; }
 .aw-bism { font-family: 'Amiri', serif; font-size: 4.2cqw; line-height: 1.5; }
-.aw-script { font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.12; padding: 0 .2em;
+.aw-script { font-family: var(--f-name, 'Great Vibes'), cursive; font-weight: 400; line-height: 1.12; padding: 0 .2em;
   background-image: linear-gradient(175deg, #C99A45 0%, #A97C32 45%, #86601F 72%, #B98D43 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .is-dark .aw-script { background-image: linear-gradient(175deg, #F6E3B0 0%, #D9B56E 50%, #B58C47 80%, #EED39A 100%); }
-.aw-names { font-size: 8.6cqw; white-space: nowrap; }
-.aw-names.is-long { font-size: 7cqw; }
+.aw-names { font-size: calc(8.6cqw * var(--nm, 1)); white-space: nowrap; }
+.aw-names.is-long { font-size: calc(7cqw * var(--nm, 1)); }
 .aw-amp { font-size: .55em; }
-.aw-title { font-size: 9.6cqw; white-space: nowrap; }
-.aw-title.is-long { font-size: 7.4cqw; }
-.aw-big { font-size: 12cqw; }
-.aw-big.is-long { font-size: 9.6cqw; }
-.aw-serif { font-family: 'Playfair Display', serif; font-style: italic; font-size: 4.6cqw; color: var(--aw-ink); }
+.aw-title { font-size: calc(9.6cqw * var(--nm, 1)); white-space: nowrap; }
+.aw-title.is-long { font-size: calc(7.4cqw * var(--nm, 1)); }
+.aw-big { font-size: calc(12cqw * var(--nm, 1)); }
+.aw-big.is-long { font-size: calc(9.6cqw * var(--nm, 1)); }
+.aw-serif { font-family: var(--f-serif, 'Playfair Display'), serif; font-style: italic; font-size: 4.6cqw; color: var(--aw-ink); }
 .aw-sub { font-style: italic; font-size: 2.9cqw; }
 .aw-sub-tight { margin-top: -1cqw; }
-.aw-baby { font-family: 'Great Vibes', cursive; font-size: 7.2cqw; line-height: 1.15; color: var(--aw-accent, #8A6A3A); white-space: nowrap; }
-.aw-baby.is-long { font-size: 6cqw; }
+.aw-baby { font-family: var(--f-name, 'Great Vibes'), cursive; font-size: calc(7.2cqw * var(--nm, 1)); line-height: 1.15; color: var(--aw-accent, #8A6A3A); white-space: nowrap; }
+.aw-baby.is-long { font-size: calc(6cqw * var(--nm, 1)); }
 .is-dark .aw-baby { color: #F1E6D2; }
 .aw-orn { width: 14cqw; color: #C9A45C; flex: none; }
 .aw-date { font-size: 2.1cqw; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
@@ -83,12 +83,12 @@
 .aws-adult .aw, .aws-aqiqah .aw { justify-content: space-around; }
 
 /* kids */
-.aw-kids { font-family: 'Fredoka', system-ui, sans-serif; justify-content: space-around; padding-top: 2cqw; }
+.aw-kids { font-family: var(--f-kbody, 'Fredoka'), system-ui, sans-serif; justify-content: space-around; padding-top: 2cqw; }
 .aw-kids .aw-k { font-weight: 600; letter-spacing: .24em; font-size: 2.2cqw; }
-.aw-kname { font-family: 'Pacifico', cursive; font-weight: 400; font-size: 10.5cqw; line-height: 1.25; color: var(--aw-accent); white-space: nowrap; }
-.aw-kname.is-long { font-size: 8cqw; }
+.aw-kname { font-family: var(--f-kname, 'Pacifico'), cursive; font-weight: var(--kw, 400); font-size: calc(10.5cqw * var(--nm, 1)); line-height: 1.25; color: var(--aw-accent); white-space: nowrap; }
+.aw-kname.is-long { font-size: calc(8cqw * var(--nm, 1)); }
 .aw-turn { font-weight: 600; font-size: 3.7cqw; }
-.aw-pill { background: var(--aw-accent); color: #fff; font-weight: 600; font-size: 2.6cqw; letter-spacing: .04em; text-transform: uppercase; padding: 1.2cqw 3.4cqw; border-radius: 99px; white-space: nowrap; }
+.aw-pill { background: var(--aw-accent); color: #fff; font-weight: 600; font-size: 2.3cqw; letter-spacing: .04em; text-transform: uppercase; padding: 1.2cqw 3.4cqw; border-radius: 99px; white-space: nowrap; }
 .aw-kvenue { font-weight: 600; font-size: 2.9cqw; }
 .aw-knote { font-size: 2.3cqw; opacity: .8; font-weight: 500; }
 .aw-badge { position: absolute; z-index: 2; left: 50%; top: 40.6%; width: 13.4cqw; height: 13.4cqw; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
@@ -97,3 +97,83 @@
 /* light cards: deepen sampled ink so small lines stay legible */
 .aw, .aw-serif { color: color-mix(in srgb, var(--aw-ink) 42%, #2F271D); }
 .is-dark .aw, .is-dark .aw-serif { color: var(--aw-ink); }
+
+/* ── Typography sets ─────────────────────────────────────────── */
+/* dates */
+.aw-dblock { display: grid; grid-template-columns: auto auto auto; align-items: center; column-gap: 3cqw; font-size: 2.1cqw; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; flex: none; }
+.aw-dblock span { padding: 1cqw 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; min-width: 15cqw; }
+.aw-dblock b { font-family: var(--f-num, var(--f-kick, inherit)); font-weight: 500; font-size: 7.4cqw; letter-spacing: 0; line-height: 1; }
+.aw-dblock em { grid-column: 1 / -1; font-style: normal; margin-top: 1.2cqw; }
+.aw-dsplit { display: flex; flex-direction: column; gap: .5cqw; line-height: 1.2; flex: none; }
+.aw-dsplit span { font-family: var(--f-kick, inherit); font-size: 2cqw; letter-spacing: .3em; text-transform: uppercase; }
+.aw-dsplit em { font-size: 3.7cqw; }
+.aw-ticket { border: .45cqw dashed var(--aw-accent); color: var(--aw-accent); font-weight: 700; font-size: 2.3cqw; padding: 1.1cqw 3cqw; border-radius: 2cqw; white-space: nowrap; text-transform: uppercase; letter-spacing: .05em; }
+.aw-plain { color: var(--aw-accent); font-weight: 700; font-size: 2.5cqw; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.aw-plain, .aw-ticket, .aw-pill { flex: none; }
+/* solid-colour names (no gold foil) */
+.aw[class*="awt-"] .aw-script.solid, .awt-editorial .aw-script, .awt-yeseva .aw-script, .awt-tangerine .aw-script, .awt-engraved .aw-script {
+  background: none; -webkit-text-fill-color: currentColor; color: color-mix(in srgb, var(--aw-ink) 25%, #2A1F14); }
+.is-dark .awt-editorial .aw-script, .is-dark .awt-yeseva .aw-script, .is-dark .awt-tangerine .aw-script, .is-dark .awt-engraved .aw-script { color: #F4E7CC; }
+/* accent-coloured names */
+.awt-parisian .aw-script, .awt-allura .aw-script { background: none; -webkit-text-fill-color: currentColor; color: var(--aw-accent, color-mix(in srgb, var(--aw-ink) 55%, #7A4E2C)); }
+.is-dark .awt-parisian .aw-script, .is-dark .awt-allura .aw-script { color: #EBCF95; }
+
+.awt-copper { --f-name: 'Pinyon Script'; --f-kick: 'Cinzel'; --f-body: 'Cormorant Garamond'; --nm: .98; --km: .92; }
+.awt-copper .aw-k, .awt-copper .aw-dblock { letter-spacing: .18em; }
+.awt-engraved { --vf: .93; --f-name: 'Cinzel Decorative'; --f-kick: 'Cinzel'; --f-num: 'Cinzel'; --f-body: 'EB Garamond'; --nm: .64; --km: .9; }
+.awt-engraved .aw-script { letter-spacing: .04em; line-height: 1.3; }
+.awt-engraved .aw-amp { font-family: 'Pinyon Script', cursive; font-size: 1.15em; padding: 0 .1em; }
+.awt-editorial { --vf: .87; --dem: .86; --f-name: 'Bodoni Moda'; --f-kick: 'Jost'; --f-body: 'Bodoni Moda'; --f-serif: 'Bodoni Moda'; --nm: .8; --km: .82; }
+.awt-editorial .aw-script { font-style: italic; font-weight: 400; letter-spacing: -.01em; line-height: 1.25; }
+.awt-editorial .aw-k, .awt-editorial .aw-dsplit span { font-weight: 400; letter-spacing: .34em; }
+.awt-parisian { --f-name: 'Parisienne'; --f-body: 'EB Garamond'; --f-kick: 'Marcellus'; --nm: .86; }
+.awt-allura { --vf: .82; --dem: .86; --f-name: 'Allura'; --f-kick: 'Marcellus'; --f-body: 'Marcellus'; --nm: 1.02; --km: .9; }
+.awt-italianno { --f-name: 'Italianno'; --f-kick: 'Italiana'; --f-num: 'Italiana'; --f-body: 'Cormorant Garamond'; --nm: 1.22; --km: 1.05; }
+.awt-italianno .aw-script { line-height: 1; }
+.awt-tangerine { --vf: .82; --dem: .84; --f-name: 'Tangerine'; --f-kick: 'Cormorant Garamond'; --f-body: 'Lora'; --nm: 1.24; }
+.awt-tangerine .aw-script { font-weight: 700; line-height: 1; }
+.awt-yeseva { --f-name: 'Yeseva One'; --f-kick: 'Jost'; --f-body: 'Cormorant Garamond'; --f-serif: 'Cormorant Garamond'; --nm: .74; --km: .85; }
+.awt-yeseva .aw-script { letter-spacing: .01em; line-height: 1.3; }
+.awt-yeseva .aw-amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .85em; }
+.awt-yeseva .aw-k, .awt-yeseva .aw-date { font-weight: 400; letter-spacing: .3em; }
+
+/* kids sets */
+.awt-lilita { --f-kname: 'Lilita One'; --f-kbody: 'Nunito'; --nm: .92; }
+.awt-lilita .aw-kname { letter-spacing: .02em; text-shadow: .5cqw .5cqw 0 color-mix(in srgb, var(--aw-accent) 25%, transparent); }
+.awt-lilita .aw-turn { font-weight: 800; }
+.awt-chewy { --f-kname: 'Chewy'; --f-kbody: 'Baloo 2'; --nm: 1; }
+.awt-chewy .aw-kname { letter-spacing: .03em; transform: rotate(-3deg); }
+.awt-gluten { --f-kname: 'Gluten'; --f-kbody: 'Comfortaa'; --kw: 600; --nm: .88; }
+.awt-gluten .aw-turn, .awt-gluten .aw-kvenue { font-weight: 600; }
+.awt-sniglet { --f-kname: 'Sniglet'; --f-kbody: 'Sniglet'; --kw: 800; --nm: .95; }
+.awt-sniglet .aw-kname { letter-spacing: .01em; }
+.awt-sniglet .aw-turn, .awt-sniglet .aw-kvenue { font-weight: 400; }
+.awt-sniglet .aw-k, .awt-sniglet .aw-knote, .awt-sniglet .aw-plain, .awt-sniglet .aw-ticket, .awt-sniglet .aw-pill { font-weight: 400; }
+.awt-engraved .aw-names.is-long, .awt-yeseva .aw-names.is-long { font-size: calc(6.2cqw * var(--nm, 1)); }
+/* accent names on light cards: always deepened so a pale sampled accent never washes out */
+.awt-parisian .aw-script, .awt-allura .aw-script, .aw-baby { color: color-mix(in srgb, var(--aw-accent, #8A6A3A) 50%, #2F2418); }
+.is-dark .awt-parisian .aw-script, .is-dark .awt-allura .aw-script, .is-dark .aw-baby { color: #EBCF95; }
+.awt-allura .aw-venue, .awt-allura .aw-close, .awt-allura .aw-sub, .awt-allura .aw-dsplit em { font-style: normal; }
+
+/* ── Readable on phones: small lines never drop below these sizes ── */
+.aw .aw-k { font-size: max(calc(2.05cqw * var(--km, 1)), 8.5px); }
+.aw .aw-date { font-size: max(2.1cqw, 9px); }
+.aw .aw-dblock { font-size: max(2.1cqw, 8.5px); }
+.aw .aw-dblock b { font-size: max(7.4cqw, 24px); }
+.aw .aw-dsplit span { font-size: max(2cqw, 8.5px); }
+.aw .aw-dsplit em { font-size: max(calc(3.7cqw * var(--dem, 1)), 12.5px); }
+.aw .aw-venue { font-size: max(calc(3cqw * var(--vf, 1)), 11.5px); }
+.aw .aw-close { font-size: max(calc(2.5cqw * var(--vf, 1)), 10px); }
+.aw .aw-sub { font-size: max(calc(2.9cqw * var(--vf, 1)), 10.5px); }
+.aw-kids .aw-k { font-size: max(2.2cqw, 8.5px); }
+.aw-kids .aw-turn { font-size: max(3.7cqw, 13px); }
+.aw-kids .aw-pill, .aw-kids .aw-ticket { font-size: max(2.3cqw, 9px); }
+.aw-kids .aw-plain { font-size: max(2.5cqw, 9.5px); }
+.aw-kids .aw-kvenue { font-size: max(2.9cqw, 11px); }
+.aw-kids .aw-knote { font-size: max(2.3cqw, 9.5px); }
+.aw .aw-bism { font-size: max(4.2cqw, 14px); }
+.aw .aw-urdu { font-size: max(3.6cqw, 13px); }
+/* original collection: same phone minimums */
+.art-card .art-kicker { font-size: max(2.3cqw, 8.5px); }
+.art-card .art-date { font-size: max(2.15cqw, 9px); }
+.art-card .art-venue { font-size: max(3.1cqw, 11.5px); }

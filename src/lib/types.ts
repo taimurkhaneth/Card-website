@@ -17,6 +17,7 @@ export type ArtSpec = {
   nameColor?: string;         // names; default gold
   w?: number;                 // full: width of the words, % of the card (default 72)
   style?: "wedding" | "anniv" | "islamic" | "kids" | "adult" | "aqiqah" | "gender"; // word layout drawn on the artwork
+  type?: string; // typography set for the words (see TYPE_SETS in Art.tsx)
   ink?: string;               // small text colour sampled from the artwork
   accent?: string;            // highlight colour (kids badge and names, Aqiqah baby name)
   bg?: string;                // ground colour of the word area

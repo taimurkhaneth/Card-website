@@ -94,7 +94,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
           <div className="mx-auto max-w-[1200px] px-5 py-20">
             <p className="font-script text-[40px] text-[#9C7B45] leading-none text-center">You may also love</p>
             <h2 className="font-display text-[34px] mb-10 text-center">More in this style</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">{others.map(o => <ArchCard key={o.id} t={o} />)}</div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10">{others.map(o => <ArchCard key={o.id} t={o} />)}</div>
           </div>
         </section>
       )}

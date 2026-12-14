@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import Invitation from "@/components/invite/Invitation";
 import { getSetting, templateBySlug } from "@/lib/repo";
 import { demoData } from "@/lib/demo";
@@ -14,6 +15,7 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   const [{ slug }, { embed, o }] = await Promise.all([params, searchParams]);
   const t = templateBySlug(slug);
   if (!t || !t.active) notFound();
+  if (t.art?.image) preload(t.art.image, { as: "image", fetchPriority: "high" });
   const own = occasionForTemplate(t);
   const base = demoData(isOccasion(o) ? o : own);
   const demo = !isOccasion(o) || o === own ? applyArtSample(base.content, base.events, t.art) : base;

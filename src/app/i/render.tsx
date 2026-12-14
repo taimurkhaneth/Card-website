@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import Invitation from "@/components/invite/Invitation";
 import { currentUser } from "@/lib/auth";
 import { bumpViews, eventsFor, getSetting, guestByToken, invitationBySlug, markGuestOpened, templateById, wishesFor } from "@/lib/repo";
@@ -16,6 +17,7 @@ export async function renderInvite(slug: string, opts: { token?: string; only?: 
   const inv = invitationBySlug(slug);
   if (!inv) notFound();
   const t = templateById(inv.templateId);
+  if (t?.art?.image) preload(t.art.image, { as: "image", fetchPriority: "high" });
   if (!t) notFound();
   const user = await currentUser();
   const isOwner = !!user && (user.id === inv.userId || user.role === "admin");
