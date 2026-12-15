@@ -4,19 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import type { ArtSpec, Content, EventItem, Layout } from "@/lib/types";
 import { ArtCard } from "./Art";
 import { EnvelopeOpener } from "./Envelope";
+import { CurtainScene, DoorScene } from "./Scenes";
 import { Garland, JaaliPattern, Seal, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 
 type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void; art?: ArtSpec | null; first?: EventItem | null; eventCount?: number };
 
-type ArtOpener = "doors" | "envelope" | "gift";
-const ART_DURATION: Record<ArtOpener, number> = { doors: 1750, envelope: 2450, gift: 1500 };
+type ArtOpener = "doors" | "envelope" | "gift" | "curtain";
+const ART_DURATION: Record<ArtOpener, number> = { doors: 2250, envelope: 2450, gift: 1500, curtain: 2300 };
 function openerFor(art?: ArtSpec | null): ArtOpener {
-  const st = art?.style;
-  if (st === "kids") return "gift";
-  if (st === "anniv" || st === "adult" || st === "gender") return "envelope";
-  if (st === "wedding" && ["editorial", "parisian", "allura", "yeseva", "tangerine"].includes(art?.type ?? "")) return "envelope";
-  return "doors";
+  const st = art?.style, ty = art?.type ?? "";
+  let h = 0; for (const ch of art?.image ?? "") h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const pick = <T,>(xs: T[]) => xs[Math.abs(h) % xs.length];
+  if (st === "kids") return pick<ArtOpener>(["gift", "curtain", "gift"]);
+  if (st === "aqiqah" || st === "gender") return pick<ArtOpener>(["curtain", "envelope"]);
+  if (st === "anniv" || st === "adult") return pick<ArtOpener>(["envelope", "curtain", "envelope"]);
+  if (st === "wedding") {
+    if (["royal", "engraved", "copper", "italianno"].includes(ty)) return "doors";
+    if (["allura", "tangerine"].includes(ty)) return "curtain";
+    return "envelope";
+  }
+  return pick<ArtOpener>(["doors", "curtain", "doors", "envelope"]);
 }
 
 const DURATION: Record<Layout, number> = { mehrab: 1900, curtain: 2000, floral: 2100, mehndi: 1600, modern: 1500, reel: 3300, party: 2300, art: 1700 };
@@ -51,19 +59,13 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
       const card = <ArtCard art={art} content={content} first={first ?? null} eventCount={eventCount ?? 0} bare />;
       const backdrop = <div className="art-backdrop" style={{ backgroundImage: `url(${art.image})` }} aria-hidden />;
       if (kind === "doors") return (
-        <div {...common} className={`${common.className} opx opx-doors ${art.dark ? "is-dark" : ""}`}>
-          {backdrop}
-          <div className="opx-light" aria-hidden />
-          {(["l", "r"] as const).map(side => (
-            <div key={side} className={`opx-door ${side}`} aria-hidden>
-              <JaaliPattern id={`opx-j${side}`} />
-              <span className="opx-arch" /><span className="opx-ring" />
-            </div>
-          ))}
-          <div className="opx-center">
-            <div className="opx-seal"><span>{n.initials}</span></div>
-            <p className="opx-hint">{hint}</p>
-          </div>
+        <div {...common} className={`${common.className} opx ods`}>
+          <DoorScene art={art} hint={hint} />
+        </div>
+      );
+      if (kind === "curtain") return (
+        <div {...common} className={`${common.className} opx ocs ${art.dark ? "is-dark" : ""}`}>
+          <CurtainScene art={art} hint={hint} />
         </div>
       );
       if (kind === "envelope") return (

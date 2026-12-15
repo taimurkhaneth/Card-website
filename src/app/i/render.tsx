@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import Invitation from "@/components/invite/Invitation";
+import { PhoneStage } from "@/components/invite/PhoneStage";
+import { stageColours } from "@/lib/stage";
 import { currentUser } from "@/lib/auth";
 import { bumpViews, eventsFor, getSetting, guestByToken, invitationBySlug, markGuestOpened, templateById, wishesFor } from "@/lib/repo";
 import { namesOf } from "@/components/invite/names";
@@ -13,7 +15,7 @@ export async function meta(slug: string) {
   return { title: { absolute: `${title}: you are invited` }, description: inv.content.message.slice(0, 160), robots: { index: false } };
 }
 
-export async function renderInvite(slug: string, opts: { token?: string; only?: string }) {
+export async function renderInvite(slug: string, opts: { token?: string; only?: string; phone?: boolean }) {
   const inv = invitationBySlug(slug);
   if (!inv) notFound();
   const t = templateById(inv.templateId);
@@ -33,20 +35,23 @@ export async function renderInvite(slug: string, opts: { token?: string; only?: 
   let guest = null;
   if (opts.token && inv.plan === "guests") {
     const g = guestByToken(inv.id, opts.token);
-    if (g) { guest = g; if (!isOwner) markGuestOpened(g.id); }
+    if (g) { guest = g; if (!isOwner && !opts.phone) markGuestOpened(g.id); }
   }
   if (opts.only) {
     const one = events.filter(e => e.id === opts.only);
     if (one.length) events = one;
   }
-  if (!isOwner && !guest) bumpViews(inv.id);
+  if (!isOwner && !guest && !opts.phone) bumpViews(inv.id);
 
   const notice = inv.plan === "none" ? "Preview. Only you can see this until the card is activated." : inv.status === "paused" ? "Paused. Guests cannot see this card." : undefined;
-  return (
+  const card = (
     <Invitation mode={inv.plan === "none" ? "demo" : "live"} template={t} content={inv.content} events={events}
       guest={guest} slug={inv.slug} notice={notice} brand={brand}
       wishes={inv.plan === "none" ? undefined : wishesFor(inv.id).map(w => ({ name: w.name, message: w.message }))} />
   );
+  if (opts.phone) return <>{card}<style>{".inv-notice{top:58px!important}"}</style></>;
+  const c = stageColours(t);
+  return <PhoneStage kind="guest" stage={c.stage} top={c.top}>{card}</PhoneStage>;
 }
 
 function Closed({ text, brand }: { text: string; brand: string }) {

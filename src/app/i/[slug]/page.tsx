@@ -4,7 +4,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return meta((await params).slug);
 }
 
-export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ f?: string }> }) {
-  const [{ slug }, { f }] = await Promise.all([params, searchParams]);
-  return renderInvite(slug, { only: f });
+export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ f?: string; phone?: string }> }) {
+  const [{ slug }, { f, phone }] = await Promise.all([params, searchParams]);
+  return renderInvite(slug, { only: f, phone: !!phone });
 }

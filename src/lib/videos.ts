@@ -30,6 +30,17 @@ const WEDDING_SONGS: VideoSong[] = [
   { id: "o-piya", label: "O Piya", src: "/music/o-piya.mp3" },
   { id: "aaj-sajeya", label: "Aaj Sajeya", src: "/music/aaj-sajeya.mp3" },
   { id: "chaap-tilak", label: "Chaap Tilak", src: "/music/chaap-tilak.mp3" },
+  { id: "ishq-sufiyana", label: "Ishq Sufiyana", src: "/music/ishq-sufiyana.mp3" },
+];
+
+const KIDS_SONGS: VideoSong[] = [
+  { id: "happy-birthday-school", label: "Happy Birthday", src: "/music/happy-birthday-school.mp3" },
+  { id: "birthday-joy", label: "Birthday Joy", src: "/music/birthday-joy.mp3" },
+  { id: "happy-birthday-fun", label: "Party Time", src: "/music/happy-birthday-fun.mp3" },
+  { id: "kids-play", label: "Playtime", src: "/music/kids-play.mp3" },
+  { id: "pooh", label: "Winnie the Pooh", src: "/music/pooh.mp3" },
+  { id: "married-life", label: "Married Life", src: "/music/married-life.mp3" },
+  { id: "inside-out", label: "Inside Out", src: "/music/inside-out.mp3" },
 ];
 
 export const VIDEOS: VideoDesign[] = [
@@ -49,25 +60,25 @@ export const VIDEOS: VideoDesign[] = [
     name: "Gingerbread Wonderland", occasion: "Birthday", tab: "birthday", occasionKeys: ["birthday"], seconds: 24,
     tagline: "A sugar-frosted castle for a sweet celebration",
     description: "Gingerbread friends wave from a candy castle while the name, date, time and venue sparkle in across the sky.",
-    songs: [{ id: "original", label: "Original score" }],
+    songs: [{ id: "original", label: "Original score" }, ...KIDS_SONGS],
   }),
   v("fairy-garden", {
     name: "Enchanted Fairy Garden", occasion: "Birthday", tab: "birthday", occasionKeys: ["birthday"], seconds: 24,
     tagline: "Once upon a time, in an enchanted garden",
     description: "A fairy flies through a storybook forest and delivers a sealed letter that opens into the party details.",
-    songs: [{ id: "original", label: "Original score" }],
+    songs: [{ id: "original", label: "Original score" }, ...KIDS_SONGS],
   }),
   v("birthday-express", {
     name: "Birthday Express", occasion: "Birthday", tab: "birthday", occasionKeys: ["birthday"], seconds: 27,
     tagline: "All aboard for the party",
     description: "A little steam train puffs through the countryside to a garden full of balloons, then pulls up at a rose-framed sign with every detail.",
-    songs: [{ id: "original", label: "Original score" }],
+    songs: [{ id: "original", label: "Original score" }, ...KIDS_SONGS],
   }),
   v("silly-goose-garden", {
     name: "Silly Goose Garden", occasion: "Birthday", tab: "birthday", occasionKeys: ["birthday"], seconds: 32,
     tagline: "A little something to honk about",
     description: "Watercolour geese in blue bows waddle through a spring meadow, from the invitation to the picnic to the RSVP.",
-    songs: [{ id: "original", label: "Original score" }],
+    songs: [{ id: "original", label: "Original score" }, ...KIDS_SONGS],
   }),
 ];
 

@@ -487,3 +487,29 @@
 .nr-wm-row span { font-family: 'Cinzel', 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(15px, 3.4vmin, 24px); letter-spacing: .32em;
   color: rgba(255, 255, 255, .24); -webkit-text-stroke: .6px rgba(30, 26, 20, .12); text-shadow: 0 0 1px rgba(30, 26, 20, .08); }
 .nr-wm-row span:nth-child(even) { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: .12em; font-size: clamp(16px, 3.6vmin, 26px); }
+
+/* ═════════ Phone stage (laptops and desktops) ═════════ */
+@media (min-width: 860px) { .ps-pending { visibility: hidden; } }
+.ps { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; color: #F7F1E6;
+  background: radial-gradient(ellipse 70% 60% at 50% 38%, var(--stage-top), var(--stage) 62%, color-mix(in srgb, var(--stage) 70%, #000) 100%); }
+.ps::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle at 18% 22%, rgba(255,255,255,.07), transparent 40%), radial-gradient(circle at 82% 78%, rgba(255,255,255,.05), transparent 40%); }
+.ps-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 32px; }
+.ps-brand { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; letter-spacing: .02em; color: inherit; }
+.ps-name { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.1; }
+.ps-name span { display: block; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; opacity: .7; margin-bottom: 3px; }
+.ps-actions { display: flex; gap: 10px; }
+.ps-btn { display: inline-grid; place-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #F7F1E6; color: #2B2A22; }
+.ps-btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px rgba(247,241,230,.45); }
+.ps-btn:hover { filter: brightness(1.05); } .ps-btn-ghost:hover { background: rgba(255,255,255,.08); }
+.ps-floor { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.ps-slot { position: relative; flex: none; }
+.ps-phone { position: absolute; left: 0; top: 0; width: 414px; height: 868px; transform-origin: 0 0; border-radius: 64px; padding: 12px;
+  background: linear-gradient(145deg, #3a3a3c, #121214 40%, #2a2a2c); box-shadow: 0 0 0 2px #5b5b5f inset, 0 0 0 1px #0a0a0a, 0 60px 120px -30px rgba(0,0,0,.65), 0 30px 60px -20px rgba(0,0,0,.45); }
+.ps-screen { position: relative; width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #000; }
+.ps-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ps-island { position: absolute; top: 11px; left: 50%; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; pointer-events: none; }
+.ps-btn-side { position: absolute; width: 4px; border-radius: 2px; background: #2c2c2e; }
+.ps-btn-side.l1 { left: -4px; top: 170px; height: 34px; } .ps-btn-side.l2 { left: -4px; top: 222px; height: 64px; } .ps-btn-side.r1 { right: -4px; top: 240px; height: 96px; }
+.ps-foot { position: relative; z-index: 2; text-align: center; padding: 0 0 18px; font-size: 13px; opacity: .75; }
+.ps-foot a { text-decoration: underline; }
