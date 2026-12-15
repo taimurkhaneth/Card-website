@@ -61,8 +61,8 @@ export default async function Home() {
     <>
       {/* ───────────── Hero ───────────── */}
       <section className="relative overflow-hidden bg-[#26301F] text-[#F8F5EF]">
-        <img src="/home/hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-[28%_45%]" />
-        <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(38,48,31,.05) 25%, rgba(38,48,31,.62) 100%), linear-gradient(0deg, rgba(38,48,31,.6), transparent 34%), linear-gradient(180deg, rgba(38,48,31,.45), transparent 22%)" }} />
+        <img src="/home/hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-[30%_50%]" />
+        <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(38,48,31,0) 30%, rgba(38,48,31,.38) 100%), linear-gradient(0deg, rgba(38,48,31,.55), transparent 30%), linear-gradient(180deg, rgba(38,48,31,.45), transparent 22%)" }} />
         <SiteNav signedIn={!!user} isAdmin={user?.role === "admin"} />
 
         <div className="relative z-10 nr-wrap pt-10 lg:pt-6 pb-12 flex justify-center lg:justify-end">
@@ -88,7 +88,7 @@ export default async function Home() {
 
         <div className="relative z-10 nr-wrap pb-9">
           <nav aria-label="Browse by occasion" className="nr-glass-light mx-auto max-w-[1080px] rounded-[18px] text-[#2F3B2C] overflow-x-auto">
-            <div className="grid grid-cols-7 min-w-[640px]">
+            <div className="grid min-w-[640px]" style={{ gridTemplateColumns: `repeat(${OCCASIONS.length}, minmax(0, 1fr))` }}>
               {OCCASIONS.map((o, n) => (
                 <Link key={o.href} href={o.href} className={`group flex flex-col items-center gap-1.5 py-4 px-2 text-center transition-colors hover:bg-white/50 ${n < OCCASIONS.length - 1 ? "border-r border-[rgba(113,129,107,.25)]" : ""}`}>
                   <span className="transition-transform group-hover:-translate-y-0.5">{o.icon}</span>
