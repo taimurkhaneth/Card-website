@@ -2,7 +2,6 @@ export type Format = "static" | "animated" | "video";
 export const FORMATS: { id: Format; label: string; blurb: string }[] = [
   { id: "static", label: "Static", blurb: "One still card, beautifully illustrated" },
   { id: "animated", label: "Animated", blurb: "Cards that move as guests open them" },
-  { id: "video", label: "Video", blurb: "A short film your guests watch on WhatsApp" },
 ];
 export type Layout = "mehrab" | "curtain" | "floral" | "mehndi" | "modern" | "reel" | "party" | "art";
 

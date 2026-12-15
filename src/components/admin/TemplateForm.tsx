@@ -75,7 +75,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
             </label>
             <label className="field"><span>Format</span>
               <select name="format" className="input" defaultValue={t?.format ?? "static"}>
-                <option value="static">Static</option><option value="animated">Animated</option><option value="video">Video</option>
+                <option value="static">Static</option><option value="animated">Animated</option>
               </select>
             </label>
             <label className="field"><span>Order in shop</span><input name="sort" type="number" className="input" defaultValue={t?.sort ?? 50} /></label>
