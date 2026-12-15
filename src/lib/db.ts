@@ -226,6 +226,24 @@ function seed(db: DatabaseSync) {
     db.prepare(`UPDATE templates SET active = 0, featured = 0 WHERE layout = 'art' AND slug NOT IN (${keep.map(() => "?").join(",")})`).run(...keep);
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_full_only', '1')").run();
   }
+  // Revised selection (owner's list): bring designs back, then hide only the anniversaries, the designs the owner
+  // picked out, and the wedding designs below the owner's cut-off. Hidden, not deleted: admin can switch any back on.
+  const revised = db.prepare("SELECT value FROM settings WHERE key = 'migr_selection_v2'").get() as { value: string } | undefined;
+  if (!revised) {
+    const picked = ["butterfly-blossom", "desert-blessings", "peony-dreams", "mosque-garden", "garden-of-noor", "safari-adventure", "enchanted-forest",
+      "floral-arch", "regalia-red", "moroccan-nights", "modern-monogram", "garden-wedding", "lavender-dreams", "paper-scroll", "islamic-nikah",
+      "lilac-dreams", "chinoiserie-blossom", "whimsical-woods", "starlit-pavilion", "sufi-elegance", "rajasthani-charm", "royal-aangan",
+      "heritage-charm", "blush-gold", "sunset-soir-e", "artistic-brush", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal"];
+    const belowCutoff = ["celestial-nikah", "modern-classic", "desert-oasis", "mughal-grandeur", "noor-e-nikah", "velvet-vows", "peony-affair",
+      "twilight-sutra", "ivory-elegance", "emerald-royale", "candlelit-vows", "minimal-muse", "crystal-affair", "rajwada-classic", "lotus-serenity",
+      "rose-garden", "midnight-bloom", "champagne-chic", "mughal-heritage", "royal-durbar", "garden-soir-e", "minimal-luxe", "twilight-garden",
+      "celestial-night", "white-bloom", "olive-serenity", "tuscan-terrace", "silk-brocade", "autumn-vows"];
+    const hide = [...picked, ...belowCutoff];
+    const q = hide.map(() => "?").join(",");
+    db.prepare(`UPDATE templates SET active = 1 WHERE layout = 'art' AND occasion NOT IN ('Eid', 'Milad', 'Islamic', 'Ramadan', 'Anniversary') AND slug NOT IN (${q})`).run(...hide);
+    db.prepare(`UPDATE templates SET active = 0, featured = 0 WHERE layout = 'art' AND (occasion = 'Anniversary' OR slug IN (${q}))`).run(...hide);
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_selection_v2', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {
