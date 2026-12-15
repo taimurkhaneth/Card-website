@@ -9,7 +9,6 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 const ic = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, "aria-hidden": true } as const;
 const OCCASIONS = [
   { href: "/invitations/wedding", label: "Weddings", icon: <svg width="28" height="28" viewBox="0 0 24 24" {...ic}><circle cx="9" cy="14" r="5" /><circle cx="15" cy="14" r="5" /><path d="M10 6l2-3 2 3" /></svg> },
-  { href: "/invitations/milad", label: "Islamic", icon: <svg width="28" height="28" viewBox="0 0 24 24" {...ic}><path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" /></svg> },
   { href: "/invitations/birthday", label: "Birthdays", icon: <svg width="28" height="28" viewBox="0 0 24 24" {...ic}><rect x="4" y="11" width="16" height="9" rx="1" /><path d="M4 15h16M8 11V8M12 11V7M16 11V8" /></svg> },
   { href: "/invitations/aqiqah", label: "Aqiqah", icon: <svg width="28" height="28" viewBox="0 0 24 24" {...ic}><path d="M5 20V11a7 7 0 0 1 14 0v9M3.5 20h17M9 20v-5a3 3 0 0 1 6 0v5" /></svg> },
   { href: "/invitations/baby", label: "Baby & Family", icon: <svg width="28" height="28" viewBox="0 0 24 24" {...ic}><circle cx="12" cy="13" r="6" /><circle cx="8" cy="6" r="2.5" /><circle cx="16" cy="6" r="2.5" /></svg> },
@@ -28,7 +27,7 @@ const RASMS = [
   { href: "/invitations/nikah", img: "/designs/show/lily-arch.webp", alt: "The Lily Arch invitation for a Nikah", name: "Nikah", pos: "50% 20%" },
   { href: "/invitations/baraat", img: "/designs/show/night-garden.webp", alt: "The Night Garden invitation for a Baraat", name: "Baraat", pos: "50% 20%" },
   { href: "/invitations/walima", img: "/designs/show/olive-grove.webp", alt: "The Olive Grove invitation for a Walima", name: "Walima", pos: "50% 20%" },
-  { href: "/invitations/milad", img: "/designs/show/sufi-serenity.webp", alt: "The Sufi Serenity invitation for a Mehfil-e-Milad", name: "Milad", pos: "50% 20%" },
+  { href: "/invitations/aqiqah", img: "/designs/show/olive-blessing.webp", alt: "The Olive Blessing invitation for an Aqiqah", name: "Aqiqah", pos: "50% 20%" },
 ];
 
 const STEPS = [
@@ -144,7 +143,7 @@ export default async function Home() {
           <p className="text-[12px] tracking-[.3em] leading-[1.8] text-[#E8D4A8]">INSPIRED BY OUR HERITAGE</p>
           <h2 className="nr-serif text-[42px] sm:text-[50px] leading-[1.1] mt-3">Timeless celebrations</h2>
           <p className="mt-4 mb-7 text-[16px] leading-relaxed text-[#E3E8DD]">Arches, jaali, gold leaf and garden florals, drawn from the art of our weddings and made for the phone, in English and Urdu.</p>
-          <Link href="/designs?c=Islamic" className="nr-btn bg-[#F8F5EF] text-[#2F3B2C] !rounded-[10px] hover:bg-white">Explore the heritage designs</Link>
+          <Link href="/designs?c=Mughal" className="nr-btn bg-[#F8F5EF] text-[#2F3B2C] !rounded-[10px] hover:bg-white">Explore the heritage designs</Link>
         </div>
       </section>
 

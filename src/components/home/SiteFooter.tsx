@@ -19,7 +19,7 @@ export function SiteFooter() {
           <a href={waLink(s.whatsapp, "Hi, I have a question about an invitation")} target="_blank" rel="noreferrer" className="nr-btn nr-btn-line">Chat on WhatsApp</a>
         </div>
         <nav aria-label="Footer" className="mt-14 pt-6 border-t border-[rgba(232,212,168,.25)] flex flex-wrap gap-x-7 gap-y-2.5 justify-center text-[14px] text-[#E3E8DD]">
-          {[["/invitations/wedding", "Weddings"], ["/invitations/nikah", "Nikah"], ["/invitations/mehndi", "Mehndi"], ["/invitations/baraat", "Baraat"], ["/invitations/walima", "Walima"], ["/invitations/milad", "Milad"], ["/invitations/aqiqah", "Aqiqah"], ["/invitations/birthday", "Birthdays"], ["/pricing", "Pricing"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([h, l]) => (
+          {[["/invitations/wedding", "Weddings"], ["/invitations/nikah", "Nikah"], ["/invitations/mehndi", "Mehndi"], ["/invitations/baraat", "Baraat"], ["/invitations/walima", "Walima"], ["/invitations/aqiqah", "Aqiqah"], ["/invitations/birthday", "Birthdays"], ["/pricing", "Pricing"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([h, l]) => (
             <Link key={h} href={h} className="hover:text-[#F1E2BE]">{l}</Link>
           ))}
         </nav>

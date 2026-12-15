@@ -212,6 +212,12 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE layout != 'art'").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_samples', '1')").run();
   }
+  // Islamic-occasion designs are retired for now; new ones will replace them. Hidden, not deleted, so they can be switched back on in admin.
+  const hidIslamic = db.prepare("SELECT value FROM settings WHERE key = 'migr_hide_islamic'").get() as { value: string } | undefined;
+  if (!hidIslamic) {
+    db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE occasion IN ('Eid', 'Milad', 'Islamic', 'Ramadan')").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_islamic', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

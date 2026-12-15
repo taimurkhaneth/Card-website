@@ -28,13 +28,15 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
   const all = listTemplates({ activeOnly: true });
   let h1: string, intro: string, occ: OccasionKey, list = all;
   const vids = VIDEOS.filter(v => v.occasionKeys.includes(k));
+  let soon = false;
   if (isOccasion(k)) {
     const o = OCCASION_BY_KEY[k];
     h1 = o.heading; intro = o.intro; occ = o.key;
     const order = o.designs;
     list = all.filter(t => t.art && occasionForTemplate(t) === o.key).sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
     /* Occasions without designs of their own borrow the closest ones, so no page is ever empty. */
-    if (list.length < 8) {
+    soon = !list.length && (o.key === "eid" || o.key === "milad");
+    if (list.length < 8 && !soon) {
       const near: Partial<Record<OccasionKey, string[]>> = {
         bridal: ["Engagement", "Anniversary", "Wedding"], bachelor: ["Baraat", "Engagement"],
         celebration: ["Birthday", "Anniversary", "Engagement", "Eid"], corporate: ["Anniversary", "Engagement"], milad: ["Islamic", "Eid"],
@@ -63,7 +65,7 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
             className={`px-3.5 py-1.5 rounded-full text-[14px] ${o.key === occ && isOccasion(k) ? "bg-kohl text-paper" : "bg-[#FBF8F2] ring-1 ring-[#D8CBAE] hover:ring-kohl"}`}>{o.label}</Link>
         ))}
       </div>
-      <p className="text-[15px] text-ink-soft mt-8 mb-10 text-center">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>
+      {!soon && <p className="text-[15px] text-ink-soft mt-8 mb-10 text-center">Every design below shows sample wording for this occasion. Open one to try it with your own.</p>}{soon && <div className="mt-8" />}
       {vids.length > 0 && (
         <div className="mb-10 sm:mb-14">
           <div className="flex items-end justify-between gap-3 mb-4">
@@ -74,7 +76,14 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
           <h2 className="nr-serif text-[24px] sm:text-[30px] text-[#2F3B2C] mt-12 sm:mt-16 mb-4">Card invitations</h2>
         </div>
       )}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>
+      {soon ? (
+        <div className="rounded-[20px] border border-dashed border-[#C9BFA8] bg-[#FBF8F2] px-6 py-14 text-center">
+          <p className="nr-script text-[40px] text-[#9C7B45] leading-none">Coming soon</p>
+          <p className="nr-serif text-[24px] mt-2">New designs for this occasion are being made</p>
+          <p className="text-[15px] text-[#4E5E4A] mt-2 max-w-[46ch] mx-auto">They will appear here as soon as they are ready. Need one for your event now? We can design it for you.</p>
+          <Link href="/contact" className="nr-btn nr-btn-dark mt-5 inline-flex">Request a custom design</Link>
+        </div>
+      ) : <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10">{list.map(t => <ArchCard key={t.id} t={t} occasion={t.art ? undefined : occ} />)}</div>}
     </div>
     </>
   );

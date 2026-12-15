@@ -3,17 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import type { ArtSpec, Content, EventItem, Layout } from "@/lib/types";
 import { ArtCard } from "./Art";
+import { EnvelopeOpener } from "./Envelope";
 import { Garland, JaaliPattern, Seal, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 
 type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void; art?: ArtSpec | null; first?: EventItem | null; eventCount?: number };
 
 type ArtOpener = "doors" | "envelope" | "gift";
-const ART_DURATION: Record<ArtOpener, number> = { doors: 1750, envelope: 2300, gift: 1500 };
+const ART_DURATION: Record<ArtOpener, number> = { doors: 1750, envelope: 2450, gift: 1500 };
 function openerFor(art?: ArtSpec | null): ArtOpener {
   const st = art?.style;
   if (st === "kids") return "gift";
   if (st === "anniv" || st === "adult" || st === "gender") return "envelope";
+  if (st === "wedding" && ["editorial", "parisian", "allura", "yeseva", "tangerine"].includes(art?.type ?? "")) return "envelope";
   return "doors";
 }
 
@@ -65,16 +67,8 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
         </div>
       );
       if (kind === "envelope") return (
-        <div {...common} className={`${common.className} opx opx-env ${art.dark ? "is-dark" : ""}`} style={{ ["--env" as string]: art.bg ?? "#EFE4D2" }}>
-          {backdrop}
-          <div className="opx-env-stage">
-            <div className="opx-env-back" aria-hidden />
-            <div className="opx-env-pocket"><div className="opx-env-card">{card}</div></div>
-            <div className="opx-env-front" aria-hidden />
-            <div className="opx-env-flap" aria-hidden />
-            <div className="opx-seal opx-env-seal"><span>{n.initials}</span></div>
-          </div>
-          <p className="opx-hint">{hint}</p>
+        <div {...common} className={`${common.className} opx opv`}>
+          <EnvelopeOpener art={art} initials={n.initials} slug={art.image} card={card} hint={hint} />
         </div>
       );
       return (

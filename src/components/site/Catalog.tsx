@@ -18,7 +18,7 @@ type Occ = "all" | "wedding" | "islamic" | "birthday" | "baby" | "anniversary" |
 const OCC: { id: Occ; label: string; img: string }[] = [
   { id: "all", label: "All occasions", img: "/designs/show/royal-mughal.webp" },
   { id: "wedding", label: "Weddings", img: "/designs/show/lily-arch.webp" },
-  { id: "islamic", label: "Islamic", img: "/designs/show/sufi-serenity.webp" },
+  { id: "islamic", label: "Islamic", img: "/designs/show/olive-blessing.webp" },
   { id: "birthday", label: "Birthdays", img: "/designs/show/petal-cake.webp" },
   { id: "baby", label: "Baby & family", img: "/designs/show/little-lilac-bear.webp" },
   { id: "anniversary", label: "Anniversaries", img: "/designs/show/golden-bands.webp" },
