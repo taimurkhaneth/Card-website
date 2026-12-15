@@ -244,6 +244,11 @@ function seed(db: DatabaseSync) {
     db.prepare(`UPDATE templates SET active = 0, featured = 0 WHERE layout = 'art' AND (occasion = 'Anniversary' OR slug IN (${q}))`).run(...hide);
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_selection_v2', '1')").run();
   }
+  // Owner removed three more (hidden, not deleted).
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_hide_v3'").get()) {
+    db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE slug IN ('garden-romance', 'heritage-floral', 'garden-arch')").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_v3', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {
