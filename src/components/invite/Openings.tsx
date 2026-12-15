@@ -3,29 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { ArtSpec, Content, EventItem, Layout } from "@/lib/types";
 import { ArtCard } from "./Art";
-import { EnvelopeOpener } from "./Envelope";
-import { CurtainScene, DoorScene } from "./Scenes";
 import { Garland, JaaliPattern, Seal, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 
 type P = { layout: Layout; content: Content; guestName?: string; onOpen: () => void; onDone: () => void; art?: ArtSpec | null; first?: EventItem | null; eventCount?: number };
-
-type ArtOpener = "doors" | "envelope" | "gift" | "curtain";
-const ART_DURATION: Record<ArtOpener, number> = { doors: 2250, envelope: 2450, gift: 1500, curtain: 2300 };
-function openerFor(art?: ArtSpec | null): ArtOpener {
-  const st = art?.style, ty = art?.type ?? "";
-  let h = 0; for (const ch of art?.image ?? "") h = (h * 31 + ch.charCodeAt(0)) | 0;
-  const pick = <T,>(xs: T[]) => xs[Math.abs(h) % xs.length];
-  if (st === "kids") return pick<ArtOpener>(["gift", "curtain", "gift"]);
-  if (st === "aqiqah" || st === "gender") return pick<ArtOpener>(["curtain", "envelope"]);
-  if (st === "anniv" || st === "adult") return pick<ArtOpener>(["envelope", "curtain", "envelope"]);
-  if (st === "wedding") {
-    if (["royal", "engraved", "copper", "italianno"].includes(ty)) return "doors";
-    if (["allura", "tangerine"].includes(ty)) return "curtain";
-    return "envelope";
-  }
-  return pick<ArtOpener>(["doors", "curtain", "doors", "envelope"]);
-}
 
 const DURATION: Record<Layout, number> = { mehrab: 1900, curtain: 2000, floral: 2100, mehndi: 1600, modern: 1500, reel: 3300, party: 2300, art: 1700 };
 
@@ -35,12 +16,11 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
   const n = namesOf(content);
 
-  const kind = layout === "art" ? openerFor(art) : null;
   const open = () => {
     if (phase !== "idle") return;
     onOpen();
     setPhase("opening");
-    setTimeout(onDone, reduce.current ? 250 : kind ? ART_DURATION[kind] : DURATION[layout]);
+    setTimeout(onDone, reduce.current ? 250 : DURATION[layout]);
   };
 
   const hint = guestName ? `${guestName}, tap to open` : "Tap to open";
@@ -54,37 +34,8 @@ export function Openings({ layout, content, guestName, onOpen, onDone, art, firs
   };
 
   switch (layout) {
-    case "art": {
-      if (!art) return <div {...common}><p className="op-art-hint">{hint}</p></div>;
-      const card = <ArtCard art={art} content={content} first={first ?? null} eventCount={eventCount ?? 0} bare />;
-      const backdrop = <div className="art-backdrop" style={{ backgroundImage: `url(${art.image})` }} aria-hidden />;
-      if (kind === "doors") return (
-        <div {...common} className={`${common.className} opx ods`}>
-          <DoorScene art={art} hint={hint} />
-        </div>
-      );
-      if (kind === "curtain") return (
-        <div {...common} className={`${common.className} opx ocs ${art.dark ? "is-dark" : ""}`}>
-          <CurtainScene art={art} hint={hint} />
-        </div>
-      );
-      if (kind === "envelope") return (
-        <div {...common} className={`${common.className} opx opv`}>
-          <EnvelopeOpener art={art} initials={n.initials} slug={art.image} card={card} hint={hint} />
-        </div>
-      );
-      return (
-        <div {...common} className={`${common.className} opx opx-gift`} style={{ ["--gift" as string]: art.accent ?? "#E98AA6" }}>
-          {backdrop}
-          <div className="opx-gift-stage">
-            <div className="opx-burst" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 20}deg`, ["--c" as string]: ["#F28BA8", "#7CC3F0", "#F7CF5D", "#8BD3A1", "#B69CF0", "#F59E6B"][i % 6] }} />)}</div>
-            <div className="opx-gift-box" aria-hidden><span className="opx-gift-ribbon" /></div>
-            <div className="opx-gift-lid" aria-hidden><span className="opx-gift-ribbon" /><span className="opx-gift-bow l" /><span className="opx-gift-bow r" /></div>
-          </div>
-          <p className="opx-hint">{hint}</p>
-        </div>
-      );
-    }
+    case "art":
+      return <div {...common}><p className="op-art-hint">{hint}</p></div>;
     case "mehrab":
       return (
         <div {...common}>

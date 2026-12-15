@@ -48,7 +48,7 @@ export default function Invitation(props: Props) {
   const vars = inviteVars(template);
   const rootRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [opened, setOpened] = useState(mode === "editor" || mode === "cover");
+  const [opened, setOpened] = useState(mode === "editor" || mode === "cover" || layout === "art"); // illustrated cards show straight away, no opening
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {

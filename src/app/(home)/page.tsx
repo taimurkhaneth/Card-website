@@ -26,8 +26,8 @@ const RASMS = [
   { href: "/invitations/mehndi", img: "/designs/show/mehndi-utsav.webp", alt: "The Mehndi Utsav invitation with marigolds and lanterns", name: "Mehndi", pos: "50% 20%" },
   { href: "/invitations/nikah", img: "/designs/show/lily-arch.webp", alt: "The Lily Arch invitation for a Nikah", name: "Nikah", pos: "50% 20%" },
   { href: "/invitations/baraat", img: "/designs/show/night-garden.webp", alt: "The Night Garden invitation for a Baraat", name: "Baraat", pos: "50% 20%" },
-  { href: "/invitations/walima", img: "/designs/show/olive-grove.webp", alt: "The Olive Grove invitation for a Walima", name: "Walima", pos: "50% 20%" },
-  { href: "/invitations/aqiqah", img: "/designs/show/olive-blessing.webp", alt: "The Olive Blessing invitation for an Aqiqah", name: "Aqiqah", pos: "50% 20%" },
+  { href: "/invitations/walima", img: "/designs/show/walima-elegance.webp", alt: "The Walima Elegance invitation for a Walima", name: "Walima", pos: "50% 20%" },
+  { href: "/invitations/mehndi", img: "/designs/show/mehndi-utsav.webp", alt: "The Mehndi Utsav invitation for a Mehndi", name: "Mehndi", pos: "50% 20%" },
 ];
 
 const STEPS = [

@@ -218,6 +218,14 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE occasion IN ('Eid', 'Milad', 'Islamic', 'Ramadan')").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_islamic', '1')").run();
   }
+  // Only full-artwork designs stay on sale (artwork fills the card, wording sits inside it).
+  // Designs with a small picture on top and the wording below are hidden, not deleted: admin can switch any back on.
+  const fullOnly = db.prepare("SELECT value FROM settings WHERE key = 'migr_full_only'").get() as { value: string } | undefined;
+  if (!fullOnly) {
+    const keep = ["lily-arch", "vellum-seal", "shalimar-garden", "royal-mughal", "night-garden", "walima-elegance", "mehndi-utsav", "minimal-botanical"];
+    db.prepare(`UPDATE templates SET active = 0, featured = 0 WHERE layout = 'art' AND slug NOT IN (${keep.map(() => "?").join(",")})`).run(...keep);
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_full_only', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

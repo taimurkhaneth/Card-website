@@ -35,7 +35,7 @@ export default async function Occasion({ params }: { params: Promise<{ occasion:
     const order = o.designs;
     list = all.filter(t => t.art && occasionForTemplate(t) === o.key).sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
     /* Occasions without designs of their own borrow the closest ones, so no page is ever empty. */
-    soon = !list.length && (o.key === "eid" || o.key === "milad");
+    soon = !list.length;
     if (list.length < 8 && !soon) {
       const near: Partial<Record<OccasionKey, string[]>> = {
         bridal: ["Engagement", "Anniversary", "Wedding"], bachelor: ["Baraat", "Engagement"],
