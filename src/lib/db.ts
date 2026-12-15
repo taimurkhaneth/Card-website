@@ -249,6 +249,11 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE slug IN ('garden-romance', 'heritage-floral', 'garden-arch')").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_v3', '1')").run();
   }
+  // Every current design moves to the Animated format, once.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_all_animated'").get()) {
+    db.prepare("UPDATE templates SET format = 'animated' WHERE format = 'static'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_all_animated', '1')").run();
+  }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

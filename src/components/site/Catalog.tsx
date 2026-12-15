@@ -22,6 +22,24 @@ const OCC: { id: Occ; label: string; img: string }[] = [
   { id: "anniversary", label: "Anniversaries", img: "/designs/show/golden-bands.webp" },
   { id: "corporate", label: "Corporate", img: "/designs/show/sealed-with-grace.webp" },
 ];
+type Tab = Format | "website" | "sample";
+const TABS: { id: Tab; label: string; blurb: string }[] = [
+  ...FORMATS,
+  { id: "website", label: "Custom website", blurb: "A wedding website made for your family" },
+  { id: "sample", label: "Sample website", blurb: "See a finished wedding website" },
+];
+const SITE_FEATURES: [string, string][] = [
+  ["A link for every family", "Each invitation opens with the family's own name, for example “Rehman family, you are invited”."],
+  ["Seats per family", "You decide how many people each invitation is for, so the headcount stays in your hands."],
+  ["A guest list for each event", "Mehndi, Nikah, Baraat and Walima: every family sees only the events they are invited to."],
+  ["Replies for every event", "Guests tell you who is coming to each event in one tap."],
+  ["Venues and directions", "Google Maps, timings, dress code and parking notes for every venue."],
+  ["Your guest list dashboard", "See who is coming to which event, and send links and reminders on WhatsApp."],
+  ["Your story and gallery", "An optional story and photos. After the wedding it can become your thank-you page and album."],
+  ["English and Urdu", "Guests can read the whole website in either language."],
+  ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
+];
+const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
@@ -59,7 +77,8 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   const [sty, setSty] = useState<string[]>(initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
   const [cols, setCols] = useState<string[]>([]);
   const [q, setQ] = useState("");
-  const [fmt, setFmt] = useState<Format | "all">((FORMATS.find(f => f.id === initialFormat)?.id) ?? "all");
+  const [fmt, setFmt] = useState<Tab>((TABS.find(f => f.id === initialFormat)?.id) ?? "animated");
+  const site = fmt === "website" || fmt === "sample";
   const [sort, setSort] = useState<"featured" | "az">("featured");
   const [limit, setLimit] = useState(12);
   const [sel, setSel] = useState(all[0]?.t.slug);
@@ -67,13 +86,13 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   useEffect(() => { try { setFavs(JSON.parse(localStorage.getItem("nr_favs") || "[]")); } catch { /* private mode */ } }, []);
   const toggleFav = (slug: string) => setFavs(f => { const n = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug]; try { localStorage.setItem("nr_favs", JSON.stringify(n)); } catch { /* ignore */ } return n; });
 
-  const inOcc = all.filter(a => (occ === "all" || a.occ === occ) && (fmt === "all" || a.t.format === fmt));
+  const inOcc = all.filter(a => (occ === "all" || a.occ === occ) && a.t.format === fmt);
   const fns = ["All", ...Array.from(new Set(inOcc.map(a => a.fn)))];
   let list = inOcc.filter(a => (fn === "All" || a.fn === fn) && (!sty.length || sty.includes(a.style)) && (!cols.length || cols.includes(a.col))
     && (!q || `${a.t.name} ${a.fn} ${a.style}`.toLowerCase().includes(q.toLowerCase())));
   if (sort === "az") list = [...list].sort((a, b) => a.t.name.localeCompare(b.t.name));
-  const filtered = fmt !== "all" || occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
-  const reset = () => { setFmt("all"); setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
+  const filtered = occ !== "all" || fn !== "All" || sty.length > 0 || cols.length > 0 || !!q;
+  const reset = () => { setOcc("all"); setFn("All"); setSty([]); setCols([]); setQ(""); setLimit(12); };
   const cur = all.find(a => a.t.slug === sel) ?? list[0] ?? all[0];
   const chip = (on: boolean) => on ? "bg-[#2F3B2C] text-[#F8F5EF] border-[#2F3B2C]" : "border-[#A9B5A2] hover:border-[#2F3B2C]";
   const tog = (arr: string[], v: string, set: (x: string[]) => void) => { set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]); setLimit(12); };
@@ -109,17 +128,18 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -bottom-px w-full h-[70px]"><path d="M0 45 C240 0 480 80 720 40 C960 0 1200 70 1440 28 L1440 70 L0 70 Z" fill="#F6F2EA" /></svg>
       </section>
 
-      {/* Formats: static, animated and video */}
+      {/* Formats: static, animated, custom website and sample website */}
       <section aria-label="Invitation formats" className="nr-wrap pt-8">
         <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {([{ id: "all", label: "All formats", blurb: "Every design in the studio" }, ...FORMATS] as { id: Format | "all"; label: string; blurb: string }[]).map(f => {
-            const n = f.id === "all" ? all.length : all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
+          {TABS.map(f => {
+            const n = all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
+            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? "Coming soon" : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
                 className={`text-left rounded-[14px] sm:rounded-[16px] border px-3.5 py-3 sm:px-5 sm:py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
                 <span className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
                   <span className="nr-serif text-[19px] sm:text-[21px] leading-tight">{f.label}</span>
-                  <span className={`text-[12.5px] sm:text-[13px] whitespace-nowrap ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon"}</span>
+                  <span className={`text-[12.5px] sm:text-[13px] whitespace-nowrap ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{count}</span>
                 </span>
                 <span className={`hidden sm:block text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
               </button>
@@ -128,6 +148,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         </div>
       </section>
 
+      {site ? <SitePanel tab={fmt} onSample={() => setFmt("sample")} onWebsite={() => setFmt("website")} /> : <>
       {/* Filters */}
       <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
         <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
@@ -183,10 +204,10 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
             })}
           </div>
           {list.length > limit && <div className="text-center mt-9"><button onClick={() => setLimit(l => l + 12)} className="min-h-[48px] px-8 rounded-full border border-[#2F3B2C] bg-[#FBF8F2] font-semibold">Show more designs</button></div>}
-          {list.length === 0 && (fmt !== "all" && !all.some(a => a.t.format === fmt)
+          {list.length === 0 && (!all.some(a => a.t.format === fmt)
             ? <div className="mt-2 rounded-[20px] border border-dashed border-[#C9BFA8] bg-[#FBF8F2] px-6 py-14 text-center">
                 <p className="nr-script text-[40px] text-[#9C7B45] leading-none">Coming soon</p>
-                <p className="nr-serif text-[24px] mt-2">{FORMATS.find(f => f.id === fmt)?.label} invitations are being made</p>
+                <p className="nr-serif text-[24px] mt-2">{TABS.find(f => f.id === fmt)?.label} invitations are being made</p>
                 <p className="text-[15px] text-[#4E5E4A] mt-2 max-w-[46ch] mx-auto">New designs will appear here as they are ready. Want one made for your event now?</p>
                 <Link href="/contact" className="nr-btn nr-btn-dark mt-5 inline-flex">Request a custom design</Link>
               </div>
@@ -213,6 +234,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
           </aside>
         )}
       </section>
+      </>}
 
       <section className="relative overflow-hidden bg-[#4E5E4A] text-[#F8F5EF]">
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -top-px w-full h-[70px]"><path d="M0 0 L1440 0 L1440 30 C1200 70 960 10 720 40 C480 70 240 10 0 40 Z" fill="#F6F2EA" /></svg>
@@ -225,5 +247,54 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         </div>
       </section>
     </>
+  );
+}
+
+/** The custom website offer, and the sample website slot. */
+function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; onSample: () => void; onWebsite: () => void }) {
+  if (tab === "sample") return (
+    <section className="nr-wrap pt-8 pb-20">
+      <div className="rounded-[20px] border border-dashed border-[#C9BFA8] bg-[#FBF8F2] px-6 py-14 text-center">
+        <p className="nr-script text-[40px] text-[#9C7B45] leading-none">Coming soon</p>
+        <p className="nr-serif text-[26px] mt-2">A sample wedding website is being prepared</p>
+        <p className="text-[15px] text-[#4E5E4A] mt-2 max-w-[48ch] mx-auto">You will be able to open it here and see exactly what your guests would see.</p>
+        <div className="flex flex-wrap gap-3 justify-center mt-6">
+          <button onClick={onWebsite} className="nr-btn nr-btn-outline">What a website includes</button>
+          <Link href="/contact" className="nr-btn nr-btn-dark">Request your website</Link>
+        </div>
+      </div>
+    </section>
+  );
+  return (
+    <section className="nr-wrap pt-10 pb-20">
+      <div className="max-w-[760px]">
+        <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Beyond a card</p>
+        <h2 className="nr-serif text-[34px] sm:text-[44px] leading-[1.1] mt-1">A wedding website, made for your family</h2>
+        <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-4">Instead of a single card, your guests get a complete website for your wedding. We design it around your family, your events and your colours, and every guest family gets its own link.</p>
+      </div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 mt-10">
+        {SITE_FEATURES.map(([h, p]) => (
+          <div key={h} className="border-t border-[#D8CDB5] pt-4">
+            <h3 className="nr-serif text-[21px]">{h}</h3>
+            <p className="text-[15px] leading-relaxed text-[#4E5E4A] mt-1.5">{p}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-12 rounded-[20px] bg-[#2F3B2C] text-[#F8F5EF] px-6 sm:px-10 py-9">
+        <h3 className="nr-serif text-[26px] sm:text-[30px]">How it works</h3>
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+          {SITE_STEPS.map((s, n) => (
+            <li key={s} className="flex gap-3">
+              <span className="nr-serif text-[28px] leading-none text-[#F1E2BE]">{n + 1}</span>
+              <span className="text-[15px] leading-relaxed text-[#E3E8DD]">{s}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="flex flex-wrap gap-3 mt-8">
+          <Link href="/contact" className="nr-btn nr-btn-gold">Request your website</Link>
+          <button onClick={onSample} className="nr-btn nr-btn-line">See the sample website</button>
+        </div>
+      </div>
+    </section>
   );
 }
