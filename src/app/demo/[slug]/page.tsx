@@ -28,7 +28,7 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
       notice={embed ? undefined : "Sample invitation. Your own names and dates go here."} brand={getSetting("site_name")} />
   );
   if (embed) return card;
-  if (phone) return <>{card}<style>{".inv-notice{top:58px!important}"}</style></>;
+  if (phone) return <>{card}<style>{".inv-notice{top:58px!important}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"}</style></>;
   const c = stageColours(t);
   return <PhoneStage kind="demo" stage={c.stage} top={c.top} design={{ slug: t.slug, name: t.name }}>{card}</PhoneStage>;
 }

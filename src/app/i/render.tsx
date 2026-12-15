@@ -49,7 +49,7 @@ export async function renderInvite(slug: string, opts: { token?: string; only?: 
       guest={guest} slug={inv.slug} notice={notice} brand={brand}
       wishes={inv.plan === "none" ? undefined : wishesFor(inv.id).map(w => ({ name: w.name, message: w.message }))} />
   );
-  if (opts.phone) return <>{card}<style>{".inv-notice{top:58px!important}"}</style></>;
+  if (opts.phone) return <>{card}<style>{".inv-notice{top:58px!important}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"}</style></>;
   const c = stageColours(t);
   return <PhoneStage kind="guest" stage={c.stage} top={c.top}>{card}</PhoneStage>;
 }
