@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import WeddingSite from "@/components/wsite/WeddingSite";
+import { repliesFor, siteBySlug } from "@/lib/sites";
+
+type P = { params: Promise<{ site: string; family: string }> };
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { site, family } = await params;
+  const s = siteBySlug(site), f = s?.families.find(x => x.slug === family);
+  if (!s || !f) return {};
+  return { title: { absolute: `${s.groom} & ${s.bride}: invitation for the ${f.name}` }, robots: { index: false, follow: false }, openGraph: { images: [s.hero] } };
+}
+
+export default async function FamilyPage({ params }: P) {
+  const { site, family } = await params;
+  const s = siteBySlug(site), f = s?.families.find(x => x.slug === family);
+  if (!s || !f) notFound();
+  return <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
+}

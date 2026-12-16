@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import WeddingSite from "@/components/wsite/WeddingSite";
+import { siteBySlug } from "@/lib/sites";
+
+export async function generateMetadata({ params }: { params: Promise<{ site: string }> }): Promise<Metadata> {
+  const s = siteBySlug((await params).site);
+  if (!s) return {};
+  return { title: { absolute: `${s.groom} & ${s.bride}` }, description: `The wedding celebrations of ${s.groom} and ${s.bride}.`, openGraph: { images: [s.hero] } };
+}
+
+export default async function SitePage({ params }: { params: Promise<{ site: string }> }) {
+  const s = siteBySlug((await params).site);
+  if (!s) notFound();
+  return <WeddingSite site={s} replies={[]} />;
+}

@@ -149,6 +149,16 @@ function migrate(db: DatabaseSync) {
     created_at TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_wishes_inv ON wishes(invitation_id);
+  CREATE TABLE IF NOT EXISTS site_replies (
+    site TEXT NOT NULL,
+    family TEXT NOT NULL,
+    event TEXT NOT NULL,
+    status TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    message TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (site, family, event)
+  );
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

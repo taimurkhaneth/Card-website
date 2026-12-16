@@ -1,0 +1,28 @@
+import { db, now } from "@/lib/db";
+import { hamzaAyesha } from "./hamza-ayesha";
+import type { SiteReply, WeddingSite } from "./types";
+
+const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha };
+export const siteBySlug = (slug: string) => SITES[slug];
+
+export function repliesFor(site: string, family: string): SiteReply[] {
+  return (db().prepare("SELECT event, status, count, message FROM site_replies WHERE site = ? AND family = ?").all(site, family) as unknown[])
+    .map(r => { const x = r as Record<string, unknown>; return { event: String(x.event), status: x.status === "yes" ? "yes" : "no", count: Number(x.count), message: String(x.message) }; });
+}
+
+/** Saves one family's replies, keeping only events they are invited to and counts within their seats. */
+export function saveReplies(site: WeddingSite, familySlug: string, replies: SiteReply[]) {
+  const fam = site.families.find(f => f.slug === familySlug);
+  if (!fam) return { error: "We could not find this invitation." };
+  const st = db().prepare(`INSERT INTO site_replies (site, family, event, status, count, message, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(site, family, event) DO UPDATE SET status = excluded.status, count = excluded.count, message = excluded.message, updated_at = excluded.updated_at`);
+  let saved = 0;
+  for (const r of replies) {
+    if (!fam.events.includes(r.event)) continue;
+    const yes = r.status === "yes";
+    const count = yes ? Math.max(1, Math.min(fam.seats, Math.round(Number(r.count) || 1))) : 0;
+    st.run(site.slug, fam.slug, r.event, yes ? "yes" : "no", count, String(r.message || "").slice(0, 500), now());
+    saved++;
+  }
+  return saved ? { ok: true } : { error: "Choose a reply for at least one event." };
+}
