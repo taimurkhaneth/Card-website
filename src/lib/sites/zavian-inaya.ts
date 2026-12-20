@@ -23,12 +23,6 @@ export const zavianInaya: WeddingSite = {
   intro: "Load up the dhol, the mithai and the whole khandaan. Zavian and Inaya are getting married, and the shaadi wagon has a seat with your name on it.",
   groomParents: "Mr. Abdul Rauf and Mrs. Shazia Rauf",
   brideParents: "Mr. Qamar Iqbal and Mrs. Nusrat Qamar",
-  story: [
-    { year: "2019", place: "Raja Bazaar, Rawalpindi", text: "Two people, one last plate of chana chaat. He let her have it. She never let him forget it." },
-    { year: "2021", place: "The GT Road", text: "A family trip, a flat tyre and four hours at a roadside dhaba. The best chai either of them had ever tasted." },
-    { year: "2024", place: "Murree", text: "Mist, pine trees and a ring hidden in a box of patties. Yes, she said, before he had finished chewing." },
-    { year: "2026", place: "Rawalpindi", text: "Both families, one table, far too much biryani, and a date was fixed." },
-  ],
   rsvpBy: "2027-10-31",
   closing: "Horn OK please. See you at the shaadi!",
   truck: {

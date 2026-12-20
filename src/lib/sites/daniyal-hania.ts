@@ -23,12 +23,6 @@ export const daniyalHania: WeddingSite = {
   intro: "Under the same moon, two families become one. Daniyal and Hania invite you to light up these nights with them.",
   groomParents: "Mr. Asim Hassan and Mrs. Sadia Asim",
   brideParents: "Mr. Kashif Zubair and Mrs. Lubna Kashif",
-  story: [
-    { year: "2021", place: "Chand Raat, Anarkali", text: "In the crowd of bangle stalls she dropped a handful of glass bangles. He caught two, and kept talking long after he had handed them back." },
-    { year: "2023", place: "A qawwali night, the Walled City", text: "Under a sky full of stars, a single conversation lasted until the last verse was sung." },
-    { year: "2025", place: "Nathia Gali", text: "On a cold, clear night in the hills, he asked. She said yes before he could finish." },
-    { year: "2026", place: "Lahore", text: "Two families sat together over chai, and the first lantern of this story was lit." },
-  ],
   rsvpBy: "2027-11-15",
   closing: "May every lantern we light carry your duas with it.",
   night: {

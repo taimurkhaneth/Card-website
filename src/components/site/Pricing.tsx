@@ -5,6 +5,25 @@ import { money } from "@/lib/format";
 
 type Props = { fromPkr: number; fromUsd: number; guestPkr: number; guestUsd: number; setupPkr: number; setupUsd: number; customPkr: number; customUsd: number };
 
+/** Our main products at a glance: price in Pakistan and abroad, and how long each takes. */
+const PRODUCTS: { name: string; pkr: string; usd: string; days: string; what: string }[] = [
+  { name: "Static card with music", pkr: "Rs 1,500", usd: "$12", days: "1 day", what: "One of our illustrated designs with your names, details and music, shared as a link" },
+  { name: "Animated card", pkr: "Rs 3,500", usd: "$25", days: "2 days", what: "A card that opens and moves as guests tap it, with music" },
+  { name: "Birthday or Aqiqah website", pkr: "Rs 7,500", usd: "$59", days: "2 to 3 days", what: "One of our themes with your child's name in English and Urdu, up to 50 families with private links, replies and a replies page" },
+  { name: "Wedding website", pkr: "Rs 15,000", usd: "$99", days: "3 to 4 days", what: "One of our themes with all your events, each family invited to its own events, seats per family, English and Urdu, up to 200 families and a replies page" },
+  { name: "Fully custom website", pkr: "Rs 17,000 to 19,000", usd: "$149", days: "3 to 4 days", what: "A new idea and new artwork made only for you, with previews of our progress along the way" },
+];
+const STEPS: [string, string, string][] = [
+  ["Choose", "Pick a design or website theme, or tell us your own idea.", "Day 0"],
+  ["Confirm", "We confirm on WhatsApp and you pay a 50% advance.", "Same day"],
+  ["Send your details", "Fill one short form and send your guest list in our Excel template.", "Day 0 to 1"],
+  ["Preview", "We send you a private preview link. Custom websites get progress previews along the way.", "Within the delivery time"],
+  ["Changes", "Two rounds of changes are included.", "Same or next day"],
+  ["Go live", "After the remaining 50%, every family gets its own private link and a ready WhatsApp message.", "Same day"],
+  ["Replies", "Watch replies arrive on your private replies page, and download them as Excel.", "Until your event"],
+  ["After the event", "Your website stays online for 3 months.", ""],
+];
+
 export function Pricing(p: Props) {
   const [cur, setCur] = useState<"PKR" | "USD">("PKR");
   const v = (pkr: number, usd: number) => money(cur === "PKR" ? pkr : usd, cur);
@@ -59,6 +78,44 @@ export function Pricing(p: Props) {
       <p className="text-center text-ink-soft mt-10 text-[15px]">
         Want us to fill in your card for you? Add set-up for {v(p.setupPkr, p.setupUsd)} at checkout. One payment, no subscription.
       </p>
+
+      <section className="mt-24" aria-labelledby="glance">
+        <h2 id="glance" className="font-display text-4xl text-center">Prices and delivery at a glance</h2>
+        <p className="text-ink-soft text-center mt-3 max-w-[60ch] mx-auto">One price, paid in two halves: 50% to start and 50% before your invitation goes live.</p>
+        <div className="mt-10 overflow-x-auto rounded-[22px] bg-white ring-1 ring-[#E2D8C2]">
+          <table className="w-full text-[15px] min-w-[720px]">
+            <thead>
+              <tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]">
+                <th className="font-medium p-5">What you get</th><th className="font-medium">Price</th><th className="font-medium pr-5">Ready in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRODUCTS.map(x => (
+                <tr key={x.name} className="border-b border-[#F1E8DA] last:border-0 align-top">
+                  <td className="p-5"><p className="font-semibold text-[17px]">{x.name}</p><p className="text-ink-soft text-[14px] mt-1 max-w-[56ch]">{x.what}</p></td>
+                  <td className="py-5 font-semibold whitespace-nowrap">{cur === "PKR" ? x.pkr : x.usd}</td>
+                  <td className="py-5 pr-5 whitespace-nowrap">{x.days}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-ink-soft text-center mt-4 text-[14px]">More than the included families? Add Rs 2,000 for every 100 more.</p>
+      </section>
+
+      <section className="mt-24" aria-labelledby="steps">
+        <h2 id="steps" className="font-display text-4xl text-center">How we deliver your invitation</h2>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(([t, d, w], i) => (
+            <li key={t} className="rounded-[20px] bg-white ring-1 ring-[#E2D8C2] p-6">
+              <p className="text-sm text-ink-soft">Step {i + 1}{w && ` · ${w}`}</p>
+              <p className="font-display text-[24px] leading-tight mt-1">{t}</p>
+              <p className="text-[15px] mt-2">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="text-center mt-10"><Link href="/contact" className="btn btn-primary">Start your order</Link></div>
+      </section>
     </div>
   );
 }

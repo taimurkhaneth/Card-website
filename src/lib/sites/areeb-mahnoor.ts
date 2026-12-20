@@ -7,6 +7,7 @@ const M = "/music/mehndi-hai-rachnewali.mp3";
 export const areebMahnoor: WeddingSite = {
   slug: "areeb-mahnoor",
   sample: true,
+  hidden: true,
   theme: "henna",
   bride: "Mahnoor",
   groom: "Areeb",
