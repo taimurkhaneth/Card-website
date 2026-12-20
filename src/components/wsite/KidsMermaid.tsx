@@ -23,8 +23,8 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
   return (
     <div className={`km-open ${stage}`}>
       <button className="km-open-stage" onClick={open} aria-label="Tap to open the shell">
-        <img src={A.shell} alt="" draggable={false} />
-        <img src={A.shellOpen} alt="" draggable={false} className="km-shell-open" />
+        <img loading="lazy" decoding="async" src={A.shell} alt="" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.shellOpen} alt="" draggable={false} className="km-shell-open" />
         <span className="km-orb" aria-hidden><span className="km-orb-name">{site.kid!.name}</span></span>
       </button>
       <p className="km-open-hint">Tap to open the shell</p>
@@ -48,7 +48,7 @@ function Water({ src }: { src: string }) {
     const t = setInterval(set, 1500); // the page grows as images load
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); clearInterval(t); cancelAnimationFrame(raf); };
   }, []);
-  return <div className="km-water" aria-hidden><img ref={ref} src={src} alt="" /></div>;
+  return <div className="km-water" aria-hidden><img loading="lazy" decoding="async" ref={ref} src={src} alt="" /></div>;
 }
 
 function Bubbles() {
@@ -71,7 +71,7 @@ function Friend({ src, alt, from, label, value, extra }: { src: string; alt: str
   return (
     <div ref={ref} className={`km-friend ${from}`}>
       <div className="km-swimmer" style={{ transform: `translateX(${dir * (1 - ease) * 120}%)` }}>
-        <img src={src} alt={alt} style={from === "right" ? { transform: "scaleX(-1)" } : undefined} />
+        <img loading="lazy" decoding="async" src={src} alt={alt} style={from === "right" ? { transform: "scaleX(-1)" } : undefined} />
       </div>
       <div className="km-sign" style={{ opacity: ease, transform: `translateY(${(1 - ease) * 16}px)` }}>
         <p className="km-sign-label">{label}</p>
@@ -90,8 +90,8 @@ function Treasure({ site, e }: { site: Site; e: SiteEvent }) {
       <h2 className="km-h2">A treasure for you</h2>
       <button className="km-chest" onClick={() => { if (!open) { setOpen(true); sound.sparkle(); } }} disabled={open} aria-label="Tap the treasure chest to open it">
         <span className="km-chest-glow" aria-hidden />
-        <img src={A.chest} alt="" className="km-chest-shut" draggable={false} />
-        <img src={A.chestOpen} alt="" className="km-chest-open" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.chest} alt="" className="km-chest-shut" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.chestOpen} alt="" className="km-chest-open" draggable={false} />
         <span className="km-coins" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ["--x" as string]: `${((rnd(i, 31) - .5) * 220).toFixed(2)}px`, ["--y" as string]: `${(-60 - rnd(i, 32) * 140).toFixed(2)}px`, animationDelay: `${(rnd(i, 33) * .4).toFixed(2)}s` }} />)}</span>
       </button>
       {!open && <p className="km-hint">Tap the chest</p>}
@@ -114,7 +114,7 @@ function Bottle({ site, family, replies, events }: { site: Site; family?: SiteFa
       {by && <p className="km-by">Kindly reply by {by}</p>}
       {state !== "open" && (
         <button className="km-bottle" onClick={send} disabled={state !== "wait"} aria-label="Tap the bottle to reply">
-          <img src={site.art!.bottle} alt="" draggable={false} />
+          <img loading="lazy" decoding="async" src={site.art!.bottle} alt="" draggable={false} />
         </button>
       )}
       {state === "wait" && <p className="km-hint">Tap the bottle</p>}

@@ -42,8 +42,8 @@ function Door({ src, onOpen, onKnock }: { src: string; onOpen: () => void; onKno
       <button className="wb-door-btn" aria-label={`Knock on the door. ${3 - n} ${3 - n === 1 ? "knock" : "knocks"} to open`}
         onPointerDown={e => { const r = e.currentTarget.getBoundingClientRect(); knock(e.clientX - r.left, e.clientY - r.top); }}
         onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); knock(r.width / 2, r.height * .52); } }}>
-        <span className="wb-leaf l"><img src={src} alt="" /></span>
-        <span className="wb-leaf r"><img src={src} alt="" /></span>
+        <span className="wb-leaf l"><img loading="lazy" decoding="async" src={src} alt="" /></span>
+        <span className="wb-leaf r"><img loading="lazy" decoding="async" src={src} alt="" /></span>
         <span className="wb-seam" />
         {rip.map(p => <span key={p.k} className="wb-ripple" style={{ left: p.x, top: p.y }} />)}
       </button>
@@ -103,8 +103,8 @@ function Hero({ site, events, onMet }: { site: Site; events: SiteEvent[]; onMet:
   useEffect(() => () => { if (hold.current) cancelAnimationFrame(hold.current.raf); }, []);
   return (
     <section className={`wb-hero ${met ? "met" : ""}`} data-scene={met ? site.together : site.apart}>
-      <img src={site.apart} alt="Bride and groom standing apart in a Mughal garden" className="wb-hero-img apart" style={{ transform: `scale(${1.04 - p * .04})` }} />
-      <img src={site.together} alt="Bride and groom together under the arch" className="wb-hero-img together" />
+      <img loading="lazy" decoding="async" src={site.apart} alt="Bride and groom standing apart in a Mughal garden" className="wb-hero-img apart" style={{ transform: `scale(${1.04 - p * .04})` }} />
+      <img loading="lazy" decoding="async" src={site.together} alt="Bride and groom together under the arch" className="wb-hero-img together" />
       <Petals go={met} />
       <div className="wb-hero-foot">
         {!met ? (
@@ -317,7 +317,7 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
             !askReply ? (
               <div className="wb-knock">
                 <button className="wb-knocker" onClick={() => setAskReply(true)} aria-label="Knock to reply">
-                  <img src={site.knocker} alt="" />
+                  <img loading="lazy" decoding="async" src={site.knocker} alt="" />
                 </button>
                 <p>Knock to reply</p>
               </div>

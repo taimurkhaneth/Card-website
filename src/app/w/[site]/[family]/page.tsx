@@ -12,7 +12,9 @@ import KidsFairy from "@/components/wsite/KidsFairy";
 import KidsMermaid from "@/components/wsite/KidsMermaid";
 import KidsStory from "@/components/wsite/KidsStory";
 import { repliesFor, siteBySlug } from "@/lib/sites";
-import { siteTitle } from "@/lib/sites/names";
+import { preload } from "react-dom";
+import { openingImages, siteTitle, urduNames } from "@/lib/sites/names";
+import SiteLang from "@/components/wsite/SiteLang";
 
 type P = { params: Promise<{ site: string; family: string }> };
 
@@ -27,6 +29,7 @@ export default async function FamilyPage({ params }: P) {
   const { site, family } = await params;
   const s = siteBySlug(site), f = s?.families.find(x => x.slug === family);
   if (!s || !f) notFound();
+  openingImages(s).forEach((src, i) => preload(src, { as: "image", fetchPriority: i ? "auto" : "high" }));
   const story = ["unicorn", "ballerina", "space", "dino", "safari", "pirate"].includes(s.theme ?? "");
-  return story ? <KidsStory site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "princess" ? <KidsPrincess site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "fairy" ? <KidsFairy site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "mermaid" ? <KidsMermaid site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "truck" ? <WeddingTruck site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "map" ? <WeddingMap site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "henna" ? <WeddingHenna site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "lanterns" ? <WeddingLanterns site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "book" ? <WeddingBook site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
+  return <SiteLang names={urduNames(s)}>{story ? <KidsStory site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "princess" ? <KidsPrincess site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "fairy" ? <KidsFairy site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "mermaid" ? <KidsMermaid site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "truck" ? <WeddingTruck site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "map" ? <WeddingMap site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "henna" ? <WeddingHenna site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "lanterns" ? <WeddingLanterns site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "book" ? <WeddingBook site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />}</SiteLang>;
 }

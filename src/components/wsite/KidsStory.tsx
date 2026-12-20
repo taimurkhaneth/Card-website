@@ -122,8 +122,8 @@ function Opening({ site, t, onFirst, onDone }: { site: Site; t: Theme; onFirst: 
   return (
     <div className={`kx-open kx-open-${O.kind} ${open ? "open" : "closed"}`}>
       <button className="kx-open-stage" onClick={tap} aria-label={O.hints[Math.min(taps, need - 1)]} style={{ transformOrigin: `${fx}% ${fy}%`, ["--zoom" as string]: O.zoom }}>
-        <img src={A[O.closed]} alt="" draggable={false} key={`c${shake}`} className={`kx-open-closed ${shake && !open ? "kx-jolt" : ""}`} />
-        {O.open !== O.closed && <img src={A[O.open]} alt="" draggable={false} className="kx-open-open" />}
+        <img loading="lazy" decoding="async" src={A[O.closed]} alt="" draggable={false} key={`c${shake}`} className={`kx-open-closed ${shake && !open ? "kx-jolt" : ""}`} />
+        {O.open !== O.closed && <img loading="lazy" decoding="async" src={A[O.open]} alt="" draggable={false} className="kx-open-open" />}
         {O.cracks && (
           <svg className="kx-cracks" viewBox="0 0 100 100" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden>
             {taps >= 1 && <path d="M50 18 L44 30 L53 38 L46 50" />}
@@ -131,12 +131,12 @@ function Opening({ site, t, onFirst, onDone }: { site: Site; t: Theme; onFirst: 
           </svg>
         )}
         {O.kind === "box" && O.extra && O.extraAt && (
-          <span className="kx-figurine" style={{ left: `${O.extraAt[0]}%`, top: `${O.extraAt[1]}%`, height: `${O.extraAt[2]}%` }} aria-hidden><img src={A[O.extra]} alt="" /></span>
+          <span className="kx-figurine" style={{ left: `${O.extraAt[0]}%`, top: `${O.extraAt[1]}%`, height: `${O.extraAt[2]}%` }} aria-hidden><img loading="lazy" decoding="async" src={A[O.extra]} alt="" /></span>
         )}
         {O.kind === "launch" && O.extra && (
           <>
             <span className="kx-smoke" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden>{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ["--x" as string]: `${((rnd(i, 41) - .5) * 260).toFixed(1)}px`, ["--s" as string]: `${(60 + rnd(i, 42) * 90).toFixed(1)}px`, animationDelay: `${(rnd(i, 43) * .5).toFixed(2)}s` }} />)}</span>
-            <span className="kx-liftoff" style={{ left: `${fx}%` }} aria-hidden><img src={A[O.extra]} alt="" /><i className="kx-flame" /></span>
+            <span className="kx-liftoff" style={{ left: `${fx}%` }} aria-hidden><img loading="lazy" decoding="async" src={A[O.extra]} alt="" /><i className="kx-flame" /></span>
           </>
         )}
         {O.kind !== "launch" && <span className="kx-glow" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden />}
@@ -160,7 +160,7 @@ function Mover({ site, t, family }: { site: Site; t: Theme; family?: SiteFamily 
       <div className="kx-track">
         <span className="kx-trail" style={{ transform: `scaleX(${e.toFixed(3)})` }} aria-hidden />
         <div className="kx-traveller" style={{ transform: `translateX(${((e - 1) * 120).toFixed(2)}%)` }}>
-          <img src={site.art![M.img]} alt="" style={M.rotate ? { transform: `rotate(${M.rotate}deg)` } : undefined} />
+          <img loading="lazy" decoding="async" src={site.art![M.img]} alt="" style={M.rotate ? { transform: `rotate(${M.rotate}deg)` } : undefined} />
         </div>
       </div>
       <p className="kx-body">{M.line}</p>
@@ -204,7 +204,7 @@ function Friend({ src, i, f }: { src?: string; i: number; f: [string, string, st
   const right = i % 2 === 1, dir = right ? 1 : -1;
   return (
     <div ref={ref} className={`kx-friend ${right ? "right" : "left"} ${src ? "" : "solo"}`}>
-      {src && <div className="kx-friend-img" style={{ transform: `translateX(${(dir * (1 - e) * 120).toFixed(2)}%)` }}><img src={src} alt="" style={right ? { transform: "scaleX(-1)" } : undefined} /></div>}
+      {src && <div className="kx-friend-img" style={{ transform: `translateX(${(dir * (1 - e) * 120).toFixed(2)}%)` }}><img loading="lazy" decoding="async" src={src} alt="" style={right ? { transform: "scaleX(-1)" } : undefined} /></div>}
       <div className="kx-sign" style={{ opacity: e.toFixed(3), transform: `translateY(${((1 - e) * 16).toFixed(1)}px)` }}>
         <p className="kx-label">{f[0]}</p><p className="kx-value">{f[1]}</p>{f[2] && <p className="kx-extra">{f[2]}</p>}
       </div>
@@ -251,15 +251,15 @@ function Age({ site, t, e }: { site: Site; t: Theme; e: SiteEvent }) {
       <h2 className="kx-h2">{G.title}</h2>
       <button className="kx-age-btn" onClick={tap} disabled={done} aria-label={G.hint}>
         <span className={`kx-age-art ${jolt && !done ? "kx-jolt" : ""}`} key={`j${jolt}`}>
-          <img src={A[G.img]} alt="" draggable={false} className="kx-age-a" />
-          {G.after && <img src={A[G.after]} alt="" draggable={false} className="kx-age-b" />}
+          <img loading="lazy" decoding="async" src={A[G.img]} alt="" draggable={false} className="kx-age-a" />
+          {G.after && <img loading="lazy" decoding="async" src={A[G.after]} alt="" draggable={false} className="kx-age-b" />}
         </span>
         {G.fx === "flag" && <span className="kx-moonflag" aria-hidden><i /></span>}
         {G.fx === "puff" && <span className="kx-puffs" aria-hidden>{puffs.map((p, i) => <i key={i} style={{ ["--x" as string]: `${p.x}px`, ["--s" as string]: `${p.s}px`, animationDelay: `${p.d}s` }} />)}</span>}
         {G.fx === "shoot" && <span className="kx-trailstar" aria-hidden />}
         <span className="kx-sparkle" aria-hidden />
       </button>
-      {!done && <p className="kx-hint">{G.hint}{need > 1 && taps > 0 ? ` (${need - taps} more)` : ""}</p>}
+      {!done && <p className="kx-hint">{`${G.hint}${need > 1 && taps > 0 ? ` (${need - taps} more)` : ""}`}</p>}
       <div className="kx-age-reveal" aria-hidden={!done}>
         {G.fx === "scope" ? (
           <div className="kx-scope" style={{ backgroundImage: `url(${A[t.hero.img]})` }}><span>{K.age}</span></div>
@@ -283,8 +283,8 @@ function Reply({ site, t, family, replies, events }: { site: Site; t: Theme; fam
       <button className="kx-reply-btn" onClick={go} disabled={state !== "wait"} aria-label={R.hint}>
         {R.fx === "hoist" && <span className="kx-mast" aria-hidden />}
         <span className="kx-reply-art">
-          <img src={A[R.img]} alt="" draggable={false} className="kx-reply-a" />
-          {R.after && <img src={A[R.after]} alt="" draggable={false} className="kx-reply-b" />}
+          <img loading="lazy" decoding="async" src={A[R.img]} alt="" draggable={false} className="kx-reply-a" />
+          {R.after && <img loading="lazy" decoding="async" src={A[R.after]} alt="" draggable={false} className="kx-reply-b" />}
         </span>
         {R.fx === "stamp" && <span className="kx-stamp" aria-hidden>Welcome, explorer</span>}
         {R.fx === "burst" && <span className="kx-confetti" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 20}deg`, ["--d" as string]: `${(70 + rnd(i, 61) * 80).toFixed(1)}px`, ["--c" as string]: ["#F7A8C4", "#B9A3E8", "#A6DCC4", "#FFE08A", "#9FD0F5"][i % 5] }} />)}</span>}
@@ -330,9 +330,9 @@ export default function KidsStory({ site, family, replies }: { site: Site; famil
             <p className="kx-date">{dayLine(e)}</p>
           </div>
           <div className="kx-hero-img">
-            <img src={A[H.img]} alt="" />
+            <img loading="lazy" decoding="async" src={A[H.img]} alt="" />
             {t.open.kind === "box" && t.open.extra && t.open.extraAt && (
-              <span className="kx-figurine spin" style={{ left: `${t.open.extraAt[0]}%`, top: `${t.open.extraAt[1]}%`, height: `${t.open.extraAt[2]}%` }} aria-hidden><img src={A[t.open.extra]} alt="" /></span>
+              <span className="kx-figurine spin" style={{ left: `${t.open.extraAt[0]}%`, top: `${t.open.extraAt[1]}%`, height: `${t.open.extraAt[2]}%` }} aria-hidden><img loading="lazy" decoding="async" src={A[t.open.extra]} alt="" /></span>
             )}
           </div>
           <span className="kx-twinkles" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(rnd(i, 71) * 94 + 3).toFixed(1)}%`, top: `${(rnd(i, 72) * 60 + 4).toFixed(1)}%`, animationDelay: `${(-rnd(i, 73) * 4).toFixed(2)}s` }} />)}</span>

@@ -27,8 +27,8 @@ function Opening({ site, onFirst, onDone }: { site: Site; onFirst: () => void; o
   return (
     <div className={`kf-open ${stage}`}>
       <button className="kf-open-stage" onClick={knock} aria-label={HINTS[Math.min(knocks, 2)]}>
-        <img src={A.door} alt="" draggable={false} key={`d${shake}`} className={shake ? "kf-knocked" : ""} />
-        <img src={A.doorOpen} alt="" draggable={false} className="kf-door-open" />
+        <img loading="lazy" decoding="async" src={A.door} alt="" draggable={false} key={`d${shake}`} className={shake ? "kf-knocked" : ""} />
+        <img loading="lazy" decoding="async" src={A.doorOpen} alt="" draggable={false} className="kf-door-open" />
         <span className="kf-door-glow" aria-hidden />
         <span className="kf-knock-ring" aria-hidden />
         <span className="kf-burst" aria-hidden>{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 16.4}deg`, ["--d" as string]: `${(60 + rnd(i, 4) * 90).toFixed(2)}px`, animationDelay: `${(rnd(i, 5) * .3).toFixed(2)}s` }} />)}</span>
@@ -85,7 +85,7 @@ function Butterflies({ site }: { site: Site }) {
   return (
     <div className="kf-butterflies" aria-hidden>
       {[A.fly1, A.fly2, A.fly3].map((src, i) => (
-        <span key={i} className={`kf-bf kf-bf${i + 1}`}><img src={src} alt="" /></span>
+        <span key={i} className={`kf-bf kf-bf${i + 1}`}><img loading="lazy" decoding="async" src={src} alt="" /></span>
       ))}
     </div>
   );
@@ -150,8 +150,8 @@ function Wish({ site, e }: { site: Site; e: SiteEvent }) {
     <section className={`kf-wish ${blown ? "blown" : ""}`}>
       <h2 className="kf-h2">Make a wish</h2>
       <button className="kf-dandelion" onClick={blow} disabled={blown} aria-label="Tap to blow the dandelion">
-        <img src={A.dandelion} alt="" className="kf-dan-full" draggable={false} />
-        <img src={A.dandelionBare} alt="" className="kf-dan-bare" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.dandelion} alt="" className="kf-dan-full" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.dandelionBare} alt="" className="kf-dan-bare" draggable={false} />
         <span className="kf-seeds" aria-hidden>
           {seeds.map((s, i) => (
             <svg key={i} viewBox="-10 -14 20 28" style={{ left: `calc(50% + ${(s.x).toFixed(2)}px)`, top: `calc(36% + ${(s.y).toFixed(2)}px)`, ["--dx" as string]: `${(s.dx).toFixed(2)}px`, ["--dy" as string]: `${(s.dy).toFixed(2)}px`, ["--r" as string]: `${(s.r).toFixed(2)}deg`, animationDelay: `${(s.d).toFixed(2)}s`, animationDuration: `${(s.t).toFixed(2)}s` }}>
@@ -179,8 +179,8 @@ function Bloom({ site, family, replies, events }: { site: Site; family?: SiteFam
       <h2 className="kf-h2">Will you join us?</h2>
       {by && <p className="kf-by">Kindly reply by {by}</p>}
       <button className="kf-flower" onClick={() => { if (!open) { setOpen(true); sound.sparkle(); } }} disabled={open} aria-label="Tap the flower to reply">
-        <img src={A.bud} alt="" className="kf-bud" draggable={false} />
-        <img src={A.bloom} alt="" className="kf-bloom" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.bud} alt="" className="kf-bud" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.bloom} alt="" className="kf-bloom" draggable={false} />
       </button>
       {!open && <p className="kf-hint">Tap the flower</p>}
       {open && <div className="kf-card kf-form-card"><ReplyBody site={site} family={family} events={events} replies={replies} cls="kf" /></div>}
@@ -194,8 +194,8 @@ function Goodbye({ site }: { site: Site }) {
   return (
     <section ref={ref} className={`kf-bye ${on ? "on" : ""}`}>
       <div className="kf-bye-img">
-        <img src={site.art!.door} alt="" />
-        <img src={site.art!.doorOpen} alt="The fairy door glowing in the tree" className="kf-bye-open" />
+        <img loading="lazy" decoding="async" src={site.art!.door} alt="" />
+        <img loading="lazy" decoding="async" src={site.art!.doorOpen} alt="The fairy door glowing in the tree" className="kf-bye-open" />
       </div>
       <p className="kf-bye-line">See you in the garden!</p>
     </section>
@@ -217,7 +217,7 @@ export default function KidsFairy({ site, family, replies }: { site: Site; famil
 
       <main className="kf-col">
         <section className="kf-hero">
-          <img src={A.garden} alt="An enchanted fairy garden with giant flowers and a little bridge" className="kf-hero-img" />
+          <img loading="lazy" decoding="async" src={A.garden} alt="An enchanted fairy garden with giant flowers and a little bridge" className="kf-hero-img" />
           <div className="kf-hero-text">
             <p className="kf-kicker">Welcome to the fairy garden</p>
             <SparkleName name={K.name} />

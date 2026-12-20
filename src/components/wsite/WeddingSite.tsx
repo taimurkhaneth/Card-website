@@ -179,11 +179,11 @@ export default function WeddingSite({ site, family, replies }: { site: Site; fam
     <div className="ws">
       {/* Background scenes: sharp on phones, softened behind the arched window on wide screens */}
       <div className="ws-bg" aria-hidden>
-        {imgs.map(src => <img key={src} src={src} alt="" className={src === shown ? "on" : ""} />)}
+        {imgs.map(src => <img loading="lazy" decoding="async" key={src} src={src} alt="" className={src === shown ? "on" : ""} />)}
         <div className="ws-bg-tint" />
       </div>
       <div className="ws-window" aria-hidden>
-        <div className="ws-window-in">{imgs.map(src => <img key={src} src={src} alt="" className={src === shown ? "on" : ""} />)}</div>
+        <div className="ws-window-in">{imgs.map(src => <img loading="lazy" decoding="async" key={src} src={src} alt="" className={src === shown ? "on" : ""} />)}</div>
         <svg className="ws-window-line" viewBox="0 0 90 160" preserveAspectRatio="none"><path d="M1 159 V56 C1 27 28 14 45 1.5 C62 14 89 27 89 56 V159 Z" fill="none" stroke="currentColor" strokeWidth=".5" vectorEffect="non-scaling-stroke" /></svg>
       </div>
 

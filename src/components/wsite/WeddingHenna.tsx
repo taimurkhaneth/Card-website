@@ -29,11 +29,13 @@ function Opening({ site, onStart, onDone }: { site: Site; onStart: () => void; o
     if (!i?.complete) return;
     x2.save(); x2.beginPath(); x2.arc(x, y, r, 0, Math.PI * 2); x2.clip(); x2.drawImage(i, 0, 0, c.width, c.height); x2.restore();
   };
+  const bloomed = useRef(false);
   const bloom = () => {
-    if (stage === "bloom" || stage === "done") return;
+    if (bloomed.current) return;
+    bloomed.current = true;
     setStage("bloom");
     const c = cv.current!, cx = H.centre[0] * c.width, cy = H.centre[1] * c.height, R = Math.hypot(c.width, c.height), t0 = performance.now();
-    const step = (t: number) => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 3); paint(cx, cy, R * e); if (k < 1) requestAnimationFrame(step); else { setTimeout(() => setStage("done"), 1500); setTimeout(onDone, 2600); } };
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - k, 3); paint(cx, cy, R * e); if (k < 1) requestAnimationFrame(step); else { setTimeout(() => setStage("done"), 700); setTimeout(onDone, 1600); } };
     requestAnimationFrame(step);
   };
   const begin = () => { if (!started.current) { started.current = true; onStart(); } };
@@ -44,16 +46,18 @@ function Opening({ site, onStart, onDone }: { site: Site; onStart: () => void; o
       <p className="wh-open-hint">{stage === "bare" ? "Draw on the palm to begin" : stage === "drawing" ? "Keep going…" : " "}</p>
       <div ref={box} className="wh-open-hand" role="button" tabIndex={0} aria-label="Draw henna on the hand to open the invitation"
         onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); begin(); bloom(); } }}
-        onPointerDown={e => { if (stage !== "bare" && stage !== "drawing") return; begin(); e.currentTarget.setPointerCapture(e.pointerId); last.current = point(e); setStage("drawing"); paint(last.current.x, last.current.y, cv.current!.width * .07); }}
+        onPointerDown={e => { if (stage !== "bare" && stage !== "drawing") return; begin(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ } last.current = point(e); if (stage === "bare") setTimeout(bloom, 900); setStage("drawing"); paint(last.current.x, last.current.y, cv.current!.width * .07); }}
         onPointerMove={e => {
           if (!last.current || stage !== "drawing") return;
           const p = point(e), d = Math.hypot(p.x - last.current.x, p.y - last.current.y), r = cv.current!.width * .07;
           for (let s = 0; s < d; s += r * .4) paint(last.current.x + (p.x - last.current.x) * s / d, last.current.y + (p.y - last.current.y) * s / d, r);
           drawn.current += d; last.current = p;
-          if (drawn.current > cv.current!.width * 1.6) bloom();
+          if (drawn.current > cv.current!.width * .35) bloom();
         }}
-        onPointerUp={() => { last.current = null; if (stage === "drawing" && drawn.current < cv.current!.width * .25) bloom(); else if (stage === "drawing") setTimeout(bloom, 500); }}>
-        <img src={H.hand} alt="" draggable={false} />
+        onPointerUp={() => { last.current = null; if (stage === "drawing") bloom(); }}
+        onPointerCancel={() => { last.current = null; if (stage === "drawing") bloom(); }}
+        onClick={() => { if (stage === "bare" || stage === "drawing") { begin(); bloom(); } }}>
+        <img loading="lazy" decoding="async" src={H.hand} alt="" draggable={false} />
         <canvas ref={cv} aria-hidden />
         {stage === "bare" && <span className="wh-finger" aria-hidden />}
       </div>
@@ -73,7 +77,7 @@ function Event({ site, e }: { site: Site; e: SiteEvent }) {
   return (
     <article ref={ref} className={`wh-event ${on ? "on" : ""}`} id={`wh-${e.id}`}>
       {e.images[0] ? <figure className="wh-painting"><img src={e.images[0]} alt="" loading="lazy" decoding="async" /></figure>
-        : <div className="wh-motif"><img src={site.mehndi!.paisley} alt="" /></div>}
+        : <div className="wh-motif"><img loading="lazy" decoding="async" src={site.mehndi!.paisley} alt="" /></div>}
       <div className="wh-ev-text">
         {e.urdu && <p className="wh-ev-urdu" lang="ur">{e.urdu}</p>}
         <h3 className="wh-ev-name">{e.name}</h3>
@@ -121,7 +125,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
             <p className="wh-when">{rangeLine(events)}<span aria-hidden> · </span>{site.city.split(",")[0]}</p>
           </div>
           <div className="wh-hero-hand" aria-hidden>
-            <img src={H.henna} alt="" />
+            <img loading="lazy" decoding="async" src={H.henna} alt="" />
           </div>
         </section>
 
@@ -130,7 +134,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
           <p className="wh-ayah" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
           <p className="wh-ayah-en">“And We have created you in pairs.”</p>
           <p className="wh-small">Surah An-Naba 78:8, translated by Marmaduke Pickthall</p>
-          <img src={H.vine} alt="" className="wh-vine" aria-hidden />
+          <img loading="lazy" decoding="async" src={H.vine} alt="" className="wh-vine" aria-hidden />
           {family && <p className="wh-dear">Dear {family.name},</p>}
           <p className="wh-body">{site.intro}</p>
           {site.groomParents && <><p className="wh-parents">{site.groomParents}</p><p className="wh-of">on the wedding of their son, {site.groom}</p></>}
@@ -140,7 +144,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
         </section>
 
         <section className="wh-sec wh-day">
-          <img src={H.mandala} alt="" className="wh-day-mandala" aria-hidden />
+          <img loading="lazy" decoding="async" src={H.mandala} alt="" className="wh-day-mandala" aria-hidden />
           <h2 className="wh-h2">The big day</h2>
           <p className="wh-urdu-h" lang="ur">{big.urdu ?? big.name}</p>
           <p className="wh-big-date">{dayLine(big)}</p>
@@ -154,8 +158,8 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
             <p className="wh-urdu-h" lang="ur">ہماری کہانی</p>
             {site.story.map((m, i) => (
               <div key={m.year + m.place} className="wh-moment">
-                {i > 0 && <img src={H.vine} alt="" className="wh-vine sm" aria-hidden />}
-                <img src={H.paisley} alt="" className="wh-paisley" aria-hidden />
+                {i > 0 && <img loading="lazy" decoding="async" src={H.vine} alt="" className="wh-vine sm" aria-hidden />}
+                <img loading="lazy" decoding="async" src={H.paisley} alt="" className="wh-paisley" aria-hidden />
                 <p className="wh-tl-year">{m.year}</p>
                 <p className="wh-tl-place">{m.place}</p>
                 <p className="wh-tl-text">{m.text}</p>
@@ -178,8 +182,8 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
             fill !== "open" ? (
               <div className={`wh-fill ${fill}`}>
                 <button className="wh-fill-btn" onClick={doFill} aria-label="Tap the mandala to reply">
-                  <img src={H.mandala} alt="" className="wh-fill-ghost" />
-                  <img src={H.mandala} alt="" className="wh-fill-ink" />
+                  <img loading="lazy" decoding="async" src={H.mandala} alt="" className="wh-fill-ghost" />
+                  <img loading="lazy" decoding="async" src={H.mandala} alt="" className="wh-fill-ink" />
                 </button>
                 <p className="wh-small">Tap the mandala to reply</p>
               </div>
@@ -203,7 +207,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
         </section>
 
         <footer className="wh-sec wh-foot">
-          <img src={H.together} alt="The bride's hennaed hand resting in the groom's hand" className="wh-together" />
+          <img loading="lazy" decoding="async" src={H.together} alt="The bride's hennaed hand resting in the groom's hand" className="wh-together" />
           {site.closing && <p className="wh-body"><em>{site.closing}</em></p>}
           <p className="wh-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wh-small">With love, the {fams} families</p>

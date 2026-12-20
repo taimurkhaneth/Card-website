@@ -17,10 +17,10 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
   const open = () => { if (stage !== "shut") return; onOpen(); setStage("open"); setTimeout(() => setStage("gone"), 1700); setTimeout(onDone, 2500); };
   return (
     <div className={`wm-open ${stage}`}>
-      <img src={C.map} alt="" className="wm-open-under" aria-hidden />
+      <img loading="lazy" decoding="async" src={C.map} alt="" className="wm-open-under" aria-hidden />
       <button className="wm-folded" onClick={open} aria-label="Tap the seal to open the map">
-        <span className="wm-half l"><img src={C.folded} alt="" /></span>
-        <span className="wm-half r"><img src={C.folded} alt="" /></span>
+        <span className="wm-half l"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
+        <span className="wm-half r"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
       </button>
       <p className="wm-open-hint">A map to our wedding<br /><span>Tap the seal to open</span></p>
     </div>
@@ -56,7 +56,7 @@ function CityMap({ site, events, active, showAll }: { site: Site; events: SiteEv
   return (
     <div className="wm-map">
       <div className="wm-cam" style={{ transform: `scale(${z}) translate(${tx}%, ${ty}%)` }}>
-        <img src={C.map} alt="An illustrated map of the city with the wedding venues marked" className="wm-map-img" />
+        <img loading="lazy" decoding="async" src={C.map} alt="An illustrated map of the city with the wedding venues marked" className="wm-map-img" />
         <svg className="wm-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           <path ref={seg} d={d} fill="none" stroke="transparent" />
           <path d={d} fill="none" className="wm-route-line" style={{ strokeDasharray: `${len * frac} ${len}`, transition: "stroke-dasharray 1.2s ease" }} vectorEffect="non-scaling-stroke" />
@@ -65,14 +65,14 @@ function CityMap({ site, events, active, showAll }: { site: Site; events: SiteEv
           const s = C.spots[k], on = showAll || i <= reached;
           return (
             <div key={k} className={`wm-spot ${on ? "on" : ""} ${k === cur && !showAll ? "cur" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }}>
-              <img src={s.icon} alt="" className="wm-icon" />
-              <img src={C.pin} alt="" className="wm-pin" />
+              <img loading="lazy" decoding="async" src={s.icon} alt="" className="wm-icon" />
+              <img loading="lazy" decoding="async" src={C.pin} alt="" className="wm-pin" />
               <span className="wm-label">{s.name}</span>
             </div>
           );
         })}
       </div>
-      <img src={C.compass} alt="" className="wm-compass" aria-hidden />
+      <img loading="lazy" decoding="async" src={C.compass} alt="" className="wm-compass" aria-hidden />
     </div>
   );
 }
@@ -136,7 +136,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
       <main className="wm-col">
         <section className="wm-hero">
           <div className="wm-cartouche">
-            <img src={C.cartouche} alt="" aria-hidden />
+            <img loading="lazy" decoding="async" src={C.cartouche} alt="" aria-hidden />
             <div className="wm-cart-text">
               <h1 className="wm-names"><span>{site.groom}</span><i>&amp;</i><span>{site.bride}</span></h1>
               <p className="wm-urdu" lang="ur">{site.urdu}</p>
@@ -144,7 +144,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
           </div>
           <p className="wm-kicker">are getting married</p>
           <p className="wm-when">{rangeLine(events)} · {site.city.split(",")[0]}</p>
-          <div className="wm-hero-map"><img src={C.map} alt="" aria-hidden /><img src={C.balloon} alt="" className="wm-balloon" aria-hidden /></div>
+          <div className="wm-hero-map"><img loading="lazy" decoding="async" src={C.map} alt="" aria-hidden /><img loading="lazy" decoding="async" src={C.balloon} alt="" className="wm-balloon" aria-hidden /></div>
         </section>
 
         <section className="wm-box wm-welcome">
@@ -158,7 +158,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
         </section>
 
         <section className="wm-box wm-day">
-          <img src={C.balloon} alt="" className="wm-day-balloon" aria-hidden />
+          <img loading="lazy" decoding="async" src={C.balloon} alt="" className="wm-day-balloon" aria-hidden />
           <h2 className="wm-h2">The big day</h2>
           <p className="wm-big-date">{dayLine(big)}</p>
           <p className="wm-ev-line">{big.name} · {timeLine(big)} · {big.venue}</p>
@@ -225,7 +225,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
         </section>
 
         <footer className="wm-foot">
-          <img src={C.compass} alt="" className="wm-foot-compass" aria-hidden />
+          <img loading="lazy" decoding="async" src={C.compass} alt="" className="wm-foot-compass" aria-hidden />
           {site.closing && <p className="wm-body"><em>{site.closing}</em></p>}
           <p className="wm-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wm-small">With love, the {fams} families</p>

@@ -1,0 +1,8 @@
+/* English / Urdu switch on the invitation websites */
+.nr-lang { position: fixed; top: 12px; right: 12px; z-index: 80; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .88); box-shadow: 0 4px 16px rgba(0, 0, 0, .16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nr-lang button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: #333; font: 600 13px/1 "Manrope", system-ui, sans-serif; cursor: pointer; }
+.nr-lang button[lang="ur"] { font-family: "Noto Nastaliq Urdu", serif; font-size: 14px; line-height: 1.6; padding-bottom: 4px; }
+.nr-lang button.on { background: #2F3B2C; color: #fff; }
+.nr-lang button:focus-visible { outline: 2px solid #2F3B2C; outline-offset: 2px; }
+.ur-on [data-ur] { font-family: "Noto Nastaliq Urdu", serif !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; line-height: 2.05 !important; word-spacing: .05em; }
+.ur-on [data-ur] * { font-family: inherit !important; }

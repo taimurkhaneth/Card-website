@@ -36,9 +36,9 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
   return (
     <div className={`wt-open ${stage}`}>
       <button className="wt-truck-back" onClick={open} aria-label="Tap to open the dala">
-        <img src={T.open} alt="" className="wt-back-open" draggable={false} />
+        <img loading="lazy" decoding="async" src={T.open} alt="" className="wt-back-open" draggable={false} />
         <span className="wt-back-closed">
-          <img src={T.closed} alt="" draggable={false} />
+          <img loading="lazy" decoding="async" src={T.closed} alt="" draggable={false} />
           <span className="wt-panel" style={{ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` }}>
             <span className="wt-panel-top">Shaadi Mubarak</span>
             <span className="wt-panel-names">{site.groom}<i>&amp;</i>{site.bride}</span>
@@ -75,7 +75,7 @@ function Stop({ site, e, n, last }: { site: Site; e: SiteEvent; n: number; last:
       <div className="wt-sign"><span className="wt-sign-k">Stop {n + 1}</span><span className="wt-sign-n">{e.name}</span></div>
       <div className="wt-card">
         {e.images[0] ? <figure className="wt-painting"><img src={e.images[0]} alt="" loading="lazy" decoding="async" /></figure>
-          : <img src={n % 2 ? site.truck!.peacock : site.truck!.roses} alt="" className="wt-motif" aria-hidden />}
+          : <img loading="lazy" decoding="async" src={n % 2 ? site.truck!.peacock : site.truck!.roses} alt="" className="wt-motif" aria-hidden />}
         {e.urdu && <p className="wt-ev-urdu" lang="ur">{e.urdu}</p>}
         <h3 className="wt-ev-name">{e.name}</h3>
         <p className="wt-ev-date">{dayLine(e)}</p>
@@ -116,12 +116,12 @@ export default function WeddingTruck({ site, family, replies }: { site: Site; fa
 
       <main className="wt-col">
         <section className="wt-hero">
-          <img src={T.eyes} alt="" className="wt-eyes" aria-hidden />
+          <img loading="lazy" decoding="async" src={T.eyes} alt="" className="wt-eyes" aria-hidden />
           <p className="wt-ribbon">Shaadi Mubarak</p>
           <h1 className="wt-names"><span>{site.groom}</span><span className="wt-amp">&amp;</span><span>{site.bride}</span></h1>
           <p className="wt-urdu" lang="ur">{site.urdu}</p>
           <p className="wt-when">{rangeLine(events)} · {site.city.split(",")[0]}</p>
-          <img src={T.truck} alt="A painted Pakistani truck" className="wt-hero-truck" />
+          <img loading="lazy" decoding="async" src={T.truck} alt="A painted Pakistani truck" className="wt-hero-truck" />
         </section>
 
         <section className="wt-box wt-welcome">
@@ -149,7 +149,7 @@ export default function WeddingTruck({ site, family, replies }: { site: Site; fa
             <div className="wt-panels">
               {site.story.map((m, i) => (
                 <div key={m.year + m.place} className={`wt-side wt-side-${i % 4}`}>
-                  <img src={i % 2 ? T.peacock : T.roses} alt="" aria-hidden />
+                  <img loading="lazy" decoding="async" src={i % 2 ? T.peacock : T.roses} alt="" aria-hidden />
                   <p className="wt-tl-year">{m.year}</p>
                   <p className="wt-tl-place">{m.place}</p>
                   <p className="wt-tl-text">{m.text}</p>
@@ -173,7 +173,7 @@ export default function WeddingTruck({ site, family, replies }: { site: Site; fa
           {family ? (
             ride !== "open" ? (
               <div className={`wt-ride ${ride}`}>
-                <button className="wt-ride-btn" onClick={hop} aria-label="Tap the rickshaw to reply"><img src={T.rickshaw} alt="" /></button>
+                <button className="wt-ride-btn" onClick={hop} aria-label="Tap the rickshaw to reply"><img loading="lazy" decoding="async" src={T.rickshaw} alt="" /></button>
                 <p className="wt-small">Tap the rickshaw to reply</p>
               </div>
             ) : (
@@ -196,7 +196,7 @@ export default function WeddingTruck({ site, family, replies }: { site: Site; fa
         </section>
 
         <footer className="wt-foot">
-          <div className="wt-road-end"><img src={T.truck} alt="" className="wt-drive" aria-hidden /></div>
+          <div className="wt-road-end"><img loading="lazy" decoding="async" src={T.truck} alt="" className="wt-drive" aria-hidden /></div>
           {site.closing && <p className="wt-closing">{site.closing}</p>}
           <p className="wt-sign-off">{site.groom} &amp; {site.bride}</p>
           <p className="wt-small wt-small-light">With love, the {fams} families</p>

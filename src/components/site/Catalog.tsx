@@ -314,7 +314,7 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
           {SAMPLES.filter(x => (x.kind ?? "wedding") === k).map(x => (
           <div key={x.slug} className="grid sm:grid-cols-[200px_1fr] gap-6 items-start">
             <Link href={`/w/${x.slug}`} className="nr-zoom block mx-auto w-full max-w-[240px] overflow-hidden rounded-t-[120px] rounded-b-[16px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">
-              <img src={x.img} alt={`Opening of the ${x.name} sample ${x.kind ?? "wedding"} website`} className="block w-full aspect-[9/16] object-cover" />
+              <img src={`/sites/thumbs/${x.slug}.webp`} alt={`Opening of the ${x.name} sample ${x.kind ?? "wedding"} website`} loading="lazy" decoding="async" width={480} height={853} className="block w-full aspect-[9/16] object-cover" />
             </Link>
             <div>
               <h3 className="nr-serif text-[28px] leading-tight">{x.name}</h3>

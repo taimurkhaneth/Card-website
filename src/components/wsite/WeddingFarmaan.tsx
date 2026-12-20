@@ -15,7 +15,7 @@ const firstName = (s: string) => s.split(" ")[0];
 function Seal({ site, size, className = "" }: { site: Site; size: number; className?: string }) {
   return (
     <span className={`wf-seal ${className}`} style={size ? { width: size, height: size } : undefined} aria-hidden>
-      <img src={site.scroll!.seal} alt="" />
+      <img loading="lazy" decoding="async" src={site.scroll!.seal} alt="" />
       <span className="wf-seal-mark">{site.groom[0]}<i>&amp;</i>{site.bride[0]}</span>
     </span>
   );
@@ -39,15 +39,15 @@ function Opening({ site, onPull, onDone }: { site: Site; onPull: () => void; onD
     <div className={`wf-open ${stage}`}>
       <div className="wf-open-box">
         <div className="wf-rolled">
-          <img src={S.rolled} alt="" className="wf-rolled-img" />
+          <img loading="lazy" decoding="async" src={S.rolled} alt="" className="wf-rolled-img" />
           <div className="wf-knot">
-            <img src={S.sealBroken} alt="" className="wf-knot-broken" />
+            <img loading="lazy" decoding="async" src={S.sealBroken} alt="" className="wf-knot-broken" />
             <Seal site={site} size={0} className="wf-knot-seal" />
           </div>
           {S.tasselSingle && (
             <div className={`wf-pull ${pulling ? "on" : ""}`} style={{ ["--drag" as string]: `${drag}px` }} aria-hidden>
               <span className="wf-cord" />
-              <img src={S.tasselSingle} alt="" draggable={false} className="wf-single" />
+              <img loading="lazy" decoding="async" src={S.tasselSingle} alt="" draggable={false} className="wf-single" />
             </div>
           )}
           <button className={`wf-tassel ${pulling ? "pulling" : ""}`} aria-label="Pull the tassel to open the farmaan"
@@ -56,7 +56,7 @@ function Opening({ site, onPull, onDone }: { site: Site; onPull: () => void; onD
             onPointerUp={() => { const d = drag; start.current = null; if (d > 40 || d < 6) open(); else { setDrag(0); setPulling(false); } }}
             onPointerCancel={() => { start.current = null; setDrag(0); setPulling(false); }}
             onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }}>
-            <img src={S.tassel} alt="" draggable={false} className="wf-bow" />
+            <img loading="lazy" decoding="async" src={S.tassel} alt="" draggable={false} className="wf-bow" />
           </button>
         </div>
         <p className="wf-open-hint">Pull the tassel to open</p>
@@ -113,16 +113,16 @@ export default function WeddingFarmaan({ site, family, replies }: { site: Site; 
       {sealed && <Opening site={site} onPull={() => music.play()} onDone={opened} />}
       {unroll && (
         <div className="wf-unroll" aria-hidden>
-          <div className="wf-unroll-in"><img src={S.roller} alt="" className="wf-roller-img" /></div>
+          <div className="wf-unroll-in"><img loading="lazy" decoding="async" src={S.roller} alt="" className="wf-roller-img" /></div>
         </div>
       )}
 
       <div className="wf-book">
-        <div className="wf-roller top" aria-hidden><img src={S.roller} alt="" /></div>
+        <div className="wf-roller top" aria-hidden><img loading="lazy" decoding="async" src={S.roller} alt="" /></div>
         <main className="wf-paper">
           <header className="wf-head">
             <div className="wf-headpiece">
-              <img src={S.headpiece} alt="" />
+              <img loading="lazy" decoding="async" src={S.headpiece} alt="" />
               {site.bismillah && <p className="wf-bismillah" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>}
             </div>
             <p className="wf-title-ur" lang="ur">فرمانِ شادی</p>
@@ -170,7 +170,7 @@ export default function WeddingFarmaan({ site, family, replies }: { site: Site; 
             {family ? (
               stamp !== "open" ? (
                 <div className={`wf-stamp-wrap ${stamp}`}>
-                  <button className="wf-stamp" onClick={press} aria-label="Press the seal to reply"><img src={S.stamp} alt="" /></button>
+                  <button className="wf-stamp" onClick={press} aria-label="Press the seal to reply"><img loading="lazy" decoding="async" src={S.stamp} alt="" /></button>
                   <Seal site={site} size={86} className="wf-stamped" />
                   <p className="wf-small">Press the seal to reply</p>
                 </div>
@@ -202,7 +202,7 @@ export default function WeddingFarmaan({ site, family, replies }: { site: Site; 
             <Link href="/designs?f=website" className="wf-made">A Noor-e-Rasm wedding website</Link>
           </footer>
         </main>
-        <div className="wf-roller bottom" aria-hidden><img src={S.roller} alt="" /></div>
+        <div className="wf-roller bottom" aria-hidden><img loading="lazy" decoding="async" src={S.roller} alt="" /></div>
       </div>
 
       <button className={`wf-sound ${music.on ? "on" : ""}`} onClick={music.toggle} aria-pressed={music.on}>

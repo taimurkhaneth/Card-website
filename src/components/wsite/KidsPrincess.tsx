@@ -21,13 +21,13 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
   return (
     <div className={`kp-open ${stage}`}>
       <div className="kp-open-stage">
-        <img src={A.open} alt="" className="kp-open-pages" draggable={false} />
+        <img loading="lazy" decoding="async" src={A.open} alt="" className="kp-open-pages" draggable={false} />
         <div className="kp-open-words" aria-live="polite">
           <p className="kp-open-left">Once upon a time…</p>
           <p className="kp-open-right">there lived a little princess called <span>{site.kid!.name}</span></p>
         </div>
         <button className="kp-cover" onClick={open} aria-label={`Open the storybook of ${site.kid!.name}`}>
-          <img src={A.cover} alt="" draggable={false} />
+          <img loading="lazy" decoding="async" src={A.cover} alt="" draggable={false} />
           <span className="kp-cover-text">
             <span className="kp-cover-of">The story of</span>
             <span className="kp-cover-name">{site.kid!.name}</span>
@@ -60,7 +60,7 @@ function Carriage({ site, family }: { site: Site; family?: SiteFamily }) {
       <p className="kp-kicker">{family ? `A carriage is on its way for the ${family.name}` : "Your carriage is on its way"}</p>
       <div className="kp-road-track">
         <span className="kp-trail" style={{ transform: `scaleX(${ease})` }} aria-hidden />
-        <img src={site.art!.carriage} alt="A pumpkin carriage" className="kp-carriage" style={{ transform: `translateX(${(ease - 1) * 115}%)` }} />
+        <img loading="lazy" decoding="async" src={site.art!.carriage} alt="A pumpkin carriage" className="kp-carriage" style={{ transform: `translateX(${(ease - 1) * 115}%)` }} />
       </div>
       <p className="kp-body">to take you to the royal birthday ball.</p>
     </section>
@@ -72,7 +72,7 @@ function Doves({ site }: { site: Site }) {
   const on = useInView(ref, { once: true, margin: "-25% 0px" });
   return (
     <section ref={ref} className={`kp-doves ${on ? "on" : ""}`}>
-      <img src={site.art!.doves} alt="Two doves carrying a ribbon" className="kp-doves-img" />
+      <img loading="lazy" decoding="async" src={site.art!.doves} alt="Two doves carrying a ribbon" className="kp-doves-img" />
       <div className="kp-medal" aria-hidden><span>{site.kid!.age}</span></div>
       <p className="kp-doves-line">{site.kid!.name} {turning(site)}</p>
     </section>
@@ -97,7 +97,7 @@ function Midnight({ site, family, replies, events }: { site: Site; family?: Site
         {by && <p className="kp-by">Kindly reply by {by}</p>}
       </div>
       <button className="kp-clock" onClick={strike} disabled={state !== "wait"} aria-label="Tap the clock to reply">
-        <img src={site.art!.clock} alt="" draggable={false} />
+        <img loading="lazy" decoding="async" src={site.art!.clock} alt="" draggable={false} />
         <svg viewBox="-50 -50 100 100" aria-hidden>
           <g className="kp-hand kp-hour" style={{ transform: `rotate(${spun ? 360 : 292.5}deg)` }}>
             <path d="M0 6 L-2.2 0 L-1 -12 L0 -21 L1 -12 L2.2 0 Z" />
@@ -134,7 +134,7 @@ export default function KidsPrincess({ site, family, replies }: { site: Site; fa
 
       <main className="kp-col">
         <section className="kp-hero">
-          <div className="kp-hero-img"><img src={A.castle} alt="A white castle with blue spires on a hill" /></div>
+          <div className="kp-hero-img"><img loading="lazy" decoding="async" src={A.castle} alt="A white castle with blue spires on a hill" /></div>
           <span className="kp-sweep" aria-hidden />
           <Sparkles n={16} seed={3} />
           <div className="kp-hero-text">

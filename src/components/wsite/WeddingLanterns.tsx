@@ -25,8 +25,8 @@ function Opening({ site, onLight, onDone }: { site: Site; onLight: () => void; o
         <span className="wl-chain" aria-hidden />
         <span className="wl-hang">
           <span className="wl-glow" aria-hidden />
-          <img src={N.unlit} alt="" className="wl-unlit" draggable={false} />
-          <img src={N.lit} alt="" className="wl-lit" draggable={false} />
+          <img loading="lazy" decoding="async" src={N.unlit} alt="" className="wl-unlit" draggable={false} />
+          <img loading="lazy" decoding="async" src={N.lit} alt="" className="wl-lit" draggable={false} />
         </span>
       </button>
       <p className="wl-open-hint">Tap to light the lantern</p>
@@ -38,13 +38,14 @@ function Opening({ site, onLight, onDone }: { site: Site; onLight: () => void; o
 function Floaters({ src }: { src: string }) {
   const items = useMemo(() => Array.from({ length: 14 }, (_, i) => {
     const r = (n: number) => { const x = Math.sin((i + 1) * 9301 + n * 49297) * 233280; return x - Math.floor(x); };
-    return { left: 4 + r(1) * 88, size: 18 + r(2) * 34, dur: 22 + r(3) * 20, delay: -r(4) * 40, sway: 8 + r(5) * 18, o: .55 + r(6) * .4 };
+    const f = (n: number) => Math.round(n * 100) / 100;
+    return { left: f(4 + r(1) * 88), size: f(18 + r(2) * 34), dur: f(22 + r(3) * 20), delay: f(-r(4) * 40), sway: f(8 + r(5) * 18), o: f(.55 + r(6) * .4) };
   }), []);
   return (
     <div className="wl-floaters" aria-hidden>
       {items.map((f, i) => (
         <span key={i} style={{ left: `${f.left}%`, width: f.size, animationDuration: `${f.dur}s`, animationDelay: `${f.delay}s`, opacity: f.o, ["--sway" as string]: `${f.sway}px` }}>
-          <img src={src} alt="" />
+          <img loading="lazy" decoding="async" src={src} alt="" />
         </span>
       ))}
     </div>
@@ -79,9 +80,9 @@ function EventLantern({ site, e }: { site: Site; e: SiteEvent }) {
   }, []);
   return (
     <article ref={ref} className={`wl-event ${lit ? "lit" : ""}`} id={`wl-${e.id}`}>
-      {e.images[0] && <img src={site.night!.lit} alt="" className="wl-ev-lamp" aria-hidden />}
+      {e.images[0] && <img loading="lazy" decoding="async" src={site.night!.lit} alt="" className="wl-ev-lamp" aria-hidden />}
       {e.images[0] ? <figure className="wl-painting"><img src={e.images[0]} alt="" loading="lazy" decoding="async" /></figure>
-        : <div className="wl-big-lamp" aria-hidden><span /><img src={site.night!.lit} alt="" /></div>}
+        : <div className="wl-big-lamp" aria-hidden><span /><img loading="lazy" decoding="async" src={site.night!.lit} alt="" /></div>}
       <div className="wl-panel wl-ev-text">
         {e.urdu && <p className="wl-ev-urdu" lang="ur">{e.urdu}</p>}
         <h3 className="wl-ev-name">{e.name}</h3>
@@ -125,7 +126,7 @@ export default function WeddingLanterns({ site, family, replies }: { site: Site;
 
       <main className="wl-col">
         <section className="wl-hero">
-          <img src={N.frame} alt="" className="wl-frame" aria-hidden />
+          <img loading="lazy" decoding="async" src={N.frame} alt="" className="wl-frame" aria-hidden />
           <div className="wl-hero-text">
             <h1 className="wl-names"><span>{site.groom}</span><span className="wl-amp-big">&amp;</span><span>{site.bride}</span></h1>
             <p className="wl-kicker">are getting married</p>
@@ -190,7 +191,7 @@ export default function WeddingLanterns({ site, family, replies }: { site: Site;
               mine !== "open" ? (
                 <div className={`wl-mine ${mine}`}>
                   <button className="wl-mine-btn" onClick={lightMine} aria-label="Light your lantern to reply">
-                    <img src={N.sky} alt="" />
+                    <img loading="lazy" decoding="async" src={N.sky} alt="" />
                     <span className="wl-mine-name">{family.name}</span>
                   </button>
                   <p className="wl-small">Tap your lantern to light it and reply</p>
