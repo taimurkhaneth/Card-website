@@ -7,7 +7,8 @@ import bcrypt from "bcryptjs";
 import { seedTemplates } from "./seed-templates";
 import { artTemplates as artTemplates1, ART_FONTS } from "./art-templates";
 import { artTemplates2 } from "./art-templates-2";
-const artTemplates = [...artTemplates1, ...artTemplates2];
+import { staticTemplates, STATIC_SLUGS } from "./art-templates-static";
+const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -261,8 +262,14 @@ function seed(db: DatabaseSync) {
   }
   // Every current design moves to the Animated format, once.
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_all_animated'").get()) {
-    db.prepare("UPDATE templates SET format = 'animated' WHERE format = 'static'").run();
+    db.prepare(`UPDATE templates SET format = 'animated' WHERE format = 'static' AND slug NOT IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_all_animated', '1')").run();
+  }
+  // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
+  db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static_cards'").get()) {
+    db.prepare(`UPDATE templates SET active = 1 WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_static_cards', '1')").run();
   }
   // Show the illustrated collection first: older designs move after it, once.
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;

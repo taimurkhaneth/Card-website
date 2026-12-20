@@ -78,6 +78,27 @@ export default function Invitation(props: Props) {
 
   const title = (() => { const n = namesOf(content); return n.b ? `${n.a} & ${n.b}` : n.a; })();
 
+  // A static card is the finished artwork itself: show it with its music, nothing written over or under it.
+  if (template.art?.fixed) {
+    const toggle = () => { const a = audioRef.current; if (!a) return; if (a.paused) { a.volume = .6; a.play().then(() => setPlaying(true)).catch(() => {}); } else { a.pause(); setPlaying(false); } };
+    return (
+      <div ref={rootRef} className="inv inv-static" data-layout={layout} data-opened="true" style={vars}
+        onPointerDown={e => { if (!playing && !(e.target as HTMLElement).closest(".inv-music")) toggle(); }}>
+        <div className="inv-page"><Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} /></div>
+        {content.musicUrl && (
+          <>
+            <audio ref={audioRef} src={content.musicUrl} loop preload="none" />
+            <button type="button" className="inv-music" aria-pressed={playing} aria-label={playing ? "Pause music" : "Play music"} onClick={toggle}>
+              <span className={`inv-eq ${playing ? "on" : ""}`}><i /><i /><i /></span>
+            </button>
+          </>
+        )}
+        {notice && <div className="inv-notice">{notice}</div>}
+        {mode === "demo" && <Watermark />}
+      </div>
+    );
+  }
+
   return (
     <div ref={rootRef} className={`inv ${mode === "editor" ? "inv-embedded" : ""}`} data-layout={layout} data-opened={opened} style={vars}>
       {!opened && (

@@ -17,7 +17,7 @@ export type WeddingSite = {
   story?: { year: string; place: string; text: string }[];
   rsvpBy?: string; // YYYY-MM-DD
   /** Pieces of the royal scroll (farmaan theme). */
-  scroll?: { rolled: string; roller: string; seal: string; sealBroken: string; tassel: string; stamp: string; headpiece: string; border: string; paper: string };
+  scroll?: { rolled: string; roller: string; seal: string; sealBroken: string; tassel: string; tasselSingle?: string; stamp: string; headpiece: string; border: string; paper: string };
   events: SiteEvent[]; families: SiteFamily[];
 };
 export type SiteReply = { event: string; status: "yes" | "no"; count: number; message: string };

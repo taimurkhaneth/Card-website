@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 export function PhoneStage({ children, stage, top, design, kind }: {
   children: React.ReactNode;
   stage: string; top: string;
-  design?: { slug: string; name: string };
+  design?: { slug: string; name: string; fixed?: boolean };
   kind: "demo" | "guest";
 }) {
   const [wide, setWide] = useState<boolean | null>(null);
@@ -45,7 +45,7 @@ export function PhoneStage({ children, stage, top, design, kind }: {
           <p className="ps-name"><span>Live demo</span>{design.name}</p>
           <div className="ps-actions">
             <Link href={`/designs/${design.slug}`} className="ps-btn ps-btn-ghost">Design details</Link>
-            <Link href={`/start/${design.slug}`} className="ps-btn">Use this design</Link>
+            <Link href={design.fixed ? "/contact" : `/start/${design.slug}`} className="ps-btn">{design.fixed ? "Order this design" : "Use this design"}</Link>
           </div>
         </header>
       )}

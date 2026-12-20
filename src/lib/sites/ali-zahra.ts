@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/ali-zahra";
-const M = "/music/din-shagna-da.mp3";
+const M = "/music/maula-mere-maula.mp3";
 
 export const aliZahra: WeddingSite = {
   slug: "ali-zahra",
@@ -26,7 +26,7 @@ export const aliZahra: WeddingSite = {
   rsvpBy: "2027-03-25",
   scroll: {
     rolled: `${A}/scroll.webp`, roller: `${A}/roller.webp`, seal: `${A}/seal.webp`, sealBroken: `${A}/seal-broken.webp`,
-    tassel: `${A}/tassel.webp`, stamp: `${A}/stamp.webp`, headpiece: `${A}/headpiece.webp`, border: `${A}/border.webp`, paper: `${A}/paper.webp`,
+    tassel: `${A}/tassel.webp`, tasselSingle: `${A}/tassel-single.webp`, stamp: `${A}/stamp.webp`, headpiece: `${A}/headpiece.webp`, border: `${A}/border.webp`, paper: `${A}/paper.webp`,
   },
   events: [
     { id: "mayon", name: "Mayon", urdu: "مایوں", date: "2027-04-08", time: "18:00", venue: "Zafar Haveli Courtyard", city: "Islamabad",

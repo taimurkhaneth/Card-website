@@ -25,13 +25,15 @@ function Seal({ site, size, className = "" }: { site: Site; size: number; classN
 function Opening({ site, onPull, onDone }: { site: Site; onPull: () => void; onDone: () => void }) {
   const S = site.scroll!;
   const [stage, setStage] = useState<"closed" | "open" | "rise">("closed");
+  const [pulling, setPulling] = useState(false);
   const [drag, setDrag] = useState(0);
   const start = useRef<number | null>(null);
+  // The bow unties into a single tassel; only that tassel follows the finger, then it drops away and the seal breaks.
   const open = () => {
     if (stage !== "closed") return;
-    onPull(); setStage("open");
-    setTimeout(() => setStage("rise"), 900);
-    setTimeout(onDone, 1550);
+    onPull(); setPulling(true); setStage("open");
+    setTimeout(() => setStage("rise"), 1150);
+    setTimeout(onDone, 1800);
   };
   return (
     <div className={`wf-open ${stage}`}>
@@ -42,13 +44,19 @@ function Opening({ site, onPull, onDone }: { site: Site; onPull: () => void; onD
             <img src={S.sealBroken} alt="" className="wf-knot-broken" />
             <Seal site={site} size={0} className="wf-knot-seal" />
           </div>
-          <button className="wf-tassel" aria-label="Pull the tassel to open the farmaan" style={{ transform: `translateX(-50%) translateY(${drag}px)` }}
-            onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); start.current = e.clientY; }}
-            onPointerMove={e => { if (start.current !== null) setDrag(Math.max(0, Math.min(90, e.clientY - start.current))); }}
-            onPointerUp={() => { const d = drag; start.current = null; setDrag(0); if (d > 50 || d < 6) open(); }}
-            onPointerCancel={() => { start.current = null; setDrag(0); }}
+          {S.tasselSingle && (
+            <div className={`wf-pull ${pulling ? "on" : ""}`} style={{ ["--drag" as string]: `${drag}px` }} aria-hidden>
+              <span className="wf-cord" />
+              <img src={S.tasselSingle} alt="" draggable={false} className="wf-single" />
+            </div>
+          )}
+          <button className={`wf-tassel ${pulling ? "pulling" : ""}`} aria-label="Pull the tassel to open the farmaan"
+            onPointerDown={e => { if (stage !== "closed") return; e.currentTarget.setPointerCapture(e.pointerId); start.current = e.clientY; setPulling(true); }}
+            onPointerMove={e => { if (start.current !== null) setDrag(Math.max(0, Math.min(120, e.clientY - start.current))); }}
+            onPointerUp={() => { const d = drag; start.current = null; if (d > 40 || d < 6) open(); else { setDrag(0); setPulling(false); } }}
+            onPointerCancel={() => { start.current = null; setDrag(0); setPulling(false); }}
             onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }}>
-            <img src={S.tassel} alt="" draggable={false} />
+            <img src={S.tassel} alt="" draggable={false} className="wf-bow" />
           </button>
         </div>
         <p className="wf-open-hint">Pull the tassel to open</p>

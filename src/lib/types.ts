@@ -20,6 +20,7 @@ export type ArtSpec = {
   ink?: string;               // small text colour sampled from the artwork
   accent?: string;            // highlight colour (kids badge and names, Aqiqah baby name)
   bg?: string;                // ground colour of the word area
+  fixed?: boolean;            // static card: the artwork already carries its wording, shown as drawn
   sample?: { kicker?: string; title?: string; sub?: string; name?: string; age?: string; urdu?: string; venue?: string; closing?: string };
 };
 export type Kind = "wedding" | "birthday" | "event";

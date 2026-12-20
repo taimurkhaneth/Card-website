@@ -46,7 +46,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
               <span className="text-ink-soft">or {money(t.priceUsd, "USD")} from abroad</span>
             </div>
 
-            <div className="mt-8">
+            {!t.art?.fixed && <div className="mt-8">
               <p className="text-[12.5px] tracking-[.18em] font-semibold mb-3">SEE IT FOR YOUR OCCASION</p>
               <div className="flex flex-wrap gap-2">
                 {OCCASIONS.map(x => (
@@ -56,30 +56,38 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
                   </Link>
                 ))}
               </div>
-            </div>
+            </div>}
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <form action={startWithTemplate}>
-                <input type="hidden" name="slug" value={t.slug} />
-                <input type="hidden" name="o" value={occ} />
-                <button className="btn btn-primary text-lg px-7 py-3.5">Try it free with your details</button>
-              </form>
+              {t.art?.fixed ? (
+                <Link href="/contact" className="btn btn-primary text-lg px-7 py-3.5">Order this design</Link>
+              ) : (
+                <form action={startWithTemplate}>
+                  <input type="hidden" name="slug" value={t.slug} />
+                  <input type="hidden" name="o" value={occ} />
+                  <button className="btn btn-primary text-lg px-7 py-3.5">Try it free with your details</button>
+                </form>
+              )}
               <Link href={`/demo/${t.slug}?o=${occ}`} target="_blank" className="btn btn-ghost text-lg px-7 py-3.5">Open full screen</Link>
             </div>
-            <p className="text-sm text-ink-soft mt-3">Starts with sample wording for {occLabel.toLowerCase() === "eid and religious" ? "Eid" : occLabel.toLowerCase()}, which you replace. No payment needed to try.</p>
+            {t.art?.fixed ? <p className="text-sm text-ink-soft mt-3">A finished card with music. Send us your names, date and venue and we prepare it for you.</p> : <p className="text-sm text-ink-soft mt-3">Starts with sample wording for {occLabel.toLowerCase() === "eid and religious" ? "Eid" : occLabel.toLowerCase()}, which you replace. No payment needed to try.</p>}
 
             <div className="thread my-12" />
 
             <h2 className="font-display text-3xl">What comes with it</h2>
             <dl className="mt-6 grid sm:grid-cols-2 gap-x-10">
-              {[
+              {(t.art?.fixed ? [
+                ["Artwork", "A finished, fully painted card with its wording laid out."],
+                ["Your details", "Send us the names, date and venue, and we prepare the card with them."],
+                ["Music", "Plays its soundtrack when your guests open it."],
+              ] : [
                 ["Functions", isWedding ? "Starts with Mehndi, Nikkah and Walima. Add Dholki, Mayun, Qawwali Night or anything else." : "Add as many parts of the day as you like."],
                 ["Wording", "Every line is yours to change, in English and Urdu."],
                 ["For guests", "Directions, add to calendar, countdown, RSVP and tap-to-call contacts."],
                 ["Music", t.music ? "Comes with a soundtrack in the demo. Use it, or upload your own." : "Upload your own track. It plays after the guest opens the card."],
                 ["Guest list", `Add personal guest links for ${money(+s.guest_plan_pkr, "PKR")} more, now or later.`],
                 ["Changes", "Edit any time. Cards you have already sent update by themselves."],
-              ].map(([k, v]) => (
+              ]).map(([k, v]) => (
                 <div key={k} className="py-4 border-t border-[#D8CBAE]">
                   <dt className="font-semibold">{k}</dt>
                   <dd className="text-ink-soft mt-1 leading-relaxed">{v}</dd>

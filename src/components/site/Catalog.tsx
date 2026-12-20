@@ -207,7 +207,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
                     <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {FORMATS.find(f => f.id === a.t.format)?.label}<span className="hidden sm:inline"> · {money(a.t.pricePkr, "PKR")}</span></p>
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
                       <button onClick={() => { if (window.innerWidth < 1024) { router.push(`/designs/${a.t.slug}`); return; } setSel(a.t.slug); }} className="flex-1 min-h-[40px] border border-[#2F3B2C] rounded-[10px] text-[13px] font-semibold">Preview</button>
-                      <Link href={`/start/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13px] font-semibold">Try free</Link>
+                      <Link href={a.t.art?.fixed ? "/contact" : `/start/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13px] font-semibold">{a.t.art?.fixed ? "Order" : "Try free"}</Link>
                     </div>
                   </div>
                 </article>
@@ -236,8 +236,8 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
             <p className="relative mt-1.5 text-[12.5px] tracking-[.14em] text-[#E3E8DD]">{`${cur.fn} · ${cur.style} · ${FORMATS.find(f => f.id === cur.t.format)?.label}`.toUpperCase()}</p>
             <p className="relative mt-2 text-[14.5px] leading-relaxed text-[#E3E8DD]">{cur.t.tagline}</p>
             <p className="relative mt-2.5 nr-serif text-[22px] text-[#F1E2BE]">{money(cur.t.pricePkr, "PKR")}</p>
-            <p className="relative mt-2 text-[13px] leading-[1.7] text-[#E3E8DD]">Replies · Countdown · Venue map · English and Urdu · WhatsApp sharing</p>
-            <Link href={`/start/${cur.t.slug}`} className="relative block mt-5 bg-[#F1E2BE] text-[#26301F] py-3.5 rounded-[12px] font-bold">Personalise, try free</Link>
+            <p className="relative mt-2 text-[13px] leading-[1.7] text-[#E3E8DD]">{cur.t.art?.fixed ? "A finished card with music, prepared with your names, date and venue" : "Replies · Countdown · Venue map · English and Urdu · WhatsApp sharing"}</p>
+            <Link href={cur.t.art?.fixed ? "/contact" : `/start/${cur.t.slug}`} className="relative block mt-5 bg-[#F1E2BE] text-[#26301F] py-3.5 rounded-[12px] font-bold">{cur.t.art?.fixed ? "Order this design" : "Personalise, try free"}</Link>
             <div className="relative flex gap-2.5 mt-2.5">
               <Link href={`/demo/${cur.t.slug}`} className="flex-1 border border-[rgba(248,245,239,.6)] py-3 rounded-[12px] text-[14px]">Open live demo</Link>
               <Link href={`/designs/${cur.t.slug}`} className="flex-1 border border-[rgba(248,245,239,.6)] py-3 rounded-[12px] text-[14px]">Details</Link>

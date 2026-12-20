@@ -206,6 +206,7 @@ function StyledWords({ art, content, first, eventCount }: { art: ArtSpec; conten
 
 /** The card itself, at a fixed 2:3 ratio so words sit exactly where the artwork leaves room. */
 export function ArtCard({ art, content, first, eventCount, still, bare }: { art: ArtSpec; content: Content; first: EventItem | null; eventCount: number; still?: boolean; bare?: boolean }) {
+  if (art.fixed) { bare = true; still = true; }
   if (art.variant === "card") {
     return (
       <div className={`art-card art-paper ${art.dark ? "is-dark" : ""}`}>

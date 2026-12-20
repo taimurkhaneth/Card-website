@@ -124,16 +124,27 @@
 .wf-rolled-img { display: block; width: 100%; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .5)); }
 .wf-knot { position: absolute; left: 50.3%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 2; }
 .wf-knot-seal, .wf-knot-broken { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wf-knot-broken { opacity: 0; object-fit: contain; }
+.wf-knot-broken { opacity: 0; object-fit: contain; transition: opacity .1s .45s; }
+.wf-knot-seal { transition: opacity .1s .45s; }
 .wf-open.open .wf-knot-seal, .wf-open.rise .wf-knot-seal { opacity: 0; }
-.wf-open.open .wf-knot-broken, .wf-open.rise .wf-knot-broken { opacity: 1; animation: wf-fall .8s .15s ease-in forwards; }
+.wf-open.open .wf-knot-broken, .wf-open.rise .wf-knot-broken { opacity: 1; animation: wf-fall .8s .5s ease-in forwards; }
 @keyframes wf-fall { to { transform: translateY(70svh) rotate(28deg); opacity: 0; } }
 .wf-tassel { position: absolute; left: 50.3%; top: 46%; z-index: 1; width: 27%; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transform: translateX(-50%); transition: transform .25s ease; }
-.wf-tassel img { display: block; width: 100%; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .4)); pointer-events: none; user-select: none; }
+.wf-tassel img { display: block; width: 100%; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .4)); pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.wf-tassel .wf-bow { transition: opacity .2s ease, transform .25s ease; }
+.wf-tassel.pulling .wf-bow { opacity: 0; transform: scale(.8); }
+.wf-tassel.pulling { cursor: grabbing; }
+/* the single tassel the bow unties into, hanging from the seal on a cord that stretches as it is pulled */
+.wf-pull { position: absolute; left: 50.3%; top: 98%; z-index: 1; width: 15%; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.wf-pull.on { opacity: 1; }
+.wf-cord { position: absolute; left: 50%; top: 0; width: 6px; height: calc(var(--drag) + 14px); transform: translateX(-50%); border-radius: 3px; background: repeating-linear-gradient(150deg, #8B1A2B 0 4px, #D4A548 4px 7px); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.wf-single { position: relative; display: block; width: 100%; transform: translateY(var(--drag)); filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .4)); user-select: none; -webkit-user-drag: none; }
+.wf-open.open .wf-pull, .wf-open.rise .wf-pull { transition: transform .7s ease-in .3s, opacity .4s ease .65s; transform: translateX(-50%) translateY(70svh); opacity: 0; }
+.wf-open.open .wf-cord { transition: opacity .15s .25s; opacity: 0; }
 .wf-tassel:active { cursor: grabbing; transition: none; }
-.wf-open.closed .wf-tassel img { animation: wf-sway 3s ease-in-out infinite; transform-origin: 50% 10%; }
+.wf-open.closed .wf-tassel:not(.pulling) .wf-bow { animation: wf-sway 3s ease-in-out infinite; transform-origin: 50% 10%; }
 @keyframes wf-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-.wf-open.open .wf-tassel, .wf-open.rise .wf-tassel { transition: transform .8s ease-in, opacity .8s; transform: translateX(-50%) translateY(80svh) rotate(-15deg) !important; opacity: 0; }
+.wf-open.open .wf-tassel, .wf-open.rise .wf-tassel { opacity: 0; pointer-events: none; }
 .wf-open-hint { margin: 120px 0 0; padding: 8px 20px; border-radius: 2px; color: #F3E4C4; font-size: 22px; font-style: italic; transition: opacity .3s; }
 .wf-open.open .wf-open-hint, .wf-open.rise .wf-open-hint { opacity: 0; }
 
