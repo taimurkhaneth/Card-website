@@ -41,15 +41,15 @@ const SITE_FEATURES: [string, string][] = [
 ];
 const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const SAMPLES = [
+  { slug: "daniyal-hania", name: "Daniyal & Hania", img: "/sites/daniyal-hania/ending.webp",
+    line: "Night of Lanterns. Guests light a lantern to open it, paper lanterns drift up the night sky, and they light their own lantern to reply.",
+    families: [["daniyal-hania-01", "Khan family", "All six nights, 4 seats"], ["daniyal-hania-10", "Javed family", "Four nights, 2 seats"]] },
   { slug: "ali-zahra", name: "Ali & Zahra", img: "/sites/ali-zahra/nikah.webp",
     line: "A royal farmaan. Guests pull the tassel to break the seal, the scroll unrolls as they read, and they press a wax seal to reply.",
     families: [["ali-zahra-01", "Qazi family", "Four gatherings, 4 seats"], ["ali-zahra-06", "Chaudhry family", "Mehndi and Baraat, 2 seats"]] },
   { slug: "rayyan-zara", name: "Rayyan & Zara", img: "/sites/rayyan-zara/door.webp",
     line: "Six gatherings, from Mayon to Walima. Guests knock to open the door, hold to bring the couple together, and scratch to reveal the date.",
     families: [["rayyan-zara-02", "Qazi family", "All six gatherings, 4 seats"], ["rayyan-zara-03", "Siddiqui family", "Four gatherings, 2 seats"]] },
-  { slug: "hamza-ayesha", name: "Hamza & Ayesha", img: "/sites/hamza-ayesha/arch.webp",
-    line: "A Mehndi, a Nikah & Baraat and a Walima, each with its own scene behind the details.",
-    families: [["g001-rehman", "Rehman family", "All three events, 4 seats"], ["g008-sheikh", "Sheikh family", "Walima only, 2 seats"]] },
 ];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 

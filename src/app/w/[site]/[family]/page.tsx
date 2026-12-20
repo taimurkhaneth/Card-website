@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import WeddingSite from "@/components/wsite/WeddingSite";
 import WeddingBook from "@/components/wsite/WeddingBook";
 import WeddingFarmaan from "@/components/wsite/WeddingFarmaan";
+import WeddingLanterns from "@/components/wsite/WeddingLanterns";
 import { repliesFor, siteBySlug } from "@/lib/sites";
 
 type P = { params: Promise<{ site: string; family: string }> };
@@ -18,5 +19,5 @@ export default async function FamilyPage({ params }: P) {
   const { site, family } = await params;
   const s = siteBySlug(site), f = s?.families.find(x => x.slug === family);
   if (!s || !f) notFound();
-  return s.theme === "farmaan" ? <WeddingFarmaan site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "book" ? <WeddingBook site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
+  return s.theme === "lanterns" ? <WeddingLanterns site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : s.theme === "book" ? <WeddingBook site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
 }

@@ -2,10 +2,11 @@ import { db, now } from "@/lib/db";
 import { hamzaAyesha } from "./hamza-ayesha";
 import { rayyanZara } from "./rayyan-zara";
 import { aliZahra } from "./ali-zahra";
+import { daniyalHania } from "./daniyal-hania";
 import type { SiteReply, WeddingSite } from "./types";
 
-const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra };
-export const siteBySlug = (slug: string) => SITES[slug];
+const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania };
+export const siteBySlug = (slug: string) => (SITES[slug]?.hidden ? undefined : SITES[slug]);
 
 export function repliesFor(site: string, family: string): SiteReply[] {
   return (db().prepare("SELECT event, status, count, message FROM site_replies WHERE site = ? AND family = ?").all(site, family) as unknown[])

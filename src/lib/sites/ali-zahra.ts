@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/ali-zahra";
-const M = "/music/maula-mere-maula.mp3";
+const M = "/music/madhaniya.mp3";
 
 export const aliZahra: WeddingSite = {
   slug: "ali-zahra",

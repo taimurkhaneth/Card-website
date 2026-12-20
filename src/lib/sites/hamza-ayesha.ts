@@ -4,6 +4,7 @@ import type { WeddingSite } from "./types";
 export const hamzaAyesha: WeddingSite = {
   slug: "hamza-ayesha",
   sample: true,
+  hidden: true, // taken down until it has better artwork
   bride: "Ayesha",
   groom: "Hamza",
   brideFull: "Ayesha Ahmed",

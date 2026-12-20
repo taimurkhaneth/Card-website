@@ -6,16 +6,21 @@ export type SiteEvent = {
 export type SiteFamily = { slug: string; name: string; contact: string; seats: number; events: string[] };
 export type WeddingSite = {
   slug: string; sample: boolean;
+  /** Hidden sites are kept in the code but not served or listed. */
+  hidden?: boolean;
   bride: string; groom: string; brideFull: string; groomFull: string; urdu: string;
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan";
+  theme?: "window" | "book" | "farmaan" | "lanterns";
   door?: string; apart?: string; together?: string; feast?: string; knocker?: string; bigDay?: string;
   /** Optional words; each section only shows when it is filled in. */
   intro?: string; groomParents?: string; brideParents?: string;
   story?: { year: string; place: string; text: string }[];
   rsvpBy?: string; // YYYY-MM-DD
+  closing?: string;
+  /** Pieces of the night garden (lanterns theme). */
+  night?: { garden: string; frame: string; lit: string; unlit: string; sky: string; ending: string };
   /** Pieces of the royal scroll (farmaan theme). */
   scroll?: { rolled: string; roller: string; seal: string; sealBroken: string; tassel: string; tasselSingle?: string; stamp: string; headpiece: string; border: string; paper: string };
   events: SiteEvent[]; families: SiteFamily[];
