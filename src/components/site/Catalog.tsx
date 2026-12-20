@@ -59,7 +59,16 @@ const SAMPLES = [
   { slug: "rayyan-zara", name: "Rayyan & Zara", img: "/sites/rayyan-zara/door.webp",
     line: "Six gatherings, from Mayon to Walima. Guests knock to open the door, hold to bring the couple together, and scratch to reveal the date.",
     families: [["rayyan-zara-02", "Qazi family", "All six gatherings, 4 seats"], ["rayyan-zara-03", "Siddiqui family", "Four gatherings, 2 seats"]] },
-];
+  { slug: "ayla-ahmed", name: "Ayla turns five", kind: "birthday", img: "/sites/ayla-ahmed/castle.webp",
+    line: "The Storybook Princess. Guests open a storybook to begin, a pumpkin carriage rolls in as they scroll, and they tap the castle clock to strike midnight and reply.",
+    families: [["ayla-ahmed-01", "Khan family", "4 seats"], ["ayla-ahmed-07", "Ali family", "2 seats"]] },
+  { slug: "inaya-hassan", name: "Inaya turns six", kind: "birthday", img: "/sites/inaya-hassan/door.webp",
+    line: "The Fairy Garden. Guests knock three times on a tiny door, fireflies follow their finger, and a flower blooms to open the reply.",
+    families: [["inaya-hassan-01", "Ahmed family", "4 seats"], ["inaya-hassan-07", "Farooq family", "2 seats"]] },
+  { slug: "mehreen-malik", name: "Mehreen turns seven", kind: "birthday", img: "/sites/mehreen-malik/shell.webp",
+    line: "Mermaid Lagoon. Guests open a seashell, sink from the sunny surface to the reef as they scroll, and send their reply in a bottle.",
+    families: [["mehreen-malik-01", "Hussain family", "4 seats"], ["mehreen-malik-07", "Mir family", "2 seats"]] },
+] as { slug: string; name: string; kind?: "birthday"; img: string; line: string; families: string[][] }[];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
@@ -277,11 +286,17 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
       <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample websites</p>
       <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Open one as a guest would</h2>
       <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[60ch]">Every family has a private link that greets them by name and shows only their events and seats. All names, families and venues in the samples are fictional.</p>
-      <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12 mt-10">
-        {SAMPLES.map(x => (
+      {(["wedding", "birthday"] as const).map(k => (
+        <div key={k}>
+          {k === "birthday" && <>
+            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Birthday websites</h2>
+            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A little website for a child&rsquo;s birthday, with a playful opening and a reply for each invited family.</p>
+          </>}
+          <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12 mt-10">
+          {SAMPLES.filter(x => (x.kind ?? "wedding") === k).map(x => (
           <div key={x.slug} className="grid sm:grid-cols-[200px_1fr] gap-6 items-start">
             <Link href={`/w/${x.slug}`} className="nr-zoom block mx-auto w-full max-w-[240px] overflow-hidden rounded-t-[120px] rounded-b-[16px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">
-              <img src={x.img} alt={`Opening of the ${x.name} sample wedding website`} className="block w-full aspect-[9/16] object-cover" />
+              <img src={x.img} alt={`Opening of the ${x.name} sample ${x.kind ?? "wedding"} website`} className="block w-full aspect-[9/16] object-cover" />
             </Link>
             <div>
               <h3 className="nr-serif text-[28px] leading-tight">{x.name}</h3>
@@ -296,8 +311,10 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
               </ul>
             </div>
           </div>
-        ))}
-      </div>
+          ))}
+          </div>
+        </div>
+      ))}
       <button onClick={onWebsite} className="mt-10 underline text-[15px]">What a website includes</button>
     </section>
   );

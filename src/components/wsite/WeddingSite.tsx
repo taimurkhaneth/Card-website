@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
+import { hostsLine, siteTitle } from "@/lib/sites/names";
 import "./wsite.css";
 
 const TZ = "Asia/Karachi";
@@ -20,10 +21,10 @@ export function rangeLine(events: SiteEvent[]) {
 
 export function downloadIcs(site: Site, e: SiteEvent) {
   const s = at(e), f = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const end = new Date(s.getTime() + 4 * 3600_000);
+  const end = e.end ? new Date(`${e.date}T${e.end}:00+05:00`) : new Date(s.getTime() + 4 * 3600_000);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Noor-e-Rasm//Wedding//EN", "BEGIN:VEVENT",
     `UID:${site.slug}-${e.id}@noorerasm.com`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(end)}`,
-    `SUMMARY:${e.name}: ${site.groom} & ${site.bride}`, `LOCATION:${e.venue}\\, ${e.city}`, `DESCRIPTION:Dress code: ${e.dress}`,
+    `SUMMARY:${site.kid ? siteTitle(site) : `${e.name}: ${siteTitle(site)}`}`, `LOCATION:${e.venue}\\, ${e.city}`, `DESCRIPTION:${site.kid ? "Dress-up" : "Dress code"}: ${e.dress}`,
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -102,7 +103,7 @@ export function Rsvp({ site, family, events, initial }: { site: Site; family: Si
   if (state === "done") return (
     <div className="ws-rsvp-done">
       <p className="ws-script ws-thanks">Thank you</p>
-      <p className="ws-body">Your reply has been sent to the {site.groomFamily.replace(" Family", "")} and {site.brideFamily.replace(" Family", "")} families.</p>
+      <p className="ws-body">Your reply has been sent to {hostsLine(site)}.</p>
       <ul className="ws-rsvp-sum">
         {events.map(e => <li key={e.id}><span>{e.name}</span><span>{ans[e.id].status === "yes" ? `Attending, ${ans[e.id].count} ${ans[e.id].count === 1 ? "guest" : "guests"}` : "Not attending"}</span></li>)}
       </ul>
@@ -118,8 +119,8 @@ export function Rsvp({ site, family, events, initial }: { site: Site; family: Si
           <fieldset key={e.id} className="ws-rsvp-row">
             <legend><span className="ws-rsvp-ev">{e.name}</span><span className="ws-rsvp-date">{short(e)}</span></legend>
             <div className="ws-choice" role="radiogroup" aria-label={`Reply for ${e.name}`}>
-              <label className={a.status === "yes" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "yes"} onChange={() => set(e.id, { status: "yes" })} />Joyfully accept</label>
-              <label className={a.status === "no" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "no"} onChange={() => set(e.id, { status: "no" })} />Regretfully decline</label>
+              <label className={a.status === "yes" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "yes"} onChange={() => set(e.id, { status: "yes" })} />{site.kid ? "Yes, we'll be there" : "Joyfully accept"}</label>
+              <label className={a.status === "no" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "no"} onChange={() => set(e.id, { status: "no" })} />{site.kid ? "Sorry, we can't come" : "Regretfully decline"}</label>
             </div>
             {a.status === "yes" && (
               <div className="ws-seats">
@@ -136,7 +137,7 @@ export function Rsvp({ site, family, events, initial }: { site: Site; family: Si
         );
       })}
       <label className="ws-msg">
-        <span>A message or dua for the couple <em>(optional)</em></span>
+        <span>{site.kid ? `A birthday message for ${site.kid.name}` : "A message or dua for the couple"} <em>(optional)</em></span>
         <textarea value={msg} maxLength={500} rows={3} onChange={e => setMsg(e.target.value)} />
       </label>
       {err && <p className="ws-err" role="alert">{err}</p>}

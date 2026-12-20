@@ -1,5 +1,5 @@
 export type SiteEvent = {
-  id: string; name: string; date: string; time: string; venue: string; city: string; dress: string;
+  id: string; name: string; date: string; time: string; /** Optional end time, HH:MM. */ end?: string; venue: string; city: string; dress: string;
   images: string[]; music: string; line: string; map?: string;
   /** City-map theme: which venue on the illustrated map. */
   spot?: string;
@@ -14,7 +14,11 @@ export type WeddingSite = {
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid";
+  /** Children's birthday sites. The couple fields are unused for these. */
+  kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string };
+  /** Pictures for the children's themes, by name. */
+  art?: Record<string, string>;
   door?: string; apart?: string; together?: string; feast?: string; knocker?: string; bigDay?: string;
   /** Optional words; each section only shows when it is filled in. */
   intro?: string; groomParents?: string; brideParents?: string;
