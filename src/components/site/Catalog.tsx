@@ -25,8 +25,8 @@ const OCC: { id: Occ; label: string; img: string }[] = [
 type Tab = Format | "website" | "sample";
 const TABS: { id: Tab; label: string; blurb: string }[] = [
   ...FORMATS,
-  { id: "website", label: "Custom website", blurb: "A wedding website made for your family" },
-  { id: "sample", label: "Sample website", blurb: "See a finished wedding website" },
+  { id: "website", label: "Custom website", blurb: "A website for any occasion, made for you" },
+  { id: "sample", label: "Sample website", blurb: "Weddings and birthdays to explore" },
 ];
 const SITE_FEATURES: [string, string][] = [
   ["A link for every family", "Each invitation opens with the family's own name, for example “Rehman family, you are invited”."],
