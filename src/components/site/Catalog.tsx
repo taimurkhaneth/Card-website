@@ -41,6 +41,9 @@ const SITE_FEATURES: [string, string][] = [
 ];
 const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const SAMPLES = [
+  { slug: "ali-zahra", name: "Ali & Zahra", img: "/sites/ali-zahra/nikah.webp",
+    line: "A royal farmaan. Guests pull the tassel to break the seal, the scroll unrolls as they read, and they press a wax seal to reply.",
+    families: [["ali-zahra-01", "Qazi family", "Four gatherings, 4 seats"], ["ali-zahra-06", "Chaudhry family", "Mehndi and Baraat, 2 seats"]] },
   { slug: "rayyan-zara", name: "Rayyan & Zara", img: "/sites/rayyan-zara/door.webp",
     line: "Six gatherings, from Mayon to Walima. Guests knock to open the door, hold to bring the couple together, and scratch to reveal the date.",
     families: [["rayyan-zara-02", "Qazi family", "All six gatherings, 4 seats"], ["rayyan-zara-03", "Siddiqui family", "Four gatherings, 2 seats"]] },
@@ -141,7 +144,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {TABS.map(f => {
             const n = all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
-            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? "2 samples" : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
+            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? `${SAMPLES.length} samples` : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
                 className={`text-left rounded-[14px] sm:rounded-[16px] border px-3.5 py-3 sm:px-5 sm:py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
@@ -265,7 +268,7 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
       <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample websites</p>
       <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Open one as a guest would</h2>
       <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[60ch]">Every family has a private link that greets them by name and shows only their events and seats. All names, families and venues in the samples are fictional.</p>
-      <div className="grid lg:grid-cols-2 gap-10 mt-10">
+      <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12 mt-10">
         {SAMPLES.map(x => (
           <div key={x.slug} className="grid sm:grid-cols-[200px_1fr] gap-6 items-start">
             <Link href={`/w/${x.slug}`} className="nr-zoom block mx-auto w-full max-w-[240px] overflow-hidden rounded-t-[120px] rounded-b-[16px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">

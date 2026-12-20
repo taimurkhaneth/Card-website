@@ -1,9 +1,10 @@
 import { db, now } from "@/lib/db";
 import { hamzaAyesha } from "./hamza-ayesha";
 import { rayyanZara } from "./rayyan-zara";
+import { aliZahra } from "./ali-zahra";
 import type { SiteReply, WeddingSite } from "./types";
 
-const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara };
+const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra };
 export const siteBySlug = (slug: string) => SITES[slug];
 
 export function repliesFor(site: string, family: string): SiteReply[] {
