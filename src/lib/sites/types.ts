@@ -1,6 +1,8 @@
 export type SiteEvent = {
   id: string; name: string; date: string; time: string; venue: string; city: string; dress: string;
   images: string[]; music: string; line: string; map?: string;
+  /** City-map theme: which venue on the illustrated map. */
+  spot?: string;
   urdu?: string; colours?: string[]; video?: { src: string; poster: string };
 };
 export type SiteFamily = { slug: string; name: string; contact: string; seats: number; events: string[] };
@@ -12,7 +14,7 @@ export type WeddingSite = {
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map";
   door?: string; apart?: string; together?: string; feast?: string; knocker?: string; bigDay?: string;
   /** Optional words; each section only shows when it is filled in. */
   intro?: string; groomParents?: string; brideParents?: string;
@@ -22,6 +24,10 @@ export type WeddingSite = {
   /** Pieces of the night garden (lanterns theme). */
   /** Pieces of the mehndi hand (henna theme). centre: the palm mandala, as fractions of the hand picture. */
   mehndi?: { hand: string; henna: string; together: string; mandala: string; paisley: string; vine: string; paper: string; centre: [number, number] };
+  truck?: { closed: string; open: string; road: string; truck: string; rickshaw: string; eyes: string; roses: string; peacock: string; border: string; panel: [number, number, number, number] };
+  /** City-map theme. spots: venue positions on the map in %, landmarks: story places on the map. */
+  cityMap?: { map: string; folded: string; cartouche: string; balloon: string; pin: string; compass: string;
+    spots: Record<string, { x: number; y: number; icon: string; name: string }> };
   night?: { garden: string; frame: string; lit: string; unlit: string; sky: string; ending: string };
   /** Pieces of the royal scroll (farmaan theme). */
   scroll?: { rolled: string; roller: string; seal: string; sealBroken: string; tassel: string; tasselSingle?: string; stamp: string; headpiece: string; border: string; paper: string };

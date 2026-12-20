@@ -41,6 +41,12 @@ const SITE_FEATURES: [string, string][] = [
 ];
 const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const SAMPLES = [
+  { slug: "zavian-inaya", name: "Zavian & Inaya", img: "/sites/zavian-inaya/closed.webp",
+    line: "Truck Art Shaadi. Guests tap to drop open a painted truck's dala, follow the shaadi route stop by stop, and hop on a rickshaw to reply.",
+    families: [["zavian-inaya-01", "Dar family", "All six stops, 4 seats"], ["zavian-inaya-10", "Rashid family", "Four stops, 2 seats"]] },
+  { slug: "shahveer-eshal", name: "Shahveer & Eshal", img: "/sites/shahveer-eshal/folded.webp",
+    line: "The City Map. A folded map opens onto the city, the map flies from venue to venue as guests scroll, and a guest pass opens the reply.",
+    families: [["shahveer-eshal-01", "Nizami family", "All six stops, 4 seats"], ["shahveer-eshal-10", "Saeed family", "Four stops, 2 seats"]] },
   { slug: "areeb-mahnoor", name: "Areeb & Mahnoor", img: "/sites/areeb-mahnoor/henna.webp",
     line: "The Mehndi Hand. Guests draw henna on a bare palm to open it, search for the groom's hidden name, and fill a henna mandala to reply.",
     families: [["areeb-mahnoor-01", "Rahman family", "All six celebrations, 4 seats"], ["areeb-mahnoor-10", "Sohail family", "Four celebrations, 2 seats"]] },

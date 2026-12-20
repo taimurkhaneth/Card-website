@@ -55,33 +55,9 @@ function Opening({ site, onStart, onDone }: { site: Site; onStart: () => void; o
         onPointerUp={() => { last.current = null; if (stage === "drawing" && drawn.current < cv.current!.width * .25) bloom(); else if (stage === "drawing") setTimeout(bloom, 500); }}>
         <img src={H.hand} alt="" draggable={false} />
         <canvas ref={cv} aria-hidden />
-        <span className="wh-initials" style={{ left: `${H.centre[0] * 100}%`, top: `${H.centre[1] * 100}%` }} aria-hidden>{site.groom[0]}<i>&amp;</i>{site.bride[0]}</span>
         {stage === "bare" && <span className="wh-finger" aria-hidden />}
       </div>
       <p className="wh-open-names">{site.groom} <i>&amp;</i> {site.bride}</p>
-    </div>
-  );
-}
-
-/** At the Mehndi the groom searches for his name hidden in the bride's henna. Here the guest does. */
-function FindName({ site, onFound }: { site: Site; onFound: () => void }) {
-  const H = site.mehndi!;
-  const [found, setFound] = useState(false);
-  const [help, setHelp] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setHelp(true), 9000); return () => clearTimeout(t); }, []);
-  const ok = () => { if (found) return; setFound(true); onFound(); };
-  return (
-    <div className={`wh-find ${found ? "found" : ""}`}>
-      <div className="wh-find-art">
-        <img src={H.mandala} alt="" />
-        <button className="wh-hidden-name" onClick={ok} aria-label={`Find ${site.groom}'s name`}><span>{site.groom}</span></button>
-      </div>
-      {!found ? (
-        <>
-          <p className="wh-body">At every Mehndi the groom searches for his name, hidden in the bride&apos;s henna. Can you find <b>{site.groom}</b>?</p>
-          {help && <button className="wh-link" onClick={ok}>Show me</button>}
-        </>
-      ) : <p className="wh-body wh-found-line">Found it. Here is the day it all leads to.</p>}
     </div>
   );
 }
@@ -122,7 +98,6 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
   const events = family ? site.events.filter(e => family.events.includes(e.id)) : site.events;
   const big = events.find(e => e.id === site.bigDay) ?? events[0];
   const [closed, setClosed] = useState(true);
-  const [found, setFound] = useState(false);
   const [fill, setFill] = useState<"idle" | "fill" | "open">(replies.length ? "open" : "idle");
   const music = useMusic(site.music);
 
@@ -147,7 +122,6 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
           </div>
           <div className="wh-hero-hand" aria-hidden>
             <img src={H.henna} alt="" />
-            <span className="wh-initials on" style={{ left: `${H.centre[0] * 100}%`, top: `${H.centre[1] * 100}%` }}>{site.groom[0]}<i>&amp;</i>{site.bride[0]}</span>
           </div>
         </section>
 
@@ -166,15 +140,12 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
         </section>
 
         <section className="wh-sec wh-day">
-          <h2 className="wh-h2">Find the name</h2>
-          <p className="wh-urdu-h" lang="ur">نام ڈھونڈیں</p>
-          <FindName site={site} onFound={() => setFound(true)} />
-          <div className={`wh-date ${found ? "on" : ""}`} aria-hidden={!found}>
-            <p className="wh-kicker">The {big.name}</p>
-            <p className="wh-big-date">{dayLine(big)}</p>
-            <p className="wh-ev-line">{timeLine(big)} at {big.venue}</p>
-            <Countdown to={at(big)} label={`Until the ${big.name}`} />
-          </div>
+          <img src={H.mandala} alt="" className="wh-day-mandala" aria-hidden />
+          <h2 className="wh-h2">The big day</h2>
+          <p className="wh-urdu-h" lang="ur">{big.urdu ?? big.name}</p>
+          <p className="wh-big-date">{dayLine(big)}</p>
+          <p className="wh-ev-line">{timeLine(big)} · {big.venue}</p>
+          <Countdown to={at(big)} label={`Until the ${big.name}`} />
         </section>
 
         {site.story && site.story.length > 0 && (
