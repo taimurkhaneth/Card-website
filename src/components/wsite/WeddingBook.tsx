@@ -267,20 +267,33 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
           <p className="wb-ayah-en">“And of His signs is this: He created for you helpmeets from yourselves that ye might find rest in them, and He ordained between you love and mercy.”</p>
           <p className="wb-small">Surah Ar-Rum 30:21, translated by Marmaduke Pickthall</p>
           <Flourish />
-          {family ? (
-            <>
-              <p className="wb-dear">Dear {family.name},</p>
-              <p className="wb-body">With the blessings of the {site.groomFamily.replace(" Family", "")} and {site.brideFamily.replace(" Family", "")} families, {site.groomFull} and {site.brideFull} invite you to share in their wedding celebrations.</p>
-              <p className="wb-seats">We have kept {NUM[family.seats] ?? family.seats} {family.seats === 1 ? "seat" : "seats"} for you.</p>
-            </>
-          ) : (
-            <>
-              <p className="wb-body">With the blessings of the {site.groomFamily.replace(" Family", "")} and {site.brideFamily.replace(" Family", "")} families,</p>
-              <p className="wb-couple">{site.groomFull} &amp; {site.brideFull}</p>
-              <p className="wb-body">request the pleasure of your company at their wedding celebrations.</p>
-            </>
+          {family && <p className="wb-dear">Dear {family.name},</p>}
+          <p className="wb-body">{site.intro ?? `With the blessings of their families, ${site.groomFull} and ${site.brideFull} invite you to share in their wedding celebrations.`}</p>
+          {(site.groomParents || site.brideParents) && (
+            <div className="wb-parents">
+              {site.groomParents && <div><p className="wb-parent-names">{site.groomParents}</p><p className="wb-parent-of">on the wedding of their son, {site.groom}</p></div>}
+              {site.groomParents && site.brideParents && <p className="wb-parent-and" aria-hidden>&amp;</p>}
+              {site.brideParents && <div><p className="wb-parent-names">{site.brideParents}</p><p className="wb-parent-of">on the wedding of their daughter, {site.bride}</p></div>}
+            </div>
           )}
+          {family && <p className="wb-seats">We have kept {NUM[family.seats] ?? family.seats} {family.seats === 1 ? "seat" : "seats"} for you.</p>}
         </section>
+
+        {site.story && site.story.length > 0 && (
+          <section className="wb-page wb-story" data-scene={site.together}>
+            <h2 className="wb-h2">Our Story</h2>
+            <p className="wb-urdu-h" lang="ur">ہماری کہانی</p>
+            <ol className="wb-timeline">
+              {site.story.map(m => (
+                <li key={m.year + m.place}>
+                  <p className="wb-tl-year">{m.year}</p>
+                  <p className="wb-tl-place">{m.place}</p>
+                  <p className="wb-tl-text">{m.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className="wb-band" data-scene={site.together}>
           <p className="wb-band-label">The big day</p>
@@ -299,6 +312,7 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
         <section className="wb-band wb-reply" id="reply" data-scene={site.feast}>
           <img src={site.feast} alt="A festive thali laid out in a palace courtyard" loading="lazy" className="wb-feast" />
           <h2 className="wb-h2">A place at our table</h2>
+          {site.rsvpBy && <p className="wb-by">Kindly reply by {new Date(`${site.rsvpBy}T12:00:00+05:00`).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long", year: "numeric" })}</p>}
           {family ? (
             !askReply ? (
               <div className="wb-knock">
@@ -340,13 +354,12 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
         </footer>
       </main>
 
-      {!door && (
-        <button className={`wb-sound ${music.on ? "on" : ""}`} onClick={music.toggle} aria-pressed={music.on} aria-label={music.on ? "Pause music" : "Play music"}>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>{music.on
-            ? <><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.6" /></>
-            : <><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" strokeWidth="1.6" /></>}</svg>
-        </button>
-      )}
+      <button className={`wb-sound ${music.on ? "on" : ""}`} onClick={music.toggle} aria-pressed={music.on}>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>{music.on
+          ? <path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" />
+          : <path d="M8 5v14l11-7z" fill="currentColor" />}</svg>
+        <span>{music.on ? "Pause music" : "Play music"}</span>
+      </button>
     </div>
   );
 }

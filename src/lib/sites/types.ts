@@ -12,6 +12,10 @@ export type WeddingSite = {
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
   theme?: "window" | "book";
   door?: string; apart?: string; together?: string; feast?: string; knocker?: string; bigDay?: string;
+  /** Optional words; each section only shows when it is filled in. */
+  intro?: string; groomParents?: string; brideParents?: string;
+  story?: { year: string; place: string; text: string }[];
+  rsvpBy?: string; // YYYY-MM-DD
   events: SiteEvent[]; families: SiteFamily[];
 };
 export type SiteReply = { event: string; status: "yes" | "no"; count: number; message: string };

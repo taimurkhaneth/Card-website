@@ -118,8 +118,8 @@ export function Rsvp({ site, family, events, initial }: { site: Site; family: Si
           <fieldset key={e.id} className="ws-rsvp-row">
             <legend><span className="ws-rsvp-ev">{e.name}</span><span className="ws-rsvp-date">{short(e)}</span></legend>
             <div className="ws-choice" role="radiogroup" aria-label={`Reply for ${e.name}`}>
-              <label className={a.status === "yes" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "yes"} onChange={() => set(e.id, { status: "yes" })} />Joyfully attending</label>
-              <label className={a.status === "no" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "no"} onChange={() => set(e.id, { status: "no" })} />Unable to attend</label>
+              <label className={a.status === "yes" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "yes"} onChange={() => set(e.id, { status: "yes" })} />Joyfully accept</label>
+              <label className={a.status === "no" ? "on" : ""}><input type="radio" name={e.id} checked={a.status === "no"} onChange={() => set(e.id, { status: "no" })} />Regretfully decline</label>
             </div>
             {a.status === "yes" && (
               <div className="ws-seats">

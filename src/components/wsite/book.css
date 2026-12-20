@@ -78,6 +78,24 @@
 .wb-urdu-h { margin: 4px 0 10px; font-family: var(--urdu); font-size: 22px; line-height: 2; color: var(--gold); }
 .wb-chapters { padding-bottom: 36px; }
 
+/* Parents */
+.wb-parents { margin: 26px auto 0; max-width: 360px; }
+.wb-parent-names { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.wb-parent-of { margin: 2px 0 0; font-size: 18px; font-style: italic; color: var(--ink-soft); }
+.wb-parent-and { margin: 10px 0; font-family: var(--script); font-size: 34px; line-height: 1; color: var(--gold); }
+
+/* Our Story */
+.wb-story { padding-top: 0; }
+.wb-timeline { list-style: none; margin: 30px auto 0; padding: 0; max-width: 380px; position: relative; text-align: left; }
+.wb-timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: rgba(165, 126, 53, .5); }
+.wb-timeline li { position: relative; padding: 0 0 28px 36px; }
+.wb-timeline li:last-child { padding-bottom: 0; }
+.wb-timeline li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); }
+.wb-tl-year { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--maroon); font-variant-numeric: lining-nums; }
+.wb-tl-place { margin: 2px 0 0; font-size: 18px; font-style: italic; color: var(--gold); }
+.wb-tl-text { margin: 6px 0 0; font-size: 20px; line-height: 1.5; color: var(--ink); }
+.wb-by { margin: -6px 0 22px; font-size: 20px; font-style: italic; color: var(--ivory); opacity: .9; }
+
 /* Maroon bands reuse the shared countdown and reply styles */
 .wb-band { --ivory: #F7EBDD; --champagne: #E9C36B; --sage-deep: #45111A; position: relative; padding: 56px 24px 60px; background: var(--maroon-deep); color: var(--ivory); text-align: center; border-top: 1px solid rgba(233, 195, 107, .5); border-bottom: 1px solid rgba(233, 195, 107, .5); }
 .wb-band-label { margin: 0 0 18px; font-family: var(--script); font-size: 46px; line-height: 1; color: var(--gold-soft); }
@@ -132,7 +150,7 @@
 .wb-foot-names { margin: 0 0 6px; font-family: var(--script); font-size: 58px; line-height: 1.1; color: var(--maroon); }
 .wb-made { display: inline-block; margin-top: 16px; font-family: var(--ui); font-size: 13px; color: var(--maroon); }
 
-.wb-sound { position: fixed; z-index: 20; top: 12px; right: max(12px, calc(50vw - 260px + 12px)); width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(233, 195, 107, .7); border-radius: 50%; background: rgba(40, 14, 18, .6); color: #FBEBD0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
+.wb-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(233, 195, 107, .7); border-radius: 999px; background: rgba(40, 14, 18, .66); color: #FBEBD0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wb *, .wb *::before, .wb *::after { animation: none !important; transition-duration: .01s !important; }

@@ -24,6 +24,16 @@ export const rayyanZara: WeddingSite = {
   feast: `${A}/feast.webp`,
   knocker: `${A}/knocker.webp`,
   bigDay: "nikah",
+  intro: "Together with their families, Rayyan and Zara invite you to celebrate the beginning of their new journey.",
+  groomParents: "Mr. Imran Ahmed and Mrs. Saira Imran",
+  brideParents: "Mr. Kamran Hussain and Mrs. Nadia Kamran",
+  story: [
+    { year: "2022", place: "Islamabad", text: "A simple introduction turned into a beautiful friendship." },
+    { year: "2023", place: "University Campus", text: "Somewhere between conversations and shared dreams, they became closer." },
+    { year: "2025", place: "Lahore", text: "A memorable journey made them realise they wanted to build a future together." },
+    { year: "2026", place: "Islamabad", text: "Two families came together, and a beautiful new chapter began." },
+  ],
+  rsvpBy: "2027-02-01",
   music: M,
   events: [
     { id: "mayon", name: "Mayon", urdu: "مایوں", date: "2027-02-18", time: "18:00", venue: "The Gulzar Courtyard", city: "Islamabad",
