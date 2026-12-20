@@ -41,6 +41,9 @@ const SITE_FEATURES: [string, string][] = [
 ];
 const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const SAMPLES = [
+  { slug: "areeb-mahnoor", name: "Areeb & Mahnoor", img: "/sites/areeb-mahnoor/henna.webp",
+    line: "The Mehndi Hand. Guests draw henna on a bare palm to open it, search for the groom's hidden name, and fill a henna mandala to reply.",
+    families: [["areeb-mahnoor-01", "Rahman family", "All six celebrations, 4 seats"], ["areeb-mahnoor-10", "Sohail family", "Four celebrations, 2 seats"]] },
   { slug: "daniyal-hania", name: "Daniyal & Hania", img: "/sites/daniyal-hania/ending.webp",
     line: "Night of Lanterns. Guests light a lantern to open it, paper lanterns drift up the night sky, and they light their own lantern to reply.",
     families: [["daniyal-hania-01", "Khan family", "All six nights, 4 seats"], ["daniyal-hania-10", "Javed family", "Four nights, 2 seats"]] },

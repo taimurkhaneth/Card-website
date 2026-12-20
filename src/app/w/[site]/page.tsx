@@ -4,6 +4,7 @@ import WeddingSite from "@/components/wsite/WeddingSite";
 import WeddingBook from "@/components/wsite/WeddingBook";
 import WeddingFarmaan from "@/components/wsite/WeddingFarmaan";
 import WeddingLanterns from "@/components/wsite/WeddingLanterns";
+import WeddingHenna from "@/components/wsite/WeddingHenna";
 import { siteBySlug } from "@/lib/sites";
 
 export async function generateMetadata({ params }: { params: Promise<{ site: string }> }): Promise<Metadata> {
@@ -15,5 +16,5 @@ export async function generateMetadata({ params }: { params: Promise<{ site: str
 export default async function SitePage({ params }: { params: Promise<{ site: string }> }) {
   const s = siteBySlug((await params).site);
   if (!s) notFound();
-  return s.theme === "lanterns" ? <WeddingLanterns site={s} replies={[]} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} replies={[]} /> : s.theme === "book" ? <WeddingBook site={s} replies={[]} /> : <WeddingSite site={s} replies={[]} />;
+  return s.theme === "henna" ? <WeddingHenna site={s} replies={[]} /> : s.theme === "lanterns" ? <WeddingLanterns site={s} replies={[]} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} replies={[]} /> : s.theme === "book" ? <WeddingBook site={s} replies={[]} /> : <WeddingSite site={s} replies={[]} />;
 }

@@ -3,9 +3,10 @@ import { hamzaAyesha } from "./hamza-ayesha";
 import { rayyanZara } from "./rayyan-zara";
 import { aliZahra } from "./ali-zahra";
 import { daniyalHania } from "./daniyal-hania";
+import { areebMahnoor } from "./areeb-mahnoor";
 import type { SiteReply, WeddingSite } from "./types";
 
-const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania };
+const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor };
 export const siteBySlug = (slug: string) => (SITES[slug]?.hidden ? undefined : SITES[slug]);
 
 export function repliesFor(site: string, family: string): SiteReply[] {
