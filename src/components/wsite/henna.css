@@ -143,7 +143,7 @@
 .wh-sign { margin: 10px 0 6px; font-family: var(--script); font-size: 56px; line-height: 1.1; color: var(--henna); }
 .wh-made { display: inline-block; margin-top: 14px; font-family: var(--ui); font-size: 13px; color: var(--henna); }
 
-.wh-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(142, 59, 38, .45); border-radius: 999px; background: rgba(251, 239, 232, .85); color: var(--henna); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
+.wh-sound { position: fixed; z-index: 70; bottom: 14px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(142, 59, 38, .45); border-radius: 999px; background: rgba(251, 239, 232, .85); color: var(--henna); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wh *, .wh *::before, .wh *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }

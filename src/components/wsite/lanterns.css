@@ -148,7 +148,7 @@
 .wl-sign { margin: 10px 0 6px; font-family: var(--script); font-size: 56px; line-height: 1.1; color: #FCE7BC; text-shadow: 0 0 16px rgba(255, 190, 100, .5); }
 .wl-made { display: inline-block; margin-top: 14px; font-family: var(--ui); font-size: 13px; color: var(--gold); }
 
-.wl-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(242, 203, 126, .6); border-radius: 999px; background: rgba(8, 12, 32, .7); color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
+.wl-sound { position: fixed; z-index: 70; bottom: 14px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(242, 203, 126, .6); border-radius: 999px; background: rgba(8, 12, 32, .7); color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wl *, .wl *::before, .wl *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }

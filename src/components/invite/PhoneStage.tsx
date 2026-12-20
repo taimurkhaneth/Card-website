@@ -1,14 +1,19 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import "./phone.css";
 
 /** On laptops and desktops, shows the invitation inside a phone on a backdrop in the card's own colours.
  *  On phones it renders the card full screen, as guests see it. */
-export function PhoneStage({ children, stage, top, design, kind }: {
+export function PhoneStage({ children, stage, top, design, kind, backdrop, site }: {
   children: React.ReactNode;
   stage: string; top: string;
   design?: { slug: string; name: string; fixed?: boolean };
-  kind: "demo" | "guest";
+  kind: "demo" | "guest" | "site";
+  /** A picture shown softly blurred behind the phone. */
+  backdrop?: string;
+  /** For invitation websites: the title, and whether it is one of our samples. */
+  site?: { title: string; sample: boolean };
 }) {
   const [wide, setWide] = useState<boolean | null>(null);
   const [src, setSrc] = useState("");
@@ -28,17 +33,28 @@ export function PhoneStage({ children, stage, top, design, kind }: {
   useEffect(() => {
     if (!wide) return;
     const fit = () => {
-      const h = window.innerHeight - (kind === "demo" ? 150 : 90);
+      const h = window.innerHeight - (kind === "demo" || site?.sample ? 150 : 90);
       setScale(Math.min(1, Math.max(.55, h / 868)));
     };
     fit(); window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, [wide, kind]);
+  }, [wide, kind, site?.sample]);
 
   if (!wide) return <div className={wide === null ? "ps-pending" : ""}>{children}</div>;
 
   return (
     <div className="ps" style={{ ["--stage" as string]: stage, ["--stage-top" as string]: top }}>
+      {backdrop && <div className="ps-back" style={{ backgroundImage: `url(${backdrop})` }} aria-hidden />}
+      {site?.sample && (
+        <header className="ps-bar">
+          <Link href="/" className="ps-brand" aria-label="Noor-e-Rasm home">Noor-e-Rasm</Link>
+          <p className="ps-name"><span>Sample website</span>{site.title}</p>
+          <div className="ps-actions">
+            <Link href="/designs?f=sample" className="ps-btn ps-btn-ghost">All samples</Link>
+            <Link href="/contact" className="ps-btn">Order a website like this</Link>
+          </div>
+        </header>
+      )}
       {kind === "demo" && design && (
         <header className="ps-bar">
           <Link href="/" className="ps-brand" aria-label="Noor-e-Rasm home">Noor-e-Rasm</Link>
@@ -54,13 +70,13 @@ export function PhoneStage({ children, stage, top, design, kind }: {
         <div className="ps-phone" style={{ transform: `scale(${scale})` }}>
           <span className="ps-btn-side l1" aria-hidden /><span className="ps-btn-side l2" aria-hidden /><span className="ps-btn-side r1" aria-hidden />
           <div className="ps-screen">
-            {src && <iframe src={src} title={design ? `${design.name} on a phone` : "Invitation on a phone"} allow="autoplay" />}
+            {src && <iframe src={src} title={design ? `${design.name} on a phone` : site ? `${site.title} on a phone` : "Invitation on a phone"} allow="autoplay" />}
             <span className="ps-island" aria-hidden />
           </div>
         </div>
         </div>
       </div>
-      {kind === "guest" && <p className="ps-foot">Best viewed on your phone · <Link href="/">Noor-e-Rasm</Link></p>}
+      {(kind === "guest" || (kind === "site" && !site?.sample)) && <p className="ps-foot">Best viewed on your phone · <Link href="/">Noor-e-Rasm</Link></p>}
     </div>
   );
 }

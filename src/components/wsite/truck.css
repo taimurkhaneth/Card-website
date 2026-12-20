@@ -139,7 +139,7 @@
 .wt-small-light { color: #FFD9A0; }
 .wt-made { display: inline-block; margin-top: 14px; font-family: var(--ui); font-size: 13px; color: var(--yellow); }
 
-.wt-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 270px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 2px solid var(--yellow); border-radius: 999px; background: var(--red); color: #fff; font-family: var(--ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+.wt-sound { position: fixed; z-index: 70; bottom: 14px; right: max(12px, calc(50vw - 270px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 2px solid var(--yellow); border-radius: 999px; background: var(--red); color: #fff; font-family: var(--ui); font-size: 13px; font-weight: 700; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wt *, .wt *::before, .wt *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }

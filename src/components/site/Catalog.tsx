@@ -35,7 +35,7 @@ const SITE_FEATURES: [string, string][] = [
   ["Replies for every event", "Guests tell you who is coming to each event in one tap."],
   ["Venues and directions", "Google Maps, timings, dress code and parking notes for every venue."],
   ["Your guest list dashboard", "See who is coming to which event, and send links and reminders on WhatsApp."],
-  ["Your story and gallery", "An optional story and photos. After the wedding it can become your thank-you page and album."],
+  ["Your story", "An optional section for how you met, the proposal and the families coming together."],
   ["English and Urdu", "Guests can read the whole website in either language."],
   ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
 ];
@@ -125,6 +125,14 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   const [cols, setCols] = useState<string[]>([]);
   const [q, setQ] = useState("");
   const [fmt, setFmt] = useState<Tab>((TABS.find(f => f.id === initialFormat)?.id) ?? "animated");
+  // Keep the chosen tab and occasion in the address, so the Back button returns to the same place.
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    if (fmt === "animated") u.searchParams.delete("f"); else u.searchParams.set("f", fmt);
+    if (occ === "all") u.searchParams.delete("o"); else u.searchParams.set("o", occ);
+    if (u.href !== window.location.href) router.replace(u.pathname + u.search + u.hash, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fmt, occ]);
   const site = fmt === "website" || fmt === "sample";
   const [sort, setSort] = useState<"featured" | "az">("featured");
   const [limit, setLimit] = useState(12);

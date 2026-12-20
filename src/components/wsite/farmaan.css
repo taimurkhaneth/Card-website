@@ -155,7 +155,7 @@
 .wf-roller-img { position: relative; z-index: 1; width: 118%; max-width: none; height: auto; flex: none; align-self: flex-start; transform: translateY(-38%); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)); }
 @keyframes wf-unroll { from { transform: translateY(4svh); } to { transform: translateY(100svh); } }
 
-.wf-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 280px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(217, 184, 103, .7); border-radius: 999px; background: rgba(40, 8, 14, .7); color: #F6E7C8; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
+.wf-sound { position: fixed; z-index: 70; bottom: 14px; right: max(12px, calc(50vw - 280px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(217, 184, 103, .7); border-radius: 999px; background: rgba(40, 8, 14, .7); color: #F6E7C8; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wf *, .wf *::before, .wf *::after { animation-duration: .01s !important; transition-duration: .01s !important; }

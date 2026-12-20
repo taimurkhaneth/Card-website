@@ -150,7 +150,7 @@
 .wb-foot-names { margin: 0 0 6px; font-family: var(--script); font-size: 58px; line-height: 1.1; color: var(--maroon); }
 .wb-made { display: inline-block; margin-top: 16px; font-family: var(--ui); font-size: 13px; color: var(--maroon); }
 
-.wb-sound { position: fixed; z-index: 70; top: 12px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(233, 195, 107, .7); border-radius: 999px; background: rgba(40, 14, 18, .66); color: #FBEBD0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
+.wb-sound { position: fixed; z-index: 70; bottom: 14px; right: max(12px, calc(50vw - 260px + 12px)); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid rgba(233, 195, 107, .7); border-radius: 999px; background: rgba(40, 14, 18, .66); color: #FBEBD0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .wb *, .wb *::before, .wb *::after { animation: none !important; transition-duration: .01s !important; }

@@ -49,10 +49,11 @@ function translate(root: HTMLElement, names: Record<string, string>, miss?: Set<
   });
 }
 
-export default function SiteLang({ names, children }: { names: Record<string, string>; children: ReactNode }) {
+export default function SiteLang({ names, sample, children }: { names: Record<string, string>; sample?: boolean; children: ReactNode }) {
   const [lang, setLang] = useState<"en" | "ur">("en");
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { try { if (localStorage.getItem("nr-lang") === "ur") setLang("ur"); } catch { /* private mode */ } }, []);
+  const [inPhone, setInPhone] = useState(false);
+  useEffect(() => { try { if (localStorage.getItem("nr-lang") === "ur") setLang("ur"); } catch { /* private mode */ } setInPhone(window.self !== window.top); }, []);
   useEffect(() => {
     const root = box.current; if (!root || lang !== "ur") return;
     const miss = process.env.NODE_ENV !== "production" ? new Set<string>() : undefined;
@@ -67,7 +68,8 @@ export default function SiteLang({ names, children }: { names: Record<string, st
   return (
     <>
       <div ref={box} key={lang} className={lang === "ur" ? "ur-on" : undefined}>{children}</div>
-      <div className="nr-lang" role="group" aria-label="Language" data-ur-skip>
+      {sample && <div className={`nr-mark ${inPhone ? "in-phone" : ""}`} aria-hidden data-ur-skip><span>Sample · noorerasm.com</span></div>}
+      <div className={`nr-lang ${inPhone ? "in-phone" : ""}`} role="group" aria-label="Language" data-ur-skip>
         <button className={lang === "en" ? "on" : ""} aria-pressed={lang === "en"} onClick={() => pick("en")}>English</button>
         <button className={lang === "ur" ? "on" : ""} aria-pressed={lang === "ur"} onClick={() => pick("ur")} lang="ur">اردو</button>
       </div>
