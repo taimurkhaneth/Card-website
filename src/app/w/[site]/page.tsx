@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WeddingSite from "@/components/wsite/WeddingSite";
+import WeddingBook from "@/components/wsite/WeddingBook";
 import { siteBySlug } from "@/lib/sites";
 
 export async function generateMetadata({ params }: { params: Promise<{ site: string }> }): Promise<Metadata> {
@@ -12,5 +13,5 @@ export async function generateMetadata({ params }: { params: Promise<{ site: str
 export default async function SitePage({ params }: { params: Promise<{ site: string }> }) {
   const s = siteBySlug((await params).site);
   if (!s) notFound();
-  return <WeddingSite site={s} replies={[]} />;
+  return s.theme === "book" ? <WeddingBook site={s} replies={[]} /> : <WeddingSite site={s} replies={[]} />;
 }

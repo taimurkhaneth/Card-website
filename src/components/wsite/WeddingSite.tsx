@@ -6,19 +6,19 @@ import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/li
 import "./wsite.css";
 
 const TZ = "Asia/Karachi";
-const at = (e: SiteEvent) => new Date(`${e.date}T${e.time}:00+05:00`);
-const dayLine = (e: SiteEvent) => at(e).toLocaleDateString("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const timeLine = (e: SiteEvent) => at(e).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true }).replace(" ", " ");
-const short = (e: SiteEvent) => at(e).toLocaleDateString("en-GB", { timeZone: TZ, day: "numeric", month: "long" });
+export const at = (e: SiteEvent) => new Date(`${e.date}T${e.time}:00+05:00`);
+export const dayLine = (e: SiteEvent) => at(e).toLocaleDateString("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export const timeLine = (e: SiteEvent) => at(e).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true }).replace(" ", " ");
+export const short = (e: SiteEvent) => at(e).toLocaleDateString("en-GB", { timeZone: TZ, day: "numeric", month: "long" });
 
-function rangeLine(events: SiteEvent[]) {
+export function rangeLine(events: SiteEvent[]) {
   const a = at(events[0]), b = at(events[events.length - 1]);
   const o = (d: Date, opt: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", { timeZone: TZ, ...opt });
   if (events.length === 1) return o(a, { day: "numeric", month: "long", year: "numeric" });
   return `${o(a, { day: "numeric" })} – ${o(b, { day: "numeric", month: "long", year: "numeric" })}`;
 }
 
-function downloadIcs(site: Site, e: SiteEvent) {
+export function downloadIcs(site: Site, e: SiteEvent) {
   const s = at(e), f = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const end = new Date(s.getTime() + 4 * 3600_000);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Noor-e-Rasm//Wedding//EN", "BEGIN:VEVENT",
@@ -32,37 +32,37 @@ function downloadIcs(site: Site, e: SiteEvent) {
 }
 
 /** Music that follows the section on screen, with a soft crossfade between songs. */
-function useMusic(track: string) {
+export function useMusic(track: string) {
   const [on, setOn] = useState(false);
   const cur = useRef<HTMLAudioElement | null>(null);
   const wanted = useRef(track);
   const fade = (a: HTMLAudioElement, to: number, done?: () => void) => {
     const from = a.volume, t0 = performance.now();
-    const step = (t: number) => { const k = Math.min(1, (t - t0) / 1200); a.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(step); else done?.(); };
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / 1200); a.volume = Math.min(1, Math.max(0, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   };
   const start = (src: string) => {
     const a = new Audio(src); a.loop = true; a.volume = 0; a.preload = "auto";
-    a.play().then(() => fade(a, .8)).catch(() => setOn(false));
+    a.play().then(() => fade(a, .8)).catch(() => { if (cur.current === a) { cur.current = null; setOn(false); } });
     return a;
   };
+  // Track changes while playing crossfade to the new song.
   useEffect(() => {
     wanted.current = track;
-    if (!on) return;
     const old = cur.current;
-    if (old && old.src.endsWith(track)) return;
-    if (old) fade(old, 0, () => old.pause());
+    if (!on || !old || old.src.endsWith(track)) return;
+    fade(old, 0, () => old.pause());
     cur.current = start(track);
-  }, [track, on]);
-  const toggle = () => {
-    if (on) { const a = cur.current; if (a) fade(a, 0, () => a.pause()); cur.current = null; setOn(false); }
-    else setOn(true);
-  };
+  }, [track, on]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** Call from inside a tap or key handler, so phones allow the sound to start. */
+  const play = () => { if (cur.current) return; cur.current = start(wanted.current); setOn(true); };
+  const pause = () => { const a = cur.current; if (a) fade(a, 0, () => a.pause()); cur.current = null; setOn(false); };
+  const toggle = () => (on ? pause() : play());
   useEffect(() => () => { cur.current?.pause(); }, []);
-  return { on, toggle, setOn };
+  return { on, toggle, play };
 }
 
-function Countdown({ to, label }: { to: Date; label: string }) {
+export function Countdown({ to, label }: { to: Date; label: string }) {
   const [n, setN] = useState<number | null>(null);
   useEffect(() => { const t = () => setN(Math.max(0, to.getTime() - Date.now())); t(); const i = setInterval(t, 1000); return () => clearInterval(i); }, [to]);
   const parts: [number, string][] = n === null ? [] : [[Math.floor(n / 864e5), "days"], [Math.floor(n / 36e5) % 24, "hours"], [Math.floor(n / 6e4) % 60, "minutes"], [Math.floor(n / 1e3) % 60, "seconds"]];
@@ -78,7 +78,7 @@ function Countdown({ to, label }: { to: Date; label: string }) {
   );
 }
 
-function Rsvp({ site, family, events, initial }: { site: Site; family: SiteFamily; events: SiteEvent[]; initial: SiteReply[] }) {
+export function Rsvp({ site, family, events, initial }: { site: Site; family: SiteFamily; events: SiteEvent[]; initial: SiteReply[] }) {
   const init = useMemo(() => Object.fromEntries(events.map(e => {
     const r = initial.find(x => x.event === e.id);
     return [e.id, { status: r?.status, count: r?.count || family.seats }];
@@ -162,7 +162,7 @@ export default function WeddingSite({ site, family, replies }: { site: Site; fam
   useEffect(() => { setAlt(0); if (scenes[active].images.length < 2) return; const i = setInterval(() => setAlt(a => a + 1), 7000); return () => clearInterval(i); }, [active, scenes]);
   // The first tap anywhere starts the music, as guests expect from an invitation.
   useEffect(() => {
-    const go = (e: Event) => { if ((e.target as HTMLElement).closest?.(".ws-music")) return; music.setOn(true); off(); };
+    const go = (e: Event) => { if ((e.target as HTMLElement).closest?.(".ws-music")) return; music.play(); off(); };
     const off = () => { window.removeEventListener("pointerdown", go); window.removeEventListener("keydown", go); };
     window.addEventListener("pointerdown", go, { once: true }); window.addEventListener("keydown", go, { once: true });
     return off;

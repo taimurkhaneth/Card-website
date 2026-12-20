@@ -40,6 +40,14 @@ const SITE_FEATURES: [string, string][] = [
   ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
 ];
 const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
+const SAMPLES = [
+  { slug: "rayyan-zara", name: "Rayyan & Zara", img: "/sites/rayyan-zara/door.webp",
+    line: "Six gatherings, from Mayon to Walima. Guests knock to open the door, hold to bring the couple together, and scratch to reveal the date.",
+    families: [["rayyan-zara-02", "Qazi family", "All six gatherings, 4 seats"], ["rayyan-zara-03", "Siddiqui family", "Four gatherings, 2 seats"]] },
+  { slug: "hamza-ayesha", name: "Hamza & Ayesha", img: "/sites/hamza-ayesha/arch.webp",
+    line: "A Mehndi, a Nikah & Baraat and a Walima, each with its own scene behind the details.",
+    families: [["g001-rehman", "Rehman family", "All three events, 4 seats"], ["g008-sheikh", "Sheikh family", "Walima only, 2 seats"]] },
+];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
@@ -133,7 +141,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {TABS.map(f => {
             const n = all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
-            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? "Hamza & Ayesha" : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
+            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? "2 samples" : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
                 className={`text-left rounded-[14px] sm:rounded-[16px] border px-3.5 py-3 sm:px-5 sm:py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
@@ -254,26 +262,31 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
 function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; onSample: () => void; onWebsite: () => void }) {
   if (tab === "sample") return (
     <section className="nr-wrap pt-10 pb-20">
-      <div className="grid md:grid-cols-[minmax(0,340px)_1fr] gap-8 md:gap-12 items-center">
-        <Link href="/w/hamza-ayesha" className="nr-zoom block mx-auto w-full max-w-[340px] overflow-hidden rounded-t-[170px] rounded-b-[20px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">
-          <img src="/sites/hamza-ayesha/arch.webp" alt="Opening page of the Hamza and Ayesha sample wedding website" className="block w-full aspect-[9/16] object-cover" />
-        </Link>
-        <div>
-          <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample website</p>
-          <h2 className="nr-serif text-[34px] sm:text-[44px] leading-[1.1] mt-1">Hamza &amp; Ayesha</h2>
-          <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[54ch]">A complete wedding website for a Mehndi, a Nikah &amp; Baraat and a Walima. Open it as a guest would. Every family has a private link that greets them by name and shows only their events and seats.</p>
-          <Link href="/w/hamza-ayesha" className="nr-btn nr-btn-dark mt-6 inline-flex">Open the sample website</Link>
-          <p className="text-[15px] font-semibold mt-7">Or open it as one of the invited families</p>
-          <ul className="mt-3 grid sm:grid-cols-3 gap-2.5">
-            {[["g001-rehman", "Rehman family", "All three events, 4 seats"], ["g002-malik", "Malik family", "Mehndi and Nikah, 3 seats"], ["g008-sheikh", "Sheikh family", "Walima only, 2 seats"]].map(([slug, name, line]) => (
-              <li key={slug}><Link href={`/w/hamza-ayesha/${slug}`} className="block h-full rounded-[14px] border border-[#E2D8C2] bg-[#FBF8F2] px-4 py-3 hover:border-[#4E5E4A] transition-colors">
-                <span className="block nr-serif text-[19px]">{name}</span><span className="block text-[13.5px] text-[#4E5E4A] mt-0.5">{line}</span></Link></li>
-            ))}
-          </ul>
-          <p className="text-[13.5px] text-[#6E7A68] mt-5">All names, families and venues in the sample are fictional.</p>
-          <button onClick={onWebsite} className="mt-4 underline text-[15px]">What a website includes</button>
-        </div>
+      <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample websites</p>
+      <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Open one as a guest would</h2>
+      <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[60ch]">Every family has a private link that greets them by name and shows only their events and seats. All names, families and venues in the samples are fictional.</p>
+      <div className="grid lg:grid-cols-2 gap-10 mt-10">
+        {SAMPLES.map(x => (
+          <div key={x.slug} className="grid sm:grid-cols-[200px_1fr] gap-6 items-start">
+            <Link href={`/w/${x.slug}`} className="nr-zoom block mx-auto w-full max-w-[240px] overflow-hidden rounded-t-[120px] rounded-b-[16px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">
+              <img src={x.img} alt={`Opening of the ${x.name} sample wedding website`} className="block w-full aspect-[9/16] object-cover" />
+            </Link>
+            <div>
+              <h3 className="nr-serif text-[28px] leading-tight">{x.name}</h3>
+              <p className="text-[15.5px] leading-relaxed text-[#3E4D3A] mt-2">{x.line}</p>
+              <Link href={`/w/${x.slug}`} className="nr-btn nr-btn-dark mt-4 inline-flex">Open the sample</Link>
+              <p className="text-[14px] font-semibold mt-5">Or open it as an invited family</p>
+              <ul className="mt-2 grid gap-2">
+                {x.families.map(([slug, fam, what]) => (
+                  <li key={slug}><Link href={`/w/${x.slug}/${slug}`} className="block rounded-[12px] border border-[#E2D8C2] bg-[#FBF8F2] px-4 py-2.5 hover:border-[#4E5E4A] transition-colors">
+                    <span className="nr-serif text-[18px]">{fam}</span><span className="block text-[13px] text-[#4E5E4A]">{what}</span></Link></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </div>
+      <button onClick={onWebsite} className="mt-10 underline text-[15px]">What a website includes</button>
     </section>
   );
   return (

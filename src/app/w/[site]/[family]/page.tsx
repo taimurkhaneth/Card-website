@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WeddingSite from "@/components/wsite/WeddingSite";
+import WeddingBook from "@/components/wsite/WeddingBook";
 import { repliesFor, siteBySlug } from "@/lib/sites";
 
 type P = { params: Promise<{ site: string; family: string }> };
@@ -16,5 +17,5 @@ export default async function FamilyPage({ params }: P) {
   const { site, family } = await params;
   const s = siteBySlug(site), f = s?.families.find(x => x.slug === family);
   if (!s || !f) notFound();
-  return <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
+  return s.theme === "book" ? <WeddingBook site={s} family={f} replies={repliesFor(s.slug, f.slug)} /> : <WeddingSite site={s} family={f} replies={repliesFor(s.slug, f.slug)} />;
 }
