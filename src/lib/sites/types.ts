@@ -14,7 +14,7 @@ export type WeddingSite = {
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album";
   /** Children's birthday sites. The couple fields are unused for these. */
   kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean };
   /** Pictures for the children's themes, by name. */

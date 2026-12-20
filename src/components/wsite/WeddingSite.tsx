@@ -33,6 +33,9 @@ export function downloadIcs(site: Site, e: SiteEvent) {
 }
 
 /** Music that follows the section on screen, with a soft crossfade between songs. */
+/** Tracks the guest has paused on this page load, so a language switch does not restart them. */
+const pausedTracks = new Set<string>();
+
 export function useMusic(track: string) {
   const [on, setOn] = useState(false);
   const cur = useRef<HTMLAudioElement | null>(null);
@@ -56,9 +59,21 @@ export function useMusic(track: string) {
     cur.current = start(track);
   }, [track, on]); // eslint-disable-line react-hooks/exhaustive-deps
   /** Call from inside a tap or key handler, so phones allow the sound to start. */
-  const play = () => { if (cur.current) return; cur.current = start(wanted.current); setOn(true); };
-  const pause = () => { const a = cur.current; if (a) fade(a, 0, () => a.pause()); cur.current = null; setOn(false); };
-  const toggle = () => (on ? pause() : play());
+  const play = () => { if (cur.current || paused.current) return; cur.current = start(wanted.current); setOn(true); };
+  const paused = useRef(pausedTracks.has(track));
+  const pause = () => { paused.current = true; pausedTracks.add(wanted.current); const a = cur.current; if (a) fade(a, 0, () => a.pause()); cur.current = null; setOn(false); };
+  const toggle = () => { if (on) pause(); else { paused.current = false; pausedTracks.delete(wanted.current); play(); } };
+  // Music is on by default: try to start at once, and if the browser waits for a gesture,
+  // start on the guest's first tap, click or key press. Pausing stops this for the visit.
+  useEffect(() => {
+    if (!wanted.current) return;
+    const go = () => { if (!paused.current && !cur.current) play(); off(); };
+    const off = () => ["pointerdown", "keydown", "touchstart"].forEach(e => window.removeEventListener(e, go));
+    const a = new Audio(wanted.current); a.loop = true; a.volume = 0; a.preload = "auto";
+    a.play().then(() => { if (paused.current || cur.current) { a.pause(); return; } cur.current = a; setOn(true); fade(a, .8); })
+      .catch(() => { ["pointerdown", "keydown", "touchstart"].forEach(e => window.addEventListener(e, go, { once: true, passive: true })); });
+    return off;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { cur.current?.pause(); }, []);
   return { on, toggle, play };
 }

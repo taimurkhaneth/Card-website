@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import { markOpening, seenOpening } from "./kids";
 import "./henna.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -105,7 +106,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
   const [fill, setFill] = useState<"idle" | "fill" | "open">(replies.length ? "open" : "idle");
   const music = useMusic(site.music);
 
-  useEffect(() => { try { if (sessionStorage.getItem(`wh-in-${site.slug}`)) setClosed(false); } catch { /* private mode */ } }, [site]);
+  useEffect(() => { if (seenOpening(`wh-in-${site.slug}`)) setClosed(false); }, [site]);
   useEffect(() => { document.documentElement.style.overflow = closed ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [closed]);
   const doFill = () => { if (fill !== "idle") return; setFill("fill"); setTimeout(() => setFill("open"), 1700); };
   const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;
@@ -114,7 +115,7 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
 
   return (
     <div className="wh" style={{ ["--paper" as string]: `url(${H.paper})` }}>
-      {closed && <Opening site={site} onStart={() => music.play()} onDone={() => { setClosed(false); try { sessionStorage.setItem(`wh-in-${site.slug}`, "1"); } catch { /* ignore */ } }} />}
+      {closed && <Opening site={site} onStart={() => music.play()} onDone={() => { setClosed(false); markOpening(`wh-in-${site.slug}`); }} />}
 
       <main className="wh-col">
         <section className="wh-hero">

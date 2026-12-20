@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import { markOpening, seenOpening } from "./kids";
 import "./farmaan.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -96,12 +97,12 @@ export default function WeddingFarmaan({ site, family, replies }: { site: Site; 
   const [stamp, setStamp] = useState<"idle" | "press" | "open">(replies.length ? "open" : "idle");
   const music = useMusic(site.music);
 
-  useEffect(() => { try { if (sessionStorage.getItem(`wf-in-${site.slug}`)) setSealed(false); } catch { /* private mode */ } }, [site]);
+  useEffect(() => { if (seenOpening(`wf-in-${site.slug}`)) setSealed(false); }, [site]);
   useEffect(() => { document.documentElement.style.overflow = sealed || unroll ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [sealed, unroll]);
   const opened = () => {
     setSealed(false); setUnroll(true); scrollTo(0, 0);
     setTimeout(() => setUnroll(false), 1700);
-    try { sessionStorage.setItem(`wf-in-${site.slug}`, "1"); } catch { /* ignore */ }
+    markOpening(`wf-in-${site.slug}`);
   };
   const press = () => { if (stamp !== "idle") return; setStamp("press"); setTimeout(() => setStamp("open"), 900); };
   const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;

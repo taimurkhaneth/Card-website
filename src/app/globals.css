@@ -187,3 +187,13 @@ details > summary::-webkit-details-marker { display: none; }
 [data-theme="sage"] .input { border-color: #D8CBAE; background: #FBF8F2; }
 [data-theme="sage"] .input:focus { border-color: #4E5E4A; box-shadow: 0 0 0 3px rgba(78,94,74,.15); }
 [data-theme="sage"] .panel { border-color: #E2D8C2; background: #FBF8F2; }
+
+/* Actions inside the phone on a design page */
+.dp-bar { display: flex; gap: 6px; padding: 8px 8px 10px; background: #1E2A1C; }
+.dp-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 10px;
+  border-radius: 999px; font-size: 14px; font-weight: 500; color: #F6F0E2; background: rgba(246,240,226,.1);
+  box-shadow: inset 0 0 0 1px rgba(246,240,226,.22); white-space: nowrap; cursor: pointer; transition: background .2s; }
+.dp-btn:hover { background: rgba(246,240,226,.2); }
+.dp-btn:focus-visible { outline: 2px solid #E9D3A0; outline-offset: 2px; }
+.dp-main { flex: 1.5; background: #E9D3A0; color: #1E2A1C; box-shadow: none; font-weight: 600; }
+.dp-main:hover { background: #F2E2BC; }

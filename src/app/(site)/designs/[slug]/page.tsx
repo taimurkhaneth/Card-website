@@ -32,7 +32,9 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
         </nav>
         <div className="grid lg:grid-cols-[minmax(0,420px)_1fr] gap-14 items-start">
           <div className="lg:sticky lg:top-24">
-            <DesignPreview t={t} occasion={occ} />
+            <DesignPreview t={t} occasion={occ} primary={t.art?.fixed
+              ? <Link href="/contact" className="dp-btn dp-main">Order this card</Link>
+              : <form action={startWithTemplate} className="contents"><input type="hidden" name="slug" value={t.slug} /><input type="hidden" name="o" value={occ} /><button className="dp-btn dp-main">Try it free</button></form>} />
             <p className="text-center text-sm text-ink-soft mt-4">This is the real card. Tap it, scroll it, try the RSVP.</p>
           </div>
           <div>

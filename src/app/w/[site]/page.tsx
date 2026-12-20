@@ -11,6 +11,7 @@ import KidsPrincess from "@/components/wsite/KidsPrincess";
 import KidsFairy from "@/components/wsite/KidsFairy";
 import KidsMermaid from "@/components/wsite/KidsMermaid";
 import KidsStory from "@/components/wsite/KidsStory";
+import WeddingStory from "@/components/wsite/WeddingStory";
 import { siteBySlug } from "@/lib/sites";
 import { preload } from "react-dom";
 import { openingImages, siteTitle, urduNames } from "@/lib/sites/names";
@@ -28,5 +29,5 @@ export default async function SitePage({ params }: { params: Promise<{ site: str
   if (!s) notFound();
   openingImages(s).forEach((src, i) => preload(src, { as: "image", fetchPriority: i ? "auto" : "high" }));
   const story = ["unicorn", "ballerina", "space", "dino", "safari", "pirate"].includes(s.theme ?? "");
-  return <PhoneStage kind="site" stage="#17130F" top="#3B3127" backdrop={s.hero} site={{ title: siteTitle(s), sample: !!s.sample }}><SiteLang names={urduNames(s)} sample={!!s.sample}>{story ? <KidsStory site={s} replies={[]} /> : s.theme === "princess" ? <KidsPrincess site={s} replies={[]} /> : s.theme === "fairy" ? <KidsFairy site={s} replies={[]} /> : s.theme === "mermaid" ? <KidsMermaid site={s} replies={[]} /> : s.theme === "truck" ? <WeddingTruck site={s} replies={[]} /> : s.theme === "map" ? <WeddingMap site={s} replies={[]} /> : s.theme === "henna" ? <WeddingHenna site={s} replies={[]} /> : s.theme === "lanterns" ? <WeddingLanterns site={s} replies={[]} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} replies={[]} /> : s.theme === "book" ? <WeddingBook site={s} replies={[]} /> : <WeddingSite site={s} replies={[]} />}</SiteLang></PhoneStage>;
+  return <PhoneStage kind="site" stage="#17130F" top="#3B3127" backdrop={s.hero} site={{ title: siteTitle(s), sample: !!s.sample }}><SiteLang names={urduNames(s)} sample={!!s.sample}>{["shalimar", "phulkari", "radio", "sheesh", "album"].includes(s.theme ?? "") ? <WeddingStory site={s} replies={[]} /> : story ? <KidsStory site={s} replies={[]} /> : s.theme === "princess" ? <KidsPrincess site={s} replies={[]} /> : s.theme === "fairy" ? <KidsFairy site={s} replies={[]} /> : s.theme === "mermaid" ? <KidsMermaid site={s} replies={[]} /> : s.theme === "truck" ? <WeddingTruck site={s} replies={[]} /> : s.theme === "map" ? <WeddingMap site={s} replies={[]} /> : s.theme === "henna" ? <WeddingHenna site={s} replies={[]} /> : s.theme === "lanterns" ? <WeddingLanterns site={s} replies={[]} /> : s.theme === "farmaan" ? <WeddingFarmaan site={s} replies={[]} /> : s.theme === "book" ? <WeddingBook site={s} replies={[]} /> : <WeddingSite site={s} replies={[]} />}</SiteLang></PhoneStage>;
 }

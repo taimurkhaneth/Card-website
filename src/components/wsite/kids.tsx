@@ -38,12 +38,18 @@ export function useProgress(ref: RefObject<Element | null>) {
   return p;
 }
 
-/** The opening screen: shown once per visit, and the page does not scroll behind it. */
+/** Openings already played on this page load. A fresh visit or reload plays the opening again;
+    switching language (which redraws the page) does not. */
+const opened = new Set<string>();
+export const seenOpening = (key: string) => opened.has(key);
+export const markOpening = (key: string) => { opened.add(key); };
+
+/** The opening screen: shown on every visit, and the page does not scroll behind it. */
 export function useOpening(key: string) {
   const [open, setOpen] = useState(true);
-  useEffect(() => { try { if (sessionStorage.getItem(key)) setOpen(false); } catch { /* private mode */ } }, [key]);
+  useEffect(() => { if (seenOpening(key)) setOpen(false); }, [key]);
   useEffect(() => { document.documentElement.style.overflow = open ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [open]);
-  const done = () => { setOpen(false); try { sessionStorage.setItem(key, "1"); } catch { /* ignore */ } };
+  const done = () => { setOpen(false); markOpening(key); };
   return [open, done] as const;
 }
 
@@ -59,7 +65,25 @@ function tone(freq: number, start: number, dur: number, vol: number, type: Oscil
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
 }
+/** A short burst of filtered noise: water, static, a match. */
+function noise(dur: number, type: BiquadFilterType, freq: number, vol: number, start = 0) {
+  const c = audio(); if (!c) return;
+  const n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, i / 600) * Math.pow(1 - i / n, 1.6);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = type; f.frequency.value = freq; g.gain.value = vol;
+  s.connect(f).connect(g).connect(c.destination); s.start(c.currentTime + start);
+}
 export const sound = {
+  /** Fountains springing up: a few soft splashes. */
+  splash: () => { noise(1.4, "bandpass", 1400, .5); noise(1.1, "highpass", 3000, .25, .18); noise(.9, "bandpass", 900, .3, .4); },
+  /** An old radio between stations. */
+  static: () => { noise(1.3, "bandpass", 2400, .32); tone(620, .9, .5, .05, "sine"); },
+  /** A match striking and a flame catching. */
+  flame: () => { noise(.25, "highpass", 2500, .5); noise(1.2, "lowpass", 500, .35, .15); },
+  /** A metal clasp unlocking. */
+  click: () => { tone(2400, 0, .06, .18, "square"); tone(1600, .07, .08, .14, "square"); },
+  /** A needle pulling thread. */
+  thread: () => { noise(.35, "bandpass", 5200, .18); },
   /** A clock striking: a few soft bell notes. */
   chime: () => [0, .55, 1.1].forEach((s, i) => { tone([659, 523, 784][i], s, 1.6, .16); tone([659, 523, 784][i] * 2.01, s, .8, .05); }),
   /** A knock on a small wooden door. */

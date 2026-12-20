@@ -15,11 +15,17 @@ import { rayyanMalik } from "./rayyan-malik";
 import { zayanHussain } from "./zayan-hussain";
 import { inayaRaza } from "./inaya-raza";
 import { hamzaSiddiqui } from "./hamza-siddiqui";
+import { farisNoor } from "./faris-noor";
+import { haiderSana } from "./haider-sana";
+import { saadMahira } from "./saad-mahira";
+import { shayanAlizeh } from "./shayan-alizeh";
+import { usmanHira } from "./usman-hira";
 import type { SiteReply, WeddingSite } from "./types";
 
 const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
   [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik,
-  [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui };
+  [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui,
+  [farisNoor.slug]: farisNoor, [haiderSana.slug]: haiderSana, [saadMahira.slug]: saadMahira, [shayanAlizeh.slug]: shayanAlizeh, [usmanHira.slug]: usmanHira };
 /** Every site, hidden ones included, for the admin pages. */
 export const allSites = () => Object.values(SITES);
 export const anySite = (slug: string) => SITES[slug];

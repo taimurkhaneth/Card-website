@@ -4,7 +4,7 @@
 const MON: Record<string, string> = { January: "جنوری", February: "فروری", March: "مارچ", April: "اپریل", May: "مئی", June: "جون", July: "جولائی", August: "اگست", September: "ستمبر", October: "اکتوبر", November: "نومبر", December: "دسمبر" };
 const DAY: Record<string, string> = { Monday: "پیر", Tuesday: "منگل", Wednesday: "بدھ", Thursday: "جمعرات", Friday: "جمعہ", Saturday: "ہفتہ", Sunday: "اتوار" };
 const NUMW: Record<string, string> = { one: "ایک", two: "دو", three: "تین", four: "چار", five: "پانچ", six: "چھ", seven: "سات", eight: "آٹھ", nine: "نو", ten: "دس", eleven: "گیارہ", twelve: "بارہ" };
-const CITY: Record<string, string> = { Lahore: "لاہور", Karachi: "کراچی", Islamabad: "اسلام آباد", Rawalpindi: "راولپنڈی", Murree: "مری", "Nathia Gali": "نتھیا گلی", Pakistan: "پاکستان" };
+const CITY: Record<string, string> = { Lahore: "لاہور", Karachi: "کراچی", Islamabad: "اسلام آباد", Rawalpindi: "راولپنڈی", Murree: "مری", Faisalabad: "فیصل آباد", "Nathia Gali": "نتھیا گلی", Pakistan: "پاکستان" };
 export const NAME: Record<string, string> = {
   Ahmed: "احمد", Khan: "خان", Raza: "رضا", Malik: "ملک", Hussain: "حسین", Siddiqui: "صدیقی", Ali: "علی", Sheikh: "شیخ", Butt: "بٹ", Qureshi: "قریشی", Shah: "شاہ",
   Rana: "رانا", Iqbal: "اقبال", Nawaz: "نواز", Javed: "جاوید", Farooq: "فاروق", Mirza: "مرزا", Khalid: "خالد", Akhtar: "اختر", Baig: "بیگ", Chaudhry: "چودھری",
@@ -15,6 +15,10 @@ export const NAME: Record<string, string> = {
   Warsi: "وارثی", Yasin: "یاسین", Zubair: "زبیر", Zuberi: "زبیری", Faisal: "فیصل", Ayesha: "عائشہ", Siddiq: "صدیق", Rubab: "رباب", Ambreen: "عنبرین", Asim: "عاصم",
   Sadia: "سعدیہ", Kashif: "کاشف", Lubna: "لبنیٰ", Imran: "عمران", Saira: "سائرہ", Kamran: "کامران", Nadia: "نادیہ", Tahir: "طاہر", Farzana: "فرزانہ", Anjum: "انجم",
   Saima: "صائمہ", Shazia: "شازیہ", Nusrat: "نصرت", Rubina: "روبینہ", Abdul: "عبدال", Zahra: "زہرا",
+  Gillani: "گیلانی", Cheema: "چیمہ", Bajwa: "باجوہ", Hamdani: "ہمدانی", Zaidi: "زیدی", Durrani: "درانی", Raja: "راجہ",
+  Talha: "طلحہ", Asad: "اسد", Farah: "فرح", Samina: "ثمینہ", Nasreen: "نسرین", Shaheen: "شاہین", Asfandyar: "اسفندیار", Uzma: "عظمیٰ", Nighat: "نگہت", Kausar: "کوثر", Saleem: "سلیم", Arif: "عارف", Sidra: "سدرہ", Hamid: "حامد", Rida: "ردا", Haris: "حارث", Mariam: "مریم", Faris: "فارس", Anum: "انعم", Daniyal: "دانیال", Mehak: "مہک", Saif: "سیف",
+  Emaan: "ایمان", Adeel: "عدیل", Hania: "ہانیہ", Taha: "طٰہٰ", Areej: "اریج", Zain: "زین", Maha: "ماہا", Ibrahim: "ابراہیم", Laiba: "لائبہ", Rameez: "رمیز",
+  Noor: "نور", Ayan: "ایان", Inara: "انارہ", Haider: "حیدر", Sana: "ثناء", Saad: "سعد", Mahira: "ماہرہ", Shayan: "شایان", Alizeh: "علیزے", Usman: "عثمان", Hira: "حرا",
 };
 const nm = (s: string) => s.split(" ").map(w => NAME[w] ?? w).join(" ").replace("عبدال رؤف", "عبدالرؤف");
 const num = (w: string) => NUMW[w.toLowerCase()] ?? w;
@@ -46,6 +50,20 @@ const girl = (c: Ctx) => c.__g !== "m";
 const turning = (n: string, c: Ctx) => `${num(n)} سال ${girl(c) ? "کی ہو رہی ہے" : "کا ہو رہا ہے"}`;
 
 export const UR_RULES: Rule[] = [
+  /* wedding story themes */
+  [/^(Terrace|Patch|Mirror|Page) (\d+)$/, m => `${{ Terrace: "چبوترہ", Patch: "ٹکڑا", Mirror: "آئینہ", Page: "صفحہ" }[m[1]]} ${m[2]}`],
+  [new RegExp(`^(\\w+day) at ${T}$`), m => DAY[m[1]] ? `${DAY[m[1]]}، ${time(m[2])}` : null],
+  [/^(\d{4}), (.+)$/, (m, t) => `${m[1]}، ${t(m[2])}`],
+  [/^(One|Two|Three|Four|Five|Six) (terraces|patches|programmes|evenings|pages) for the (.+)$/, (m, t) => `${t(m[3])} کے لیے ${num(m[1])} ${{ terraces: "چبوترے", patches: "ٹکڑے", programmes: "پروگرام", evenings: "شامیں", pages: "صفحات" }[m[2]]}`],
+  [/^(One|Two|Three|Four|Five|Six) terraces, one for each celebration$/, m => `${num(m[1])} چبوترے، ہر تقریب کے لیے ایک`],
+  [/^(One|Two|Three|Four|Five|Six) celebrations, patch by patch$/, m => `${num(m[1])} تقریبات، ٹکڑا ٹکڑا`],
+  [/^(One|Two|Three|Four|Five|Six) programmes on air$/, m => `${num(m[1])} پروگرام نشر ہو رہے ہیں`],
+  [/^(One|Two|Three|Four|Five|Six) evenings, one in each mirror$/, m => `${num(m[1])} شامیں، ہر آئینے میں ایک`],
+  [/^(One|Two|Three|Four|Five|Six) new pages for our album$/, m => `ہمارے البم کے ${num(m[1])} نئے صفحات`],
+  [/^On air in (.+)$/, (m, t) => `${t(m[1])} کے نشر ہونے میں باقی وقت`],
+  [/^Until the (.+)$/, (m, t) => `${t(m[1])} میں باقی وقت`],
+  [/^Tell us who is coming to each celebration, for up to (\d+) guests?\.$/, m => `ہمیں بتائیں کہ ہر تقریب میں کون آ رہا ہے، زیادہ سے زیادہ ${m[1]} مہمان۔`],
+  [/^(.+?) · (\w+day, \d+ \w+ \d{4})$/, (m, t) => { const d = date(m[2]); return d ? `${t(m[1])} · ${d}` : null; }],
   [/^(\w+day, \d+ \w+ \d{4})$/, m => date(m[1])],
   [/^(\d+ \w+(?: \d{4})?)$/, m => date(m[1])],
   [new RegExp(`^${T}$`), m => time(m[1])],
@@ -288,4 +306,52 @@ export const UR_DICT: Record<string, string> = {
   "A memorable journey made them realise they wanted to build a future together.": "ایک یادگار سفر نے انہیں احساس دلایا کہ وہ مل کر مستقبل بنانا چاہتے ہیں۔", "Two families came together, and a beautiful new chapter began.": "دو خاندان ایک ہوئے، اور ایک خوبصورت نیا باب شروع ہوا۔",
   "The Malik house": "ملک ہاؤس", "The Hassan residence, Model Town, Lahore": "حسن رہائش گاہ، ماڈل ٹاؤن، لاہور", "The Qamar house, Bahria Town, Rawalpindi": "قمر ہاؤس، بحریہ ٹاؤن، راولپنڈی",
   "The Rauf house, Satellite Town, Rawalpindi": "رؤف ہاؤس، سیٹلائٹ ٹاؤن، راولپنڈی", "The Saeed residence, DHA, Karachi": "سعید رہائش گاہ، ڈی ایچ اے، کراچی", "The Malik house, Gulberg, Lahore": "ملک ہاؤس، گلبرگ، لاہور",
+  /* wedding story themes */
+  "Tap to start the fountains": "فوارے چلانے کے لیے چھوئیں", "Run your finger to stitch": "کڑھائی کے لیے انگلی پھیریں", "Turn the dial": "ریڈیو کی سوئی گھمائیں",
+  "Light the candle": "شمع روشن کریں", "Open the album": "البم کھولیں",
+  "Viyah di Mubarak": "ویاہ دی مبارک", "This is the shaadi station": "یہ شادی اسٹیشن ہے", "Our family album": "ہمارا خاندانی البم",
+  "Down the garden terraces": "باغ کے چبوتروں سے نیچے", "Stitched for you": "آپ کے لیے کاڑھا گیا", "Tonight's programmes": "آج رات کے پروگرام",
+  "In the hall of mirrors": "آئینوں کے محل میں", "Pages still to be filled": "صفحات جو ابھی بھرنے ہیں", "How it all began": "یہ سب کیسے شروع ہوا", "Our story": "ہماری کہانی",
+  "Float a diya": "دیا بہائیں", "Tie the knot with us": "ہمارے ساتھ گرہ باندھیں", "Send your dedication": "اپنا پیغام بھیجیں", "Your place in the hall": "محل میں آپ کی جگہ", "Sign our guestbook": "ہماری مہمان کتاب پر دستخط کریں",
+  "Tap the diya to send your reply": "جواب بھیجنے کے لیے دیے کو چھوئیں", "Tap the cord to send your reply": "جواب بھیجنے کے لیے ڈوری کو چھوئیں", "Tap the microphone to go on air": "نشر ہونے کے لیے مائیک کو چھوئیں",
+  "Tap your mirror to set it in the wall": "اپنا آئینہ دیوار میں لگانے کے لیے چھوئیں", "Tap the pen to sign": "دستخط کے لیے قلم کو چھوئیں",
+  "Ghar sajj gaya, aap bhi aayein": "گھر سج گیا، آپ بھی آئیں", "Thank you for listening": "سننے کا شکریہ", "With love, the families": "محبت کے ساتھ، دونوں خاندان",
+  "Each invited family replies from their own link, which shows their celebrations and the seats kept for them.": "ہر مدعو خاندان اپنے لنک سے جواب دیتا ہے، جس میں ان کی تقریبات اور ان کے لیے رکھی گئی نشستیں درج ہیں۔",
+  "Nikah & Rukhsati": "نکاح و رخصتی", "Date": "تاریخ",
+  /* Faris & Noor */
+  "With the blessings of Allah and their families, Faris and Noor invite you to walk with them through the gardens of their wedding.": "اللہ کی رحمت اور اپنے خاندانوں کی دعاؤں کے ساتھ، فارس اور نور آپ کو اپنی شادی کے باغوں میں ساتھ چلنے کی دعوت دیتے ہیں۔",
+  "Your presence will make every fountain in our garden dance.": "آپ کی آمد سے ہمارے باغ کا ہر فوارہ رقص کرے گا۔",
+  "Songs, dholak and a lot of laughter at home.": "گھر پر گیت، ڈھولک اور خوب ہنسی۔", "Henna, rose petals and dancing under the trees.": "مہندی، گلاب کی پتیاں اور درختوں تلے رقص۔",
+  "A quiet, blessed ceremony with close family.": "قریبی خاندان کے ساتھ ایک پرسکون، بابرکت تقریب۔", "The baraat arrives and the garden comes alive.": "بارات آتی ہے اور باغ جاگ اٹھتا ہے۔",
+  "A graceful dinner to celebrate the new home.": "نئے گھر کی خوشی میں ایک پروقار عشائیہ۔",
+  "Bright and easy, in any colour": "شوخ اور آرام دہ، کوئی بھی رنگ", "Greens, yellows and gota": "سبز، پیلا اور گوٹا", "White, ivory and soft pastels": "سفید، آئیوری اور ہلکے رنگ",
+  "Formal traditional, jewel tones": "رسمی روایتی لباس، گہرے رنگ",
+  /* Haider & Sana */
+  "With joy in our hearts and colour in every thread, the Cheema and Bajwa families invite you to the wedding of Haider and Sana.": "دل میں خوشی اور ہر دھاگے میں رنگ لیے، چیمہ اور باجوہ خاندان آپ کو حیدر اور ثناء کی شادی میں مدعو کرتے ہیں۔",
+  "Every stitch of this celebration is waiting for you.": "اس خوشی کا ہر ٹانکا آپ کا منتظر ہے۔",
+  "Tappay, boliyan and dholak in the courtyard.": "صحن میں ٹپے، بولیاں اور ڈھولک۔", "Ubtan, marigolds and the first rasam.": "ابٹن، گیندے کے پھول اور پہلی رسم۔",
+  "Henna, giddha and bhangra under the lights.": "روشنیوں تلے مہندی، گدا اور بھنگڑا۔", "The groom arrives with his family and the dhol.": "دولہا اپنے خاندان اور ڈھول کے ساتھ آتا ہے۔",
+  "Dinner with both families together.": "دونوں خاندانوں کے ساتھ عشائیہ۔", "Bright Punjabi colours": "شوخ پنجابی رنگ", "Yellow and mustard": "پیلا اور سرسوں رنگ",
+  "Phulkari dupattas welcome": "پھلکاری دوپٹے خوش آمدید", "Formal traditional": "رسمی روایتی لباس",
+  /* Saad & Mahira */
+  "Our parents met over an old radio song. Now Saad and Mahira invite you to tune in to their own.": "ہمارے والدین ایک پرانے ریڈیو گیت پر ملے تھے۔ اب سعد اور ماہرہ آپ کو اپنا گیت سننے کی دعوت دیتے ہیں۔",
+  "Stay tuned. The best song is yet to play.": "ساتھ رہیے۔ سب سے اچھا گیت ابھی باقی ہے۔",
+  "Old songs, dholak and mehndi on the rooftop.": "چھت پر پرانے گیت، ڈھولک اور مہندی۔", "The nikah, with family and close friends.": "خاندان اور قریبی دوستوں کے ساتھ نکاح۔",
+  "The main programme of the night.": "رات کا سب سے بڑا پروگرام۔", "Dinner, and a dedication for every table.": "عشائیہ، اور ہر میز کے لیے ایک فرمائشی گیت۔",
+  "Bright retro colours": "پرانے زمانے کے شوخ رنگ", "Ivory, white and pastels": "آئیوری، سفید اور ہلکے رنگ",
+  /* Shayan & Alizeh */
+  "By the grace of Allah, Shayan and Alizeh invite you to an evening where one light becomes a thousand.": "اللہ کے فضل سے، شایان اور علیزے آپ کو ایک ایسی شام میں مدعو کرتے ہیں جہاں ایک روشنی ہزار بن جاتی ہے۔",
+  "Come and be one of the lights in our hall.": "آئیے، ہمارے محل کی روشنیوں میں سے ایک بنیے۔",
+  "Henna by candlelight and music till late.": "شمع کی روشنی میں مہندی اور دیر تک موسیقی۔", "A blessed ceremony with both families.": "دونوں خاندانوں کے ساتھ ایک بابرکت تقریب۔",
+  "The grand night under the chandeliers.": "فانوسوں تلے شاندار رات۔", "An elegant dinner to begin a new chapter.": "نئے باب کے آغاز پر ایک پروقار عشائیہ۔",
+  "Jewel tones and mirror work": "گہرے رنگ اور شیشے کا کام", "Ivory and gold": "آئیوری اور سنہرا", "Formal, maroon, black and gold welcome": "رسمی لباس؛ میرون، سیاہ اور سنہرا خوش آمدید",
+  /* Usman & Hira */
+  "Every family has an album. Ours is about to get its happiest page. Usman and Hira invite you to be in it.": "ہر خاندان کا ایک البم ہوتا ہے۔ ہمارے البم میں سب سے خوشی والا صفحہ آنے والا ہے۔ عثمان اور حرا آپ کو اس میں شامل ہونے کی دعوت دیتے ہیں۔",
+  "Come and be in our pictures. There is a page saved for you.": "آئیے، ہماری تصویروں میں شامل ہوں۔ ایک صفحہ آپ کے لیے رکھا ہے۔",
+  "A cup of chai at a roadside dhaba, and a conversation that never really ended.": "سڑک کنارے ڈھابے پر ایک کپ چائے، اور ایک گفتگو جو کبھی ختم نہ ہوئی۔",
+  "The two families sat down to dinner together, and it felt like one family.": "دونوں خاندان ایک ساتھ کھانے پر بیٹھے، اور یوں لگا جیسے ایک ہی خاندان ہو۔",
+  "Snow, long walks and a promise to keep walking together.": "برف، لمبی سیر اور ساتھ چلتے رہنے کا وعدہ۔", "Two rings, a yes, and both mothers in tears.": "دو انگوٹھیاں، ایک ہاں، اور دونوں ماؤں کی آنکھوں میں آنسو۔",
+  "Old family songs, dholak and chai.": "پرانے خاندانی گیت، ڈھولک اور چائے۔", "Our nikah at home, and Hira's rukhsati with all her family around her.": "گھر پر ہمارا نکاح، اور حرا کی رخصتی اپنے سارے خاندان کے بیچ۔",
+  "Dinner with both families, and a few more photos for the album.": "دونوں خاندانوں کے ساتھ عشائیہ، اور البم کے لیے کچھ اور تصویریں۔", "Easy and colourful": "آرام دہ اور رنگین",
+  "Murree Road": "مری روڈ",
 };

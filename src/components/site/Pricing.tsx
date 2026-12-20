@@ -8,9 +8,9 @@ type Props = { fromPkr: number; fromUsd: number; guestPkr: number; guestUsd: num
 /** Our main products at a glance: price in Pakistan and abroad, and how long each takes. */
 const PRODUCTS: { name: string; pkr: string; usd: string; days: string; what: string }[] = [
   { name: "Static card with music", pkr: "Rs 1,500", usd: "$12", days: "1 day", what: "One of our illustrated designs with your names, details and music, shared as a link" },
-  { name: "Animated card", pkr: "Rs 3,500", usd: "$25", days: "2 days", what: "A card that opens and moves as guests tap it, with music" },
-  { name: "Birthday or Aqiqah website", pkr: "Rs 7,500", usd: "$59", days: "2 to 3 days", what: "One of our themes with your child's name in English and Urdu, up to 50 families with private links, replies and a replies page" },
-  { name: "Wedding website", pkr: "Rs 15,000", usd: "$99", days: "3 to 4 days", what: "One of our themes with all your events, each family invited to its own events, seats per family, English and Urdu, up to 200 families and a replies page" },
+  { name: "Animated card", pkr: "Rs 4,000 to 9,000", usd: "$29 to $59", days: "2 days", what: "A card that opens and moves as guests tap it, with music" },
+  { name: "Invitation website", pkr: "Rs 7,500 to 15,000", usd: "$59 to $99", days: "2 to 4 days", what: "A birthday, Aqiqah or wedding website from our themes, with your names in English and Urdu, all your events, replies and a replies page, shared as one link" },
+  { name: "Website with private family links", pkr: "About Rs 17,000", usd: "$119", days: "3 to 4 days", what: "The website above, plus a private link for each family that greets them by name, shows only their events and seats, and records their reply" },
   { name: "Fully custom website", pkr: "Rs 17,000 to 19,000", usd: "$149", days: "3 to 4 days", what: "A new idea and new artwork made only for you, with previews of our progress along the way" },
 ];
 const STEPS: [string, string, string][] = [
@@ -100,7 +100,7 @@ export function Pricing(p: Props) {
             </tbody>
           </table>
         </div>
-        <p className="text-ink-soft text-center mt-4 text-[14px]">More than the included families? Add Rs 2,000 for every 100 more.</p>
+        <p className="text-ink-soft text-center mt-4 text-[14px]">The final price depends on the design and what you need. We confirm it with you before we start.</p>
       </section>
 
       <section className="mt-24" aria-labelledby="steps">

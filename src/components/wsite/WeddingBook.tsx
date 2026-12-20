@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import { markOpening, seenOpening } from "./kids";
 import "./book.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -237,8 +238,8 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
   const root = useRef<HTMLDivElement>(null);
 
   // A guest who has already opened the door in this visit goes straight in.
-  useEffect(() => { try { if (sessionStorage.getItem(`wb-in-${site.slug}`)) { setDoor(false); setEntered(true); setScene(site.apart!); } } catch { /* private mode */ } }, [site]);
-  const opened = () => { setDoor(false); setEntered(true); setScene(site.apart!); try { sessionStorage.setItem(`wb-in-${site.slug}`, "1"); } catch { /* ignore */ } };
+  useEffect(() => { if (seenOpening(`wb-in-${site.slug}`)) { setDoor(false); setEntered(true); setScene(site.apart!); } }, [site]);
+  const opened = () => { setDoor(false); setEntered(true); setScene(site.apart!); markOpening(`wb-in-${site.slug}`); };
   useEffect(() => { document.documentElement.style.overflow = door ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [door]);
 
   // Wide screens show the current painting softly behind the page.

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import { markOpening, seenOpening } from "./kids";
 import "./map.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -117,7 +118,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
   const journey = useRef<HTMLElement>(null);
   const [inJourney, setInJourney] = useState(false);
 
-  useEffect(() => { try { if (sessionStorage.getItem(`wm-in-${site.slug}`)) setShut(false); } catch { /* private mode */ } }, [site]);
+  useEffect(() => { if (seenOpening(`wm-in-${site.slug}`)) setShut(false); }, [site]);
   useEffect(() => { document.documentElement.style.overflow = shut ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [shut]);
   useEffect(() => {
     const io = new IntersectionObserver(([x]) => setInJourney(x.isIntersecting), { rootMargin: "-40% 0px -40% 0px" });
@@ -131,7 +132,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
 
   return (
     <div className="wm">
-      {shut && <Opening site={site} onOpen={() => music.play()} onDone={() => { setShut(false); try { sessionStorage.setItem(`wm-in-${site.slug}`, "1"); } catch { /* ignore */ } }} />}
+      {shut && <Opening site={site} onOpen={() => music.play()} onDone={() => { setShut(false); markOpening(`wm-in-${site.slug}`); }} />}
 
       <main className="wm-col">
         <section className="wm-hero">

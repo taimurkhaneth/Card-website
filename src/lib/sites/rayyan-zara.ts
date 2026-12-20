@@ -29,6 +29,12 @@ export const rayyanZara: WeddingSite = {
   brideParents: "Mr. Kamran Hussain and Mrs. Nadia Kamran",
   rsvpBy: "2027-02-01",
   music: M,
+  story: [
+    { year: "2022", place: "Islamabad", text: "A simple introduction turned into a beautiful friendship." },
+    { year: "2023", place: "University Campus", text: "Somewhere between conversations and shared dreams, they became closer." },
+    { year: "2025", place: "Lahore", text: "A memorable journey made them realise they wanted to build a future together." },
+    { year: "2026", place: "Islamabad", text: "Two families came together, and a beautiful new chapter began." },
+  ],
   events: [
     { id: "mayon", name: "Mayon", urdu: "مایوں", date: "2027-02-18", time: "18:00", venue: "The Gulzar Courtyard", city: "Islamabad",
       dress: "Mustard, yellow or ivory", colours: ["#D9A520", "#F2C94C", "#F4EBD8"], line: "A joyful pre-wedding gathering.", images: [`${A}/mayon.webp`], music: M },

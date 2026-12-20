@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import { markOpening, seenOpening } from "./kids";
 import "./lanterns.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -110,7 +111,7 @@ export default function WeddingLanterns({ site, family, replies }: { site: Site;
   const [mine, setMine] = useState<"idle" | "rise" | "open">(replies.length ? "open" : "idle");
   const music = useMusic(site.music);
 
-  useEffect(() => { try { if (sessionStorage.getItem(`wl-in-${site.slug}`)) setDark(false); } catch { /* private mode */ } }, [site]);
+  useEffect(() => { if (seenOpening(`wl-in-${site.slug}`)) setDark(false); }, [site]);
   useEffect(() => { document.documentElement.style.overflow = dark ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [dark]);
   const lightMine = () => { if (mine !== "idle") return; setMine("rise"); setTimeout(() => setMine("open"), 2200); };
   const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;
@@ -122,7 +123,7 @@ export default function WeddingLanterns({ site, family, replies }: { site: Site;
       <div className="wl-blur" style={{ backgroundImage: `url(${N.garden})` }} aria-hidden />
       <div className="wl-scene" style={{ backgroundImage: `url(${N.garden})` }} aria-hidden />
       <Floaters src={N.sky} />
-      {dark && <Opening site={site} onLight={() => music.play()} onDone={() => { setDark(false); try { sessionStorage.setItem(`wl-in-${site.slug}`, "1"); } catch { /* ignore */ } }} />}
+      {dark && <Opening site={site} onLight={() => music.play()} onDone={() => { setDark(false); markOpening(`wl-in-${site.slug}`); }} />}
 
       <main className="wl-col">
         <section className="wl-hero">

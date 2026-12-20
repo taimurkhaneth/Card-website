@@ -29,6 +29,12 @@ export const daniyalHania: WeddingSite = {
     garden: `${A}/garden.webp`, frame: `${A}/frame.webp`, lit: `${A}/lantern-lit.webp`, unlit: `${A}/lantern-unlit.webp`,
     sky: `${A}/sky-lantern.webp`, ending: `${A}/ending.webp`,
   },
+  story: [
+    { year: "2021", place: "Chand Raat, Anarkali", text: "In the crowd of bangle stalls she dropped a handful of glass bangles. He caught two, and kept talking long after he had handed them back." },
+    { year: "2023", place: "A qawwali night, the Walled City", text: "Under a sky full of stars, a single conversation lasted until the last verse was sung." },
+    { year: "2025", place: "Nathia Gali", text: "On a cold, clear night in the hills, he asked. She said yes before he could finish." },
+    { year: "2026", place: "Lahore", text: "Two families sat together over chai, and the first lantern of this story was lit." },
+  ],
   events: [
     { id: "dholki", name: "Dholki", urdu: "ڈھولکی", date: "2027-12-05", time: "20:00", venue: "The Hassan residence, Model Town", city: "Lahore",
       dress: "Comfortable and colourful", line: "Songs, tappay and the first beat of the dholak.", images: [], music: M },

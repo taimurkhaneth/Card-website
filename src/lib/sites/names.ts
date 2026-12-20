@@ -18,6 +18,7 @@ export function openingImages(s: WeddingSite): string[] {
     unicorn: [a.gate, a.gateOpen], ballerina: [a.box, a.boxOpen], space: [a.pad, a.rocket], dino: [a.egg, a.eggOpen],
     safari: [a.gate, a.gateOpen], pirate: [a.rolled, a.map],
     henna: [s.mehndi?.hand, s.mehndi?.henna], lanterns: [s.night?.unlit, s.night?.garden], truck: [s.truck?.closed, s.truck?.open],
+    shalimar: [a.open], phulkari: [a.cloth, a.embroidered], radio: [a.off, a.on], sheesh: [a.hall, a.lit], album: [a.closed, a.open],
     map: [s.cityMap?.folded, s.cityMap?.map], farmaan: [s.scroll?.rolled, s.scroll?.paper], book: [s.door, s.hero],
   };
   return (byTheme[s.theme ?? ""] ?? [s.hero]).filter((x): x is string => !!x);

@@ -1,0 +1,416 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Link from "next/link";
+import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
+import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
+import { cap, NUM, rnd, sound, useInView, useOpening } from "./kids";
+import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/pinyon-script/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/yeseva-one/400.css";
+import "@fontsource/lora/400.css";
+import "@fontsource/lora/600.css";
+import "@fontsource/bodoni-moda/500.css";
+import "@fontsource/bodoni-moda/500-italic.css";
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
+import "@fontsource/cinzel/500.css";
+import "@fontsource/allura/400.css";
+import "@fontsource/eb-garamond/500.css";
+import "./wstory.css";
+
+export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album";
+
+/** What changes from one wedding theme to the next: words, the opening, and where things sit on the pictures. */
+const THEMES: Record<StoryTheme, {
+  hint: string; tapLabel: string; kicker: string; eventsTitle: string; eventsSub: (n: number, fam?: string) => string;
+  eventTag: (e: SiteEvent, i: number) => string; replyTitle: string; replyHint: string; endLine: string; countLabel: string;
+  /** Where the tap target sits on the opening picture, in % of its width and height. */
+  spot: [number, number];
+}> = {
+  shalimar: {
+    hint: "Tap to start the fountains", tapLabel: "Start the fountains", kicker: "Shaadi Mubarak",
+    eventsTitle: "Down the garden terraces", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} terraces for the ${f}` : `${cap(NUM[n] ?? String(n))} terraces, one for each celebration`,
+    eventTag: (_, i) => `Terrace ${i + 1}`, replyTitle: "Float a diya", replyHint: "Tap the diya to send your reply",
+    endLine: "Shaadi Mubarak", countLabel: "Until", spot: [50, 70],
+  },
+  phulkari: {
+    hint: "Run your finger to stitch", tapLabel: "Stitch the cloth", kicker: "Viyah di Mubarak",
+    eventsTitle: "Stitched for you", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} patches for the ${f}` : `${cap(NUM[n] ?? String(n))} celebrations, patch by patch`,
+    eventTag: (_, i) => `Patch ${i + 1}`, replyTitle: "Tie the knot with us", replyHint: "Tap the cord to send your reply",
+    endLine: "Ghar sajj gaya, aap bhi aayein", countLabel: "Until", spot: [50, 50],
+  },
+  radio: {
+    hint: "Turn the dial", tapLabel: "Turn the radio dial", kicker: "This is the shaadi station",
+    eventsTitle: "Tonight's programmes", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} programmes for the ${f}` : `${cap(NUM[n] ?? String(n))} programmes on air`,
+    eventTag: (e) => `${at(e).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", weekday: "long" })} at ${timeLine(e)}`,
+    replyTitle: "Send your dedication", replyHint: "Tap the microphone to go on air",
+    endLine: "Thank you for listening", countLabel: "On air in", spot: [49.5, 58],
+  },
+  sheesh: {
+    hint: "Light the candle", tapLabel: "Light the candle", kicker: "Shaadi Mubarak",
+    eventsTitle: "In the hall of mirrors", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} evenings for the ${f}` : `${cap(NUM[n] ?? String(n))} evenings, one in each mirror`,
+    eventTag: (_, i) => `Mirror ${i + 1}`, replyTitle: "Your place in the hall", replyHint: "Tap your mirror to set it in the wall",
+    endLine: "Shaadi Mubarak", countLabel: "Until", spot: [50, 75],
+  },
+  album: {
+    hint: "Open the album", tapLabel: "Open the family album", kicker: "Our family album",
+    eventsTitle: "Pages still to be filled", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} pages for the ${f}` : `${cap(NUM[n] ?? String(n))} new pages for our album`,
+    eventTag: (_, i) => `Page ${i + 1}`, replyTitle: "Sign our guestbook", replyHint: "Tap the pen to sign",
+    endLine: "With love, the families", countLabel: "Until", spot: [74, 44],
+  },
+};
+
+/* ------------------------------------------------------------------ openings */
+
+function Hint({ text }: { text: string }) { return <p className="wy-hint">{text}</p>; }
+
+/** Shalimar: tap and the fountain jets spring up along the water channel, then the camera floats down the garden. */
+function Fountains({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const start = () => { if (go) return; setGo(true); sound.splash(); onStart(); setTimeout(onDone, 2900); };
+  return (
+    <button className={`wy-open wy-fountains ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.shalimar.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.open} alt="" draggable={false} fetchPriority="high" />
+        {[.6, .67, .74, .81, .88].map((y, i) => (
+          <span key={y} className="wy-jet" style={{ top: `${y * 100}%`, ["--h" as string]: `${(6 + i * 1.6).toFixed(1)}%`, ["--d" as string]: `${i * 90}ms` }} aria-hidden />
+        ))}
+      </span>
+      {!go && <Hint text={THEMES.shalimar.hint} />}
+    </button>
+  );
+}
+
+/** Phulkari: a plain khaddar cloth; wherever the finger runs, the embroidery shows. A short stroke blooms the whole cloth. */
+function Stitch({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
+  const [bloom, setBloom] = useState(false);
+  const st = useRef({ down: false, x: 0, y: 0, dist: 0, started: false, done: false, timer: 0 });
+  useEffect(() => {
+    const c = cv.current, b = box.current; if (!c || !b) return;
+    const img = new Image(); img.src = a.cloth;
+    const draw = () => {
+      const r = b.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const g = c.getContext("2d"); if (!g || !img.complete) return;
+      const s = Math.max(c.width / img.width, c.height / img.height), w = img.width * s, h = img.height * s;
+      g.globalCompositeOperation = "source-over"; g.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
+    };
+    img.onload = draw; draw(); window.addEventListener("resize", draw);
+    return () => window.removeEventListener("resize", draw);
+  }, [a.cloth]);
+  const finish = () => {
+    const s = st.current; if (s.done) return; s.done = true; clearTimeout(s.timer);
+    setBloom(true); sound.sparkle(); setTimeout(onDone, 1700);
+  };
+  const begin = () => { const s = st.current; if (s.started) return; s.started = true; onStart(); s.timer = window.setTimeout(finish, 1100); };
+  const paint = (x: number, y: number) => {
+    const c = cv.current, g = c?.getContext("2d"); if (!c || !g) return;
+    const r = c.getBoundingClientRect(), k = c.width / r.width, px = (x - r.left) * k, py = (y - r.top) * k, s = st.current;
+    g.globalCompositeOperation = "destination-out"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 46 * k;
+    g.beginPath(); g.moveTo(s.down ? s.x : px, s.down ? s.y : py); g.lineTo(px, py); g.stroke();
+    if (s.down) s.dist += Math.hypot(px - s.x, py - s.y) / k;
+    s.x = px; s.y = py;
+    if (s.dist > r.width * .35) finish();
+  };
+  return (
+    <div className={`wy-open wy-stitch ${bloom ? "go" : ""}`}>
+      <div ref={box} className="wy-open-pic" role="button" tabIndex={0} aria-label={THEMES.phulkari.tapLabel}
+        onClick={() => { begin(); finish(); }} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { begin(); finish(); } }}
+        onPointerDown={e => { begin(); sound.thread(); st.current.down = false; paint(e.clientX, e.clientY); st.current.down = true; (e.target as Element).setPointerCapture?.(e.pointerId); }}
+        onPointerMove={e => { if (st.current.down) paint(e.clientX, e.clientY); }}
+        onPointerUp={() => { st.current.down = false; finish(); }} onPointerCancel={() => { st.current.down = false; finish(); }}>
+        <img src={a.embroidered} alt="" draggable={false} fetchPriority="high" />
+        <canvas ref={cv} className="wy-cloth" aria-hidden />
+      </div>
+      {!bloom && <Hint text={THEMES.phulkari.hint} />}
+    </div>
+  );
+}
+
+/** Radio: drag or tap the dial; static crackles, the needle sweeps and the valves glow. */
+function Dial({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const [x, y] = THEMES.radio.spot;
+  const start = () => { if (go) return; setGo(true); sound.static(); setTimeout(onStart, 900); setTimeout(onDone, 3000); };
+  return (
+    <button className={`wy-open wy-dial ${go ? "go" : ""}`} onClick={start} onPointerMove={e => { if (e.buttons) start(); }} aria-label={THEMES.radio.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.off} alt="" draggable={false} fetchPriority="high" />
+        <img src={a.on} alt="" draggable={false} className="wy-on" />
+        <span className="wy-needle-box" style={{ left: `${x}%`, top: `${y}%` }} aria-hidden><span className="wy-needle" /></span>
+      </span>
+      {!go && <Hint text={THEMES.radio.hint} />}
+    </button>
+  );
+}
+
+/** Sheesh Mahal: tap the candle; the flame catches and light runs across a thousand mirrors. */
+function Candle({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const [cx, cy] = THEMES.sheesh.spot;
+  const start = () => { if (go) return; setGo(true); sound.flame(); onStart(); setTimeout(() => sound.sparkle(), 700); setTimeout(onDone, 3300); };
+  const sparks = Array.from({ length: 70 }, (_, i) => {
+    const x = rnd(i, 1) * 100, y = rnd(i, 2) * 72, d = Math.hypot(x - cx, (y - cy) * 1.4);
+    return { x, y, d: Math.round(d * 14), s: (2 + rnd(i, 3) * 4).toFixed(1) };
+  });
+  return (
+    <button className={`wy-open wy-candle ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.sheesh.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.hall} alt="" draggable={false} fetchPriority="high" />
+        <img src={a.lit} alt="" draggable={false} className="wy-on" />
+        <span className="wy-flame" style={{ left: `${cx}%`, top: `${cy - 1.6}%` }} aria-hidden />
+        {sparks.map((p, i) => <i key={i} className="wy-spark" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.s}px`, height: `${p.s}px`, animationDelay: `${p.d + 500}ms` }} aria-hidden />)}
+      </span>
+      {!go && <Hint text={THEMES.sheesh.hint} />}
+    </button>
+  );
+}
+
+/** Family album: tap the clasp, it clicks open, and the cover lifts. */
+function Album({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const [x, y] = THEMES.album.spot;
+  const start = () => { if (go) return; setGo(true); sound.click(); onStart(); setTimeout(onDone, 2600); };
+  return (
+    <button className={`wy-open wy-clasp ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.album.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.closed} alt="" draggable={false} fetchPriority="high" />
+        <img src={a.open} alt="" draggable={false} className="wy-on" />
+        {!go && <span className="wy-pulse" style={{ left: `${x}%`, top: `${y}%` }} aria-hidden />}
+      </span>
+      {!go && <Hint text={THEMES.album.hint} />}
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ pieces */
+
+function Reveal({ children, cls = "" }: { children: ReactNode; cls?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const on = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  return <div ref={ref} className={`wy-reveal ${cls} ${on ? "on" : ""}`}>{children}</div>;
+}
+
+function Facts({ site, e }: { site: Site; e: SiteEvent }) {
+  return (
+    <>
+      <dl className="wy-facts">
+        <div><dt>Date</dt><dd>{dayLine(e)}</dd></div>
+        <div><dt>Time</dt><dd>{timeLine(e)}</dd></div>
+        <div><dt>Venue</dt><dd>{e.venue}, {e.city}</dd></div>
+        <div><dt>Dress code</dt><dd>{e.dress}</dd></div>
+      </dl>
+      <div className="wy-actions">
+        <button className="wy-btn" onClick={() => downloadIcs(site, e)}>Add to calendar</button>
+        {e.map ? <a className="wy-btn" href={e.map} target="_blank" rel="noopener noreferrer">Directions</a> : <p className="wy-small">Directions will be added once the venue is confirmed.</p>}
+      </div>
+    </>
+  );
+}
+
+/** One celebration, dressed for the theme: a terrace, a patch, a cassette, a mirror or an album page. */
+function EventCard({ site, kind, e, i }: { site: Site; kind: StoryTheme; e: SiteEvent; i: number }) {
+  const a = site.art!, T = THEMES[kind];
+  const art = kind === "shalimar" ? <img src={a.lotus} alt="" className="wy-ev-art wy-lotus" />
+    : kind === "phulkari" ? <img src={[a.p1, a.p2, a.p3][i % 3]} alt="" className="wy-ev-art wy-patch" />
+    : kind === "radio" ? <span className="wy-cassette"><img src={a.cassette} alt="" /><span className="wy-tape-label">{e.name}</span></span>
+    : kind === "album" ? <img src={[a.f1, a.f2, a.f3][i % 3]} alt="" className="wy-ev-art wy-flower" />
+    : null;
+  return (
+    <Reveal cls={`wy-ev wy-ev-${i % 2 ? "r" : "l"}`}>
+      <article className="wy-ev-card" id={`wy-${e.id}`}>
+        {art}
+        <p className="wy-tag">{T.eventTag(e, i)}</p>
+        {e.urdu && <p className="wy-ev-urdu" lang="ur">{e.urdu}</p>}
+        <h3 className="wy-ev-name">{e.name}</h3>
+        {e.line && <p className="wy-ev-line">{e.line}</p>}
+        <Facts site={site} e={e} />
+      </article>
+    </Reveal>
+  );
+}
+
+/** The guest's little act before the reply form opens. */
+function ReplyGate({ site, kind, onOpen }: { site: Site; kind: StoryTheme; onOpen: () => void }) {
+  const a = site.art!, [go, setGo] = useState(false);
+  const tap = () => {
+    if (go) return; setGo(true);
+    ({ shalimar: sound.sparkle, phulkari: sound.thread, radio: sound.beep, sheesh: sound.sparkle, album: sound.thread })[kind]();
+    setTimeout(onOpen, kind === "shalimar" ? 2300 : 1500);
+  };
+  const T = THEMES[kind];
+  const body = {
+    shalimar: <span className="wy-pool" style={{ backgroundImage: `url(${a.pool})` }}><img src={a.diya} alt="" className="wy-diya" /></span>,
+    phulkari: <img src={a.cord} alt="" className="wy-cord" />,
+    radio: <span className="wy-mic"><span className="wy-onair">ON AIR</span><img src={a.mic} alt="" /></span>,
+    sheesh: <span className="wy-wall" style={{ backgroundImage: `url(${a.mirror})` }}><span className="wy-hole" /><img src={a.tile} alt="" className="wy-tile" /></span>,
+    album: <span className="wy-guestbook"><img src={a.pen} alt="" className="wy-pen" /><svg viewBox="0 0 300 80" className="wy-flourish" aria-hidden><path d="M10 55 C 40 10, 70 10, 80 45 S 120 75, 140 40 S 175 5, 190 40 S 230 70, 290 30" /></svg></span>,
+  }[kind];
+  return (
+    <div className={`wy-gate wy-gate-${kind} ${go ? "go" : ""}`}>
+      <button onClick={tap} aria-label={T.replyHint} className="wy-gate-btn">{body}</button>
+      <p className="wy-small">{T.replyHint}</p>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ page */
+
+export default function WeddingStory({ site, family, replies }: { site: Site; family?: SiteFamily; replies: SiteReply[] }) {
+  const kind = site.theme as StoryTheme, T = THEMES[kind], a = site.art!;
+  const events = family ? site.events.filter(e => family.events.includes(e.id)) : site.events;
+  const big = events.find(e => e.id === site.bigDay) ?? events[0];
+  const [open, done] = useOpening(`wy-in-${site.slug}`);
+  const [form, setForm] = useState(replies.length > 0 || !family);
+  const music = useMusic(site.music);
+  const by = site.rsvpBy && new Date(`${site.rsvpBy}T12:00:00+05:00`).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long", year: "numeric" });
+  const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;
+  const samples = site.sample ? [site.families[0], site.families[3], site.families[9]].filter(Boolean) : [];
+  const famShort = family?.name.replace(/^The /, "");
+  const Opening = { shalimar: Fountains, phulkari: Stitch, radio: Dial, sheesh: Candle, album: Album }[kind];
+  const photos = [a.p1, a.p2, a.p3, a.p4, a.p5].filter(Boolean);
+
+  const hero = {
+    shalimar: (
+      <section className="wy-hero" style={{ backgroundImage: `url(${a.open})` }}>
+        <div className="wy-petals" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(rnd(i, 5) * 100).toFixed(1)}%`, animationDelay: `${(rnd(i, 6) * 8).toFixed(2)}s`, animationDuration: `${(7 + rnd(i, 7) * 6).toFixed(2)}s` }} />)}</div>
+        <Names site={site} kicker={T.kicker} events={events} />
+      </section>
+    ),
+    phulkari: (
+      <section className="wy-hero" style={{ backgroundImage: `url(${a.embroidered})` }}>
+        <div className="wy-label"><Names site={site} kicker={T.kicker} events={events} /></div>
+      </section>
+    ),
+    radio: (
+      <section className="wy-hero" style={{ backgroundImage: `url(${a.room})` }}>
+        <div className="wy-guide"><Names site={site} kicker={T.kicker} events={events} typed /></div>
+      </section>
+    ),
+    sheesh: (
+      <section className="wy-hero">
+        <div className="wy-arch"><img src={a.arch} alt="" aria-hidden /><div className="wy-arch-in"><Names site={site} kicker={T.kicker} events={events} /></div></div>
+      </section>
+    ),
+    album: (
+      <section className="wy-hero">
+        <div className="wy-page wy-first">
+          <Names site={site} kicker={T.kicker} events={events} />
+          {photos[0] && <figure className="wy-photo wy-tilt-r"><img src={photos[0]} alt="" /></figure>}
+        </div>
+      </section>
+    ),
+  }[kind];
+
+  return (
+    <div className={`wy wy-${kind}`} style={{ ["--paper" as string]: a.paper ? `url(${a.paper})` : "none", ["--marble" as string]: `url(${a.marble ?? a.paper})`, ["--mirror" as string]: `url(${a.mirror})` } as CSSProperties}>
+      {open && <div className="wy-cover"><Opening a={a} onStart={() => music.play()} onDone={done} /></div>}
+
+      <main className="wy-col">
+        {hero}
+
+        <section className="wy-box wy-welcome">
+          {site.bismillah && <p className="wy-bismillah" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>}
+          {family && <p className="wy-dear">Dear {family.name},</p>}
+          {site.intro && <p className="wy-body">{site.intro}</p>}
+          <div className="wy-parents">
+            {site.groomParents && <div><p className="wy-par">{site.groomParents}</p><p className="wy-of">on the wedding of their son, {site.groom}</p></div>}
+            {site.brideParents && <div><p className="wy-par">{site.brideParents}</p><p className="wy-of">on the wedding of their daughter, {site.bride}</p></div>}
+          </div>
+          {family && <p className="wy-seats">{cap(NUM[family.seats] ?? String(family.seats))} {family.seats === 1 ? "seat" : "seats"} reserved for you</p>}
+        </section>
+
+        {site.story && site.story.length > 0 && (
+          <section className="wy-story">
+            <h2 className="wy-h2">{kind === "album" ? "How it all began" : "Our story"}</h2>
+            {site.story.map((m, i) => (
+              <Reveal key={m.year + m.place} cls={`wy-moment wy-ev-${i % 2 ? "r" : "l"}`}>
+                {kind === "album" && photos[i + 1] && <figure className={`wy-photo ${i % 2 ? "wy-tilt-l" : "wy-tilt-r"}`}><img src={photos[i + 1]} alt="" /></figure>}
+                <p className="wy-caption"><span className="wy-year">{m.year}</span>, {m.place}</p>
+                <p className="wy-body">{m.text}</p>
+              </Reveal>
+            ))}
+          </section>
+        )}
+
+        {kind !== "album" && a.couple && (
+          <section className="wy-couple"><Reveal><img src={a.couple} alt={`${site.groom} and ${site.bride}`} /></Reveal></section>
+        )}
+
+        <section className="wy-events">
+          <h2 className="wy-h2">{T.eventsTitle}</h2>
+          <p className="wy-sub">{T.eventsSub(events.length, famShort)}</p>
+          {events.map((e, i) => <EventCard key={e.id} site={site} kind={kind} e={e} i={i} />)}
+        </section>
+
+        <section className="wy-box wy-day">
+          {kind === "shalimar" && <img src={a.lotus} alt="" className="wy-day-art" aria-hidden />}
+          {kind === "sheesh" && <img src={a.chandelier} alt="" className="wy-day-art" aria-hidden />}
+          {kind === "phulkari" && <img src={a.motif} alt="" className="wy-day-art wy-spin" aria-hidden />}
+          {kind === "album" && <div className="wy-strip" aria-hidden>{photos.slice(1, 4).map(p => <img key={p} src={p} alt="" />)}</div>}
+          {kind === "radio" && <div className="wy-dial-face" aria-hidden><span /></div>}
+          <h2 className="wy-h2">The big day</h2>
+          <p className="wy-body">{big.name} · {dayLine(big)}</p>
+          <Countdown to={at(big)} label={`${T.countLabel} ${kind === "radio" ? "" : "the "}${big.name}`.replace("  ", " ")} />
+        </section>
+
+        <section className="wy-box wy-reply" id="reply">
+          <h2 className="wy-h2">{T.replyTitle}</h2>
+          {by && <p className="wy-small">Kindly reply by {by}</p>}
+          {family ? (
+            !form ? <ReplyGate site={site} kind={kind} onOpen={() => setForm(true)} /> : (
+              <div className="wy-form">
+                <p className="ws-body">Tell us who is coming to each celebration, for up to {family.seats} {family.seats === 1 ? "guest" : "guests"}.</p>
+                <Rsvp site={site} family={family} events={events} initial={replies} />
+              </div>
+            )
+          ) : (
+            <div className="wy-form">
+              <p className="ws-body">Each invited family replies from their own link, which shows their celebrations and the seats kept for them.</p>
+              {samples.length > 0 && (
+                <div className="ws-samples">
+                  <p className="ws-note">This is a sample. Open it as one of the invited families:</p>
+                  <ul>{samples.map(f => <li key={f.slug}><Link href={`/w/${site.slug}/${f.slug}`}><span>{f.name}</span><span className="ws-of">{f.events.length} celebrations · {f.seats} seats</span></Link></li>)}</ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <footer className="wy-foot">
+          {kind === "album" ? (
+            <div className="wy-closing-album"><img src={a.closed} alt="" aria-hidden /></div>
+          ) : (
+            <div className="wy-end" style={{ backgroundImage: `url(${a.ending})` }}><p className="wy-end-line">{T.endLine}</p></div>
+          )}
+          {kind === "album" && <p className="wy-end-line wy-end-dark">{T.endLine}</p>}
+          {site.closing && <p className="wy-closing">{site.closing}</p>}
+          <p className="wy-sign">{site.groom} &amp; {site.bride}</p>
+          <p className="wy-small">With love, the {fams} families</p>
+          {site.sample && <p className="wy-small">Sample website. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=website" className="wy-made">A Noor-e-Rasm wedding website</Link>
+        </footer>
+      </main>
+
+      <button className={`wy-sound ${music.on ? "on" : ""}`} onClick={music.toggle} aria-pressed={music.on}>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>{music.on ? <path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" /> : <path d="M8 5v14l11-7z" fill="currentColor" />}</svg>
+        <span>{music.on ? "Pause music" : "Play music"}</span>
+      </button>
+    </div>
+  );
+}
+
+function Names({ site, kicker, events, typed }: { site: Site; kicker: string; events: SiteEvent[]; typed?: boolean }) {
+  return (
+    <div className="wy-names-box">
+      <p className={`wy-kicker ${typed ? "wy-typed" : ""}`}>{kicker}</p>
+      <h1 className="wy-names"><span className="wy-n1">{site.groom}</span><span className="wy-amp">&amp;</span><span className="wy-n2">{site.bride}</span></h1>
+      <p className="wy-urdu" lang="ur">{site.urdu}</p>
+      <p className="wy-when">{rangeLine(events)} · {site.city.split(",")[0]}</p>
+    </div>
+  );
+}
