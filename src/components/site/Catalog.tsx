@@ -39,7 +39,7 @@ const SITE_FEATURES: [string, string][] = [
   ["English and Urdu", "Guests can read the whole website in either language."],
   ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
 ];
-const SITE_STEPS = ["Tell us about your wedding, your events and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
+const SITE_STEPS = ["Tell us about your occasion, your theme and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const SAMPLES = [
   { slug: "zavian-inaya", name: "Zavian & Inaya", img: "/sites/zavian-inaya/closed.webp",
     line: "Truck Art Shaadi. Guests tap to drop open a painted truck's dala, follow the shaadi route stop by stop, and hop on a rickshaw to reply.",
@@ -315,15 +315,20 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
           </div>
         </div>
       ))}
-      <button onClick={onWebsite} className="mt-10 underline text-[15px]">What a website includes</button>
+      <div className="mt-16 rounded-[20px] bg-[#2F3B2C] text-[#F8F5EF] px-6 sm:px-10 py-9">
+        <h3 className="nr-serif text-[26px] sm:text-[32px] leading-tight">Any occasion, designed for you</h3>
+        <p className="text-[16.5px] leading-relaxed text-[#E3E8DD] mt-3 max-w-[64ch]">These are only samples. We can design a wedding, a birthday, an Aqiqah, a Milad or any celebration as a card or as a full website, built around your own theme, colours and story.</p>
+        <Link href="/contact" className="nr-btn nr-btn-gold mt-6 inline-flex">Request a custom design</Link>
+      </div>
+      <button onClick={onWebsite} className="mt-8 underline text-[15px]">What a website includes</button>
     </section>
   );
   return (
     <section className="nr-wrap pt-10 pb-20">
       <div className="max-w-[760px]">
         <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Beyond a card</p>
-        <h2 className="nr-serif text-[34px] sm:text-[44px] leading-[1.1] mt-1">A wedding website, made for your family</h2>
-        <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-4">Instead of a single card, your guests get a complete website for your wedding. We design it around your family, your events and your colours, and every guest family gets its own link.</p>
+        <h2 className="nr-serif text-[34px] sm:text-[44px] leading-[1.1] mt-1">A website for any occasion, made for your family</h2>
+        <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-4">Weddings, birthdays, Aqiqah, Milad, Eid or any other celebration: instead of a single card, your guests get a complete website. Bring us any theme you have in mind and we will design it around your family, your events and your colours, and every guest family gets its own link.</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 mt-10">
         {SITE_FEATURES.map(([h, p]) => (

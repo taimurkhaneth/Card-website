@@ -4,7 +4,7 @@ import { updateSettings, type SettingsState } from "@/app/actions/admin";
 
 const GROUPS: { title: string; hint?: string; fields: [string, string, ("text" | "textarea" | "number")?][] }[] = [
   { title: "Business", fields: [["site_name", "Business name"], ["site_tagline", "Tagline"], ["announcement", "Announcement bar (leave empty to hide)"]] },
-  { title: "Contact", fields: [["whatsapp", "WhatsApp number, with country code (923001234567)"], ["support_email", "Support email"], ["instagram", "Instagram link"]] },
+  { title: "Contact", fields: [["whatsapp", "WhatsApp number, with country code (923001234567)"], ["support_email", "Support email"], ["instagram", "Instagram link"], ["tiktok", "TikTok link"]] },
   { title: "Add-on prices", hint: "Design prices are set on each design.", fields: [
     ["guest_plan_pkr", "Guest list (Rs)", "number"], ["guest_plan_usd", "Guest list ($)", "number"], ["setup_pkr", "Set-up by team (Rs)", "number"], ["setup_usd", "Set-up by team ($)", "number"],
     ["custom_from_pkr", "Custom design from (Rs)", "number"], ["custom_from_usd", "Custom design from ($)", "number"],

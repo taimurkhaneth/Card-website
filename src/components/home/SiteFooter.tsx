@@ -16,8 +16,14 @@ export function SiteFooter() {
         <p className="mt-3 mb-7 text-[17px] text-[#E3E8DD]">Ready to begin? Try any design free with your own names.</p>
         <div className="flex flex-wrap gap-3 justify-center">
           <Link href="/designs" className="nr-btn nr-btn-gold">Browse designs</Link>
-          <a href={waLink(s.whatsapp, "Hi, I have a question about an invitation")} target="_blank" rel="noreferrer" className="nr-btn nr-btn-line">Chat on WhatsApp</a>
+          {s.whatsapp && <a href={waLink(s.whatsapp, "Hi, I have a question about an invitation")} target="_blank" rel="noreferrer" className="nr-btn nr-btn-line">Chat on WhatsApp</a>}
         </div>
+        <ul aria-label="Find us" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center text-[15px] text-[#F1E2BE]">
+          {s.instagram && <li><a href={s.instagram} target="_blank" rel="noreferrer" className="hover:underline">Instagram</a></li>}
+          {s.tiktok && <li><a href={s.tiktok} target="_blank" rel="noreferrer" className="hover:underline">TikTok</a></li>}
+          {s.whatsapp && <li><a href={waLink(s.whatsapp)} target="_blank" rel="noreferrer" className="hover:underline">WhatsApp +{s.whatsapp}</a></li>}
+          <li><a href={`mailto:${s.support_email}`} className="hover:underline">{s.support_email}</a></li>
+        </ul>
         <nav aria-label="Footer" className="mt-14 pt-6 border-t border-[rgba(232,212,168,.25)] flex flex-wrap gap-x-7 gap-y-2.5 justify-center text-[14px] text-[#E3E8DD]">
           {[["/invitations/wedding", "Weddings"], ["/invitations/nikah", "Nikah"], ["/invitations/mehndi", "Mehndi"], ["/invitations/baraat", "Baraat"], ["/invitations/walima", "Walima"], ["/invitations/aqiqah", "Aqiqah"], ["/invitations/birthday", "Birthdays"], ["/pricing", "Pricing"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([h, l]) => (
             <Link key={h} href={h} className="hover:text-[#F1E2BE]">{l}</Link>

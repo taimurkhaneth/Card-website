@@ -1,9 +1,10 @@
 export const DEFAULT_SETTINGS: Record<string, string> = {
   site_name: "Noor-e-Rasm",
   site_tagline: "Digital invitations for every occasion, opened on any phone",
-  whatsapp: "923001234567",
-  support_email: "hello@example.com",
-  instagram: "",
+  whatsapp: "",
+  support_email: "noorerasm@gmail.com",
+  instagram: "https://www.instagram.com/noor_e_rasm/",
+  tiktok: "",
   guest_plan_pkr: "2500",
   guest_plan_usd: "20",
   setup_pkr: "1500",

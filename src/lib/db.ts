@@ -260,6 +260,13 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET active = 0, featured = 0 WHERE slug IN ('garden-romance', 'heritage-floral', 'garden-arch')").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_hide_v3', '1')").run();
   }
+  // Real contact details replace the placeholders, unless the owner has already changed them.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_contact_v1'").get()) {
+    db.prepare("UPDATE settings SET value = 'noorerasm@gmail.com' WHERE key = 'support_email' AND value IN ('', 'hello@example.com')").run();
+    db.prepare("UPDATE settings SET value = 'https://www.instagram.com/noor_e_rasm/' WHERE key = 'instagram' AND value = ''").run();
+    db.prepare("UPDATE settings SET value = '' WHERE key = 'whatsapp' AND value = '923001234567'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_contact_v1', '1')").run();
+  }
   // Every current design moves to the Animated format, once.
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_all_animated'").get()) {
     db.prepare(`UPDATE templates SET format = 'animated' WHERE format = 'static' AND slug NOT IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
