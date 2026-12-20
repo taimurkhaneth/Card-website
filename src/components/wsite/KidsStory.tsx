@@ -1,0 +1,367 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+/* Six birthday themes built from one story: an opening, the name, a welcome, something that travels,
+   the party details, an age reveal, the child, a reply and an ending. Each theme picks its own pictures and moments. */
+import { useMemo, useRef, useState } from "react";
+import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
+import { at, Countdown, dayLine, downloadIcs, timeLine, useMusic } from "./WeddingSite";
+import { childWord, Footer, ReplyBody, replyBy, rnd, seatsLine, sound, SoundButton, turning, useInView, useOpening, useProgress } from "./kids";
+import "@fontsource/fredoka/500.css";
+import "@fontsource/fredoka/600.css";
+import "@fontsource/parisienne/400.css";
+import "@fontsource/lilita-one/400.css";
+import "@fontsource/chewy/400.css";
+import "@fontsource/sniglet/800.css";
+import "@fontsource/cinzel-decorative/700.css";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/nunito/400.css";
+import "@fontsource/nunito/700.css";
+import "./story.css";
+
+type Fx = "shoot" | "spin" | "flag" | "puff" | "scope" | "dig" | "burst" | "curtain" | "press" | "roar" | "stamp" | "hoist";
+type Theme = {
+  open: { kind: "pair" | "box" | "launch"; closed: string; open: string; hints: string[]; done: string; focus: [number, number]; zoom: number; cracks?: boolean; extra?: string; extraAt?: [number, number, number] };
+  hero: { img: string; kicker: string; above?: boolean };
+  party: string; dear: string;
+  mover?: { img: string; kicker: (f?: SiteFamily) => string; line: string; rotate?: number };
+  details: { title: string; sub?: string; stops?: { bg: string; at: [number, number][]; path?: boolean }; friends?: string[] };
+  age: { img: string; after?: string; title: string; hint: string; taps?: number; fx: Fx };
+  child: { img: string; line: string };
+  reply: { img: string; after?: string; title: string; hint: string; fx: Fx; sound: keyof typeof sound };
+  end: { img: string; line: string };
+};
+
+const THEMES: Record<string, Theme> = {
+  unicorn: {
+    open: { kind: "pair", closed: "gate", open: "gateOpen", hints: ["Tap to open the cloud gate"], done: "Welcome to the cloud kingdom", focus: [50, 46], zoom: 3.4 },
+    hero: { img: "kingdom", kicker: "Welcome to the cloud kingdom" },
+    party: "a unicorn birthday party", dear: "Dear",
+    mover: { img: "unicorn", kicker: f => (f ? `The unicorn is on its way for the ${f.name}` : "The unicorn is on its way"), line: "to carry you to the cloud kingdom." },
+    details: { title: "Hop across the cloud islands", sub: "Each island floats up as you reach it.", stops: { bg: "islands", at: [[32, 22], [71, 40], [32, 56], [66, 78]] } },
+    age: { img: "star", title: "Make a wish on the star", hint: "Tap the star", fx: "shoot" },
+    child: { img: "girl", line: "A magical day is coming…" },
+    reply: { img: "gift", after: "giftOpen", title: "Open your gift", hint: "Tap the gift", fx: "burst", sound: "sparkle" },
+    end: { img: "rainbow", line: "See you in the clouds!" },
+  },
+  ballerina: {
+    open: { kind: "box", closed: "box", open: "boxOpen", hints: ["Wind the key", "Wind it again…", "One more turn!"], done: "", focus: [50, 50], zoom: 1.12, extra: "figurine", extraAt: [39, 56, 30] },
+    hero: { img: "boxOpen", kicker: "Welcome to the show", above: true },
+    party: "a ballet birthday party", dear: "Dear",
+    details: { title: "Follow the dancing slippers", sub: "Each step brings one more detail.", friends: ["slippers", "slippers", "slippers", "slippers"] },
+    age: { img: "figurine", title: "Make her twirl", hint: "Tap the ballerina", fx: "spin" },
+    child: { img: "girl", line: "Get ready for her big performance…" },
+    reply: { img: "stage", after: "stageOpen", title: "Raise the curtain", hint: "Tap the curtain", fx: "curtain", sound: "sparkle" },
+    end: { img: "roses", line: "See you at the show!" },
+  },
+  space: {
+    open: { kind: "launch", closed: "pad", open: "pad", hints: ["Tap to start the countdown"], done: "Lift-off!", focus: [58.5, 83], zoom: 1, extra: "rocket" },
+    hero: { img: "space", kicker: "Mission control is calling" },
+    party: "a space birthday party", dear: "Calling the",
+    mover: { img: "rocket", kicker: f => (f ? `A rocket is on its way for the ${f.name}` : "A rocket is on its way"), line: "to fly you to the party.", rotate: 90 },
+    details: { title: "Fly past the planets", sub: "Each planet holds one detail of the mission.", friends: ["p1", "p2", "p3", "p4"] },
+    age: { img: "moon", title: "Land on the moon", hint: "Tap the moon", fx: "flag" },
+    child: { img: "boy", line: "Mission briefing coming soon…" },
+    reply: { img: "button", title: "Ready for launch?", hint: "Press the button", fx: "press", sound: "beep" },
+    end: { img: "end", line: "See you in orbit!" },
+  },
+  dino: {
+    open: { kind: "pair", closed: "egg", open: "eggOpen", hints: ["Tap the egg", "It's moving…", "One more tap!"], done: "Hello, little dino!", focus: [50, 63], zoom: 1.15, cracks: true },
+    hero: { img: "valley", kicker: "Welcome to Dino Valley" },
+    party: "a dinosaur birthday party", dear: "Dear",
+    details: { title: "Our dinosaur friends bring the details", friends: ["d1", "d2", "d3"] },
+    age: { img: "volcano", title: "Wake up the volcano", hint: "Tap the volcano", fx: "puff" },
+    child: { img: "boy", line: "The adventure starts soon…" },
+    reply: { img: "trex", title: "Wake the baby T-rex", hint: "Tap the T-rex", fx: "roar", sound: "roar" },
+    end: { img: "sunset", line: "See you in Dino Valley!" },
+  },
+  safari: {
+    open: { kind: "pair", closed: "gate", open: "gateOpen", hints: ["Tap to open the safari gate"], done: "The adventure begins", focus: [50, 62], zoom: 3 },
+    hero: { img: "savanna", kicker: "Welcome to the safari" },
+    party: "a safari birthday party", dear: "Dear",
+    mover: { img: "jeep", kicker: f => (f ? `The safari jeep is coming for the ${f.name}` : "The safari jeep is on its way"), line: "Hold on to your hats!" },
+    details: { title: "Look who's peeking out!", sub: "Our animal friends bring the details.", friends: ["a1", "a2", "a3", "a4"] },
+    age: { img: "binoculars", title: "What can you see?", hint: "Tap the binoculars", fx: "scope" },
+    child: { img: "boy", line: "Ready for the adventure?" },
+    reply: { img: "pass", title: "Your safari pass", hint: "Tap the pass", fx: "stamp", sound: "knock" },
+    end: { img: "sunset", line: "See you on safari!" },
+  },
+  pirate: {
+    open: { kind: "pair", closed: "rolled", open: "map", hints: ["Tap to untie the map"], done: "Ahoy!", focus: [50, 55], zoom: 1.12 },
+    hero: { img: "bay", kicker: "Ahoy! Land in sight" },
+    party: "a pirate birthday party", dear: "Ahoy,",
+    mover: { img: "ship", kicker: f => (f ? `The ship is sailing for the ${f.name}` : "The ship is setting sail"), line: "to bring you to Treasure Island." },
+    details: { title: "Follow the treasure map", sub: "The trail draws itself as you go.", stops: { bg: "map", at: [[47, 22], [61, 35], [57, 60], [56, 77]], path: true } },
+    age: { img: "x", after: "dug", title: "X marks the spot", hint: "Tap to dig", taps: 3, fx: "dig" },
+    child: { img: "boy", line: "All hands on deck soon…" },
+    reply: { img: "flag", title: "Hoist the flag", hint: "Tap the flag", fx: "hoist", sound: "sparkle" },
+    end: { img: "sunset", line: "See you on Treasure Island, matey!" },
+  },
+};
+
+function Opening({ site, t, onFirst, onDone }: { site: Site; t: Theme; onFirst: () => void; onDone: () => void }) {
+  const A = site.art!, O = t.open;
+  const need = O.hints.length;
+  const [taps, setTaps] = useState(0);
+  const [count, setCount] = useState<number | null>(null);
+  const [shake, setShake] = useState(0);
+  const open = taps >= need && (O.kind !== "launch" || count === 0);
+  const tap = () => {
+    if (taps >= need) return;
+    if (taps === 0) onFirst();
+    const n = taps + 1; setTaps(n); setShake(s => s + 1);
+    if (O.kind === "launch") {
+      [3, 2, 1].forEach((v, i) => setTimeout(() => { setCount(v); sound.beep(); }, i * 800));
+      setTimeout(() => { setCount(0); sound.rumble(); }, 2400);
+      setTimeout(onDone, 5600);
+      return;
+    }
+    if (O.kind === "box") sound.knock(); else if (O.cracks) sound.knock(); else sound.sparkle();
+    if (n === need) { setTimeout(sound.sparkle, 300); setTimeout(onDone, O.kind === "box" ? 4600 : 3300); }
+  };
+  const [fx, fy] = O.focus;
+  return (
+    <div className={`kx-open kx-open-${O.kind} ${open ? "open" : "closed"}`}>
+      <button className="kx-open-stage" onClick={tap} aria-label={O.hints[Math.min(taps, need - 1)]} style={{ transformOrigin: `${fx}% ${fy}%`, ["--zoom" as string]: O.zoom }}>
+        <img src={A[O.closed]} alt="" draggable={false} key={`c${shake}`} className={`kx-open-closed ${shake && !open ? "kx-jolt" : ""}`} />
+        {O.open !== O.closed && <img src={A[O.open]} alt="" draggable={false} className="kx-open-open" />}
+        {O.cracks && (
+          <svg className="kx-cracks" viewBox="0 0 100 100" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden>
+            {taps >= 1 && <path d="M50 18 L44 30 L53 38 L46 50" />}
+            {taps >= 2 && <path d="M53 38 L64 44 L60 56 M46 50 L36 56 L40 66" />}
+          </svg>
+        )}
+        {O.kind === "box" && O.extra && O.extraAt && (
+          <span className="kx-figurine" style={{ left: `${O.extraAt[0]}%`, top: `${O.extraAt[1]}%`, height: `${O.extraAt[2]}%` }} aria-hidden><img src={A[O.extra]} alt="" /></span>
+        )}
+        {O.kind === "launch" && O.extra && (
+          <>
+            <span className="kx-smoke" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden>{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ["--x" as string]: `${((rnd(i, 41) - .5) * 260).toFixed(1)}px`, ["--s" as string]: `${(60 + rnd(i, 42) * 90).toFixed(1)}px`, animationDelay: `${(rnd(i, 43) * .5).toFixed(2)}s` }} />)}</span>
+            <span className="kx-liftoff" style={{ left: `${fx}%` }} aria-hidden><img src={A[O.extra]} alt="" /><i className="kx-flame" /></span>
+          </>
+        )}
+        {O.kind !== "launch" && <span className="kx-glow" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden />}
+      </button>
+      {count !== null && count > 0 && <p className="kx-count" key={count} aria-live="assertive">{count}</p>}
+      <p className="kx-open-hint" aria-live="polite">{open ? O.done : count !== null ? "" : O.hints[Math.min(taps, need - 1)]}</p>
+      {need > 1 && <p className="kx-dots" aria-hidden>{O.hints.map((_, i) => <span key={i} className={i < taps ? "on" : ""} />)}</p>}
+      {!open && taps === 0 && <span className="kx-open-name" aria-hidden>{site.kid!.name}</span>}
+    </div>
+  );
+}
+
+function Mover({ site, t, family }: { site: Site; t: Theme; family?: SiteFamily }) {
+  const ref = useRef<HTMLElement>(null);
+  const p = useProgress(ref);
+  const k = Math.min(1, Math.max(0, (p - .12) / .4)), e = 1 - Math.pow(1 - k, 3);
+  const M = t.mover!;
+  return (
+    <section ref={ref} className="kx-mover">
+      <p className="kx-kicker">{M.kicker(family)}</p>
+      <div className="kx-track">
+        <span className="kx-trail" style={{ transform: `scaleX(${e.toFixed(3)})` }} aria-hidden />
+        <div className="kx-traveller" style={{ transform: `translateX(${((e - 1) * 120).toFixed(2)}%)` }}>
+          <img src={site.art![M.img]} alt="" style={M.rotate ? { transform: `rotate(${M.rotate}deg)` } : undefined} />
+        </div>
+      </div>
+      <p className="kx-body">{M.line}</p>
+    </section>
+  );
+}
+
+const facts = (site: Site, e: SiteEvent) => {
+  const end = e.end ? timeLine({ ...e, time: e.end }) : "";
+  return [["When", dayLine(e)], ["Time", end ? `${timeLine(e)} to ${end}` : timeLine(e)], ["Where", e.venue, e.city], ["Dress-up", e.dress]] as [string, string, string?][];
+};
+
+function Stop({ i, x, y, f }: { i: number; x: number; y: number; f: [string, string, string?] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const lit = useInView(ref, { once: true, margin: "-28% 0px -28% 0px" });
+  return (
+    <div ref={ref} className={`kx-stop ${lit ? "lit" : ""} ${x > 50 ? "right" : "left"}`} style={{ left: `${x}%`, top: `${y}%`, transitionDelay: `${i * 40}ms` }}>
+      <span className="kx-stop-glow" aria-hidden />
+      <div className="kx-stop-card"><p className="kx-label">{f[0]}</p><p className="kx-value">{f[1]}</p>{f[2] && <p className="kx-extra">{f[2]}</p>}</div>
+    </div>
+  );
+}
+
+function MapPath({ pts }: { pts: [number, number][] }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const p = useProgress(ref);
+  const k = Math.min(1, Math.max(0, (p - .15) / .6));
+  const P = pts.map(([x, y]) => [x, y * 1.778]);
+  const d = P.reduce((s, [x, y], i) => i ? `${s} Q ${((P[i - 1][0] + x) / 2 + (i % 2 ? 12 : -12)).toFixed(1)} ${((P[i - 1][1] + y) / 2).toFixed(1)} ${x} ${y}` : `M ${x} ${y - 14} L ${x} ${y}`, "");
+  return (
+    <svg ref={ref} className="kx-path" viewBox="0 0 100 177.8" preserveAspectRatio="none" aria-hidden>
+      <path d={d} pathLength={1} style={{ strokeDashoffset: (1 - k).toFixed(3) }} />
+    </svg>
+  );
+}
+
+function Friend({ src, i, f }: { src?: string; i: number; f: [string, string, string?] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const p = useProgress(ref);
+  const k = Math.min(1, Math.max(0, (p - .08) / .32)), e = 1 - Math.pow(1 - k, 3);
+  const right = i % 2 === 1, dir = right ? 1 : -1;
+  return (
+    <div ref={ref} className={`kx-friend ${right ? "right" : "left"} ${src ? "" : "solo"}`}>
+      {src && <div className="kx-friend-img" style={{ transform: `translateX(${(dir * (1 - e) * 120).toFixed(2)}%)` }}><img src={src} alt="" style={right ? { transform: "scaleX(-1)" } : undefined} /></div>}
+      <div className="kx-sign" style={{ opacity: e.toFixed(3), transform: `translateY(${((1 - e) * 16).toFixed(1)}px)` }}>
+        <p className="kx-label">{f[0]}</p><p className="kx-value">{f[1]}</p>{f[2] && <p className="kx-extra">{f[2]}</p>}
+      </div>
+    </div>
+  );
+}
+
+function Details({ site, t, e }: { site: Site; t: Theme; e: SiteEvent }) {
+  const A = site.art!, D = t.details, F = facts(site, e);
+  return (
+    <section className="kx-details">
+      <h2 className="kx-h2">{D.title}</h2>
+      {D.sub && <p className="kx-sub">{D.sub}</p>}
+      {D.stops && (
+        <div className="kx-stops" style={{ backgroundImage: `url(${A[D.stops.bg]})` }}>
+          {D.stops.path && <MapPath pts={D.stops.at} />}
+          {D.stops.at.map(([x, y], i) => <Stop key={i} i={i} x={x} y={y} f={F[i]} />)}
+        </div>
+      )}
+      {D.friends && F.map((f, i) => <Friend key={i} i={i} src={D.friends![i] ? A[D.friends![i]] : undefined} f={f} />)}
+      {site.kid?.note && <p className="kx-note"><span>Good to know:</span> {site.kid.note}</p>}
+      <div className="kx-actions">
+        <button className="kx-btn" onClick={() => downloadIcs(site, e)}>Add to calendar</button>
+        {e.map ? <a className="kx-btn" href={e.map} target="_blank" rel="noopener noreferrer">Directions</a> : <p className="kx-small">Directions will be added once the venue is confirmed.</p>}
+      </div>
+    </section>
+  );
+}
+
+function Age({ site, t, e }: { site: Site; t: Theme; e: SiteEvent }) {
+  const A = site.art!, G = t.age, K = site.kid!;
+  const need = G.taps ?? 1;
+  const [taps, setTaps] = useState(0);
+  const [jolt, setJolt] = useState(0);
+  const done = taps >= need;
+  const tap = () => {
+    if (done) return;
+    const n = taps + 1; setTaps(n); setJolt(j => j + 1);
+    if (n < need) sound.knock(); else if (G.fx === "puff") sound.rumble(); else sound.sparkle();
+  };
+  const puffs = useMemo(() => Array.from({ length: 9 }, (_, i) => ({ x: ((rnd(i, 51) - .5) * 70).toFixed(1), s: (40 + rnd(i, 52) * 60).toFixed(1), d: (rnd(i, 53) * .6).toFixed(2) })), []);
+  return (
+    <section className={`kx-age kx-fx-${G.fx} ${done ? "on" : ""}`}>
+      <h2 className="kx-h2">{G.title}</h2>
+      <button className="kx-age-btn" onClick={tap} disabled={done} aria-label={G.hint}>
+        <span className={`kx-age-art ${jolt && !done ? "kx-jolt" : ""}`} key={`j${jolt}`}>
+          <img src={A[G.img]} alt="" draggable={false} className="kx-age-a" />
+          {G.after && <img src={A[G.after]} alt="" draggable={false} className="kx-age-b" />}
+        </span>
+        {G.fx === "flag" && <span className="kx-moonflag" aria-hidden><i /></span>}
+        {G.fx === "puff" && <span className="kx-puffs" aria-hidden>{puffs.map((p, i) => <i key={i} style={{ ["--x" as string]: `${p.x}px`, ["--s" as string]: `${p.s}px`, animationDelay: `${p.d}s` }} />)}</span>}
+        {G.fx === "shoot" && <span className="kx-trailstar" aria-hidden />}
+        <span className="kx-sparkle" aria-hidden />
+      </button>
+      {!done && <p className="kx-hint">{G.hint}{need > 1 && taps > 0 ? ` (${need - taps} more)` : ""}</p>}
+      <div className="kx-age-reveal" aria-hidden={!done}>
+        {G.fx === "scope" ? (
+          <div className="kx-scope" style={{ backgroundImage: `url(${A[t.hero.img]})` }}><span>{K.age}</span></div>
+        ) : <span className="kx-age-n">{K.age}</span>}
+        <p className="kx-age-line">{K.name} {turning(site)}</p>
+        <Countdown to={at(e)} label="Until the party" />
+      </div>
+    </section>
+  );
+}
+
+function Reply({ site, t, family, replies, events }: { site: Site; t: Theme; family?: SiteFamily; replies: SiteReply[]; events: SiteEvent[] }) {
+  const A = site.art!, R = t.reply;
+  const [state, setState] = useState<"wait" | "act" | "open">(replies.length ? "open" : "wait");
+  const by = replyBy(site);
+  const go = () => { if (state !== "wait") return; sound[R.sound](); setState("act"); setTimeout(() => setState("open"), 1500); };
+  return (
+    <section className={`kx-reply kx-fx-${R.fx} ${state}`} id="reply">
+      <h2 className="kx-h2">{R.title}</h2>
+      {by && <p className="kx-by">Kindly reply by {by}</p>}
+      <button className="kx-reply-btn" onClick={go} disabled={state !== "wait"} aria-label={R.hint}>
+        {R.fx === "hoist" && <span className="kx-mast" aria-hidden />}
+        <span className="kx-reply-art">
+          <img src={A[R.img]} alt="" draggable={false} className="kx-reply-a" />
+          {R.after && <img src={A[R.after]} alt="" draggable={false} className="kx-reply-b" />}
+        </span>
+        {R.fx === "stamp" && <span className="kx-stamp" aria-hidden>Welcome, explorer</span>}
+        {R.fx === "burst" && <span className="kx-confetti" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 20}deg`, ["--d" as string]: `${(70 + rnd(i, 61) * 80).toFixed(1)}px`, ["--c" as string]: ["#F7A8C4", "#B9A3E8", "#A6DCC4", "#FFE08A", "#9FD0F5"][i % 5] }} />)}</span>}
+      </button>
+      {state === "wait" && <p className="kx-hint">{R.hint}</p>}
+      {state === "open" && <div className="kx-card kx-form-card"><ReplyBody site={site} family={family} events={events} replies={replies} cls="kx" /></div>}
+    </section>
+  );
+}
+
+function Ending({ site, t }: { site: Site; t: Theme }) {
+  const ref = useRef<HTMLElement>(null);
+  const on = useInView(ref, { once: true, margin: "-25% 0px" });
+  const square = t.end.img === "roses";
+  return (
+    <section ref={ref} className={`kx-end ${on ? "on" : ""} ${square ? "kx-end-cut" : ""}`}>
+      <img src={site.art![t.end.img]} alt="" className="kx-end-img" loading="lazy" />
+      <p className="kx-end-line">{t.end.line}</p>
+    </section>
+  );
+}
+
+export default function KidsStory({ site, family, replies }: { site: Site; family?: SiteFamily; replies: SiteReply[] }) {
+  const t = THEMES[site.theme!];
+  const A = site.art!, K = site.kid!;
+  const events = site.events, e = events[0];
+  const [opening, done] = useOpening(`kx-in-${site.slug}`);
+  const music = useMusic(site.music);
+  const H = t.hero;
+
+  return (
+    <div className={`kx kx-${site.theme}`} style={A.paper ? { ["--paper" as string]: `url(${A.paper})` } : undefined}>
+      <div className="kx-blur" style={{ backgroundImage: `url(${A[H.img]})` }} aria-hidden />
+      {opening && <Opening site={site} t={t} onFirst={() => music.play()} onDone={done} />}
+
+      <main className="kx-col">
+        <section className={`kx-hero ${H.above ? "above" : ""}`}>
+          <div className="kx-hero-text">
+            <p className="kx-kicker">{H.kicker}</p>
+            <h1 className="kx-name" aria-label={K.name}>{K.name.split("").map((c, i) => <span key={i} aria-hidden style={{ animationDelay: `${(.3 + i * .12).toFixed(2)}s` }}>{c}</span>)}</h1>
+            <p className="kx-turning">{turning(site)}</p>
+            <p className="kx-urdu" lang="ur">{K.urdu}</p>
+            <p className="kx-date">{dayLine(e)}</p>
+          </div>
+          <div className="kx-hero-img">
+            <img src={A[H.img]} alt="" />
+            {t.open.kind === "box" && t.open.extra && t.open.extraAt && (
+              <span className="kx-figurine spin" style={{ left: `${t.open.extraAt[0]}%`, top: `${t.open.extraAt[1]}%`, height: `${t.open.extraAt[2]}%` }} aria-hidden><img src={A[t.open.extra]} alt="" /></span>
+            )}
+          </div>
+          <span className="kx-twinkles" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(rnd(i, 71) * 94 + 3).toFixed(1)}%`, top: `${(rnd(i, 72) * 60 + 4).toFixed(1)}%`, animationDelay: `${(-rnd(i, 73) * 4).toFixed(2)}s` }} />)}</span>
+        </section>
+
+        <section className="kx-card kx-welcome">
+          {family && <p className="kx-dear">{t.dear} {family.name}{t.dear === "Ahoy," ? "!" : ","}</p>}
+          <p className="kx-body"><strong>{K.hosts}</strong> invite you to {t.party} for their {childWord(site)}</p>
+          <p className="kx-welcome-name">{K.name}</p>
+          <p className="kx-body">who {turning(site)}.</p>
+          {K.welcome && <p className="kx-welcome-line">{K.welcome}</p>}
+          {family && <p className="kx-seats">{seatsLine(family)}</p>}
+        </section>
+
+        {t.mover && <Mover site={site} t={t} family={family} />}
+        <Details site={site} t={t} e={e} />
+        <Age site={site} t={t} e={e} />
+
+        <section className="kx-child">
+          <img src={A[t.child.img]} alt="" loading="lazy" />
+          <p className="kx-child-line">{t.child.line}</p>
+        </section>
+
+        <Reply site={site} t={t} family={family} replies={replies} events={events} />
+        <Ending site={site} t={t} />
+        <Footer site={site} cls="kx" />
+      </main>
+
+      <SoundButton music={music} cls="kx" />
+    </div>
+  );
+}

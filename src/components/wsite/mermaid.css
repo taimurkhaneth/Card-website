@@ -93,6 +93,10 @@
 .km-btn:hover { background: var(--deep); color: #fff; }
 .km-btn:focus-visible, .km-cue:focus-visible, .km-sound:focus-visible, .km-chest:focus-visible, .km-bottle:focus-visible, .km-open-stage:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
+/* The little mermaid */
+.km-mermaid { margin-top: 60px; text-align: center; }
+.km-mermaid img { display: block; width: 100%; -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+
 /* Treasure */
 .km-treasure { padding: 70px 20px 10px; text-align: center; }
 .km-chest { position: relative; display: block; width: min(76%, 320px); aspect-ratio: 1; margin: 10px auto 0; padding: 0; border: 0; background: none; cursor: pointer; }

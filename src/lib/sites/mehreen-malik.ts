@@ -28,6 +28,7 @@ export const mehreenMalik: WeddingSite = {
     seahorse: `${A}/seahorse.webp`,
     turtle: `${A}/turtle.webp`,
     bottle: `${A}/bottle.webp`,
+    mermaid: `${A}/mermaid.webp`,
   },
   events: [
     { id: "party", name: "Birthday party", date: "2027-05-22", time: "15:30", end: "18:30", venue: "The Blue Pearl Hall", city: "Islamabad",

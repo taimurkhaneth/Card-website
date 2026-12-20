@@ -187,6 +187,12 @@ export default function KidsMermaid({ site, family, replies }: { site: Site; fam
         </section>
 
         <Splash site={site} />
+        {A.mermaid && (
+          <section className="km-mermaid">
+            <img src={A.mermaid} alt="A little mermaid swimming up towards the light" loading="lazy" />
+            <p className="km-end-line">Our little mermaid is on her way…</p>
+          </section>
+        )}
         <Treasure site={site} e={e} />
         <Bottle site={site} family={family} replies={replies} events={events} />
 

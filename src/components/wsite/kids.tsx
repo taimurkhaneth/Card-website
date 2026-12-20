@@ -66,6 +66,19 @@ export const sound = {
   knock: () => { tone(190, 0, .12, .5, "triangle"); tone(120, 0, .09, .35, "sine"); },
   /** A little rising sparkle. */
   sparkle: () => [1318, 1568, 1976, 2637].forEach((f, i) => tone(f, i * .07, .5, .06)),
+  /** A control-panel beep. */
+  beep: () => { tone(880, 0, .12, .12, "square"); tone(1320, .14, .18, .1, "square"); },
+  /** A little dinosaur roar: a low growl that rises. */
+  roar: () => { const c = audio(); if (!c) return; const t = c.currentTime;
+    [0, 1].forEach(k => { const o = c.createOscillator(), g = c.createGain(); o.type = k ? "square" : "sawtooth";
+      o.frequency.setValueAtTime(90 + k * 4, t); o.frequency.linearRampToValueAtTime(170 + k * 6, t + .35); o.frequency.linearRampToValueAtTime(70, t + .9);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + 1);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1.05); }); },
+  /** A rocket rumble. */
+  rumble: () => { const c = audio(); if (!c) return; const t = c.currentTime, n = c.sampleRate * 2.4, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, i / 8000) * (1 - i / n);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = "lowpass"; f.frequency.value = 260; g.gain.value = .5;
+    s.connect(f).connect(g).connect(c.destination); s.start(t); },
   /** A bubble pop. */
   pop: () => { const c = audio(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
     o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(1300, t + .09); g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
@@ -118,6 +131,7 @@ export function replyBy(site: Site) {
   return site.rsvpBy && new Date(`${site.rsvpBy}T12:00:00+05:00`).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long" });
 }
 
+export const childWord = (site: Site) => (site.kid?.son ? "son" : "daughter");
 export function turning(site: Site) { return `is turning ${NUM[site.kid!.age] ?? site.kid!.age}`; }
 export function birthdayOf(site: Site) { return `${site.kid!.name}'s ${ordinal(site.kid!.age)} birthday`; }
 

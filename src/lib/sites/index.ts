@@ -9,10 +9,17 @@ import { shahveerEshal } from "./shahveer-eshal";
 import { aylaAhmed } from "./ayla-ahmed";
 import { inayaHassan } from "./inaya-hassan";
 import { mehreenMalik } from "./mehreen-malik";
+import { areebaKhan } from "./areeba-khan";
+import { mairaAhmed } from "./maira-ahmed";
+import { rayyanMalik } from "./rayyan-malik";
+import { zayanHussain } from "./zayan-hussain";
+import { inayaRaza } from "./inaya-raza";
+import { hamzaSiddiqui } from "./hamza-siddiqui";
 import type { SiteReply, WeddingSite } from "./types";
 
 const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
-  [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik };
+  [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik,
+  [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui };
 export const siteBySlug = (slug: string) => (SITES[slug]?.hidden ? undefined : SITES[slug]);
 
 export function repliesFor(site: string, family: string): SiteReply[] {
