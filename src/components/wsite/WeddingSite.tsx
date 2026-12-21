@@ -40,41 +40,50 @@ export function useMusic(track: string) {
   const [on, setOn] = useState(false);
   const cur = useRef<HTMLAudioElement | null>(null);
   const wanted = useRef(track);
+  const paused = useRef(pausedTracks.has(track));
+  const alive = useRef(true);
   const fade = (a: HTMLAudioElement, to: number, done?: () => void) => {
     const from = a.volume, t0 = performance.now();
     const step = (t: number) => { const k = Math.min(1, (t - t0) / 1200); a.volume = Math.min(1, Math.max(0, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   };
-  const start = (src: string) => {
-    const a = new Audio(src); a.loop = true; a.volume = 0; a.preload = "auto";
-    a.play().then(() => fade(a, .8)).catch(() => { if (cur.current === a) { cur.current = null; setOn(false); } });
-    return a;
+  /** One song element per page; every play request reuses it, so the song can never play twice. */
+  const element = () => {
+    if (!cur.current) { const a = new Audio(wanted.current); a.loop = true; a.volume = 0; a.preload = "auto"; cur.current = a; }
+    return cur.current;
   };
+  const play = () => {
+    if (paused.current || !alive.current || !wanted.current) return;
+    const a = element();
+    if (!a.paused) { setOn(true); return; }
+    a.play().then(() => { if (!alive.current || paused.current) { a.pause(); return; } setOn(true); fade(a, .8); }).catch(() => setOn(false));
+  };
+  const pause = () => { paused.current = true; pausedTracks.add(wanted.current); const a = cur.current; if (a) fade(a, 0, () => a.pause()); setOn(false); };
+  const toggle = () => { if (on) pause(); else { paused.current = false; pausedTracks.delete(wanted.current); play(); } };
   // Track changes while playing crossfade to the new song.
   useEffect(() => {
+    if (wanted.current === track) return;
     wanted.current = track;
-    const old = cur.current;
-    if (!on || !old || old.src.endsWith(track)) return;
-    fade(old, 0, () => old.pause());
-    cur.current = start(track);
-  }, [track, on]); // eslint-disable-line react-hooks/exhaustive-deps
-  /** Call from inside a tap or key handler, so phones allow the sound to start. */
-  const play = () => { if (cur.current || paused.current) return; cur.current = start(wanted.current); setOn(true); };
-  const paused = useRef(pausedTracks.has(track));
-  const pause = () => { paused.current = true; pausedTracks.add(wanted.current); const a = cur.current; if (a) fade(a, 0, () => a.pause()); cur.current = null; setOn(false); };
-  const toggle = () => { if (on) pause(); else { paused.current = false; pausedTracks.delete(wanted.current); play(); } };
-  // Music is on by default: try to start at once, and if the browser waits for a gesture,
+    const old = cur.current; cur.current = null;
+    if (old) fade(old, 0, () => old.pause());
+    if (on) play();
+  }, [track]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Music is on by default: try to start at once; if the browser waits for a gesture,
   // start on the guest's first tap, click or key press. Pausing stops this for the visit.
   useEffect(() => {
-    if (!wanted.current) return;
-    const go = () => { if (!paused.current && !cur.current) play(); off(); };
-    const off = () => ["pointerdown", "keydown", "touchstart"].forEach(e => window.removeEventListener(e, go));
-    const a = new Audio(wanted.current); a.loop = true; a.volume = 0; a.preload = "auto";
-    a.play().then(() => { if (paused.current || cur.current) { a.pause(); return; } cur.current = a; setOn(true); fade(a, .8); })
-      .catch(() => { ["pointerdown", "keydown", "touchstart"].forEach(e => window.addEventListener(e, go, { once: true, passive: true })); });
-    return off;
+    alive.current = true;
+    const evs = ["pointerdown", "keydown", "touchstart"];
+    const go = () => { off(); play(); };
+    const off = () => evs.forEach(e => window.removeEventListener(e, go));
+    evs.forEach(e => window.addEventListener(e, go, { once: true, passive: true }));
+    play();
+    return () => {
+      // leaving the page (or the phone frame taking over) stops the song for good
+      alive.current = false; off();
+      const a = cur.current; cur.current = null;
+      if (a) { a.pause(); a.removeAttribute("src"); a.load(); }
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { cur.current?.pause(); }, []);
   return { on, toggle, play };
 }
 

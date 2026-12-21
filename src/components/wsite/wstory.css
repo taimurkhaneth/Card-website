@@ -166,8 +166,14 @@
 .wy-petals i { position: absolute; top: -4%; width: 10px; height: 7px; border-radius: 60% 40% 60% 40%; background: #E59AA4; opacity: .8; animation: wy-fall linear infinite; }
 .wy-petals i:nth-child(3n) { background: #F2C0C4; width: 8px; }
 @keyframes wy-fall { to { transform: translate(40px, 105svh) rotate(540deg); } }
-.wy-shalimar .wy-box, .wy-shalimar .wy-ev-card, .wy-shalimar .wy-moment { background: #FFFDF8 var(--marble) center / cover; }
-.wy-shalimar .wy-ev-card { border-radius: 120px 120px 18px 18px; padding-top: 34px; }
+/* the marble picture has an inlaid flower border on every side: stretch it to the card and keep the words inside the border */
+.wy-shalimar .wy-box, .wy-shalimar .wy-ev-card, .wy-shalimar .wy-moment { background: #FFFDF8 var(--marble) center / 100% 100% no-repeat; border: 0; padding-left: 14%; padding-right: 14%; }
+.wy-shalimar .wy-box { padding-top: 46px; padding-bottom: 46px; }
+.wy-shalimar .wy-ev-card { border-radius: 18px; padding-top: 44px; padding-bottom: 40px; }
+.wy-shalimar .wy-body { font-size: 19px; }
+.wy-shalimar .wy-par { font-size: 19px; }
+.wy-shalimar .wy-facts div { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+.wy-shalimar .wy-facts dt { padding-top: 0; }
 .wy-lotus { width: 120px; }
 .wy-ev-card .wy-lotus { mix-blend-mode: normal; }
 .wy-pool { position: relative; display: block; aspect-ratio: 756 / 900; border-radius: 18px; background: center 70% / cover; overflow: hidden; }

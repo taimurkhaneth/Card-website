@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/faris-noor";
-const M = "/music/piya-ghar-aaya.mp3";
+const M = "/music/piya-ghar-aaya-220.mp3";
 
 export const farisNoor: WeddingSite = {
   slug: "faris-noor",
@@ -18,7 +18,7 @@ export const farisNoor: WeddingSite = {
   city: "Lahore, Pakistan",
   bismillah: true,
   hero: `${A}/garden.webp`,
-  art: {open: `${A}/garden.webp`, ending: `${A}/night.webp`, pool: `${A}/pool.webp`, diya: `${A}/diya.webp`, lotus: `${A}/lotus.webp`, marble: `${A}/marble.webp`, couple: `${A}/couple.webp`, paper: `${A}/paper.webp` },
+  art: {open: `${A}/garden.webp`, ending: `${A}/night.webp`, pool: `${A}/pool.webp`, diya: `${A}/diya.webp`, lotus: `${A}/fountain.webp`, marble: `${A}/marble.webp`, couple: `${A}/couple.webp`, paper: `${A}/paper.webp` },
   bigDay: "baraat",
   intro: "With the blessings of Allah and their families, Faris and Noor invite you to walk with them through the gardens of their wedding.",
   groomParents: "Mr. Asad Rehman and Mrs. Farah Asad",
