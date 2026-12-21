@@ -1,4 +1,5 @@
 "use client";
+import { SAMPLES } from "@/lib/samples";
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useMemo, useState } from "react";
@@ -40,65 +41,6 @@ const SITE_FEATURES: [string, string][] = [
   ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
 ];
 const SITE_STEPS = ["Tell us about your occasion, your theme and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
-const SAMPLES = [
-  { slug: "zavian-inaya", name: "Zavian & Inaya", img: "/sites/zavian-inaya/closed.webp",
-    line: "Truck Art Shaadi. Guests tap to drop open a painted truck's dala, follow the shaadi route stop by stop, and hop on a rickshaw to reply.",
-    families: [["zavian-inaya-01", "Dar family", "All six stops, 4 seats"], ["zavian-inaya-10", "Rashid family", "Four stops, 2 seats"]] },
-  { slug: "shahveer-eshal", name: "Shahveer & Eshal", img: "/sites/shahveer-eshal/folded.webp",
-    line: "The City Map. A folded map opens onto the city, the map flies from venue to venue as guests scroll, and a guest pass opens the reply.",
-    families: [["shahveer-eshal-01", "Nizami family", "All six stops, 4 seats"], ["shahveer-eshal-10", "Saeed family", "Four stops, 2 seats"]] },
-  { slug: "faris-noor", name: "Faris & Noor", img: "/sites/faris-noor/garden.webp",
-    line: "Shalimar Bagh. Guests tap to start the fountains, walk down the Mughal garden terrace by terrace, and float a diya across the night pool to reply.",
-    families: [["faris-noor-01", "Amin family", "Five celebrations, 3 seats"], ["faris-noor-04", "Mir family", "Five celebrations, 4 seats"]] },
-  { slug: "haider-sana", name: "Haider & Sana", img: "/sites/haider-sana/embroidered.webp",
-    line: "Phulkari. Guests run a finger over plain khaddar and the embroidery appears, each celebration is a stitched patch, and they tap the tasselled cord to reply.",
-    families: [["haider-sana-01", "Amin family", "Four celebrations, 3 seats"], ["haider-sana-04", "Mir family", "Five celebrations, 4 seats"]] },
-  { slug: "saad-mahira", name: "Saad & Mahira", img: "/sites/saad-mahira/room.webp",
-    line: "Radio Pakistan. Guests turn the dial of an old valve radio, each celebration is a programme on a cassette, and they go on air to send their dedication.",
-    families: [["saad-mahira-01", "Amin family", "Four celebrations, 4 seats"], ["saad-mahira-04", "Mir family", "Four celebrations, 3 seats"]] },
-  { slug: "shayan-alizeh", name: "Shayan & Alizeh", img: "/sites/shayan-alizeh/hall-lit.webp",
-    line: "Sheesh Mahal. Guests light one candle and a thousand mirrors sparkle, each celebration glints in a mirror panel, and they set their own mirror in the wall to reply.",
-    families: [["shayan-alizeh-01", "Amin family", "Four celebrations, 4 seats"], ["shayan-alizeh-04", "Mir family", "Four celebrations, 4 seats"]] },
-  { slug: "usman-hira", name: "Usman & Hira", img: "/sites/usman-hira/open.webp",
-    line: "Family Album. Guests unlock an old velvet album, turn through the couple's photos, and sign the guestbook with a fountain pen to reply.",
-    families: [["usman-hira-01", "Amin family", "Three celebrations, 4 seats"], ["usman-hira-04", "Mir family", "Two celebrations, 3 seats"]] },
-  { slug: "daniyal-hania", name: "Daniyal & Hania", img: "/sites/daniyal-hania/ending.webp",
-    line: "Night of Lanterns. Guests light a lantern to open it, paper lanterns drift up the night sky, and they light their own lantern to reply.",
-    families: [["daniyal-hania-01", "Khan family", "All six nights, 4 seats"], ["daniyal-hania-10", "Javed family", "Four nights, 2 seats"]] },
-  { slug: "ali-zahra", name: "Ali & Zahra", img: "/sites/ali-zahra/nikah.webp",
-    line: "A royal farmaan. Guests pull the tassel to break the seal, the scroll unrolls as they read, and they press a wax seal to reply.",
-    families: [["ali-zahra-01", "Qazi family", "Four gatherings, 4 seats"], ["ali-zahra-06", "Chaudhry family", "Mehndi and Baraat, 2 seats"]] },
-  { slug: "rayyan-zara", name: "Rayyan & Zara", img: "/sites/rayyan-zara/door.webp",
-    line: "Six gatherings, from Mayon to Walima. Guests knock to open the door, hold to bring the couple together, and scratch to reveal the date.",
-    families: [["rayyan-zara-02", "Qazi family", "All six gatherings, 4 seats"], ["rayyan-zara-03", "Siddiqui family", "Four gatherings, 2 seats"]] },
-  { slug: "ayla-ahmed", name: "Ayla turns five", kind: "birthday", img: "/sites/ayla-ahmed/castle.webp",
-    line: "The Storybook Princess. Guests open a storybook to begin, a pumpkin carriage rolls in as they scroll, and they tap the castle clock to strike midnight and reply.",
-    families: [["ayla-ahmed-01", "Khan family", "4 seats"], ["ayla-ahmed-07", "Ali family", "2 seats"]] },
-  { slug: "inaya-hassan", name: "Inaya turns six", kind: "birthday", img: "/sites/inaya-hassan/door.webp",
-    line: "The Fairy Garden. Guests knock three times on a tiny door, fireflies follow their finger, and a flower blooms to open the reply.",
-    families: [["inaya-hassan-01", "Ahmed family", "4 seats"], ["inaya-hassan-07", "Farooq family", "2 seats"]] },
-  { slug: "mehreen-malik", name: "Mehreen turns seven", kind: "birthday", img: "/sites/mehreen-malik/shell.webp",
-    line: "Mermaid Lagoon. Guests open a seashell, sink from the sunny surface to the reef as they scroll, and send their reply in a bottle.",
-    families: [["mehreen-malik-01", "Hussain family", "4 seats"], ["mehreen-malik-07", "Mir family", "2 seats"]] },
-  { slug: "areeba-khan", name: "Areeba turns five", kind: "birthday", img: "/sites/areeba-khan/gate.webp",
-    line: "Unicorn Cloud Kingdom. Guests open a cloud gate, a unicorn gallops by with a rainbow, they wish on a shooting star, and open a gift to reply.",
-    families: [["areeba-khan-01", "Ahmed family", "4 seats"], ["areeba-khan-02", "Khan family", "3 seats"]] },
-  { slug: "maira-ahmed", name: "Maira turns six", kind: "birthday", img: "/sites/maira-ahmed/box.webp",
-    line: "Little Ballerina Music Box. Guests wind the key to open the music box, the ballerina twirls, and they raise the stage curtain to reply.",
-    families: [["maira-ahmed-01", "Ahmed family", "4 seats"], ["maira-ahmed-02", "Khan family", "3 seats"]] },
-  { slug: "rayyan-malik", name: "Rayyan turns seven", kind: "birthday", img: "/sites/rayyan-malik/pad.webp",
-    line: "Mission to the Stars. A 3-2-1 countdown launches the rocket, planets carry the details, and guests press the big launch button to reply.",
-    families: [["rayyan-malik-01", "Ahmed family", "4 seats"], ["rayyan-malik-02", "Khan family", "3 seats"]] },
-  { slug: "zayan-hussain", name: "Zayan turns five", kind: "birthday", img: "/sites/zayan-hussain/egg.webp",
-    line: "Dino Valley. Guests tap a cracking egg until a baby dinosaur hatches, wake up the volcano, and get a little roar when they reply.",
-    families: [["zayan-hussain-01", "Ahmed family", "4 seats"], ["zayan-hussain-02", "Khan family", "3 seats"]] },
-  { slug: "inaya-raza", name: "Inaya turns six", kind: "birthday", img: "/sites/inaya-raza/gate.webp",
-    line: "Jungle Safari. The safari gate swings open, animals peek out with the details, the binoculars find the age, and a stamped pass opens the reply.",
-    families: [["inaya-raza-01", "Ahmed family", "4 seats"], ["inaya-raza-02", "Khan family", "3 seats"]] },
-  { slug: "hamza-siddiqui", name: "Hamza turns seven", kind: "birthday", img: "/sites/hamza-siddiqui/rolled.webp",
-    line: "Pirate Treasure Island. Guests untie the treasure map, follow the trail as it draws itself, dig at the X, and hoist the flag to reply.",
-    families: [["hamza-siddiqui-01", "Ahmed family", "4 seats"], ["hamza-siddiqui-02", "Khan family", "3 seats"]] },
-] as { slug: string; name: string; kind?: "birthday"; img: string; line: string; families: string[][] }[];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
