@@ -86,6 +86,7 @@ function Fx({ fx, spec, dark }: { fx?: SceneFx[]; spec: SceneSpec; dark?: boolea
       {fx.includes("petals") && <div className="ss-amb"><Ambient theme="petals" /></div>}
       {fx.includes("gold") && <div className="ss-amb"><Ambient theme="gold" /></div>}
       {fx.includes("stars") && <div className="ss-amb ss-amb-top"><Ambient theme="stars" /></div>}
+      {(["bubbles", "glitter", "hearts", "confetti", "butterflies"] as const).map(t => fx.includes(t) && <div key={t} className="ss-amb"><Ambient theme={t} /></div>)}
       {fx.includes("birds") && <Birds light={dark} />}
       {fx.includes("doves") && <Birds light n={2} />}
       {fx.includes("moon") && S.moon && <img src={S.moon} alt="" className="ss-moon" aria-hidden />}

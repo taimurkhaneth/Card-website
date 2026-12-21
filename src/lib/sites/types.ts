@@ -14,9 +14,10 @@ export type WeddingSite = {
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain";
   /** Children's birthday sites. The couple fields are unused for these. */
-  kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean };
+  kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean;
+    /** An Aqiqah website: no age, the name's meaning instead. */ aqiqah?: boolean; meaning?: string };
   /** Pictures for the children's themes, by name. */
   art?: Record<string, string>;
   door?: string; apart?: string; together?: string; feast?: string; knocker?: string; bigDay?: string;

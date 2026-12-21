@@ -20,12 +20,25 @@ import { haiderSana } from "./haider-sana";
 import { saadMahira } from "./saad-mahira";
 import { shayanAlizeh } from "./shayan-alizeh";
 import { usmanHira } from "./usman-hira";
+import { anayaButt } from "./anaya-butt";
+import { hoorainTariq } from "./hoorain-tariq";
+import { zaydAnwar } from "./zayd-anwar";
+import { musaKareem } from "./musa-kareem";
+import { yahyaNaveed } from "./yahya-naveed";
+import { hadiaImran } from "./hadia-imran";
+import { rayanFarooq } from "./rayan-farooq";
+import { zoyaQureshi } from "./zoya-qureshi";
+import { ibrahimSheikh } from "./ibrahim-sheikh";
+import { omerLaiba } from "./omer-laiba";
+import { jawadMarvi } from "./jawad-marvi";
+import { arhamDua } from "./arham-dua";
 import type { SiteReply, WeddingSite } from "./types";
 
 const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
   [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik,
   [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui,
-  [farisNoor.slug]: farisNoor, [haiderSana.slug]: haiderSana, [saadMahira.slug]: saadMahira, [shayanAlizeh.slug]: shayanAlizeh, [usmanHira.slug]: usmanHira };
+  [farisNoor.slug]: farisNoor, [haiderSana.slug]: haiderSana, [saadMahira.slug]: saadMahira, [shayanAlizeh.slug]: shayanAlizeh, [usmanHira.slug]: usmanHira,
+  [anayaButt.slug]: anayaButt, [hoorainTariq.slug]: hoorainTariq, [zaydAnwar.slug]: zaydAnwar, [musaKareem.slug]: musaKareem, [yahyaNaveed.slug]: yahyaNaveed, [hadiaImran.slug]: hadiaImran, [rayanFarooq.slug]: rayanFarooq, [zoyaQureshi.slug]: zoyaQureshi, [ibrahimSheikh.slug]: ibrahimSheikh, [omerLaiba.slug]: omerLaiba, [jawadMarvi.slug]: jawadMarvi, [arhamDua.slug]: arhamDua };
 /** Every site, hidden ones included, for the admin pages. */
 export const allSites = () => Object.values(SITES);
 export const anySite = (slug: string) => SITES[slug];

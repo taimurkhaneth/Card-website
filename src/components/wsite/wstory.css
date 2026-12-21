@@ -287,3 +287,106 @@
   .wy *, .wy *::before, .wy *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
   .wy-reveal { opacity: 1; transform: none; }
 }
+
+/* ================= Qaleen: the Persian carpet ================= */
+.wy-qaleen { --ink: #3A1F1A; --soft: #6E5048; --accent: #9E2B25; --bg: #F4EAD8; --line: rgba(30, 47, 92, .28); --cover: #2A1712; --card: rgba(253, 248, 238, .95);
+  --display: "Italianno", cursive; --head: "Playfair Display", serif; --body: "Cormorant Garamond", serif; --ui: "Jost", system-ui, sans-serif; }
+.wy-unroll .wy-under { filter: blur(3px) brightness(.55); transform: scale(1.06); }
+.wy-unroll .wy-laid { clip-path: inset(0 0 100% 0); }
+.wy-unroll .wy-roll { top: 0; bottom: auto; height: auto; aspect-ratio: 1080 / 201; object-fit: contain; transform: translateY(-40%); filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); }
+.wy-unroll:not(.go) .wy-roll { top: 38%; animation: wy-nudge 2.2s ease-in-out infinite; }
+@keyframes wy-nudge { 50% { transform: translateY(-40%) rotate(-1.2deg); } }
+.wy-unroll.go .wy-roll { animation: wy-roll-down 2.2s cubic-bezier(.45, .05, .4, 1) forwards; }
+@keyframes wy-roll-down { from { top: 38%; transform: translateY(-40%) scaleY(1); } 12% { top: 0; } to { top: 100%; transform: translateY(-40%) scaleY(.55); opacity: .2; } }
+.wy-unroll.go .wy-laid { animation: wy-lay 2.2s .25s cubic-bezier(.45, .05, .4, 1) forwards; }
+@keyframes wy-lay { to { clip-path: inset(0 0 0 0); } }
+.wy-unroll .wy-open-pic { transition: opacity .8s 2.6s ease, transform 2.6s .4s ease; }
+.wy-unroll.go .wy-open-pic { opacity: 0; transform: scale(1.06); }
+.wy-carpet-hero { justify-content: center; padding: 26px 12px; background: #3A1F1A; }
+.wy-carpet { position: relative; width: min(100%, 420px); }
+.wy-carpet > img { width: 100%; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7); }
+.wy-carpet-in { position: absolute; left: 20%; right: 20%; top: 13.6%; height: 20.6%; display: flex; align-items: center; justify-content: center; }
+.wy-qaleen .wy-carpet .wy-names { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 .22em; margin-top: 2px; font-size: clamp(40px, 12vw, 58px); color: #7A1E1A; }
+.wy-qaleen .wy-carpet .wy-amp { margin: 0; font-size: .7em; }
+.wy-qaleen .wy-carpet .wy-kicker { font-size: 10.5px; color: #1E2F5C; }
+.wy-qaleen .wy-carpet .wy-urdu { margin-top: 2px; font-size: 16px; line-height: 1.8; color: #1E2F5C; }
+.wy-qaleen .wy-carpet .wy-when { font-size: 11.5px; color: #3A1F1A; }
+.wy-fringe { width: min(100%, 420px); opacity: .95; }
+.wy-fringe-top { transform: scaleY(-1); margin-bottom: -4px; } .wy-fringe-bot { margin-top: -4px; }
+.wy-fringe { animation: wy-tassel 3.2s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.wy-fringe-top { animation: none; }
+@keyframes wy-tassel { from { transform: skewX(-1.5deg); } to { transform: skewX(1.5deg); } }
+.wy-qaleen .wy-box, .wy-qaleen .wy-ev-card, .wy-qaleen .wy-moment { border: 10px solid transparent; border-image: repeating-linear-gradient(45deg, #9E2B25 0 6px, #1E2F5C 6px 12px, #E3B04B 12px 16px, #F4EAD8 16px 22px) 10; border-radius: 0; }
+.wy-medallion { width: 130px; animation: wy-turn 80s linear infinite; }
+.wy-cypress { width: 46px; margin: -8px auto 12px; }
+.wy-peacocks { width: 230px; }
+.wy-majlis { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; background: center / cover; overflow: hidden; }
+.wy-cushions { position: absolute; left: 12%; bottom: 10%; width: 76%; transition: transform .8s cubic-bezier(.3, 1.6, .5, 1); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .4)); animation: wy-bob 2.6s ease-in-out infinite; }
+.wy-gate-qaleen.go .wy-cushions { animation: wy-plump .9s ease; }
+@keyframes wy-plump { 30% { transform: scale(1.06, .9); } 60% { transform: scale(.97, 1.04); } }
+.wy-qaleen .wy-end-line { font-size: clamp(50px, 14vw, 72px); }
+
+/* ================= Rang-e-Hala: Sindhi lacquer and ajrak ================= */
+.wy-hala { --ink: #2B1A14; --soft: #6A4E42; --accent: #A8231F; --bg: #F6ECDA; --line: rgba(31, 45, 94, .3); --cover: #140D0A; --card: rgba(253, 247, 236, .95);
+  --display: "Great Vibes", cursive; --head: "Playfair Display", serif; --body: "Lora", serif; }
+.wy-top-box { position: absolute; left: 50%; top: 56%; width: 30%; transform: translate(-50%, -50%); }
+.wy-top-box img { position: relative; width: 100%; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .5)); animation: wy-wobble 1.6s ease-in-out infinite; }
+@keyframes wy-wobble { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.wy-lattu.go .wy-top-box img { animation: wy-spin-up 2.4s cubic-bezier(.3, 0, .3, 1) forwards; }
+@keyframes wy-spin-up { 0% { transform: scaleX(1); } 10% { transform: scaleX(-1); } 20% { transform: scaleX(1); } 30% { transform: scaleX(-1); } 40% { transform: scaleX(1); } 50% { transform: scaleX(-1); filter: blur(1px); } 60% { transform: scaleX(1); filter: blur(2px); } 100% { transform: scale(1.8); opacity: 0; filter: blur(6px); } }
+.wy-swirl { position: absolute; left: 50%; top: 56%; width: 10%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(#C8261F, #F2B705, #2E7D32, #1F2D5E, #C8261F); opacity: 0; filter: blur(8px); }
+.wy-lattu.go .wy-swirl { animation: wy-swirl 2.4s .6s ease-out forwards; }
+@keyframes wy-swirl { 30% { opacity: .9; } to { opacity: 0; width: 260%; transform: translate(-50%, -50%) rotate(540deg); } }
+.wy-lattu.go .wy-on { transition-delay: .8s; transition-duration: 1.6s; }
+.wy-lattu .wy-open-pic { transition: opacity .8s 2.4s ease; }
+.wy-lattu.go .wy-open-pic { opacity: 0; }
+.wy-hala .wy-hero { justify-content: center; padding: 24px 12px; background: #1A120E; }
+.wy-ajrak { position: relative; width: min(100%, 420px); }
+.wy-ajrak > img { width: 100%; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8); }
+.wy-ajrak-in { position: absolute; left: 22%; right: 22%; top: 26%; bottom: 26%; display: flex; align-items: center; justify-content: center; }
+.wy-hala .wy-ajrak .wy-names { font-size: clamp(46px, 13vw, 64px); color: #8E1C18; }
+.wy-hala .wy-ajrak .wy-kicker { color: #1F2D5E; font-size: 11px; }
+.wy-hala .wy-ajrak .wy-urdu, .wy-hala .wy-ajrak .wy-when { color: #2B1A14; }
+.wy-hala .wy-ajrak .wy-when { font-size: 12px; }
+.wy-band { width: 100%; max-width: 520px; height: 26px; object-fit: cover; }
+.wy-hala .wy-box, .wy-hala .wy-ev-card, .wy-hala .wy-moment { border: 0; border-top: 8px solid; border-bottom: 8px solid; border-image: repeating-linear-gradient(90deg, #C8261F 0 14px, #F2B705 14px 22px, #2E7D32 22px 34px, #1A1A1A 34px 40px) 8; border-radius: 0; }
+.wy-craft { width: 120px; }
+.wy-ev-r .wy-craft { transform: rotate(4deg); } .wy-ev-l .wy-craft { transform: rotate(-4deg); }
+.wy-spinning { width: 110px; animation: wy-wobble 1.2s ease-in-out infinite; }
+.wy-jhoola { display: block; width: 70%; margin: 0 auto; }
+.wy-jhoola img { width: 100%; transform-origin: 50% 0; animation: wy-push 3.6s ease-in-out infinite; }
+@keyframes wy-push { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2deg); } }
+.wy-gate-hala.go .wy-jhoola img { animation: wy-push-big 1.6s ease-in-out; }
+@keyframes wy-push-big { 25% { transform: rotate(-9deg); } 60% { transform: rotate(7deg); } 85% { transform: rotate(-3deg); } }
+.wy-hala .wy-end-line { font-size: clamp(42px, 12vw, 62px); }
+
+/* ================= Shiraz: stained glass ================= */
+.wy-shiraz { --ink: #20253A; --soft: #5A6078; --accent: #1F5E8C; --bg: #F3F1EC; --line: rgba(31, 94, 140, .26); --cover: #0E0F18; --card: rgba(255, 255, 252, .93);
+  --display: "Great Vibes", cursive; --head: "Marcellus", serif; --body: "Cormorant Garamond", serif; }
+.wy-light .wy-dim { filter: brightness(.35) saturate(.6); transition: filter 1.8s ease .2s; }
+.wy-light.go .wy-dim { filter: brightness(1.05) saturate(1.1); }
+.wy-beams { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; pointer-events: none;
+  background: conic-gradient(from 160deg at 50% 40%, transparent 0deg, rgba(255, 70, 70, .45) 8deg, rgba(255, 190, 60, .45) 14deg, rgba(80, 200, 120, .4) 20deg, rgba(70, 130, 255, .45) 26deg, rgba(170, 90, 255, .4) 32deg, transparent 40deg); }
+.wy-light.go .wy-beams { animation: wy-beam 2.6s .5s ease-out forwards; }
+@keyframes wy-beam { 30% { opacity: 1; } 100% { opacity: .4; transform: rotate(6deg) scale(1.2); } }
+.wy-light .wy-open-pic { transition: opacity .9s 2.4s ease, transform 2.8s .6s ease; transform-origin: 50% 47%; }
+.wy-light.go .wy-open-pic { opacity: 0; transform: scale(1.5); }
+.wy-shiraz .wy-hero { justify-content: center; padding: 24px 12px; background: #141626; }
+.wy-oval { position: relative; width: min(100%, 420px); overflow: hidden; }
+.wy-oval > img { width: 100%; }
+.wy-glint { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .35) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: wy-glint 5s 1s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
+.wy-oval-in { position: absolute; left: 28%; right: 28%; top: 29%; bottom: 29%; display: flex; align-items: center; justify-content: center; }
+.wy-shiraz .wy-oval .wy-names { font-size: clamp(42px, 12vw, 58px); color: #1F3A6E; }
+.wy-shiraz .wy-oval .wy-kicker { font-size: 10.5px; color: #8C2A2A; }
+.wy-shiraz .wy-oval .wy-urdu { font-size: 17px; }
+.wy-shiraz .wy-oval .wy-when { font-size: 11.5px; }
+.wy-shiraz .wy-box, .wy-shiraz .wy-ev-card, .wy-shiraz .wy-moment { border: 3px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(#B3261E, #E0A526, #2E8B57, #1F5E8C, #6A3FA0, #B3261E) border-box; border-radius: 120px 120px 18px 18px; }
+.wy-shiraz .wy-ev-card { padding-top: 40px; }
+.wy-rosewin { width: 120px; animation: wy-turn 90s linear infinite; filter: drop-shadow(0 0 14px rgba(255, 200, 120, .4)); }
+.wy-vase { width: 70px; margin: -6px auto 10px; }
+.wy-hanging { width: 90px; transform-origin: 50% 0; animation: wy-push 4s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(255, 190, 90, .55)); }
+.wy-glasswin { position: relative; display: block; width: 70%; margin: 0 auto; aspect-ratio: 700 / 760; }
+.wy-garch { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.wy-gbirds { position: absolute; left: 22%; right: 22%; top: 34%; width: 56%; opacity: .25; filter: grayscale(.8); transition: opacity 1s ease, filter 1s ease; }
+.wy-gate-shiraz.go .wy-gbirds { opacity: 1; filter: none drop-shadow(0 0 14px rgba(255, 220, 150, .8)); }
+.wy-shiraz .wy-end-line { font-size: clamp(46px, 13vw, 66px); }

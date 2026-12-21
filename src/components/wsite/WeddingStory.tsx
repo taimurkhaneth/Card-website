@@ -19,9 +19,14 @@ import "@fontsource/jost/500.css";
 import "@fontsource/cinzel/500.css";
 import "@fontsource/allura/400.css";
 import "@fontsource/eb-garamond/500.css";
+import "@fontsource/marcellus/400.css";
+import "@fontsource/italianno/400.css";
+import "@fontsource/great-vibes/400.css";
+import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/500-italic.css";
 import "./wstory.css";
 
-export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album";
+export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz";
 
 /** What changes from one wedding theme to the next: words, the opening, and where things sit on the pictures. */
 const THEMES: Record<StoryTheme, {
@@ -60,6 +65,24 @@ const THEMES: Record<StoryTheme, {
     eventsTitle: "Pages still to be filled", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} pages for the ${f}` : `${cap(NUM[n] ?? String(n))} new pages for our album`,
     eventTag: (_, i) => `Page ${i + 1}`, replyTitle: "Sign our guestbook", replyHint: "Tap the pen to sign",
     endLine: "With love, the families", countLabel: "Until", spot: [74, 44],
+  },
+  qaleen: {
+    hint: "Tap to unroll the carpet", tapLabel: "Unroll the carpet", kicker: "Shaadi Mubarak",
+    eventsTitle: "Woven into the carpet", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} panels for the ${f}` : `${cap(NUM[n] ?? String(n))} panels, one for each celebration`,
+    eventTag: (_, i) => `Panel ${i + 1}`, replyTitle: "Take your seat", replyHint: "Tap the cushions to take your seat",
+    endLine: "Shaadi Mubarak", countLabel: "Until", spot: [50, 50],
+  },
+  hala: {
+    hint: "Tap to spin the lattu", tapLabel: "Spin the lattu", kicker: "Shaadi Mubarak",
+    eventsTitle: "Colours of the celebration", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} celebrations for the ${f}` : `${cap(NUM[n] ?? String(n))} celebrations, stripe by stripe`,
+    eventTag: (_, i) => `Rang ${i + 1}`, replyTitle: "Give the jhoola a push", replyHint: "Tap the jhoola to send your reply",
+    endLine: "Bhali Kare Aaya", countLabel: "Until", spot: [50, 55],
+  },
+  shiraz: {
+    hint: "Tap the window to let the light in", tapLabel: "Let the light in", kicker: "Shaadi Mubarak",
+    eventsTitle: "In every window, a celebration", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} windows for the ${f}` : `${cap(NUM[n] ?? String(n))} windows of light`,
+    eventTag: (_, i) => `Window ${i + 1}`, replyTitle: "Add your light", replyHint: "Tap the window to send your reply",
+    endLine: "Shaadi Mubarak", countLabel: "Until", spot: [50, 47],
   },
 };
 
@@ -187,6 +210,55 @@ function Album({ a, onStart, onDone }: { a: Record<string, string>; onStart: () 
   );
 }
 
+/** Qaleen: the rolled carpet rolls down the screen and the carpet is laid out behind it. */
+function Unroll({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const start = () => { if (go) return; setGo(true); sound.thread(); onStart(); setTimeout(() => sound.sparkle(), 1900); setTimeout(onDone, 3400); };
+  return (
+    <button className={`wy-open wy-unroll ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.qaleen.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.haveli} alt="" draggable={false} fetchPriority="high" className="wy-under" />
+        <img src={a.carpet} alt="" draggable={false} className="wy-laid" />
+        <img src={a.rolled} alt="" draggable={false} className="wy-roll" />
+      </span>
+      {!go && <Hint text={THEMES.qaleen.hint} />}
+    </button>
+  );
+}
+
+/** Rang-e-Hala: tap the lacquered top; it spins up, its stripes blur into colour, and the courtyard brightens. */
+function Lattu({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const start = () => { if (go) return; setGo(true); sound.thread(); onStart(); setTimeout(() => sound.sparkle(), 1500); setTimeout(onDone, 3200); };
+  return (
+    <button className={`wy-open wy-lattu ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.hala.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.night} alt="" draggable={false} fetchPriority="high" />
+        <img src={a.court} alt="" draggable={false} className="wy-on" />
+        <span className="wy-top-box"><img src={a.lattu} alt="" draggable={false} /></span>
+        <span className="wy-swirl" aria-hidden />
+      </span>
+      {!go && <Hint text={THEMES.hala.hint} />}
+    </button>
+  );
+}
+
+/** Shiraz: a dim room; tap the window and coloured light pours through the glass and across the floor. */
+function Light({ a, onStart, onDone }: { a: Record<string, string>; onStart: () => void; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  const start = () => { if (go) return; setGo(true); sound.sparkle(); onStart(); setTimeout(onDone, 3300); };
+  return (
+    <button className={`wy-open wy-light ${go ? "go" : ""}`} onClick={start} aria-label={THEMES.shiraz.tapLabel}>
+      <span className="wy-open-pic">
+        <img src={a.room} alt="" draggable={false} fetchPriority="high" className="wy-dim" />
+        <span className="wy-beams" aria-hidden />
+        {!go && <span className="wy-pulse" style={{ left: "50%", top: "47%" }} aria-hidden />}
+      </span>
+      {!go && <Hint text={THEMES.shiraz.hint} />}
+    </button>
+  );
+}
+
 /* ------------------------------------------------------------------ pieces */
 
 function Reveal({ children, cls = "" }: { children: ReactNode; cls?: string }) {
@@ -219,6 +291,9 @@ function EventCard({ site, kind, e, i }: { site: Site; kind: StoryTheme; e: Site
     : kind === "phulkari" ? <img src={[a.p1, a.p2, a.p3][i % 3]} alt="" className="wy-ev-art wy-patch" />
     : kind === "radio" ? <span className="wy-cassette"><img src={a.cassette} alt="" /><span className="wy-tape-label">{e.name}</span></span>
     : kind === "album" ? <img src={[a.f1, a.f2, a.f3][i % 3]} alt="" className="wy-ev-art wy-flower" />
+    : kind === "qaleen" ? <img src={a.medallion} alt="" className="wy-ev-art wy-medallion" />
+    : kind === "hala" ? <img src={[a.topi, a.box, a.rilli][i % 3]} alt="" className="wy-ev-art wy-craft" />
+    : kind === "shiraz" ? <img src={a.rose} alt="" className="wy-ev-art wy-rosewin" />
     : null;
   return (
     <Reveal cls={`wy-ev wy-ev-${i % 2 ? "r" : "l"}`}>
@@ -239,7 +314,7 @@ function ReplyGate({ site, kind, onOpen }: { site: Site; kind: StoryTheme; onOpe
   const a = site.art!, [go, setGo] = useState(false);
   const tap = () => {
     if (go) return; setGo(true);
-    ({ shalimar: sound.sparkle, phulkari: sound.thread, radio: sound.beep, sheesh: sound.sparkle, album: sound.thread })[kind]();
+    ({ shalimar: sound.sparkle, phulkari: sound.thread, radio: sound.beep, sheesh: sound.sparkle, album: sound.thread, qaleen: sound.thread, hala: sound.sparkle, shiraz: sound.sparkle })[kind]();
     setTimeout(onOpen, kind === "shalimar" ? 2300 : 1500);
   };
   const T = THEMES[kind];
@@ -248,6 +323,9 @@ function ReplyGate({ site, kind, onOpen }: { site: Site; kind: StoryTheme; onOpe
     phulkari: <img src={a.cord} alt="" className="wy-cord" />,
     radio: <span className="wy-mic"><span className="wy-onair">ON AIR</span><img src={a.mic} alt="" /></span>,
     sheesh: <span className="wy-wall" style={{ backgroundImage: `url(${a.mirror})` }}><span className="wy-hole" /><img src={a.tile} alt="" className="wy-tile" /></span>,
+    qaleen: <span className="wy-majlis" style={{ backgroundImage: `url(${a.garden})` }}><img src={a.cushions} alt="" className="wy-cushions" /></span>,
+    hala: <span className="wy-jhoola"><img src={a.swing} alt="" /></span>,
+    shiraz: <span className="wy-glasswin"><img src={a.birds} alt="" className="wy-gbirds" /><img src={a.arch} alt="" className="wy-garch" /></span>,
     album: <span className="wy-guestbook"><img src={a.pen} alt="" className="wy-pen" /><svg viewBox="0 0 300 80" className="wy-flourish" aria-hidden><path d="M10 55 C 40 10, 70 10, 80 45 S 120 75, 140 40 S 175 5, 190 40 S 230 70, 290 30" /></svg></span>,
   }[kind];
   return (
@@ -271,7 +349,7 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
   const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;
   const samples = site.sample ? [site.families[0], site.families[3], site.families[9]].filter(Boolean) : [];
   const famShort = family?.name.replace(/^The /, "");
-  const Opening = { shalimar: Fountains, phulkari: Stitch, radio: Dial, sheesh: Candle, album: Album }[kind];
+  const Opening = { shalimar: Fountains, phulkari: Stitch, radio: Dial, sheesh: Candle, album: Album, qaleen: Unroll, hala: Lattu, shiraz: Light }[kind];
   const photos = [a.p1, a.p2, a.p3, a.p4, a.p5].filter(Boolean);
 
   const hero = {
@@ -296,6 +374,23 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
         <div className="wy-arch"><img src={a.arch} alt="" aria-hidden /><div className="wy-arch-in"><Names site={site} kicker={T.kicker} events={events} /></div></div>
       </section>
     ),
+    qaleen: (
+      <section className="wy-hero wy-carpet-hero">
+        <img src={a.fringe} alt="" className="wy-fringe wy-fringe-top" aria-hidden />
+        <div className="wy-carpet"><img src={a.carpet} alt="" aria-hidden /><div className="wy-carpet-in"><Names site={site} kicker={T.kicker} events={events} /></div></div>
+        <img src={a.fringe} alt="" className="wy-fringe wy-fringe-bot" aria-hidden />
+      </section>
+    ),
+    hala: (
+      <section className="wy-hero">
+        <div className="wy-ajrak"><img src={a.ajrak} alt="" aria-hidden /><div className="wy-ajrak-in"><Names site={site} kicker={T.kicker} events={events} /></div></div>
+      </section>
+    ),
+    shiraz: (
+      <section className="wy-hero">
+        <div className="wy-oval"><img src={a.panel} alt="" aria-hidden /><span className="wy-glint" aria-hidden /><div className="wy-oval-in"><Names site={site} kicker={T.kicker} events={events} /></div></div>
+      </section>
+    ),
     album: (
       <section className="wy-hero">
         <div className="wy-page wy-first">
@@ -313,7 +408,10 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
       <main className="wy-col">
         {hero}
 
+        {(kind === "hala" || kind === "shiraz") && <img src={a.band} alt="" className="wy-band" aria-hidden />}
         <section className="wy-box wy-welcome">
+          {kind === "qaleen" && <img src={a.cypress} alt="" className="wy-cypress" aria-hidden />}
+          {kind === "shiraz" && <img src={a.vase} alt="" className="wy-vase" aria-hidden />}
           {site.bismillah && <p className="wy-bismillah" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>}
           {family && <p className="wy-dear">Dear {family.name},</p>}
           {site.intro && <p className="wy-body">{site.intro}</p>}
@@ -353,6 +451,9 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
           {kind === "phulkari" && <img src={a.motif} alt="" className="wy-day-art wy-spin" aria-hidden />}
           {kind === "album" && <div className="wy-strip" aria-hidden>{photos.slice(1, 4).map(p => <img key={p} src={p} alt="" />)}</div>}
           {kind === "radio" && <div className="wy-dial-face" aria-hidden><span /></div>}
+          {kind === "qaleen" && <img src={a.peacocks} alt="" className="wy-day-art wy-peacocks" aria-hidden />}
+          {kind === "hala" && <img src={a.lattu} alt="" className="wy-day-art wy-spinning" aria-hidden />}
+          {kind === "shiraz" && <img src={a.lantern} alt="" className="wy-day-art wy-hanging" aria-hidden />}
           <h2 className="wy-h2">The big day</h2>
           <p className="wy-body">{big.name} · {dayLine(big)}</p>
           <Countdown to={at(big)} label={`${T.countLabel} ${kind === "radio" ? "" : "the "}${big.name}`.replace("  ", " ")} />

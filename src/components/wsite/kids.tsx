@@ -156,7 +156,7 @@ export function replyBy(site: Site) {
 }
 
 export const childWord = (site: Site) => (site.kid?.son ? "son" : "daughter");
-export function turning(site: Site) { return `is turning ${NUM[site.kid!.age] ?? site.kid!.age}`; }
+export function turning(site: Site) { return site.kid?.aqiqah ? "" : `is turning ${NUM[site.kid!.age] ?? site.kid!.age}`; }
 export function birthdayOf(site: Site) { return `${site.kid!.name}'s ${ordinal(site.kid!.age)} birthday`; }
 
 export function Footer({ site, cls, children }: { site: Site; cls: string; children?: React.ReactNode }) {
@@ -166,7 +166,7 @@ export function Footer({ site, cls, children }: { site: Site; cls: string; child
       {site.closing && <p className={`${cls}-closing`}>{site.closing}</p>}
       <p className={`${cls}-small`}>With love, {site.kid!.hosts}</p>
       {site.sample && <p className={`${cls}-small`}>Sample website. All names, families, dates and venues are fictional.</p>}
-      <Link href="/designs?f=website" className={`${cls}-made`}>A Noor-e-Rasm birthday website</Link>
+      <Link href="/designs?f=website" className={`${cls}-made`}>A Noor-e-Rasm {site.kid?.aqiqah ? "Aqiqah" : "birthday"} website</Link>
     </footer>
   );
 }

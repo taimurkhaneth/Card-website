@@ -295,3 +295,97 @@
 @media (prefers-reduced-motion: reduce) {
   .kx *, .kx *::before, .kx *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* ===== December 2026: shared additions ===== */
+.kx-open-stage img { object-fit: cover; }
+.kx-amb { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.kx-amb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kx-end-pic { position: relative; display: block; }
+.kx-bism { margin: 0 0 4px; font-family: "Amiri", serif; font-size: clamp(20px, 6.2cqw, 28px); color: var(--accent); }
+.kx-meaning-name { display: block; font-family: var(--display); font-size: clamp(54px, 16vw, 84px); line-height: 1.1; color: var(--accent2); text-shadow: 0 0 26px rgba(255, 236, 190, .8); }
+.kx-age .kx-age-line { font-family: var(--ui); font-style: italic; font-size: 22px; line-height: 1.4; padding: 0 10px; }
+.kx-fx-pop.on .kx-age-a { animation: kx-popup .9s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes kx-popup { 0% { transform: scale(1); } 35% { transform: scale(1.14) rotate(-3deg); } 65% { transform: scale(.96) rotate(2deg); } 100% { transform: none; } }
+.kx-fx-ring .kx-age-a { transform-origin: 50% 12%; }
+.kx-fx-ring.on .kx-age-a { animation: kx-ring .5s ease-in-out 6 alternate; }
+@keyframes kx-ring { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.kx-fx-glow .kx-age-a { filter: drop-shadow(0 0 12px rgba(255, 220, 140, .35)); transition: filter 1.2s ease; }
+.kx-fx-glow.on .kx-age-a { filter: drop-shadow(0 0 40px rgba(255, 210, 120, .95)) brightness(1.08); animation: kx-breath 2.4s ease-in-out infinite; }
+@keyframes kx-breath { 50% { transform: scale(1.04); } }
+.kx-reply-btn .kx-reply-art img, .kx-age-art img, .kx-friend-img img, .kx-traveller img { filter: drop-shadow(0 10px 14px rgba(40, 30, 20, .18)); }
+
+/* Garden tea party: storybook watercolour */
+.kx-tea { --ink: #4A3A33; --soft: #7D6A60; --accent: #C0607E; --accent2: #6E8B4E; --bg: #FBF5EC; --line: rgba(192, 96, 126, .22); --blend: normal;
+  --display: "Great Vibes", cursive; --ui: "Playfair Display", Georgia, serif; --name-fill: linear-gradient(100deg, #C0607E, #E8A0B4 40%, #D8B26A 55%, #C0607E 80%); }
+.kx-tea .kx-name { font-weight: 400; font-size: clamp(64px, 22cqw, 120px); }
+.kx-tea .kx-h2, .kx-tea .kx-child-line, .kx-tea .kx-end-line, .kx-tea .kx-welcome-name { font-weight: 400; font-size: 44px; }
+.kx-tea .kx-turning, .kx-tea .kx-dear, .kx-tea .kx-label, .kx-tea .kx-hint { font-size: 30px; }
+.kx-tea .kx-btn, .kx-tea .kx-sound, .kx-tea .kx-date, .kx-tea .kx-seats { font-family: "Manrope", system-ui, sans-serif; }
+
+/* Little painter: crayon and gouache */
+.kx-painter { --ink: #2F2A3A; --soft: #6A6478; --accent: #E2557A; --accent2: #2E86DE; --bg: #FFFDF8; --line: rgba(46, 134, 222, .2); --blend: normal;
+  --display: "Gluten", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #E2557A, #F7B731 30%, #20BF6B 50%, #2E86DE 70%, #A55EEA 90%); }
+.kx-painter .kx-card, .kx-painter .kx-sign { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #E2557A, #F7B731, #20BF6B, #2E86DE, #A55EEA) border-box; }
+.kx-painter .kx-friend.right .kx-sign { transform: rotate(1.5deg); } .kx-painter .kx-friend.left .kx-sign { transform: rotate(-1.5deg); }
+
+/* Deep sea explorer: clay */
+.kx-sea { --ink: #12324A; --soft: #4A6A80; --accent: #F07A2E; --accent2: #1D8FB8; --bg: #E6F5FA; --card: rgba(255, 255, 255, .88); --line: rgba(29, 143, 184, .25); --blend: normal;
+  --display: "Baloo 2", system-ui, sans-serif; --hero-ink: #0E2C44; --name-fill: linear-gradient(100deg, #F07A2E, #FFC34D 40%, #3CC6E8 60%, #F07A2E 85%); }
+.kx-sea .kx-col { background: linear-gradient(#E6F5FA, #BFE6F2 45%, #1C4F73 85%, #0E2C44); }
+.kx-sea .kx-name, .kx-sea .kx-h2 { font-weight: 700; }
+.kx-sea .kx-end-line, .kx-sea .kx-foot, .kx-sea .kx-foot a, .kx-sea .kx-foot p { color: #EAF8FF; }
+.kx-sea .kx-trail { background: radial-gradient(circle, rgba(255, 255, 255, .9) 0 3px, transparent 4px) 0 50% / 22px 22px repeat-x; height: 22px; filter: none; }
+
+/* Fire station heroes: retro picture book */
+.kx-fire { --ink: #2B2B3A; --soft: #5E5E70; --accent: #D8312B; --accent2: #1F3B6E; --bg: #FFF6E6; --line: rgba(216, 49, 43, .25); --blend: normal;
+  --display: "Lilita One", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D8312B, #FF8A3D 40%, #FFC93C 55%, #D8312B 80%); }
+.kx-fire .kx-name { font-weight: 400; }
+.kx-fire .kx-trail { background: repeating-linear-gradient(90deg, #D8312B 0 18px, #FFF 18px 30px); height: 8px; filter: none; border-radius: 4px; }
+
+/* Camping adventure: linocut */
+.kx-camp { --ink: #2E2A20; --soft: #6B6150; --accent: #C2562A; --accent2: #2F5A3A; --bg: #F3EBDA; --line: rgba(47, 90, 58, .28); --blend: normal; --card: rgba(251, 246, 234, .94);
+  --display: "Chewy", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #2F5A3A, #6E8F3A 40%, #E3A33A 55%, #C2562A 80%); }
+.kx-camp .kx-name, .kx-camp .kx-h2 { font-weight: 400; }
+.kx-camp .kx-trail { background: repeating-linear-gradient(90deg, rgba(120, 80, 40, .55) 0 8px, transparent 8px 16px); height: 5px; filter: none; }
+
+/* The three boys' sites have square pictures: show them taller than wide, not cut to 9:16 */
+.kx-sea .kx-hero, .kx-fire .kx-hero, .kx-camp .kx-hero { aspect-ratio: 4 / 5; }
+.kx-sea .kx-end-img, .kx-fire .kx-end-img, .kx-camp .kx-end-img { aspect-ratio: 1; }
+
+/* Aqiqah: origami */
+.kx-origami { --ink: #3A3A52; --soft: #6E6E88; --accent: #8E7CC3; --accent2: #D98AA3; --bg: #F7F3EE; --line: rgba(142, 124, 195, .24); --blend: normal; --hero-ink: #FFF6EC; --hero-kicker: #F3D9A4; --date-bg: rgba(255, 246, 236, .2);
+  --display: "Great Vibes", cursive; --ui: "Comfortaa", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #F3D9A4, #FFFFFF 45%, #F7C6D4 60%, #F3D9A4 85%); --name-shadow: rgba(30, 30, 60, .5); }
+.kx-origami .kx-name { font-weight: 400; font-size: clamp(64px, 22cqw, 118px); }
+.kx-origami .kx-hero .kx-bism { color: #F3D9A4; }
+.kx-origami .kx-h2, .kx-origami .kx-welcome-name, .kx-origami .kx-end-line, .kx-origami .kx-child-line { font-weight: 400; font-size: 42px; }
+.kx-origami .kx-date { color: #FFF6EC; }
+
+/* Aqiqah: felted wool */
+.kx-felt { --ink: #4A4038; --soft: #7C7064; --accent: #C98A6A; --accent2: #7FA4C9; --bg: #F6F0E6; --line: rgba(201, 138, 106, .25); --blend: normal; --card: rgba(255, 252, 246, .94);
+  --display: "Comfortaa", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #C98A6A, #E8C37A 40%, #9CC3E0 60%, #C98A6A 85%); }
+.kx-felt .kx-name { font-weight: 700; }
+.kx-felt .kx-card, .kx-felt .kx-sign { border: 2px dashed rgba(201, 138, 106, .45); }
+
+/* Aqiqah: vintage botanical with bulbuls */
+.kx-bulbul { --ink: #3E3A2E; --soft: #6F6A58; --accent: #9C5A4A; --accent2: #5E7A4A; --bg: #F8F2E4; --line: rgba(94, 122, 74, .26); --blend: normal;
+  --display: "Great Vibes", cursive; --ui: "Marcellus", Georgia, serif; --name-fill: linear-gradient(100deg, #9C5A4A, #D59A86 45%, #5E7A4A 70%, #9C5A4A); }
+.kx-bulbul .kx-name { font-weight: 400; font-size: clamp(64px, 22cqw, 118px); }
+.kx-bulbul .kx-h2, .kx-bulbul .kx-welcome-name, .kx-bulbul .kx-end-line, .kx-bulbul .kx-child-line { font-weight: 400; font-size: 42px; }
+.kx-bulbul .kx-card, .kx-bulbul .kx-sign { border-radius: 4px; box-shadow: 0 10px 26px rgba(80, 70, 40, .12); }
+
+/* Aqiqah: rain of blessings */
+.kx-rain { --ink: #2E3B4A; --soft: #61707F; --accent: #E0823F; --accent2: #3E8E8A; --bg: #EEF3F4; --line: rgba(62, 142, 138, .25); --blend: normal;
+  --display: "Pacifico", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #E0823F, #F2C14E 40%, #6CC3B8 60%, #E0823F 85%); }
+.kx-rain .kx-name, .kx-rain .kx-h2 { font-weight: 400; }
+/* readability fixes after review */
+.kx-sea { --name-fill: linear-gradient(100deg, #E8611F, #F59B2E 35%, #1D6FA0 60%, #E8611F 85%); --name-shadow: rgba(255, 255, 255, 1); }
+.kx-sea .kx-col { background: linear-gradient(#E6F5FA, #CDEEF7 55%, #A6DCEE 82%, #2C6E96 93%, #0E2C44); }
+.kx-sea .kx-hint, .kx-sea .kx-by, .kx-sea .kx-sub { color: #0E2C44; }
+.kx-camp { --hero-ink: #FFF6E2; --hero-kicker: #FFE3A3; --date-bg: rgba(40, 30, 18, .55); --name-shadow: rgba(30, 20, 10, .85);
+  --name-fill: linear-gradient(100deg, #FFE7A8, #FFF6DC 45%, #F2B45A 70%, #FFE7A8); }
+.kx-camp .kx-hero-text { text-shadow: 0 2px 10px rgba(20, 14, 6, .7); }
+.kx-felt { --name-fill: linear-gradient(100deg, #A8553A, #C98A3E 40%, #4F86B8 65%, #A8553A 90%); }
+.kx-felt .kx-hero .kx-kicker { color: #8A5A3E; }
+/* square pictures: show the whole opening scene, not a narrow slice */
+.kx-sea .kx-open-stage, .kx-fire .kx-open-stage, .kx-camp .kx-open-stage { height: auto; width: min(100vw, 520px); aspect-ratio: 4 / 5; }
+.kx-sea .kx-open { background: #0E3A5A; } .kx-fire .kx-open { background: #2B2B3A; } .kx-camp .kx-open { background: #221D14; }

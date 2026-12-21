@@ -37,7 +37,7 @@ export default function LiveDemo() {
               <img src={`/sites/thumbs/${s.slug}.webp`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
             </span>
             <span className="block nr-serif text-[19px] text-center mt-2">{s.name}</span>
-            <span className="block text-[12.5px] text-[#4E5E4A] text-center">{s.kind === "birthday" ? "Birthday website" : "Wedding website"}</span>
+            <span className="block text-[12.5px] text-[#4E5E4A] text-center">{s.kind === "birthday" ? "Birthday website" : s.kind === "aqiqah" ? "Aqiqah website" : "Wedding website"}</span>
           </Link>
         ))}
       </div>

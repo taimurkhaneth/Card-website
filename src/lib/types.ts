@@ -27,7 +27,7 @@ export type ArtSpec = {
   sample?: { kicker?: string; title?: string; sub?: string; name?: string; age?: string; urdu?: string; venue?: string; closing?: string };
 };
 /** Small moving things on a page. */
-export type SceneFx = "petals" | "gold" | "stars" | "birds" | "doves" | "lanterns" | "garlands" | "swing" | "parrots" | "moon";
+export type SceneFx = "petals" | "gold" | "stars" | "birds" | "doves" | "lanterns" | "garlands" | "swing" | "parrots" | "moon" | "bubbles" | "glitter" | "hearts" | "confetti" | "butterflies";
 /** A picture placed on a page that moves (see the ss-a-* animations in scene.css). x, y: centre, % of the picture; w: width, % of the picture. */
 export type SceneProp = {
   src: string; x: number; y: number; w: number;

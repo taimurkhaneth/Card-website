@@ -3,6 +3,7 @@
 /* Six birthday themes built from one story: an opening, the name, a welcome, something that travels,
    the party details, an age reveal, the child, a reply and an ending. Each theme picks its own pictures and moments. */
 import { useMemo, useRef, useState } from "react";
+import { Ambient, type AmbientTheme } from "@/components/invite/Ambient";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, timeLine, useMusic } from "./WeddingSite";
 import { childWord, Footer, ReplyBody, replyBy, rnd, seatsLine, sound, SoundButton, turning, useInView, useOpening, useProgress } from "./kids";
@@ -16,9 +17,19 @@ import "@fontsource/cinzel-decorative/700.css";
 import "@fontsource/eb-garamond/500.css";
 import "@fontsource/nunito/400.css";
 import "@fontsource/nunito/700.css";
+import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/500-italic.css";
+import "@fontsource/pacifico/400.css";
+import "@fontsource/comfortaa/700.css";
+import "@fontsource/great-vibes/400.css";
+import "@fontsource/gluten/600.css";
+import "@fontsource/marcellus/400.css";
+import "@fontsource/baloo-2/600.css";
+import "@fontsource/baloo-2/700.css";
 import "./story.css";
 
-type Fx = "shoot" | "spin" | "flag" | "puff" | "scope" | "dig" | "burst" | "curtain" | "press" | "roar" | "stamp" | "hoist";
+type Fx = "shoot" | "spin" | "flag" | "puff" | "scope" | "dig" | "burst" | "curtain" | "press" | "roar" | "stamp" | "hoist" | "pop" | "ring" | "glow";
 type Theme = {
   open: { kind: "pair" | "box" | "launch"; closed: string; open: string; hints: string[]; done: string; focus: [number, number]; zoom: number; cracks?: boolean; extra?: string; extraAt?: [number, number, number] };
   hero: { img: string; kicker: string; above?: boolean };
@@ -29,6 +40,8 @@ type Theme = {
   child: { img: string; line: string };
   reply: { img: string; after?: string; title: string; hint: string; fx: Fx; sound: keyof typeof sound };
   end: { img: string; line: string };
+  /** Gentle living effect over the first picture and the ending: bubbles, glitter, petals… */
+  amb?: AmbientTheme;
 };
 
 const THEMES: Record<string, Theme> = {
@@ -95,6 +108,113 @@ const THEMES: Record<string, Theme> = {
     child: { img: "boy", line: "All hands on deck soon…" },
     reply: { img: "flag", title: "Hoist the flag", hint: "Tap the flag", fx: "hoist", sound: "sparkle" },
     end: { img: "sunset", line: "See you on Treasure Island, matey!" },
+  },
+  tea: {
+    open: { kind: "pair", closed: "closed", open: "garden", hints: ["Tap to open the garden gate"], done: "Welcome to the tea party", focus: [50, 62], zoom: 2.2 },
+    hero: { img: "garden", kicker: "You are invited to a garden tea party" },
+    party: "a garden tea party", dear: "Dear",
+    mover: { img: "girl", kicker: f => (f ? `The tea is on its way for the ${f.name}` : "The tea is on its way"), line: "Pinkies up, the kettle is singing." },
+    details: { title: "The bunnies have the details", friends: ["bunnies", "gate", "bunnies"] },
+    age: { img: "cake", title: "Who is the cake for?", hint: "Tap the cake", fx: "pop" },
+    child: { img: "table", line: "The table is set and waiting…" },
+    reply: { img: "teacup", title: "Pour yourself a cup", hint: "Tap the teacup", fx: "burst", sound: "sparkle" },
+    end: { img: "sunset", line: "See you at the tea party!" },
+    amb: "petals",
+  },
+  painter: {
+    open: { kind: "pair", closed: "studio", open: "paper", hints: ["Tap the blank canvas"], done: "Let's paint!", focus: [31, 55], zoom: 2.6 },
+    hero: { img: "paper", kicker: "Our little artist is turning a year older" },
+    party: "a paint party", dear: "Dear",
+    mover: { img: "girl", kicker: f => (f ? `Our little artist is painting an invite for the ${f.name}` : "Our little artist is on her way"), line: "with her biggest brush." },
+    details: { title: "Painted for you", sub: "Every colour holds one detail.", friends: ["palette", "crayons", "splash"] },
+    age: { img: "cake", title: "What does the cake say?", hint: "Tap the cake", fx: "pop" },
+    child: { img: "park", line: "Easels are up, smocks are on…" },
+    reply: { img: "splash", title: "Add your splash", hint: "Tap the paint", fx: "burst", sound: "pop" },
+    end: { img: "studio", line: "See you at the paint party!" },
+    amb: "confetti",
+  },
+  sea: {
+    open: { kind: "pair", closed: "closed", open: "reef", hints: ["Tap to dive"], done: "Bubbles up, explorer!", focus: [50, 52], zoom: 2.4 },
+    hero: { img: "shallow", kicker: "Calling all deep sea explorers" },
+    party: "a deep sea birthday party", dear: "Ahoy,",
+    mover: { img: "sub", kicker: f => (f ? `The submarine is diving for the ${f.name}` : "The submarine is diving"), line: "to bring you to the reef." },
+    details: { title: "The sea friends have your details", friends: ["fish", "bubbles", "fish"] },
+    age: { img: "chest", title: "Open the treasure chest", hint: "Tap the chest", fx: "pop" },
+    child: { img: "reef", line: "The dive starts soon…" },
+    reply: { img: "octopus", title: "Wave to the octopus", hint: "Tap the octopus", fx: "roar", sound: "pop" },
+    end: { img: "deep", line: "See you under the sea!" },
+    amb: "bubbles",
+  },
+  fire: {
+    open: { kind: "pair", closed: "station", open: "inside", hints: ["Tap to open the station doors"], done: "Fire crew, roll out!", focus: [50, 70], zoom: 2.2 },
+    hero: { img: "street", kicker: "Calling all little heroes" },
+    party: "a fire station birthday party", dear: "Calling the",
+    mover: { img: "engine", kicker: f => (f ? `The fire engine is racing to the ${f.name}` : "The fire engine is on its way"), line: "Lights on, ladder up!" },
+    details: { title: "Spotty has the details", friends: ["dog", "cake", "dog"] },
+    age: { img: "bell", title: "Ring the fire bell", hint: "Tap the bell", fx: "ring" },
+    child: { img: "inside", line: "Helmets on, the party starts soon…" },
+    reply: { img: "boy", title: "Join the fire crew", hint: "Tap the firefighter", fx: "burst", sound: "beep" },
+    end: { img: "station", line: "See you at the fire station!" },
+  },
+  camp: {
+    open: { kind: "pair", closed: "closed", open: "night", hints: ["Tap to unzip the tent"], done: "Welcome to camp!", focus: [50, 66], zoom: 2.4 },
+    hero: { img: "trail", kicker: "Grab your lantern, scouts" },
+    party: "a camping birthday party", dear: "Dear",
+    mover: { img: "scout", kicker: f => (f ? `Our little scout is hiking to the ${f.name}` : "Our little scout is on the trail"), line: "with a lantern for the way." },
+    details: { title: "Follow the trail", sub: "The owl and the tent keep the details.", friends: ["owl", "tent", "cake"] },
+    age: { img: "fire", title: "Light the campfire", hint: "Tap the fire", fx: "glow" },
+    child: { img: "lake", line: "Marshmallows at the ready…" },
+    reply: { img: "owl", title: "Hoot back to the owl", hint: "Tap the owl", fx: "roar", sound: "pop" },
+    end: { img: "night", line: "See you around the campfire!" },
+    amb: "gold",
+  },
+  origami: {
+    open: { kind: "pair", closed: "closed", open: "village", hints: ["Tap the paper moon"], done: "Bismillah", focus: [50, 42], zoom: 2.2 },
+    hero: { img: "sky", kicker: "With gratitude to Allah" },
+    party: "the Aqiqah", dear: "Dear",
+    mover: { img: "boat", kicker: f => (f ? `A paper boat is sailing to the ${f.name}` : "A paper boat is on its way"), line: "carrying our happy news." },
+    details: { title: "Folded with love", sub: "Each paper friend holds one detail.", friends: ["cranes", "flowers", "moon"] },
+    age: { img: "cradle", title: "What does the name mean?", hint: "Tap the cradle", fx: "glow" },
+    child: { img: "pond", line: "Our family has grown by one…" },
+    reply: { img: "cranes", title: "Send your duas", hint: "Tap the paper cranes", fx: "burst", sound: "sparkle" },
+    end: { img: "village", line: "Your duas mean the world to us" },
+    amb: "glitter",
+  },
+  felt: {
+    open: { kind: "pair", closed: "night", open: "hill", hints: ["Tap to wake the sun"], done: "Good morning, little one", focus: [50, 40], zoom: 1.5 },
+    hero: { img: "shelf", kicker: "With gratitude to Allah" },
+    party: "the Aqiqah", dear: "Dear",
+    mover: { img: "sheep", kicker: f => (f ? `A little lamb is hopping to the ${f.name}` : "A little lamb is on its way"), line: "with our happy news." },
+    details: { title: "Soft little details", friends: ["sun", "clouds", "moon"] },
+    age: { img: "basket", title: "What does the name mean?", hint: "Tap the basket", fx: "glow" },
+    child: { img: "hill", line: "Wrapped in duas and wool…" },
+    reply: { img: "sheep", title: "Send a soft dua", hint: "Tap the lamb", fx: "burst", sound: "pop" },
+    end: { img: "night", line: "Sleep tight, little one" },
+    amb: "glitter",
+  },
+  bulbul: {
+    open: { kind: "pair", closed: "closed", open: "garden", hints: ["Tap the nest"], done: "A new song in the garden", focus: [50, 52], zoom: 2 },
+    hero: { img: "paper", kicker: "With gratitude to Allah" },
+    party: "the Aqiqah", dear: "Dear",
+    mover: { img: "bulbul", kicker: f => (f ? `A bulbul is flying to the ${f.name}` : "A bulbul is flying to you"), line: "with our happy news." },
+    details: { title: "From our garden", friends: ["branch", "nest", "branch"] },
+    age: { img: "ribbon", title: "What does the name mean?", hint: "Tap the bulbul", fx: "glow" },
+    child: { img: "garden", line: "Our nest is a little fuller…" },
+    reply: { img: "nest", title: "Leave a dua in the nest", hint: "Tap the nest", fx: "burst", sound: "sparkle" },
+    end: { img: "border", line: "Jazak Allah for your duas" },
+    amb: "petals",
+  },
+  rain: {
+    open: { kind: "pair", closed: "street", open: "rainbow", hints: ["Tap to stop the rain"], done: "Here comes the rainbow", focus: [50, 40], zoom: 1.5 },
+    hero: { img: "window", kicker: "With gratitude to Allah" },
+    party: "the Aqiqah", dear: "Dear",
+    mover: { img: "duck", kicker: f => (f ? `A little duck is splashing to the ${f.name}` : "A little duck is on its way"), line: "puddle by puddle." },
+    details: { title: "Showers of blessings", friends: ["cloud", "pram", "cloud"] },
+    age: { img: "umbrella", title: "What does the name mean?", hint: "Tap the umbrella", fx: "glow" },
+    child: { img: "rainbow", line: "After every rain, a rainbow…" },
+    reply: { img: "umbrella", title: "Send your duas", hint: "Tap the umbrella", fx: "burst", sound: "sparkle" },
+    end: { img: "street", line: "Thank you for your duas" },
+    amb: "glitter",
   },
 };
 
@@ -243,7 +363,7 @@ function Age({ site, t, e }: { site: Site; t: Theme; e: SiteEvent }) {
   const tap = () => {
     if (done) return;
     const n = taps + 1; setTaps(n); setJolt(j => j + 1);
-    if (n < need) sound.knock(); else if (G.fx === "puff") sound.rumble(); else sound.sparkle();
+    if (n < need) sound.knock(); else if (G.fx === "puff") sound.rumble(); else if (G.fx === "ring") sound.beep(); else sound.sparkle();
   };
   const puffs = useMemo(() => Array.from({ length: 9 }, (_, i) => ({ x: ((rnd(i, 51) - .5) * 70).toFixed(1), s: (40 + rnd(i, 52) * 60).toFixed(1), d: (rnd(i, 53) * .6).toFixed(2) })), []);
   return (
@@ -263,9 +383,9 @@ function Age({ site, t, e }: { site: Site; t: Theme; e: SiteEvent }) {
       <div className="kx-age-reveal" aria-hidden={!done}>
         {G.fx === "scope" ? (
           <div className="kx-scope" style={{ backgroundImage: `url(${A[t.hero.img]})` }}><span>{K.age}</span></div>
-        ) : <span className="kx-age-n">{K.age}</span>}
-        <p className="kx-age-line">{K.name} {turning(site)}</p>
-        <Countdown to={at(e)} label="Until the party" />
+        ) : K.aqiqah ? <span className="kx-meaning-name">{K.name}</span> : <span className="kx-age-n">{K.age}</span>}
+        <p className="kx-age-line">{K.aqiqah ? K.meaning : `${K.name} ${turning(site)}`}</p>
+        <Countdown to={at(e)} label={K.aqiqah ? "Until the Aqiqah" : "Until the party"} />
       </div>
     </section>
   );
@@ -301,7 +421,10 @@ function Ending({ site, t }: { site: Site; t: Theme }) {
   const square = t.end.img === "roses";
   return (
     <section ref={ref} className={`kx-end ${on ? "on" : ""} ${square ? "kx-end-cut" : ""}`}>
-      <img src={site.art![t.end.img]} alt="" className="kx-end-img" loading="lazy" />
+      <span className="kx-end-pic">
+        <img src={site.art![t.end.img]} alt="" className="kx-end-img" loading="lazy" />
+        {t.amb && on && <span className="kx-amb" aria-hidden><Ambient theme={t.amb} /></span>}
+      </span>
       <p className="kx-end-line">{t.end.line}</p>
     </section>
   );
@@ -323,9 +446,11 @@ export default function KidsStory({ site, family, replies }: { site: Site; famil
       <main className="kx-col">
         <section className={`kx-hero ${H.above ? "above" : ""}`}>
           <div className="kx-hero-text">
+            {K.aqiqah && site.bismillah && <p className="kx-bism" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>}
             <p className="kx-kicker">{H.kicker}</p>
+            {K.aqiqah && <p className="kx-turning">we invite you to the Aqiqah of</p>}
             <h1 className="kx-name" aria-label={K.name}>{K.name.split("").map((c, i) => <span key={i} aria-hidden style={{ animationDelay: `${(.3 + i * .12).toFixed(2)}s` }}>{c}</span>)}</h1>
-            <p className="kx-turning">{turning(site)}</p>
+            {!K.aqiqah && <p className="kx-turning">{turning(site)}</p>}
             <p className="kx-urdu" lang="ur">{K.urdu}</p>
             <p className="kx-date">{dayLine(e)}</p>
           </div>
@@ -335,14 +460,15 @@ export default function KidsStory({ site, family, replies }: { site: Site; famil
               <span className="kx-figurine spin" style={{ left: `${t.open.extraAt[0]}%`, top: `${t.open.extraAt[1]}%`, height: `${t.open.extraAt[2]}%` }} aria-hidden><img loading="lazy" decoding="async" src={A[t.open.extra]} alt="" /></span>
             )}
           </div>
+          {t.amb && <div className="kx-amb" aria-hidden><Ambient theme={t.amb} /></div>}
           <span className="kx-twinkles" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(rnd(i, 71) * 94 + 3).toFixed(1)}%`, top: `${(rnd(i, 72) * 60 + 4).toFixed(1)}%`, animationDelay: `${(-rnd(i, 73) * 4).toFixed(2)}s` }} />)}</span>
         </section>
 
         <section className="kx-card kx-welcome">
           {family && <p className="kx-dear">{t.dear} {family.name}{t.dear === "Ahoy," ? "!" : ","}</p>}
-          <p className="kx-body"><strong>{K.hosts}</strong> invite you to {t.party} for their {childWord(site)}</p>
+          <p className="kx-body"><strong>{K.hosts}</strong> invite you to {t.party} {K.aqiqah ? "of" : "for"} their {childWord(site)}</p>
           <p className="kx-welcome-name">{K.name}</p>
-          <p className="kx-body">who {turning(site)}.</p>
+          {K.aqiqah ? <p className="kx-body">and ask you to join us in thanking Allah for this blessing.</p> : <p className="kx-body">who {turning(site)}.</p>}
           {K.welcome && <p className="kx-welcome-line">{K.welcome}</p>}
           {family && <p className="kx-seats">{seatsLine(family)}</p>}
         </section>

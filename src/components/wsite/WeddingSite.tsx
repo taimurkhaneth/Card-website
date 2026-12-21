@@ -161,7 +161,7 @@ export function Rsvp({ site, family, events, initial }: { site: Site; family: Si
         );
       })}
       <label className="ws-msg">
-        <span>{site.kid ? `A birthday message for ${site.kid.name}` : "A message or dua for the couple"} <em>(optional)</em></span>
+        <span>{site.kid?.aqiqah ? `A dua for baby ${site.kid.name}` : site.kid ? `A birthday message for ${site.kid.name}` : "A message or dua for the couple"} <em>(optional)</em></span>
         <textarea value={msg} maxLength={500} rows={3} onChange={e => setMsg(e.target.value)} />
       </label>
       {err && <p className="ws-err" role="alert">{err}</p>}

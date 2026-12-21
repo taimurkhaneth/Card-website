@@ -44,6 +44,7 @@ const LIST: S[] = [
   { slug: "st-doli-procession", file: "sbr-2", name: "Doli Procession", kind: "wedding", occasion: "Baraat", category: "Mughal", tagline: "A decorated doli in a palace courtyard", top: 6, bottom: 52, color: "#8A2E2A", music: BR },
   { slug: "st-bridal-train", file: "sbr-3", name: "Bridal Train", kind: "wedding", occasion: "Baraat", category: "Mughal", tagline: "A bride in red under a marble arch", top: 7, bottom: 32, w: 80, color: "#8A2E2A", music: BR },
   { slug: "st-fort-fireworks", file: "sbr-4", name: "Fort Fireworks", kind: "wedding", occasion: "Baraat", category: "Night", tagline: "Fireworks over a Mughal fort at night", top: 7, bottom: 50, dk: true, color: "#E9C77B", music: BR },
+  { slug: "st-groom-turban", file: "sbr-5", name: "Groom's Turban", kind: "wedding", occasion: "Baraat", category: "Mughal", tagline: "A kulla turban and jasmine sehra on red velvet", top: 7, bottom: 46, dk: true, color: "#F2D79A", music: BR },
   // Nikah
   { slug: "st-pen-and-rings", file: "sn-1", name: "Pen and Rings", kind: "wedding", occasion: "Nikah", category: "Islamic", tagline: "A gold pen and two rings on ivory", top: 7, bottom: 58, color: "#8C6A2E", music: NK },
   { slug: "st-jaali-light", file: "sn-2", name: "Jaali Light", kind: "wedding", occasion: "Nikah", category: "Islamic", tagline: "Morning light through a marble jaali", top: 56, bottom: 94, color: "#6A5A3A", music: NK },

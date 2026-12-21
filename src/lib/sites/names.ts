@@ -4,7 +4,7 @@ const ORD = ["", "first", "second", "third", "fourth", "fifth", "sixth", "sevent
 export const ordinal = (n: number) => ORD[n] ?? `${n}th`;
 
 /** "Hamza & Ayesha", or "Ayla's fifth birthday". */
-export const siteTitle = (s: WeddingSite) => (s.kid ? `${s.kid.name}'s ${ordinal(s.kid.age)} birthday` : `${s.groom} & ${s.bride}`);
+export const siteTitle = (s: WeddingSite) => (s.kid?.aqiqah ? `Aqiqah of ${s.kid.name}` : s.kid ? `${s.kid.name}'s ${ordinal(s.kid.age)} birthday` : `${s.groom} & ${s.bride}`);
 
 /** Who receives the replies: "the Rehman and Malik families", or "Mr & Mrs Ahmed". */
 export const hostsLine = (s: WeddingSite) =>

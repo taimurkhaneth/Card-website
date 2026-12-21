@@ -245,8 +245,12 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
       <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample websites</p>
       <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Open one as a guest would</h2>
       <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[60ch]">Every family has a private link that greets them by name and shows only their events and seats. All names, families and venues in the samples are fictional.</p>
-      {(["wedding", "birthday"] as const).map(k => (
+      {(["wedding", "birthday", "aqiqah"] as const).map(k => (
         <div key={k}>
+          {k === "aqiqah" && <>
+            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Aqiqah websites</h2>
+            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A gentle website to welcome a new baby, with Bismillah, the meaning of the name, the Aqiqah details and a place for every family&rsquo;s duas.</p>
+          </>}
           {k === "birthday" && <>
             <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Birthday websites</h2>
             <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A little website for a child&rsquo;s birthday, with a playful opening and a reply for each invited family.</p>
