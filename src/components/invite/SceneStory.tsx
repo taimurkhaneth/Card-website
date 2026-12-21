@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Content, EventItem, GuestView, SceneFx, ScenePage, SceneSpec } from "@/lib/types";
 import { calendarLink, fmtDate, fmtDay, fmtTime, mapLink } from "@/lib/format";
@@ -153,6 +154,14 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
   const [stage, setStage] = useState<"closed" | "opening" | "story">(mode === "editor" ? "story" : "closed");
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
+  // While the guest is reading the details below the card, the pages wait for them.
+  const box = useRef<HTMLElement>(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const io = new IntersectionObserver(([x]) => setAway(x.intersectionRatio < .45), { threshold: [0, .45, 1] });
+    io.observe(el); return () => io.disconnect();
+  }, []);
   const [round, setRound] = useState(0);
   const touch = useRef<{ x: number; y: number; t: number } | null>(null);
   const cur = slides[Math.min(at, slides.length - 1)];
@@ -166,10 +175,10 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
 
   // Pages turn by themselves; the guest can swipe, tap, or pause.
   useEffect(() => {
-    if (stage !== "story" || paused || !cur?.ms) return;
+    if (stage !== "story" || paused || away || !cur?.ms) return;
     const t = setTimeout(() => go(1), cur.ms);
     return () => clearTimeout(t);
-  }, [stage, paused, at, cur, go, round]);
+  }, [stage, paused, away, at, cur, go, round]);
   useEffect(() => {
     const vis = () => setPaused(p => (document.hidden ? true : p));
     document.addEventListener("visibilitychange", vis);
@@ -193,7 +202,7 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
   const O = spec.opening;
   const [ax, ay] = spec.at ?? [50, 50];
   return (
-    <section className={`ss ss-${O} ss-${stage}`} aria-roledescription="story" aria-label="Invitation story">
+    <section ref={box} className={`ss ss-${O} ss-${stage}`} aria-roledescription="story" aria-label="Invitation story">
       <div className="ss-track" onPointerDown={down} onPointerUp={up}>
         {slides.map((s, k) => (
           <div key={`${k}-${round}`} className={`ss-page ${k === at ? "on" : k < at ? "past" : "next"} ${stage === "story" ? "live" : ""}`} aria-hidden={k !== at}>
@@ -243,6 +252,15 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
               : <button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused}>{paused ? "Play" : "Pause"}</button>}
           </div>
           <p className="ss-down" aria-hidden>Scroll for details</p>
+          {away && (() => {
+            const nx = slides[at + 1];
+            const label = !nx ? "Back to the card" : nx.kind === "event" && nx.e ? `Next page: ${nx.e.name}` : nx.kind === "family" ? "Next page: the family" : nx.kind === "verse" ? "Next page: the verse" : "Next page";
+            return createPortal(
+              <button type="button" className="ss-next" onClick={() => { box.current?.scrollIntoView({ behavior: "smooth" }); if (nx) setTimeout(() => go(1), 450); }}>
+                <span aria-hidden>↑</span> {label}
+              </button>, document.body,
+            );
+          })()}
         </>
       )}
     </section>

@@ -115,6 +115,12 @@
 .ss-open-night.go .ss-veil { opacity: 0; }
 .ss-night.ss-closed .ss-moon { animation: none; opacity: 0; }
 
+/* while reading the details: back up to the card, on to the next page */
+.ss-next { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px;
+  border: 0; border-radius: 999px; background: #3B2F24; color: #FFF7E8; font-family: var(--f-display); font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .5); animation: ss-up .4s ease both; }
+.ss-next span { font-size: 18px; }
+
 /* controls */
 .ss-bars { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 10; display: flex; gap: 4px; pointer-events: none; }
 .ss-bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .4); overflow: hidden; box-shadow: 0 0 2px rgba(0, 0, 0, .3); }
