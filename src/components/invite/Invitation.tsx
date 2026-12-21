@@ -5,6 +5,7 @@ import type { ArtSpec, Content, EventItem, Fonts, GuestView, Layout, Palette } f
 import { calendarLink, dateParts, fmtDate, fmtDay, fmtTime, mapLink, parseDate, telLink, waLink } from "@/lib/format";
 import { Openings } from "./Openings";
 import { Covers } from "./Covers";
+import { SceneStory } from "./SceneStory";
 import { Flourish, LeafSprig, Marigold, StarDivider, Star8 } from "./Ornaments";
 import { namesOf } from "./names";
 import "./fonts";
@@ -107,7 +108,9 @@ export default function Invitation(props: Props) {
       )}
 
       <div className="inv-page" aria-hidden={!opened}>
-        <Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} />
+        {template.art?.scene
+          ? <SceneStory spec={template.art.scene} content={content} events={visibleEvents} guest={guest} mode={mode} onStart={startMusic} />
+          : <Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} />}
 
         <div className="inv-body">
           {guest && (

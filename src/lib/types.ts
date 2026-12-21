@@ -21,7 +21,42 @@ export type ArtSpec = {
   accent?: string;            // highlight colour (kids badge and names, Aqiqah baby name)
   bg?: string;                // ground colour of the word area
   fixed?: boolean;            // static card: the artwork already carries its wording, shown as drawn
+  /** Layered animated cards: an opening, then pages that turn by themselves (see SceneStory). */
+  scene?: SceneSpec;
   sample?: { kicker?: string; title?: string; sub?: string; name?: string; age?: string; urdu?: string; venue?: string; closing?: string };
+};
+/** Small moving things on a page. */
+export type SceneFx = "petals" | "gold" | "stars" | "birds" | "doves" | "lanterns" | "garlands" | "swing" | "parrots" | "moon";
+export type ScenePage = {
+  role: "cover" | "verse" | "event" | "family" | "end";
+  bg: string;
+  /** Event pages: words in the event name that pick this picture (lower case). No match list = any event. */
+  match?: string[];
+  dark?: boolean;
+  /** Where the words sit, % of the page height. */
+  text?: [number, number];
+  /** Words width, % of the page (default 82). */
+  w?: number;
+  frame?: string; frameLit?: string;
+  fx?: SceneFx[];
+  /** Names on one line, with a stronger light behind the words (pages with a frame in front). */
+  inline?: boolean;
+};
+export type SceneSpec = {
+  opening: "envelope" | "doors" | "curtains" | "shutters" | "night";
+  closed: string; open?: string;
+  /** The point the camera flies into, % of the picture. */
+  at?: [number, number];
+  /** Wax seal on the closed envelope, % of the picture, and its width in %. */
+  seal?: [number, number, number];
+  hint: string;
+  pages: ScenePage[];
+  sprites?: { lantern?: string; garland?: string; swing?: string; parrots?: string; moon?: string };
+  nameColor?: string;
+  /** Sample wording for the demo. */
+  family?: { title: string; urdu: string; names: string[] };
+  events?: { name: string; days: number; time: string; venue: string; address: string; dress?: string; note?: string }[];
+  couple?: { groom: string; bride: string; groomFamily: string; brideFamily: string };
 };
 export type Kind = "wedding" | "birthday" | "event";
 export type Plan = "none" | "basic" | "guests";
@@ -92,6 +127,9 @@ export type Content = {
   showRsvp: boolean;
   showWishes: boolean;
   rsvpBy: string;
+  /** Layered cards: the family page, one name per line, with an optional heading. */
+  familyTitle?: string;
+  familyList?: string;
 };
 
 export type EventItem = {

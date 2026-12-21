@@ -7,6 +7,8 @@ import { dateParts } from "@/lib/format";
 import { namesOf } from "./names";
 import { phArt } from "@/lib/ph";
 import { Ambient, themeFor } from "./Ambient";
+import { Birds } from "./SceneStory";
+import "./scene.css";
 import "@fontsource/pacifico/400.css";
 import "@fontsource/fredoka/500.css";
 import "@fontsource/fredoka/600.css";
@@ -222,6 +224,7 @@ export function ArtCard({ art, content, first, eventCount, still, bare }: { art:
     <div className={`art-card art-full ${art.dark ? "is-dark" : ""} ${art.style ? `has-style aws-${art.style}` : ""} ${still || bare ? "" : "is-live"}`}>
       <img className="art-img" src={art.image} alt="" draggable={false} fetchPriority="high" style={{ background: phArt(art.image) }} />
       {!still && !bare && <Ambient theme={themeFor(art.style, art.image, art.dark)} />}
+      {!still && !bare && (!art.style || art.style === "wedding" || art.style === "anniv") && <Birds light={art.dark} n={2} />}
       {bare ? null : <>
       {art.style === "kids" && (content.ageText || art.sample?.age) && (
         <span className="aw-badge" style={{ background: art.accent }} aria-hidden>{(content.ageText || art.sample?.age || "").slice(0, 2)}</span>

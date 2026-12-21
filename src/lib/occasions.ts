@@ -25,7 +25,7 @@ export const OCCASIONS: Occasion[] = [
     line: "Nikkah, Mehndi, Baraat, Walima and every function between",
     heading: "Wedding invitations, every function in one link",
     intro: "Mehndi, Nikkah, Baraat and Walima in one invitation, with a separate link for each function and a personal link for every family.",
-    designs: ["lily-arch", "royal-mughal", "shalimar-garden", "night-garden", "vellum-seal", "walima-elegance", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal", "rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
+    designs: ["shaadi-ka-safar", "shahi-khat", "mehrab-e-nikah", "chand-raat-baraat", "mehndi-jharokha", "peela-jora", "lily-arch", "royal-mughal", "shalimar-garden", "night-garden", "vellum-seal", "walima-elegance", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal", "rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
     preview: "lily-arch",
   },
   {

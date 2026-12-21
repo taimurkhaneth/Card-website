@@ -8,7 +8,8 @@ import { seedTemplates } from "./seed-templates";
 import { artTemplates as artTemplates1, ART_FONTS } from "./art-templates";
 import { artTemplates2 } from "./art-templates-2";
 import { staticTemplates, STATIC_SLUGS } from "./art-templates-static";
-const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates];
+import { sceneTemplates, SCENE_SLUGS, SCENE_PRICES } from "./art-templates-scene";
+const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -271,6 +272,13 @@ function seed(db: DatabaseSync) {
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_all_animated'").get()) {
     db.prepare(`UPDATE templates SET format = 'animated' WHERE format = 'static' AND slug NOT IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_all_animated', '1')").run();
+  }
+  // Layered animated cards are always Animated; placed first and priced once, then admin decides.
+  db.prepare(`UPDATE templates SET format = 'animated' WHERE slug IN (${SCENE_SLUGS.map(() => "?").join(",")})`).run(...SCENE_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_scene_v1'").get()) {
+    SCENE_SLUGS.forEach((slug, i) => db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = ?, price_usd = ? WHERE slug = ?")
+      .run(-400 + i, SCENE_PRICES[slug] ?? 6500, SCENE_PRICES[slug] ? 65 : 45, slug));
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene_v1', '1')").run();
   }
   // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
