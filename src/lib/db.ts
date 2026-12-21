@@ -291,6 +291,12 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET price_pkr = 4500, price_usd = 32 WHERE occasion = 'Aqiqah'").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_price_bday_aqiqah_v1', '1')").run();
   }
+  // Owner's prices for single-event cards with a guest list: birthday Rs 5,000, Aqiqah Rs 4,500. Once.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_price_kids_v1'").get()) {
+    db.prepare("UPDATE templates SET price_pkr = 5000, price_usd = 35 WHERE format = 'animated' AND kind = 'birthday'").run();
+    db.prepare("UPDATE templates SET price_pkr = 4500, price_usd = 32 WHERE format = 'animated' AND occasion = 'Aqiqah'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_price_kids_v1', '1')").run();
+  }
   // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static_cards'").get()) {
