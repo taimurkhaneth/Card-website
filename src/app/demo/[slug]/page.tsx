@@ -25,7 +25,7 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   const content = { ...demo.content, musicUrl: demo.content.musicUrl || t.music || "" };
   const card = (
     <Invitation mode="demo" template={t} content={content} events={events}
-      notice={embed ? undefined : t.art?.fixed ? "Sample card. We prepare it with your names and dates." : "Sample invitation. Your own names and dates go here."} brand={getSetting("site_name")} />
+      brand={getSetting("site_name")} />
   );
   if (embed) return card;
   if (phone) return <>{card}<style>{".inv-notice{top:58px!important}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"}</style></>;

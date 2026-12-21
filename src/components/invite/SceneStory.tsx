@@ -39,6 +39,21 @@ function slidesFor(spec: SceneSpec, content: Content, events: EventItem[], hasFa
 }
 
 /** Little birds crossing the sky, drawn in the browser. */
+/* The name colour is chosen for the light pages; on a dark page (or a pale colour on a light page) it is
+   lightened or deepened so the names and the Arabic line always stand out from the picture. */
+function lum(hex: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim()); if (!m) return -1;
+  const n = parseInt(m[1], 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
+function readableName(color: string | undefined, dark: boolean) {
+  if (!color) return "var(--gold)";
+  const L = lum(color); if (L < 0) return color;
+  if (dark && L < .4) return `color-mix(in srgb, ${color} 28%, #FFF1CF)`;
+  if (!dark && L > .45) return `color-mix(in srgb, ${color} 55%, #2A1E16)`;
+  return color;
+}
+
 export function Birds({ light, n = 3 }: { light?: boolean; n?: number }) {
   return (
     <div className="ss-birds" aria-hidden>
@@ -92,7 +107,7 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
   const n = namesOf(content);
   const p = s.page;
   const [t0, t1] = p.text ?? [7, 46];
-  const style = { top: `${t0}%`, height: `${t1 - t0}%`, width: `${p.w ?? 82}%`, left: `${p.x ?? 50}%`, ["--name" as string]: spec.nameColor ?? "var(--gold)" } as CSSProperties;
+  const style = { top: `${t0}%`, height: `${t1 - t0}%`, width: `${p.w ?? 82}%`, left: `${p.x ?? 50}%`, ["--name" as string]: readableName(spec.nameColor, !!p.dark) } as CSSProperties;
   // Long details shrink to fit the space the picture leaves for words.
   const outer = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -284,8 +299,9 @@ export function SceneStory({ spec, content, events, guest, mode, onStart, cover 
             const nx = slides[at + 1];
             const label = !nx ? "Back to the card" : nx.kind === "event" && nx.e ? `Next page: ${nx.e.name}` : nx.kind === "family" ? "Next page: the family" : nx.kind === "verse" ? "Next page: the verse" : "Next page";
             return createPortal(
-              <button type="button" className="ss-next" onClick={() => { box.current?.scrollIntoView({ behavior: "smooth" }); if (nx) setTimeout(() => go(1), 450); }}>
-                <span aria-hidden>↑</span> {label}
+              <button type="button" className="ss-next" aria-label={label} title={label} onClick={() => { box.current?.scrollIntoView({ behavior: "smooth" }); if (nx) setTimeout(() => go(1), 450); }}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 14l6-6 6 6" /></svg>
+                <span className="ss-dots" aria-hidden>{slides.map((_, k) => <i key={k} className={k === (nx ? at + 1 : 0) ? "on" : ""} />)}</span>
               </button>, document.body,
             );
           })()}
