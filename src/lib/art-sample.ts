@@ -3,9 +3,11 @@ import type { ArtSpec, Content } from "./types";
 /** Puts a design's own sample wording into new or demo content, so it opens looking like the artwork it came from. */
 export function applyArtSample<E extends { venue: string; address: string }>(content: Content, events: E[], art: ArtSpec | null | undefined): { content: Content; events: E[] } {
   const sc = art?.scene;
-  if (sc && content.kind === "wedding") {
+  if (sc) {
     const c: Content = { ...content };
-    if (sc.couple) { c.groomName = sc.couple.groom; c.brideName = sc.couple.bride; c.groomFamily = sc.couple.groomFamily; c.brideFamily = sc.couple.brideFamily; }
+    if (sc.child && content.kind === "birthday") { c.personName = sc.child.name; c.ageText = sc.child.age; if (sc.child.intro) c.intro = sc.child.intro; if (sc.child.message) c.message = sc.child.message; c.hashtag = ""; }
+    if (sc.title && content.kind === "event") { c.eventTitle = sc.title.title; if (sc.title.intro) c.intro = sc.title.intro; if (sc.title.message) c.message = sc.title.message; if (sc.title.closing) c.closing = sc.title.closing; c.showBismillah = true; }
+    if (sc.couple && content.kind === "wedding") { c.groomName = sc.couple.groom; c.brideName = sc.couple.bride; c.groomFamily = sc.couple.groomFamily; c.brideFamily = sc.couple.brideFamily; }
     if (!sc.events?.length || !events.length) return { content: c, events };
     const day = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
     const ev = sc.events.map((x, i) => ({ ...events[Math.min(i, events.length - 1)], ...(("id" in events[0]) ? { id: `demo-${i}` } : {}),

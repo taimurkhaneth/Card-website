@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 /** Every live demo in one place: animated cards first, then the invitation websites. */
 export default function LiveDemo() {
-  const cards = listTemplates({ activeOnly: true }).filter(t => t.format === "animated" && t.art).slice(0, 12);
+  const cards = listTemplates({ activeOnly: true }).filter(t => t.format === "animated" && t.art).slice(0, 30);
   const sites = SAMPLES as { slug: string; name: string; line: string; kind?: string }[];
   return (
     <div className="nr-wrap pt-12 pb-24">

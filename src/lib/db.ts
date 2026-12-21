@@ -9,7 +9,9 @@ import { artTemplates as artTemplates1, ART_FONTS } from "./art-templates";
 import { artTemplates2 } from "./art-templates-2";
 import { staticTemplates, STATIC_SLUGS } from "./art-templates-static";
 import { sceneTemplates, SCENE_SLUGS, SCENE_PRICES } from "./art-templates-scene";
-const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates];
+import { sceneTemplates2, SCENE2_SLUGS, SCENE2_PRICE } from "./art-templates-scene2";
+import { staticTemplates2, STATIC2_SLUGS } from "./art-templates-static2";
+const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates, ...sceneTemplates2, ...staticTemplates2];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -296,6 +298,19 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET price_pkr = 5000, price_usd = 35 WHERE format = 'animated' AND kind = 'birthday'").run();
     db.prepare("UPDATE templates SET price_pkr = 4500, price_usd = 32 WHERE format = 'animated' AND occasion = 'Aqiqah'").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_price_kids_v1', '1')").run();
+  }
+  // The 24 layered cards of December 2026: always Animated; switched on, placed and priced once.
+  db.prepare(`UPDATE templates SET format = 'animated' WHERE slug IN (${SCENE2_SLUGS.map(() => "?").join(",")})`).run(...SCENE2_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_scene2_v1'").get()) {
+    sceneTemplates2.forEach((t, i) => { const pk = SCENE2_PRICE(t);
+      db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = ?, price_usd = ? WHERE slug = ?").run(-380 + i, pk, pk >= 5000 ? 35 : pk >= 4500 ? 32 : 29, t.slug); });
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene2_v1', '1')").run();
+  }
+  // The 39 new still cards: always Static; switched on, placed and priced once.
+  db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC2_SLUGS.map(() => "?").join(",")})`).run(...STATIC2_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static2_v1'").get()) {
+    STATIC2_SLUGS.forEach((slug, i) => db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = 1500, price_usd = 12 WHERE slug = ?").run(-360 + i, slug));
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_static2_v1', '1')").run();
   }
   // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);

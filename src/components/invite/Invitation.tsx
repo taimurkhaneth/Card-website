@@ -112,10 +112,10 @@ export default function Invitation(props: Props) {
       <div className="inv-page" aria-hidden={!opened}>
         {template.art?.scene
           ? <SceneStory spec={template.art.scene} content={content} events={visibleEvents} guest={guest} mode={mode} onStart={startMusic} />
-          : template.art && template.art.variant === "full" && layout === "art"
+          : template.art && template.art.variant === "full" && layout === "art" && !template.art.still
           ? <SceneStory spec={sceneFromArt(template.art)} content={content} events={visibleEvents} guest={guest} mode={mode} onStart={startMusic}
               cover={<ArtCard art={template.art} content={content} first={first} eventCount={visibleEvents.length} />} />
-          : <Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} />}
+          : <Covers layout={layout} content={content} first={first} art={template.art} eventCount={visibleEvents.length} still={!!template.art?.still} />}
 
         <div className="inv-body">
           {guest && (

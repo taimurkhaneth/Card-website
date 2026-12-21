@@ -7,6 +7,7 @@ export type Layout = "mehrab" | "curtain" | "floral" | "mehndi" | "modern" | "re
 
 /** An illustrated design: the artwork is a picture, the words are written live over it. */
 export type ArtSpec = {
+  still?: boolean;            // a still card: shown as one picture with no movement
   variant: "card" | "full";   // card: picture panel above words on paper; full: words inside the painting
   image: string;              // /designs/<slug>.webp
   top: number;                // full: where the words start, % of the card height
@@ -27,6 +28,12 @@ export type ArtSpec = {
 };
 /** Small moving things on a page. */
 export type SceneFx = "petals" | "gold" | "stars" | "birds" | "doves" | "lanterns" | "garlands" | "swing" | "parrots" | "moon";
+/** A picture placed on a page that moves (see the ss-a-* animations in scene.css). x, y: centre, % of the picture; w: width, % of the picture. */
+export type SceneProp = {
+  src: string; x: number; y: number; w: number;
+  anim?: "pop" | "float" | "sway" | "swing" | "walk" | "waddle" | "swim" | "fly" | "flyin" | "flutter" | "rise" | "drift" | "spin" | "launch" | "roll" | "bloom" | "fade" | "draw" | "twinkle" | "bounce" | "stamp" | "six" | "drop" | "flip" | "write" | "rock" | "hop";
+  delay?: number; dur?: number; z?: number; flip?: boolean;
+};
 export type ScenePage = {
   role: "cover" | "verse" | "event" | "family" | "end";
   bg: string;
@@ -41,9 +48,12 @@ export type ScenePage = {
   fx?: SceneFx[];
   /** Names on one line, with a stronger light behind the words (pages with a frame in front). */
   inline?: boolean;
+  props?: SceneProp[];
+  /** Evening light over the picture. */
+  tint?: "dusk";
 };
 export type SceneSpec = {
-  opening: "envelope" | "doors" | "curtains" | "shutters" | "night" | "none";
+  opening: "envelope" | "doors" | "curtains" | "shutters" | "night" | "none" | "lift";
   /** Picture shape, height ÷ width (default 16/9). Other shapes are shown whole, on a soft copy of themselves. */
   aspect?: number;
   closed: string; open?: string;
@@ -59,6 +69,10 @@ export type SceneSpec = {
   family?: { title: string; urdu: string; names: string[] };
   events?: { name: string; days: number; time: string; venue: string; address: string; dress?: string; note?: string }[];
   couple?: { groom: string; bride: string; groomFamily: string; brideFamily: string };
+  /** Birthday sample: the child and the age. */
+  child?: { name: string; age: string; intro?: string; message?: string };
+  /** Aqiqah and other events: the sample title and wording. */
+  title?: { title: string; intro?: string; message?: string; closing?: string };
 };
 export type Kind = "wedding" | "birthday" | "event";
 export type Plan = "none" | "basic" | "guests";

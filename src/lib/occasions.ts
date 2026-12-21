@@ -25,7 +25,7 @@ export const OCCASIONS: Occasion[] = [
     line: "Nikkah, Mehndi, Baraat, Walima and every function between",
     heading: "Wedding invitations, every function in one link",
     intro: "Mehndi, Nikkah, Baraat and Walima in one invitation, with a separate link for each function and a personal link for every family.",
-    designs: ["shaadi-ka-safar", "shahi-khat", "mehrab-e-nikah", "chand-raat-baraat", "mehndi-jharokha", "peela-jora", "lily-arch", "royal-mughal", "shalimar-garden", "night-garden", "vellum-seal", "walima-elegance", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal", "rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
+    designs: ["shaadi-ka-safar", "noor-un-ala-noor", "ghoray-ki-sawari", "dholki-dhamaal", "mehndi-paper-garden", "shaam-e-walima", "sehan-e-masjid", "qubool-hai", "andalus-garden", "shahi-khat", "mehrab-e-nikah", "chand-raat-baraat", "mehndi-jharokha", "peela-jora", "st-mehndi-flat-lay", "st-sehra-flowers", "st-pen-and-rings", "st-swan-garden", "st-dupatta-canopy", "st-doli-procession", "st-gold-arch", "st-long-table", "st-bangles-gajra", "st-mehndi-thaal", "st-paisley-gold", "st-bridal-train", "st-fort-fireworks", "st-jaali-light", "st-jasmine-mehrab", "st-chhuaray-tray", "st-chandelier-hall", "st-blue-pottery", "st-pearls-satin", "lily-arch", "royal-mughal", "shalimar-garden", "night-garden", "vellum-seal", "walima-elegance", "azure-palace", "peony-blush", "whispering-lotus", "burgundy-royal", "rasm", "aubergine-darbar", "gulnar", "shahi-darbar", "noor-e-mehrab", "genda-raat", "noor", "reel", "neelam", "safed-mehrab", "gul-e-lala", "dholki-nights", "sada", "haramain"],
     preview: "lily-arch",
   },
   {
@@ -33,7 +33,7 @@ export const OCCASIONS: Occasion[] = [
     line: "First birthdays, milestones and themed parties",
     heading: "Birthday invitations that open like a present",
     intro: "A gift box that pops open, a big age number and every party detail. Replies come straight to your dashboard, so you know how much cake to order.",
-    designs: ["petal-cake", "confetti-party", "little-prince", "gul-e-lala", "noor", "sada"],
+    designs: ["silly-goose", "fairy-mushroom-village", "cake-wish", "butterfly-meadow", "little-astronaut", "ahoy-little-sailor", "toy-train-express", "little-cricket-star", "st-gingham-party", "st-race-day", "st-balloon-bunny", "st-under-the-rainbow", "st-crayon-party", "st-brick-builder", "st-little-bakery", "st-little-gardener", "st-rococo-garden", "st-bicycle-ride", "petal-cake", "confetti-party", "little-prince", "gul-e-lala", "noor", "sada"],
     preview: "petal-cake",
   },
   {
@@ -57,8 +57,8 @@ export const OCCASIONS: Occasion[] = [
     line: "Welcoming a new baby with family and prayers",
     heading: "Aqiqah invitations",
     intro: "Share the news and the gathering in one link, with directions, timings and a place for family to send their duas.",
-    designs: ["little-lilac-bear", "sufi-serenity", "safed-mehrab", "haramain", "gul-e-lala", "rasm"],
-    preview: "little-lilac-bear",
+    designs: ["chand-tara-cradle", "name-in-gold", "little-lamb-meadow", "kashti-e-nuh", "garden-of-duas", "first-rehal", "balloon-blessings", "building-blocks", "st-swaddled-moon", "st-cloud-cradle", "st-booties-blossom", "st-little-lantern", "st-olive-blessings", "st-dates-and-milk", "st-mosque-mobile", "st-teddy-basket", "st-prayer-mat", "st-little-nest", "little-lilac-bear", "sufi-serenity", "safed-mehrab", "haramain", "gul-e-lala", "rasm"],
+    preview: "chand-tara-cradle",
   },
   {
     key: "baby", label: "Baby and family", group: "Baby and family", kind: "event",

@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import type { Content, EventItem, GuestView, SceneFx, ScenePage, SceneSpec } from "@/lib/types";
+import type { Content, EventItem, GuestView, SceneFx, ScenePage, SceneProp, SceneSpec } from "@/lib/types";
 import { calendarLink, fmtDate, fmtDay, fmtTime, mapLink } from "@/lib/format";
 import { namesOf } from "./names";
 import { Ambient } from "./Ambient";
@@ -52,6 +52,17 @@ export function Birds({ light, n = 3 }: { light?: boolean; n?: number }) {
   );
 }
 
+/** Pictures on the page that move: placed by their centre in % of the picture. */
+function Props({ props }: { props?: SceneProp[] }) {
+  if (!props?.length) return null;
+  return <>{props.map((p, k) => (
+    <span key={k} className="ss-prop" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, zIndex: p.z ?? 4 }} aria-hidden>
+      <img src={p.src} alt="" className={`ss-a-${p.anim ?? "fade"} ${p.flip ? "ss-flipx" : ""}`} decoding="async" draggable={false}
+        style={{ animationDelay: `${p.delay ?? 0}s`, ...(p.dur ? { animationDuration: `${p.dur}s` } : {}) }} />
+    </span>
+  ))}</>;
+}
+
 function Fx({ fx, spec, dark }: { fx?: SceneFx[]; spec: SceneSpec; dark?: boolean }) {
   if (!fx?.length) return null;
   const S = spec.sprites ?? {};
@@ -98,9 +109,9 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
     body = <>
       {content.showBismillah && L("ss-bism", BISMILLAH, { lang: "ar" })}
       {L("ss-kick", content.intro || "Together with their families")}
-      <h1 className="ss-names"><span className="ss-write" style={{ animationDelay: "1s" }}>{n.a}</span>{n.b && <><span className="ss-amp ss-l" style={{ animationDelay: "2.2s" }}>&amp;</span><span className="ss-write" style={{ animationDelay: "2.5s" }}>{n.b}</span></>}</h1>
+      <h1 className={`ss-names ${content.kind === "event" ? "ss-names-sm" : ""}`}><span className="ss-write" style={{ animationDelay: "1s" }}>{n.a}</span>{n.b && <><span className="ss-amp ss-l" style={{ animationDelay: "2.2s" }}>&amp;</span><span className="ss-write" style={{ animationDelay: "2.5s" }}>{n.b}</span></>}</h1>
       {(i += 6, null)}
-      {content.kind === "birthday" && content.ageText && L("ss-kick", `turns ${content.ageText}`)}
+      {content.kind === "birthday" && content.ageText && L("ss-age", <><span>turns</span><b>{content.ageText}</b></>)}
       {first?.date && L("ss-date", `${fmtDay(first.date)} · ${fmtDate(first.date)}`)}
     </>;
   } else if (s.kind === "verse") {
@@ -137,8 +148,9 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
   } else if (s.kind === "end") {
     body = <>
       {content.kind === "wedding" && L("ss-bism", "اللّٰهُمَّ بَارِكْ لَهُمَا", { lang: "ar" })}
+      {content.kind === "event" && content.showBismillah && L("ss-bism", "بَارَكَ اللّٰهُ", { lang: "ar" })}
       {L("ss-kick", content.closing || "Your presence will be our honour")}
-      <h2 className="ss-names ss-names-sm"><span className="ss-write" style={{ animationDelay: ".8s" }}>{n.b ? `${n.a} & ${n.b}` : n.a}</span></h2>
+      <h2 className="ss-names ss-names-sm"><span className="ss-write" style={{ animationDelay: ".8s" }}>{n.b ? `${n.a} & ${n.b}` : content.kind === "birthday" ? `${n.a}${content.ageText ? ` turns ${content.ageText}` : ""}` : n.a}</span></h2>
       {(i += 3, null)}
       {L("ss-acts", <>
         {content.showRsvp && <button type="button" className="ss-btn ss-btn-main" onClick={() => document.querySelector(".inv-rsvp")?.scrollIntoView({ behavior: "smooth" })}>Reply now</button>}
@@ -180,7 +192,7 @@ export function SceneStory({ spec, content, events, guest, mode, onStart, cover 
   const open = () => {
     if (stage !== "closed") return;
     setStage("opening"); onStart();
-    setTimeout(() => setStage("story"), spec.opening === "night" ? 900 : 2600);
+    setTimeout(() => setStage("story"), spec.opening === "night" || spec.opening === "lift" ? 900 : 2600);
   };
   const go = useCallback((d: number) => setAt(a => Math.max(0, Math.min(slides.length - 1, a + d))), [slides.length]);
 
@@ -223,7 +235,9 @@ export function SceneStory({ spec, content, events, guest, mode, onStart, cover 
               <img src={s.page.bg} alt="" className="ss-bg" loading={k < 2 ? "eager" : "lazy"} decoding="async" />
               {s.page.frame && <img src={s.page.frame} alt="" className="ss-frame" loading={k < 2 ? "eager" : "lazy"} />}
               {s.page.frameLit && <img src={s.page.frameLit} alt="" className="ss-frame ss-frame-lit" loading="lazy" />}
+              {s.page.tint && <span className={`ss-tint ss-tint-${s.page.tint}`} aria-hidden />}
               {(k === at || Math.abs(k - at) === 1) && <Fx fx={s.page.fx} spec={spec} dark={s.page.dark} />}
+              {k === at && stage !== "closed" && <Props props={s.page.props} />}
               {k === at && stage === "story" && <Words s={s} content={content} spec={spec} family={family} />}
               </>}
             </div>
@@ -237,7 +251,7 @@ export function SceneStory({ spec, content, events, guest, mode, onStart, cover 
           {O === "curtains" ? <>
             <div className="ss-half ss-half-l" style={{ backgroundImage: `url(${spec.closed})` }} />
             <div className="ss-half ss-half-r" style={{ backgroundImage: `url(${spec.closed})` }} />
-          </> : O === "night" ? <div className="ss-veil" /> : <>
+          </> : O === "night" || O === "lift" ? <div className="ss-veil" /> : <>
             {spec.open && <img src={spec.open} alt="" className="ss-o-open" />}
             <img src={spec.closed} alt="" className="ss-o-closed" fetchPriority="high" />
           </>}
