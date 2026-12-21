@@ -8,7 +8,8 @@ type Props = { fromPkr: number; fromUsd: number; guestPkr: number; guestUsd: num
 /** Our main products at a glance: price in Pakistan and abroad, and how long each takes. */
 const PRODUCTS: { name: string; pkr: string; usd: string; days: string; what: string }[] = [
   { name: "Static card with music", pkr: "Rs 1,500", usd: "$12", days: "1 day", what: "One of our illustrated designs with your names, details and music, shared as a link" },
-  { name: "Animated card", pkr: "Rs 4,000 to 9,000", usd: "$29 to $59", days: "2 days", what: "A card that opens and moves as guests tap it, with music" },
+  { name: "Animated card", pkr: "Rs 4,000 to 6,000", usd: "$29 to $45", days: "2 days", what: "A card that opens and moves as guests tap it, with music. The price depends on what you need" },
+  { name: "Shaadi ka Safar (the whole wedding story)", pkr: "Rs 9,000", usd: "$65", days: "2 to 3 days", what: "One animated card with a painted page for every celebration, the family page and replies. With an MP4 video for WhatsApp Status: Rs 9,500" },
   { name: "Invitation website", pkr: "Rs 7,500 to 15,000", usd: "$59 to $99", days: "2 to 4 days", what: "A birthday, Aqiqah or wedding website from our themes, with your names in English and Urdu, all your events, replies and a replies page, shared as one link" },
   { name: "Website with private family links", pkr: "About Rs 17,000", usd: "$119", days: "3 to 4 days", what: "The website above, plus a private link for each family that greets them by name, shows only their events and seats, and records their reply" },
   { name: "Fully custom website", pkr: "Rs 17,000 to 19,000", usd: "$149", days: "3 to 4 days", what: "A new idea and new artwork made only for you, with previews of our progress along the way" },

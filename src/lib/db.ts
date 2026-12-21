@@ -280,6 +280,11 @@ function seed(db: DatabaseSync) {
       .run(-400 + i, SCENE_PRICES[slug] ?? 6500, SCENE_PRICES[slug] ? 65 : 45, slug));
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene_v1', '1')").run();
   }
+  // Owner's prices: animated cards start at Rs 4,000 (up to 6,000 by what the client needs); the story card stays at 9,000. Once.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_price_animated_v1'").get()) {
+    db.prepare("UPDATE templates SET price_pkr = 4000, price_usd = 29 WHERE format = 'animated' AND slug != 'shaadi-ka-safar'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_price_animated_v1', '1')").run();
+  }
   // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static_cards'").get()) {

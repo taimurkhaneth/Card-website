@@ -34,7 +34,7 @@ export function PhoneStage({ children, stage, top, design, kind, backdrop, site 
     if (!wide) return;
     const fit = () => {
       const h = window.innerHeight - (kind === "demo" || site?.sample ? 150 : 90);
-      setScale(Math.min(1, Math.max(.55, h / 868)));
+      setScale(Math.min(1, Math.max(.55, h / 858)));
     };
     fit(); window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -66,7 +66,7 @@ export function PhoneStage({ children, stage, top, design, kind, backdrop, site 
         </header>
       )}
       <div className="ps-floor" ref={box}>
-        <div className="ps-slot" style={{ width: 414 * scale, height: 868 * scale }}>
+        <div className="ps-slot" style={{ width: 404 * scale, height: 858 * scale }}>
         <div className="ps-phone" style={{ transform: `scale(${scale})` }}>
           <span className="ps-btn-side l1" aria-hidden /><span className="ps-btn-side l2" aria-hidden /><span className="ps-btn-side r1" aria-hidden />
           <div className="ps-screen">

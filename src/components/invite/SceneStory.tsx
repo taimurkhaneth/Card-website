@@ -197,17 +197,20 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
       <div className="ss-track" onPointerDown={down} onPointerUp={up}>
         {slides.map((s, k) => (
           <div key={`${k}-${round}`} className={`ss-page ${k === at ? "on" : k < at ? "past" : "next"} ${stage === "story" ? "live" : ""}`} aria-hidden={k !== at}>
-            <img src={s.page.bg} alt="" className="ss-bg" loading={k < 2 ? "eager" : "lazy"} decoding="async" />
-            {s.page.frame && <img src={s.page.frame} alt="" className="ss-frame" loading={k < 2 ? "eager" : "lazy"} />}
-            {s.page.frameLit && <img src={s.page.frameLit} alt="" className="ss-frame ss-frame-lit" loading="lazy" />}
-            {(k === at || Math.abs(k - at) === 1) && <Fx fx={s.page.fx} spec={spec} dark={s.page.dark} />}
-            {k === at && stage === "story" && <Words s={s} content={content} spec={spec} family={family} />}
+            <div className="ss-canvas">
+              <img src={s.page.bg} alt="" className="ss-bg" loading={k < 2 ? "eager" : "lazy"} decoding="async" />
+              {s.page.frame && <img src={s.page.frame} alt="" className="ss-frame" loading={k < 2 ? "eager" : "lazy"} />}
+              {s.page.frameLit && <img src={s.page.frameLit} alt="" className="ss-frame ss-frame-lit" loading="lazy" />}
+              {(k === at || Math.abs(k - at) === 1) && <Fx fx={s.page.fx} spec={spec} dark={s.page.dark} />}
+              {k === at && stage === "story" && <Words s={s} content={content} spec={spec} family={family} />}
+            </div>
           </div>
         ))}
       </div>
 
       {stage !== "story" && (
         <div className={`ss-open ss-open-${O} ${stage === "opening" ? "go" : ""}`} style={{ ["--ax" as string]: `${ax}%`, ["--ay" as string]: `${ay}%` } as CSSProperties}>
+          <div className="ss-canvas">
           {O === "curtains" ? <>
             <div className="ss-half ss-half-l" style={{ backgroundImage: `url(${spec.closed})` }} />
             <div className="ss-half ss-half-r" style={{ backgroundImage: `url(${spec.closed})` }} />
@@ -216,8 +219,11 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
             <img src={spec.closed} alt="" className="ss-o-closed" fetchPriority="high" />
           </>}
           {O === "envelope" && spec.seal && stage === "closed" && (
-            <span className="ss-seal" style={{ left: `${spec.seal[0]}%`, top: `${spec.seal[1]}%`, width: `${spec.seal[2]}%` }} aria-hidden>{namesOf(content).initials.split("").join("&")}</span>
+            <span className="ss-seal" style={{ left: `${spec.seal[0]}%`, top: `${spec.seal[1]}%`, width: `${spec.seal[2]}%` }} aria-hidden>
+              <span>{namesOf(content).initials[0]}<i>&amp;</i>{namesOf(content).initials[1] ?? ""}</span>
+            </span>
           )}
+          </div>
           {stage === "closed" && <>
             <button type="button" className="ss-tap" onClick={open} aria-label={spec.hint} />
             {guest?.name && <p className="ss-for">For {guest.name}</p>}

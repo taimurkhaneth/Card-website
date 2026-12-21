@@ -22,7 +22,7 @@ export const sceneTemplates: ArtSeed[] = [
   seed("shahi-khat", "Shahi Khat", "Baraat", "Mughal", "A royal letter sealed in maroon wax",
     "An ivory envelope sealed with your initials. The seal breaks, the flap opens and the guest flies through a Mughal arch onto a palace terrace at sunset.",
     light("#F3E6DA", "#4A2A2A"), "/music/card-kudmayi.mp3", {
-      opening: "envelope", closed: sk("closed"), open: sk("open"), at: [50, 45], seal: [50, 59.6, 13], hint: "Tap the seal to open",
+      opening: "envelope", closed: sk("closed"), open: sk("open"), at: [50, 45], seal: [50, 59.6, 12.5], hint: "Tap the seal to open",
       nameColor: "#8A3B2E", couple: COUPLE, family: FAMILY,
       events: [
         { name: "Nikah & Baraat", days: 46, time: "19:00", venue: "The Royal Palm Marquee", address: "Canal Road, Lahore", dress: "Formal traditional" },
