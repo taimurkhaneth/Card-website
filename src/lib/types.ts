@@ -35,15 +35,17 @@ export type ScenePage = {
   dark?: boolean;
   /** Where the words sit, % of the page height. */
   text?: [number, number];
-  /** Words width, % of the page (default 82). */
-  w?: number;
+  /** Words width, % of the page (default 82), and centre (default 50). */
+  w?: number; x?: number;
   frame?: string; frameLit?: string;
   fx?: SceneFx[];
   /** Names on one line, with a stronger light behind the words (pages with a frame in front). */
   inline?: boolean;
 };
 export type SceneSpec = {
-  opening: "envelope" | "doors" | "curtains" | "shutters" | "night";
+  opening: "envelope" | "doors" | "curtains" | "shutters" | "night" | "none";
+  /** Picture shape, height ÷ width (default 16/9). Other shapes are shown whole, on a soft copy of themselves. */
+  aspect?: number;
   closed: string; open?: string;
   /** The point the camera flies into, % of the picture. */
   at?: [number, number];

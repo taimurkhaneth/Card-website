@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Content, EventItem, GuestView, SceneFx, ScenePage, SceneSpec } from "@/lib/types";
 import { calendarLink, fmtDate, fmtDay, fmtTime, mapLink } from "@/lib/format";
 import { namesOf } from "./names";
@@ -81,7 +81,15 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
   const n = namesOf(content);
   const p = s.page;
   const [t0, t1] = p.text ?? [7, 46];
-  const style = { top: `${t0}%`, height: `${t1 - t0}%`, width: `${p.w ?? 82}%`, ["--name" as string]: spec.nameColor ?? "var(--gold)" } as CSSProperties;
+  const style = { top: `${t0}%`, height: `${t1 - t0}%`, width: `${p.w ?? 82}%`, left: `${p.x ?? 50}%`, ["--name" as string]: spec.nameColor ?? "var(--gold)" } as CSSProperties;
+  // Long details shrink to fit the space the picture leaves for words.
+  const outer = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const o = outer.current, n = inner.current; if (!o || !n) return;
+    const fit = () => { n.style.transform = ""; const k = o.clientHeight / Math.max(1, n.scrollHeight); n.style.transform = k < 1 ? `scale(${Math.max(.55, k)})` : ""; };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(o); document.fonts?.ready.then(fit).catch(() => {});
+    return () => ro.disconnect();
+  }, []);
   let i = 0;
   const L = (cls: string, children: ReactNode, extra?: object) => <div className={`ss-l ${cls}`} style={{ animationDelay: `${.35 + (i++) * .32}s` }} {...extra}>{children}</div>;
   let body: ReactNode = null;
@@ -92,6 +100,7 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
       {L("ss-kick", content.intro || "Together with their families")}
       <h1 className="ss-names"><span className="ss-write" style={{ animationDelay: "1s" }}>{n.a}</span>{n.b && <><span className="ss-amp ss-l" style={{ animationDelay: "2.2s" }}>&amp;</span><span className="ss-write" style={{ animationDelay: "2.5s" }}>{n.b}</span></>}</h1>
       {(i += 6, null)}
+      {content.kind === "birthday" && content.ageText && L("ss-kick", `turns ${content.ageText}`)}
       {first?.date && L("ss-date", `${fmtDay(first.date)} · ${fmtDate(first.date)}`)}
     </>;
   } else if (s.kind === "verse") {
@@ -137,11 +146,13 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
       </>)}
     </>;
   }
-  return <div className={`ss-words ${p.dark ? "ss-dark" : ""} ${p.inline ? "ss-inline" : ""}`} style={style}><div className="ss-glow" aria-hidden />{body}</div>;
+  return <div ref={outer} className={`ss-words ${p.dark ? "ss-dark" : ""} ${p.inline ? "ss-inline" : ""}`} style={style}><div className="ss-glow" aria-hidden /><div ref={inner} className="ss-fit">{body}</div></div>;
 }
 
-export function SceneStory({ spec, content, events, guest, mode, onStart }: {
+export function SceneStory({ spec, content, events, guest, mode, onStart, cover }: {
   spec: SceneSpec; content: Content; events: EventItem[]; guest?: GuestView | null; mode: string; onStart: () => void;
+  /** Drawn on the cover page instead of the picture and words (an illustrated card's own cover). */
+  cover?: ReactNode;
 }) {
   const familyFromContent = content.familyList?.trim()
     ? { title: content.familyTitle || "Awaiting your presence", urdu: "منتظرِ دیدار", names: content.familyList.split("\n").map(x => x.trim()).filter(Boolean) } : null;
@@ -151,7 +162,7 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
     const first = events.find(e => e.date);
     return sl.map(s => (s.kind === "cover" ? { ...s, e: first } : s));
   }, [spec, content, events, family]);
-  const [stage, setStage] = useState<"closed" | "opening" | "story">(mode === "editor" ? "story" : "closed");
+  const [stage, setStage] = useState<"closed" | "opening" | "story">(mode === "editor" || spec.opening === "none" ? "story" : "closed");
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
   // While the guest is reading the details below the card, the pages wait for them.
@@ -202,16 +213,19 @@ export function SceneStory({ spec, content, events, guest, mode, onStart }: {
   const O = spec.opening;
   const [ax, ay] = spec.at ?? [50, 50];
   return (
-    <section ref={box} className={`ss ss-${O} ss-${stage}`} aria-roledescription="story" aria-label="Invitation story">
+    <section ref={box} className={`ss ss-${O} ss-${stage} ${spec.aspect ? "ss-contain" : ""}`} style={spec.aspect ? { ["--ar" as string]: String(spec.aspect) } as CSSProperties : undefined} aria-roledescription="story" aria-label="Invitation story">
       <div className="ss-track" onPointerDown={down} onPointerUp={up}>
         {slides.map((s, k) => (
           <div key={`${k}-${round}`} className={`ss-page ${k === at ? "on" : k < at ? "past" : "next"} ${stage === "story" ? "live" : ""}`} aria-hidden={k !== at}>
+            {spec.aspect && <div className="ss-backdrop" style={{ backgroundImage: `url(${s.page.bg})` }} aria-hidden />}
             <div className="ss-canvas">
+              {s.kind === "cover" && cover ? cover : <>
               <img src={s.page.bg} alt="" className="ss-bg" loading={k < 2 ? "eager" : "lazy"} decoding="async" />
               {s.page.frame && <img src={s.page.frame} alt="" className="ss-frame" loading={k < 2 ? "eager" : "lazy"} />}
               {s.page.frameLit && <img src={s.page.frameLit} alt="" className="ss-frame ss-frame-lit" loading="lazy" />}
               {(k === at || Math.abs(k - at) === 1) && <Fx fx={s.page.fx} spec={spec} dark={s.page.dark} />}
               {k === at && stage === "story" && <Words s={s} content={content} spec={spec} family={family} />}
+              </>}
             </div>
           </div>
         ))}

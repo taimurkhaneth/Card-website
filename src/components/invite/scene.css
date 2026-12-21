@@ -5,6 +5,11 @@
 /* Every picture is 9:16. The canvas covers the screen like the picture would, so words and the seal
    are placed in the picture's own coordinates and sizes, whatever the screen shape. */
 .ss-canvas { position: absolute; left: 50%; top: 50%; width: max(100cqw, 56.25cqh); aspect-ratio: 9 / 16; transform: translate(-50%, -50%); container-type: inline-size; }
+/* pictures of another shape are shown whole, on a soft blurred copy of themselves */
+.ss-contain .ss-canvas { width: min(100cqw, calc(100cqh / var(--ar))); aspect-ratio: 1 / var(--ar); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); overflow: hidden; }
+.ss-backdrop { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(26px) saturate(1.05) brightness(.9); transform: scale(1.1); }
+.ss-canvas .art-card { width: 100%; height: 100%; box-shadow: none; }
+.ss-fit { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; transform-origin: 50% 50%; }
 .ss-page { position: absolute; inset: 0; overflow: hidden; transform: translateY(100%); transition: transform 1.1s cubic-bezier(.7, 0, .2, 1), filter 1.1s ease; will-change: transform; }
 .ss-page.on { transform: none; z-index: 2; }
 .ss-page.past { transform: translateY(-28%); filter: brightness(.55); z-index: 1; }
@@ -135,3 +140,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ss *, .ss *::before, .ss *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .3s !important; }
 }
+/* inside the editor's phone preview, the story is phone-shaped rather than screen-tall */
+.inv-embedded .ss { height: auto; min-height: 0; aspect-ratio: 390 / 844; }

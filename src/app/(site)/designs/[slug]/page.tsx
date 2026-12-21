@@ -44,10 +44,10 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
             <p className="text-[18px] mt-4 max-w-[50ch] leading-relaxed text-[#3E4D3A]">{t.description}</p>
 
             <div className="mt-8 flex items-baseline gap-3">
-              <span className="text-3xl font-semibold">{t.format === "animated" && t.pricePkr < 6000 ? "From " : ""}{money(t.pricePkr, "PKR")}</span>
+              <span className="text-3xl font-semibold">{t.format === "animated" && t.pricePkr === 4000 ? "From " : ""}{money(t.pricePkr, "PKR")}</span>
               <span className="text-ink-soft">or {money(t.priceUsd, "USD")} from abroad</span>
             </div>
-            {t.format === "animated" && t.pricePkr < 6000 && <p className="text-sm text-ink-soft mt-1">Rs 4,000 to 6,000, depending on what you need. We confirm the price before we start.</p>}
+            {t.format === "animated" && t.pricePkr === 4000 && <p className="text-sm text-ink-soft mt-1">Rs 4,000 to 6,000, depending on what you need. We confirm the price before we start.</p>}
 
             {!t.art?.fixed && <div className="mt-8">
               <p className="text-[12.5px] tracking-[.18em] font-semibold mb-3">SEE IT FOR YOUR OCCASION</p>
