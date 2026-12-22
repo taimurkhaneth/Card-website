@@ -59,10 +59,10 @@ const weddings: ArtSeed[] = [
       opening: "lift", closed: w3("gate"), hint: "Tap to bring the baraat", nameColor: "#8A2E2A", couple: couple("Usman", "Rabia"), family: FAMILY,
       events: [ev("Baraat", 46, "19:30", "The Royal Palm Marquee", "Canal Road, Lahore", "Formal traditional")],
       pages: [
-        { role: "cover", bg: w3("gate"), text: [6, 40], w: 82, props: [P(w3("horse"), 40, 74, 44, "walk", { delay: .4, z: 5 }), P(w3("procession"), 50, 92, 120, "waddle", { dur: 26, z: 6 })] },
+        { role: "cover", bg: w3("gate"), text: [6, 40], w: 82, props: [P(w3("horse"), 40, 74, 44, "walk", { delay: .4, z: 5 }), P(w3("procession"), 50, 92, 120, "waddle", { z: 6 })] },
         { role: "event", bg: w3("night"), text: [6, 42], w: 84, dark: true, fx: ["gold"] },
         { role: "family", bg: w3("night"), text: [6, 46], w: 84, dark: true, fx: ["gold"] },
-        { role: "end", bg: w3("night"), text: [6, 40], w: 84, dark: true, fx: ["gold"], props: [P(w3("procession"), 50, 93, 120, "waddle", { dur: 26 })] },
+        { role: "end", bg: w3("night"), text: [6, 40], w: 84, dark: true, fx: ["gold"], props: [P(w3("procession"), 50, 93, 120, "waddle")] },
       ],
     }),
   seed("shaam-e-walima", "Shaam-e-Walima", "wedding", "Walima", "Vintage", "A stack of vintage postcards for the walima dinner",
@@ -96,7 +96,7 @@ const weddings: ArtSeed[] = [
       opening: "lift", closed: w6("dawn"), hint: "Tap to begin", nameColor: "#8C6A2E", couple: couple("Abdullah", "Fatima"), family: FAMILY,
       events: [ev("Nikah", 36, "16:30", "Masjid-e-Noor", "Model Town, Lahore", "White, ivory and soft pastels", "Followed by dinner")],
       pages: [
-        { role: "cover", bg: w6("dawn"), text: [7, 42], w: 84, props: [P(w6("pigeons"), 50, 24, 40, "fly", { delay: 1, dur: 16 })] },
+        { role: "cover", bg: w6("dawn"), text: [7, 42], w: 84, props: [P(w6("pigeons"), 50, 24, 40, "fly", { delay: 1 })] },
         { role: "verse", bg: w6("paper"), text: [15, 85], w: 68 },
         { role: "event", bg: w6("paper"), text: [15, 85], w: 68 },
         { role: "family", bg: w6("paper"), text: [15, 85], w: 68 },
@@ -304,7 +304,7 @@ const aqiqahs: ArtSeed[] = [
       opening: "lift", closed: a7("town"), hint: "Tap to lift off", nameColor: "#C0607E", title: baby("Aqiqah of baby Alina"),
       events: aqiqah("The Family Home", "Hayatabad, Peshawar"),
       pages: [
-        { role: "cover", bg: a7("town"), text: [6, 40], fx: ["glitter"], w: 84, props: [P(a7("clouds"), 50, 46, 110, "drift", { z: 2 }), P(a7("balloon"), 70, 56, 34, "rise", { delay: .4 }), P(a7("birds"), 50, 30, 26, "fly", { delay: 2, dur: 18 })] },
+        { role: "cover", bg: a7("town"), text: [6, 40], fx: ["glitter"], w: 84, props: [P(a7("clouds"), 50, 46, 110, "drift", { z: 2 }), P(a7("balloon"), 70, 56, 34, "rise", { delay: .4 }), P(a7("birds"), 50, 30, 26, "fly", { delay: 2 })] },
         { role: "event", bg: a7("town"), text: [6, 50], fx: ["glitter"], w: 84, props: [P(a7("clouds"), 50, 56, 110, "drift", { z: 2 })] },
         { role: "end", bg: a7("town"), text: [6, 40], fx: ["glitter"], w: 84, props: [P(a7("balloon"), 70, 58, 34, "float")] },
       ],

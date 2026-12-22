@@ -82,10 +82,10 @@
 .ss-a-swing { transform-origin: 50% 0; animation: pa-fade 1s both, pa-swing 4.2s ease-in-out infinite alternate; }
 .ss-a-rock { transform-origin: 50% 0; animation: pa-fade 1s both, pa-rock 4s ease-in-out infinite alternate; }
 .ss-a-walk { animation: pa-walk-in 4.6s cubic-bezier(.3, .6, .3, 1) both, pa-bob .9s ease-in-out 6 alternate; }
-.ss-a-waddle { animation: pa-across 26s linear infinite, pa-waddle .9s ease-in-out infinite alternate; }
-.ss-a-hop { animation: pa-across 26s linear infinite, pa-hop 1.1s ease-in-out infinite alternate; }
-.ss-a-swim { animation: pa-across 30s linear infinite, pa-wave 3.8s ease-in-out infinite alternate; }
-.ss-a-fly { animation: pa-across 24s linear infinite, pa-wave 3s ease-in-out infinite alternate; }
+.ss-a-waddle { animation: pa-enter 7s cubic-bezier(.22, .6, .3, 1) both, pa-waddle 1.1s ease-in-out infinite alternate; }
+.ss-a-hop { animation: pa-enter 6s cubic-bezier(.22, .6, .3, 1) both, pa-hop 1.3s ease-in-out infinite alternate; }
+.ss-a-swim { animation: pa-enter 8s cubic-bezier(.22, .6, .3, 1) both, pa-wave 4.2s ease-in-out infinite alternate; }
+.ss-a-fly { animation: pa-enter 6s cubic-bezier(.22, .6, .3, 1) both, pa-wave 3.4s ease-in-out infinite alternate; }
 .ss-a-flyin { animation: pa-flyin 2.6s cubic-bezier(.2, .7, .2, 1) both, pa-float 3s ease-in-out 2.6s infinite alternate; }
 .ss-a-flutter { animation: pa-flutter-path 24s ease-in-out infinite, pa-flap .55s ease-in-out infinite alternate; }
 .ss-a-rise { animation: pa-rise 3.4s cubic-bezier(.2, .7, .2, 1) both, pa-float 3.4s ease-in-out 3.4s infinite alternate; }
@@ -110,6 +110,8 @@
 @keyframes pa-rock { from { rotate: -5deg; } to { rotate: 5deg; } }
 @keyframes pa-walk-in { from { transform: translateX(-140cqw); } to { transform: none; } }
 @keyframes pa-bob { to { translate: 0 -3%; } }
+/* moving friends come in once from the left, then stay and bob in their place (no endless laps) */
+@keyframes pa-enter { from { transform: translateX(-70cqw); opacity: 0; } 15% { opacity: 1; } to { transform: none; opacity: 1; } }
 @keyframes pa-across { 0% { transform: translateX(-30cqw); opacity: 0; } 7% { opacity: 1; } 93% { opacity: 1; } 100% { transform: translateX(80cqw); opacity: 0; } }
 @keyframes pa-waddle { from { rotate: -4deg; } to { rotate: 4deg; } }
 @keyframes pa-hop { from { translate: 0 0; } to { translate: 0 -10%; } }
