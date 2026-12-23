@@ -145,10 +145,10 @@ export const UR_DICT: Record<string, string> = {
   "Each invited family replies from their own private link, which shows the gatherings they are invited to and the seats kept for them.": "ہر مدعو خاندان اپنے نجی لنک سے جواب دیتا ہے، جس میں وہ تقریبات اور نشستیں نظر آتی ہیں جن کے لیے انہیں مدعو کیا گیا ہے۔",
   "Each invited family receives its own farmaan, with their gatherings and seats written on it.": "ہر مدعو خاندان کو اپنا فرمان ملتا ہے، جس پر ان کی تقریبات اور نشستیں لکھی ہوتی ہیں۔",
   "Each invited family replies from their own farmaan, which shows the gatherings they are invited to and the seats reserved for them.": "ہر مدعو خاندان اپنے فرمان سے جواب دیتا ہے، جس میں ان کی تقریبات اور مخصوص نشستیں درج ہیں۔",
-  "A Noor-e-Rasm birthday website": "نورِ رسم کی سالگرہ ویب سائٹ", "A Noor-e-Rasm wedding website": "نورِ رسم کی شادی ویب سائٹ",
-  "Sample website. All names, families, dates and venues are fictional.": "نمونہ ویب سائٹ۔ تمام نام، خاندان، تاریخیں اور مقامات فرضی ہیں۔",
-  "Sample website. All names, families and venues are fictional.": "نمونہ ویب سائٹ۔ تمام نام، خاندان اور مقامات فرضی ہیں۔",
-  "Sample website. All names, families, dates, venues and the story are fictional.": "نمونہ ویب سائٹ۔ تمام نام، خاندان، تاریخیں، مقامات اور کہانی فرضی ہیں۔",
+  "A Noor-e-Rasm birthday Dawatnama": "نورِ رسم کا سالگرہ دعوت نامہ", "A Noor-e-Rasm wedding Dawatnama": "نورِ رسم کا شادی دعوت نامہ", "A Noor-e-Rasm Aqiqah Dawatnama": "نورِ رسم کا عقیقہ دعوت نامہ",
+  "Sample Dawatnama. All names, families, dates and venues are fictional.": "نمونہ دعوت نامہ۔ تمام نام، خاندان، تاریخیں اور مقامات فرضی ہیں۔",
+  "Sample Dawatnama. All names, families and venues are fictional.": "نمونہ دعوت نامہ۔ تمام نام، خاندان اور مقامات فرضی ہیں۔",
+  "Sample Dawatnama. All names, families, dates, venues and the story are fictional.": "نمونہ دعوت نامہ۔ تمام نام، خاندان، تاریخیں، مقامات اور کہانی فرضی ہیں۔",
   "Birthday party": "سالگرہ کی تقریب", "Islamabad": "اسلام آباد", "Lahore": "لاہور", "Karachi": "کراچی", "Rawalpindi": "راولپنڈی", "Murree": "مری", "Nathia Gali": "نتھیا گلی",
 
   // Birthday welcome lines, dress-up and notes

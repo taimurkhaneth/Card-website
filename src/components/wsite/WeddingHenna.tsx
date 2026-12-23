@@ -212,8 +212,8 @@ export default function WeddingHenna({ site, family, replies }: { site: Site; fa
           {site.closing && <p className="wh-body"><em>{site.closing}</em></p>}
           <p className="wh-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wh-small">With love, the {fams} families</p>
-          {site.sample && <p className="wh-small">Sample website. All names, families, dates, venues and the story are fictional.</p>}
-          <Link href="/designs?f=website" className="wh-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wh-small">Sample Dawatnama. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=sample" className="wh-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

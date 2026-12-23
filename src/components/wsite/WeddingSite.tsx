@@ -287,8 +287,8 @@ export default function WeddingSite({ site, family, replies }: { site: Site; fam
         <footer className="ws-foot">
           <p className="ws-script ws-foot-names">{site.groom} &amp; {site.bride}</p>
           <p>Hosted by the {site.groomFamily.replace(" Family", "")} and {site.brideFamily.replace(" Family", "")} families</p>
-          {site.sample && <p className="ws-note">Sample website. All names, families and venues are fictional.</p>}
-          <Link href="/designs?f=website" className="ws-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="ws-note">Sample Dawatnama. All names, families and venues are fictional.</p>}
+          <Link href="/designs?f=sample" className="ws-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

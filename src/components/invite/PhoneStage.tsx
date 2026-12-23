@@ -48,10 +48,10 @@ export function PhoneStage({ children, stage, top, design, kind, backdrop, site 
       {site?.sample && (
         <header className="ps-bar">
           <Link href="/" className="ps-brand" aria-label="Noor-e-Rasm home">Noor-e-Rasm</Link>
-          <p className="ps-name"><span>Sample website</span>{site.title}</p>
+          <p className="ps-name"><span>Dawatnama</span>{site.title}</p>
           <div className="ps-actions">
             <Link href="/designs?f=sample" className="ps-btn ps-btn-ghost">All samples</Link>
-            <Link href="/contact" className="ps-btn">Order a website like this</Link>
+            <Link href="/contact" className="ps-btn">Order a Dawatnama like this</Link>
           </div>
         </header>
       )}

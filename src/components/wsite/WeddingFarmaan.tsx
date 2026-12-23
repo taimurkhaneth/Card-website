@@ -199,8 +199,8 @@ export default function WeddingFarmaan({ site, family, replies }: { site: Site; 
             <p className="wf-body">Issued with love by the {fams} families</p>
             <p className="wf-sign">{firstName(site.groomFull)} &amp; {firstName(site.brideFull)}</p>
             <p className="wf-body"><em>Your duas are the gift we will treasure most.</em></p>
-            {site.sample && <p className="wf-small">Sample website. All names, families, dates and venues are fictional.</p>}
-            <Link href="/designs?f=website" className="wf-made">A Noor-e-Rasm wedding website</Link>
+            {site.sample && <p className="wf-small">Sample Dawatnama. All names, families, dates and venues are fictional.</p>}
+            <Link href="/designs?f=sample" className="wf-made">A Noor-e-Rasm wedding Dawatnama</Link>
           </footer>
         </main>
         <div className="wf-roller bottom" aria-hidden><img loading="lazy" decoding="async" src={S.roller} alt="" /></div>

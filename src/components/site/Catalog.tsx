@@ -26,8 +26,7 @@ const OCC: { id: Occ; label: string; img: string }[] = [
 type Tab = Format | "website" | "sample";
 const TABS: { id: Tab; label: string; blurb: string }[] = [
   ...FORMATS,
-  { id: "website", label: "Custom website", blurb: "A website for any occasion, made for you" },
-  { id: "sample", label: "Sample website", blurb: "Weddings and birthdays to explore" },
+  { id: "sample", label: "Dawatnama", blurb: "Weddings, Aqiqah and birthdays to explore" },
 ];
 const SITE_FEATURES: [string, string][] = [
   ["A link for every family", "Each invitation opens with the family's own name, for example “Rehman family, you are invited”."],
@@ -37,10 +36,9 @@ const SITE_FEATURES: [string, string][] = [
   ["Venues and directions", "Google Maps, timings, dress code and parking notes for every venue."],
   ["Your guest list dashboard", "See who is coming to which event, and send links and reminders on WhatsApp."],
   ["Your story", "An optional section for how you met, the proposal and the families coming together."],
-  ["English and Urdu", "Guests can read the whole website in either language."],
+  ["English and Urdu", "Guests can read the whole Dawatnama in either language."],
   ["Countdown, music and duas", "A countdown to the day, your chosen song, and wishes from your guests."],
 ];
-const SITE_STEPS = ["Tell us about your occasion, your theme and your colours", "We design and build your website", "You send each family their own link", "You follow the replies in your dashboard"];
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
@@ -78,7 +76,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   const [sty, setSty] = useState<string[]>(initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
   const [cols, setCols] = useState<string[]>([]);
   const [q, setQ] = useState("");
-  const [fmt, setFmt] = useState<Tab>((TABS.find(f => f.id === initialFormat)?.id) ?? "animated");
+  const [fmt, setFmt] = useState<Tab>(initialFormat === "website" ? "sample" : (TABS.find(f => f.id === initialFormat)?.id) ?? "animated");
   // Keep the chosen tab and occasion in the address, so the Back button returns to the same place.
   useEffect(() => {
     const u = new URL(window.location.href);
@@ -135,12 +133,12 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -bottom-px w-full h-[70px]"><path d="M0 45 C240 0 480 80 720 40 C960 0 1200 70 1440 28 L1440 70 L0 70 Z" fill="#F6F2EA" /></svg>
       </section>
 
-      {/* Formats: static, animated, custom website and sample website */}
+      {/* Formats: static, animated and Dawatnama */}
       <section aria-label="Invitation formats" className="nr-wrap pt-8">
-        <div role="tablist" aria-label="Format" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div role="tablist" aria-label="Format" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {TABS.map(f => {
             const n = all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
-            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? `${SAMPLES.length} samples` : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
+            const count = f.id === "website" ? "Made to order" : f.id === "sample" ? `${SAMPLES.length} to explore` : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
                 className={`text-left rounded-[14px] sm:rounded-[16px] border px-3.5 py-3 sm:px-5 sm:py-4 transition-colors ${on ? "bg-[#2F3B2C] border-[#2F3B2C] text-[#F8F5EF]" : "bg-[#FBF8F2] border-[#E2D8C2] hover:border-[#4E5E4A]"}`}>
@@ -155,7 +153,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
         </div>
       </section>
 
-      {site ? <SitePanel tab={fmt} onSample={() => setFmt("sample")} onWebsite={() => setFmt("website")} /> : <>
+      {site ? <SitePanel /> : <>
       {/* Filters */}
       <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
         <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
@@ -238,33 +236,35 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: 
   );
 }
 
-/** The custom website offer, and the sample website slot. */
-function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; onSample: () => void; onWebsite: () => void }) {
-  if (tab === "sample") return (
+/** Dawatnama: the invitation websites to explore, and how any of them can be made yours. */
+function SitePanel() {
+  return (
     <section className="nr-wrap pt-10 pb-20">
-      <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Sample websites</p>
-      <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Open one as a guest would</h2>
-      <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[60ch]">Every family has a private link that greets them by name and shows only their events and seats. All names, families and venues in the samples are fictional.</p>
+      <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Dawatnama</p>
+      <h2 className="nr-serif text-[32px] sm:text-[42px] leading-[1.1] mt-1">Every Dawatnama here can be yours</h2>
+      <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-3 max-w-[64ch]">Pick any design and we change the names, dates, venues, colours and music for your family. Want something completely new? Tell us your idea and we will design a Dawatnama just for you, for a wedding, Aqiqah, birthday, Milad or any celebration.</p>
+      <p className="text-[15.5px] leading-relaxed text-[#4E5E4A] mt-3 max-w-[64ch]">Open one as a guest would. Every family gets a private link that greets them by name and shows only their events and seats. All names, families and venues shown here are made up.</p>
+      <Link href="/contact" className="nr-btn nr-btn-dark mt-5 inline-flex">Request your Dawatnama</Link>
       {(["wedding", "birthday", "aqiqah"] as const).map(k => (
         <div key={k}>
           {k === "aqiqah" && <>
-            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Aqiqah websites</h2>
-            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A gentle website to welcome a new baby, with Bismillah, the meaning of the name, the Aqiqah details and a place for every family&rsquo;s duas.</p>
+            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Aqiqah Dawatnama</h2>
+            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A gentle Dawatnama to welcome a new baby, with Bismillah, the meaning of the name, the Aqiqah details and a place for every family&rsquo;s duas.</p>
           </>}
           {k === "birthday" && <>
-            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Birthday websites</h2>
-            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A little website for a child&rsquo;s birthday, with a playful opening and a reply for each invited family.</p>
+            <h2 className="nr-serif text-[28px] sm:text-[36px] leading-[1.1] mt-16">Birthday Dawatnama</h2>
+            <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-2 max-w-[60ch]">A playful Dawatnama for a child&rsquo;s birthday, with a playful opening and a reply for each invited family.</p>
           </>}
           <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12 mt-10">
           {SAMPLES.filter(x => (x.kind ?? "wedding") === k).map(x => (
           <div key={x.slug} className="grid sm:grid-cols-[200px_1fr] gap-6 items-start">
             <Link href={`/w/${x.slug}`} className="nr-zoom block mx-auto w-full max-w-[240px] overflow-hidden rounded-t-[120px] rounded-b-[16px] border-2 border-[#E2D8C2] shadow-[0_20px_40px_rgba(47,59,44,.14)]">
-              <img src={`/sites/thumbs/${x.slug}.webp`} alt={`Opening of the ${x.name} sample ${x.kind ?? "wedding"} website`} loading="lazy" decoding="async" width={480} height={853} className="block w-full aspect-[9/16] object-cover" />
+              <img src={`/sites/thumbs/${x.slug}.webp`} alt={`Opening of the ${x.name} ${x.kind ?? "wedding"} Dawatnama`} loading="lazy" decoding="async" width={480} height={853} className="block w-full aspect-[9/16] object-cover" />
             </Link>
             <div>
               <h3 className="nr-serif text-[28px] leading-tight">{x.name}</h3>
               <p className="text-[15.5px] leading-relaxed text-[#3E4D3A] mt-2">{x.line}</p>
-              <Link href={`/w/${x.slug}`} className="nr-btn nr-btn-dark mt-4 inline-flex">Open the sample</Link>
+              <Link href={`/w/${x.slug}`} className="nr-btn nr-btn-dark mt-4 inline-flex">Open the Dawatnama</Link>
               <p className="text-[14px] font-semibold mt-5">Or open it as an invited family</p>
               <ul className="mt-2 grid gap-2">
                 {x.families.map(([slug, fam, what]) => (
@@ -280,41 +280,17 @@ function SitePanel({ tab, onSample, onWebsite }: { tab: "website" | "sample"; on
       ))}
       <div className="mt-16 rounded-[20px] bg-[#2F3B2C] text-[#F8F5EF] px-6 sm:px-10 py-9">
         <h3 className="nr-serif text-[26px] sm:text-[32px] leading-tight">Any occasion, designed for you</h3>
-        <p className="text-[16.5px] leading-relaxed text-[#E3E8DD] mt-3 max-w-[64ch]">These are only samples. We can design a wedding, a birthday, an Aqiqah, a Milad or any celebration as a card or as a full website, built around your own theme, colours and story.</p>
+        <p className="text-[16.5px] leading-relaxed text-[#E3E8DD] mt-3 max-w-[64ch]">Any design here can be changed for you, or we can create a new one around your own theme, colours and story, for a wedding, a birthday, an Aqiqah, a Milad or any celebration.</p>
         <Link href="/contact" className="nr-btn nr-btn-gold mt-6 inline-flex">Request a custom design</Link>
       </div>
-      <button onClick={onWebsite} className="mt-8 underline text-[15px]">What a website includes</button>
-    </section>
-  );
-  return (
-    <section className="nr-wrap pt-10 pb-20">
-      <div className="max-w-[760px]">
-        <p className="nr-script text-[42px] text-[#9C7B45] leading-none">Beyond a card</p>
-        <h2 className="nr-serif text-[34px] sm:text-[44px] leading-[1.1] mt-1">A website for any occasion, made for your family</h2>
-        <p className="text-[17px] leading-relaxed text-[#3E4D3A] mt-4">Weddings, birthdays, Aqiqah, Milad, Eid or any other celebration: instead of a single card, your guests get a complete website. Bring us any theme you have in mind and we will design it around your family, your events and your colours, and every guest family gets its own link.</p>
-      </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 mt-10">
+      <h3 className="nr-serif text-[26px] sm:text-[30px] mt-14">What every Dawatnama includes</h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 mt-6">
         {SITE_FEATURES.map(([h, p]) => (
           <div key={h} className="border-t border-[#D8CDB5] pt-4">
             <h3 className="nr-serif text-[21px]">{h}</h3>
             <p className="text-[15px] leading-relaxed text-[#4E5E4A] mt-1.5">{p}</p>
           </div>
         ))}
-      </div>
-      <div className="mt-12 rounded-[20px] bg-[#2F3B2C] text-[#F8F5EF] px-6 sm:px-10 py-9">
-        <h3 className="nr-serif text-[26px] sm:text-[30px]">How it works</h3>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-          {SITE_STEPS.map((s, n) => (
-            <li key={s} className="flex gap-3">
-              <span className="nr-serif text-[28px] leading-none text-[#F1E2BE]">{n + 1}</span>
-              <span className="text-[15px] leading-relaxed text-[#E3E8DD]">{s}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="flex flex-wrap gap-3 mt-8">
-          <Link href="/contact" className="nr-btn nr-btn-gold">Request your website</Link>
-          <button onClick={onSample} className="nr-btn nr-btn-line">See the sample website</button>
-        </div>
       </div>
     </section>
   );

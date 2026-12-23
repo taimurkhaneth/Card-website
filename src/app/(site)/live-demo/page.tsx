@@ -29,7 +29,7 @@ export default function LiveDemo() {
       </div>
       <div className="text-center mt-6"><Link href="/designs" className="underline">See all card designs</Link></div>
 
-      <h2 className="nr-serif text-[30px] mt-16 mb-5">Invitation websites</h2>
+      <h2 className="nr-serif text-[30px] mt-16 mb-5">Dawatnama</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {sites.map(s => (
           <Link key={s.slug} href={`/w/${s.slug}`} className="group block">
@@ -37,7 +37,7 @@ export default function LiveDemo() {
               <img src={`/sites/thumbs/${s.slug}.webp`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
             </span>
             <span className="block nr-serif text-[19px] text-center mt-2">{s.name}</span>
-            <span className="block text-[12.5px] text-[#4E5E4A] text-center">{s.kind === "birthday" ? "Birthday website" : s.kind === "aqiqah" ? "Aqiqah website" : "Wedding website"}</span>
+            <span className="block text-[12.5px] text-[#4E5E4A] text-center">{s.kind === "birthday" ? "Birthday Dawatnama" : s.kind === "aqiqah" ? "Aqiqah Dawatnama" : "Wedding Dawatnama"}</span>
           </Link>
         ))}
       </div>

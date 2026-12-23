@@ -492,8 +492,8 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
           {site.closing && <p className="wy-closing">{site.closing}</p>}
           <p className="wy-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wy-small">With love, the {fams} families</p>
-          {site.sample && <p className="wy-small">Sample website. All names, families, dates, venues and the story are fictional.</p>}
-          <Link href="/designs?f=website" className="wy-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wy-small">Sample Dawatnama. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=sample" className="wy-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

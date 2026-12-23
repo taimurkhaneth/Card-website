@@ -221,8 +221,8 @@ export default function WeddingLanterns({ site, family, replies }: { site: Site;
           {site.closing && <p className="wl-body"><em>{site.closing}</em></p>}
           <p className="wl-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wl-small">With love, the {fams} families</p>
-          {site.sample && <p className="wl-small">Sample website. All names, families, dates, venues and the story are fictional.</p>}
-          <Link href="/designs?f=website" className="wl-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wl-small">Sample Dawatnama. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=sample" className="wl-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

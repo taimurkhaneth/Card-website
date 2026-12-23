@@ -350,8 +350,8 @@ export default function WeddingBook({ site, family, replies }: { site: Site; fam
           <p className="wb-foot-names">{site.groom} &amp; {site.bride}</p>
           <p className="wb-body">Your duas are the gift we will treasure most.</p>
           <p className="wb-small">Hosted by the {site.groomFamily.replace(" Family", "")} and {site.brideFamily.replace(" Family", "")} families</p>
-          {site.sample && <p className="wb-small">Sample website. All names, families and venues are fictional.</p>}
-          <Link href="/designs?f=website" className="wb-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wb-small">Sample Dawatnama. All names, families and venues are fictional.</p>}
+          <Link href="/designs?f=sample" className="wb-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

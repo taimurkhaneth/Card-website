@@ -230,8 +230,8 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
           {site.closing && <p className="wm-body"><em>{site.closing}</em></p>}
           <p className="wm-sign">{site.groom} &amp; {site.bride}</p>
           <p className="wm-small">With love, the {fams} families</p>
-          {site.sample && <p className="wm-small">Sample website. All names, families, dates, venues and the story are fictional.</p>}
-          <Link href="/designs?f=website" className="wm-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wm-small">Sample Dawatnama. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=sample" className="wm-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

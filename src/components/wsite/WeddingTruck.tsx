@@ -201,8 +201,8 @@ export default function WeddingTruck({ site, family, replies }: { site: Site; fa
           {site.closing && <p className="wt-closing">{site.closing}</p>}
           <p className="wt-sign-off">{site.groom} &amp; {site.bride}</p>
           <p className="wt-small wt-small-light">With love, the {fams} families</p>
-          {site.sample && <p className="wt-small wt-small-light">Sample website. All names, families, dates, venues and the story are fictional.</p>}
-          <Link href="/designs?f=website" className="wt-made">A Noor-e-Rasm wedding website</Link>
+          {site.sample && <p className="wt-small wt-small-light">Sample Dawatnama. All names, families, dates, venues and the story are fictional.</p>}
+          <Link href="/designs?f=sample" className="wt-made">A Noor-e-Rasm wedding Dawatnama</Link>
         </footer>
       </main>
 

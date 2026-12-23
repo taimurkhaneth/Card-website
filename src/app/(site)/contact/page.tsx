@@ -31,7 +31,7 @@ export default function Contact() {
       </div>
       <div className="panel p-7 mt-5">
         <p className="font-display text-3xl">Custom designs</p>
-        <p className="text-ink-soft mt-2 max-w-[60ch]">We design for any occasion: weddings, birthdays, Aqiqah, Milad, Eid, anniversaries and more. Choose a card, or a full website with a private link for every family. Send us your colours, your theme, a monogram or a reference you love. We will tell you the price and timing before any work starts.</p>
+        <p className="text-ink-soft mt-2 max-w-[60ch]">We design for any occasion: weddings, birthdays, Aqiqah, Milad, Eid, anniversaries and more. Choose a card, or a full Dawatnama with a private link for every family. Send us your colours, your theme, a monogram or a reference you love. We will tell you the price and timing before any work starts.</p>
       </div>
     </div>
     </>

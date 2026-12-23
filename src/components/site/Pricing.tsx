@@ -14,19 +14,19 @@ const PRODUCTS: { name: string; pkr: string; usd: string; days: string; what: st
   { name: "Birthday card with guest list", pkr: "Rs 5,000", usd: "$35", days: "2 days", what: "An animated birthday card for one party, with replies from each guest" },
   { name: "Aqiqah card with guest list", pkr: "Rs 4,500", usd: "$32", days: "2 days", what: "An animated Aqiqah card for one gathering, with replies from each guest" },
   { name: "Shaadi ka Safar (the whole wedding story)", pkr: "Rs 9,000", usd: "$65", days: "2 to 3 days", what: "One animated card with a painted page for every celebration, the family page and replies. With an MP4 video for WhatsApp Status: Rs 9,500" },
-  { name: "Invitation website", pkr: "Rs 7,500 to 15,000", usd: "$59 to $99", days: "2 to 4 days", what: "A birthday, Aqiqah or wedding website from our themes, with your names in English and Urdu, all your events, replies and a replies page, shared as one link" },
-  { name: "Website with private family links", pkr: "About Rs 17,000", usd: "$119", days: "3 to 4 days", what: "The website above, plus a private link for each family that greets them by name, shows only their events and seats, and records their reply" },
-  { name: "Fully custom website", pkr: "Rs 17,000 to 19,000", usd: "$149", days: "3 to 4 days", what: "A new idea and new artwork made only for you, with previews of our progress along the way" },
+  { name: "Dawatnama", pkr: "Rs 7,500 to 15,000", usd: "$59 to $99", days: "2 to 4 days", what: "A birthday, Aqiqah or wedding Dawatnama from our themes, with your names in English and Urdu, all your events, replies and a replies page, shared as one link" },
+  { name: "Dawatnama with private family links", pkr: "About Rs 17,000", usd: "$119", days: "3 to 4 days", what: "The Dawatnama above, plus a private link for each family that greets them by name, shows only their events and seats, and records their reply" },
+  { name: "Fully custom Dawatnama", pkr: "Rs 17,000 to 19,000", usd: "$149", days: "3 to 4 days", what: "A new idea and new artwork made only for you, with previews of our progress along the way" },
 ];
 const STEPS: [string, string, string][] = [
-  ["Choose", "Pick a design or website theme, or tell us your own idea.", "Day 0"],
+  ["Choose", "Pick a card or a Dawatnama, or tell us your own idea.", "Day 0"],
   ["Confirm", "We confirm on WhatsApp and you pay a 50% advance.", "Same day"],
   ["Send your details", "Fill one short form and send your guest list in our Excel template.", "Day 0 to 1"],
-  ["Preview", "We send you a private preview link. Custom websites get progress previews along the way.", "Within the delivery time"],
+  ["Preview", "We send you a private preview link. A custom Dawatnama gets progress previews along the way.", "Within the delivery time"],
   ["Changes", "Two rounds of changes are included.", "Same or next day"],
   ["Go live", "After the remaining 50%, every family gets its own private link and a ready WhatsApp message.", "Same day"],
   ["Replies", "Watch replies arrive on your private replies page, and download them as Excel.", "Until your event"],
-  ["After the event", "Your website stays online for 3 months.", ""],
+  ["After the event", "Your Dawatnama stays online for 3 months.", ""],
 ];
 
 export function Pricing(p: Props) {

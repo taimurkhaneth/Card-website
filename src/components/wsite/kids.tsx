@@ -165,8 +165,8 @@ export function Footer({ site, cls, children }: { site: Site; cls: string; child
       {children}
       {site.closing && <p className={`${cls}-closing`}>{site.closing}</p>}
       <p className={`${cls}-small`}>With love, {site.kid!.hosts}</p>
-      {site.sample && <p className={`${cls}-small`}>Sample website. All names, families, dates and venues are fictional.</p>}
-      <Link href="/designs?f=website" className={`${cls}-made`}>A Noor-e-Rasm {site.kid?.aqiqah ? "Aqiqah" : "birthday"} website</Link>
+      {site.sample && <p className={`${cls}-small`}>Sample Dawatnama. All names, families, dates and venues are fictional.</p>}
+      <Link href="/designs?f=sample" className={`${cls}-made`}>A Noor-e-Rasm {site.kid?.aqiqah ? "Aqiqah" : "birthday"} Dawatnama</Link>
     </footer>
   );
 }
