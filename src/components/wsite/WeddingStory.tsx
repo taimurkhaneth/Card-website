@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
+import type { Look, SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
+import { Ambient } from "@/components/invite/Ambient";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import { cap, NUM, rnd, sound, useInView, useOpening } from "./kids";
 import "@fontsource/amiri/arabic-400.css";
@@ -20,21 +21,23 @@ import "@fontsource/cinzel/500.css";
 import "@fontsource/allura/400.css";
 import "@fontsource/eb-garamond/500.css";
 import "@fontsource/marcellus/400.css";
+import "@fontsource/pacifico/400.css";
 import "@fontsource/italianno/400.css";
 import "@fontsource/great-vibes/400.css";
 import "@fontsource/playfair-display/500.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "./wstory.css";
 
-export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz";
+export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "look";
 
 /** What changes from one wedding theme to the next: words, the opening, and where things sit on the pictures. */
-const THEMES: Record<StoryTheme, {
+type ThemeText = {
   hint: string; tapLabel: string; kicker: string; eventsTitle: string; eventsSub: (n: number, fam?: string) => string;
   eventTag: (e: SiteEvent, i: number) => string; replyTitle: string; replyHint: string; endLine: string; countLabel: string;
   /** Where the tap target sits on the opening picture, in % of its width and height. */
   spot: [number, number];
-}> = {
+};
+const THEMES: Record<Exclude<StoryTheme, "look">, ThemeText> = {
   shalimar: {
     hint: "Tap to start the fountains", tapLabel: "Start the fountains", kicker: "Shaadi Mubarak",
     eventsTitle: "Down the garden terraces", eventsSub: (n, f) => f ? `${cap(NUM[n] ?? String(n))} terraces for the ${f}` : `${cap(NUM[n] ?? String(n))} terraces, one for each celebration`,
@@ -259,6 +262,50 @@ function Light({ a, onStart, onDone }: { a: Record<string, string>; onStart: () 
   );
 }
 
+/** Words for a data-dressed Dawatnama ("look"), shaped like the built-in themes' words. */
+function lookText(L: Look): ThemeText {
+  const fill = (t: string, n: number, f?: string) => t.replace("{N}", cap(NUM[n] ?? String(n))).replace("{n}", NUM[n] ?? String(n)).replace("{f}", f ?? "");
+  return {
+    hint: L.open.hint, tapLabel: L.open.label, kicker: L.kicker, eventsTitle: L.eventsTitle,
+    eventsSub: (n, f) => f ? fill(L.eventsSub, n, f).replace(/\{for\}/, `for the ${f}`) : fill(L.eventsSub, n).replace(/ ?\{for\}/, ""),
+    eventTag: (_, i) => L.eventTag.replace("{i}", String(i + 1)), replyTitle: L.replyTitle, replyHint: L.replyHint,
+    endLine: L.endLine, countLabel: "Until", spot: L.open.focus ?? [50, 50],
+  };
+}
+const textOf = (site: Site, kind: StoryTheme) => kind === "look" ? lookText(site.look!) : THEMES[kind];
+
+/** Opening for a data-dressed Dawatnama: a picture with moving pieces; tap, they play, and the view moves in. */
+function LookOpening({ a, L, onStart, onDone }: { a: Record<string, string>; L: Look; onStart: () => void; onDone: () => void }) {
+  const O = L.open, [go, setGo] = useState(false);
+  const start = () => {
+    if (go) return; setGo(true); (sound[O.sound ?? "sparkle"] ?? sound.sparkle)(); onStart();
+    setTimeout(onDone, O.kind === "doors" ? 3600 : 3300);
+  };
+  const [fx, fy] = O.focus ?? [50, 50];
+  return (
+    <button className={`wy-open wy-lk-open wy-lk-${O.kind} ${go ? "go" : ""}`} onClick={start} aria-label={O.label}
+      style={{ ["--fx" as string]: `${fx}%`, ["--fy" as string]: `${fy}%`, ["--z" as string]: String(O.zoom ?? 2.2) } as CSSProperties}>
+      <span className="wy-open-pic">
+        <img src={a[O.bg]} alt="" draggable={false} fetchPriority="high" className="wy-lk-bg" />
+        {O.bg2 && <img src={a[O.bg2]} alt="" draggable={false} className="wy-lk-bg2" />}
+        {O.kind === "doors" && O.left && O.right && (
+          <span className="wy-lk-doors" style={{ aspectRatio: String(O.doorAspect ?? .8) }} aria-hidden>
+            <img src={a[O.left]} alt="" draggable={false} className="wy-lk-dl" /><img src={a[O.right]} alt="" draggable={false} className="wy-lk-dr" />
+          </span>
+        )}
+        {O.thread && <svg className="wy-lk-thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M-5 58 C 15 40, 25 70, 40 52 S 65 38, 75 55 S 95 62, 105 46" /></svg>}
+        {O.props?.map((p, i) => (
+          <span key={i} className="wy-lk-prop" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%` }}>
+            <img src={a[p.img]} alt="" draggable={false} className={`lk-idle-${p.idle ?? "none"} lk-go-${p.go ?? "none"}`} style={{ animationDelay: p.delay ? `${p.delay}s` : undefined }} />
+          </span>
+        ))}
+        {!go && <span className="wy-pulse" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden />}
+      </span>
+      {!go && <Hint text={O.hint} />}
+    </button>
+  );
+}
+
 /* ------------------------------------------------------------------ pieces */
 
 function Reveal({ children, cls = "" }: { children: ReactNode; cls?: string }) {
@@ -286,8 +333,10 @@ function Facts({ site, e }: { site: Site; e: SiteEvent }) {
 
 /** One celebration, dressed for the theme: a terrace, a patch, a cassette, a mirror or an album page. */
 function EventCard({ site, kind, e, i }: { site: Site; kind: StoryTheme; e: SiteEvent; i: number }) {
-  const a = site.art!, T = THEMES[kind];
-  const art = kind === "shalimar" ? <img src={a.lotus} alt="" className="wy-ev-art wy-lotus" />
+  const a = site.art!, T = textOf(site, kind), L = site.look;
+  const lk = L ? (Array.isArray(L.ev) ? L.ev[i % L.ev.length] : (L.ev[e.id] ?? Object.values(L.ev)[i % Object.values(L.ev).length])) : undefined;
+  const art = kind === "look" ? (lk ? <img src={a[lk]} alt="" className="wy-ev-art wy-lk-ev" /> : null)
+    : kind === "shalimar" ? <img src={a.lotus} alt="" className="wy-ev-art wy-lotus" />
     : kind === "phulkari" ? <img src={[a.p1, a.p2, a.p3][i % 3]} alt="" className="wy-ev-art wy-patch" />
     : kind === "radio" ? <span className="wy-cassette"><img src={a.cassette} alt="" /><span className="wy-tape-label">{e.name}</span></span>
     : kind === "album" ? <img src={[a.f1, a.f2, a.f3][i % 3]} alt="" className="wy-ev-art wy-flower" />
@@ -314,11 +363,12 @@ function ReplyGate({ site, kind, onOpen }: { site: Site; kind: StoryTheme; onOpe
   const a = site.art!, [go, setGo] = useState(false);
   const tap = () => {
     if (go) return; setGo(true);
-    ({ shalimar: sound.sparkle, phulkari: sound.thread, radio: sound.beep, sheesh: sound.sparkle, album: sound.thread, qaleen: sound.thread, hala: sound.sparkle, shiraz: sound.sparkle })[kind]();
+    ({ shalimar: sound.sparkle, phulkari: sound.thread, radio: sound.beep, sheesh: sound.sparkle, album: sound.thread, qaleen: sound.thread, hala: sound.sparkle, shiraz: sound.sparkle, look: sound.sparkle })[kind]();
     setTimeout(onOpen, kind === "shalimar" ? 2300 : 1500);
   };
-  const T = THEMES[kind];
+  const T = textOf(site, kind), G = site.look?.gate;
   const body = {
+    look: G ? <span className={`wy-lk-gate lk-g-${G.anim}`} style={G.bg ? { backgroundImage: `url(${a[G.bg]})` } : undefined}><img src={a[G.img]} alt="" /></span> : null,
     shalimar: <span className="wy-pool" style={{ backgroundImage: `url(${a.pool})` }}><img src={a.diya} alt="" className="wy-diya" /></span>,
     phulkari: <img src={a.cord} alt="" className="wy-cord" />,
     radio: <span className="wy-mic"><span className="wy-onair">ON AIR</span><img src={a.mic} alt="" /></span>,
@@ -339,7 +389,7 @@ function ReplyGate({ site, kind, onOpen }: { site: Site; kind: StoryTheme; onOpe
 /* ------------------------------------------------------------------ page */
 
 export default function WeddingStory({ site, family, replies }: { site: Site; family?: SiteFamily; replies: SiteReply[] }) {
-  const kind = site.theme as StoryTheme, T = THEMES[kind], a = site.art!;
+  const kind = site.theme as StoryTheme, T = textOf(site, kind), a = site.art!, L = site.look;
   const events = family ? site.events.filter(e => family.events.includes(e.id)) : site.events;
   const big = events.find(e => e.id === site.bigDay) ?? events[0];
   const [open, done] = useOpening(`wy-in-${site.slug}`);
@@ -349,10 +399,21 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
   const fams = `${site.groomFamily.replace(" Family", "")} and ${site.brideFamily.replace(" Family", "")}`;
   const samples = site.sample ? [site.families[0], site.families[3], site.families[9]].filter(Boolean) : [];
   const famShort = family?.name.replace(/^The /, "");
-  const Opening = { shalimar: Fountains, phulkari: Stitch, radio: Dial, sheesh: Candle, album: Album, qaleen: Unroll, hala: Lattu, shiraz: Light }[kind];
+  const Opening = kind === "look" ? null : { shalimar: Fountains, phulkari: Stitch, radio: Dial, sheesh: Candle, album: Album, qaleen: Unroll, hala: Lattu, shiraz: Light }[kind];
   const photos = [a.p1, a.p2, a.p3, a.p4, a.p5].filter(Boolean);
 
   const hero = {
+    look: L ? (
+      <section className={`wy-hero wy-lk-hero ${L.hero.dark ? "wy-lk-dark" : ""}`}>
+        <div className="wy-lk-pic">
+          <img src={a[L.hero.bg]} alt="" aria-hidden />
+          {L.fx && <div className="wy-lk-amb" aria-hidden><Ambient theme={L.fx} /></div>}
+          <div className={`wy-lk-in ${L.hero.card ? "wy-lk-card" : ""}`} style={{ left: `${L.hero.box[0]}%`, top: `${L.hero.box[1]}%`, right: `${100 - L.hero.box[2]}%`, bottom: `${100 - L.hero.box[3]}%` }}>
+            <Names site={site} kicker={T.kicker} events={events} />
+          </div>
+        </div>
+      </section>
+    ) : null,
     shalimar: (
       <section className="wy-hero" style={{ backgroundImage: `url(${a.open})` }}>
         <div className="wy-petals" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(rnd(i, 5) * 100).toFixed(1)}%`, animationDelay: `${(rnd(i, 6) * 8).toFixed(2)}s`, animationDuration: `${(7 + rnd(i, 7) * 6).toFixed(2)}s` }} />)}</div>
@@ -402,8 +463,8 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
   }[kind];
 
   return (
-    <div className={`wy wy-${kind}`} style={{ ["--paper" as string]: a.paper ? `url(${a.paper})` : "none", ["--marble" as string]: `url(${a.marble ?? a.paper})`, ["--mirror" as string]: `url(${a.mirror})` } as CSSProperties}>
-      {open && <div className="wy-cover"><Opening a={a} onStart={() => music.play()} onDone={done} /></div>}
+    <div className={`wy wy-${kind} ${L ? `wy-lk-${site.slug}` : ""}`} style={{ ["--paper" as string]: a.paper ? `url(${a.paper})` : "none", ["--marble" as string]: `url(${a.marble ?? a.paper})`, ["--mirror" as string]: `url(${a.mirror})`, ...(L?.vars ?? {}) } as CSSProperties}>
+      {open && <div className="wy-cover">{Opening ? <Opening a={a} onStart={() => music.play()} onDone={done} /> : <LookOpening a={a} L={L!} onStart={() => music.play()} onDone={done} />}</div>}
 
       <main className="wy-col">
         {hero}
@@ -439,7 +500,8 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
           <section className="wy-couple"><Reveal><img src={a.couple} alt={`${site.groom} and ${site.bride}`} /></Reveal></section>
         )}
 
-        <section className="wy-events">
+        <section className={`wy-events ${L?.evBg ? "wy-lk-evbg" : ""}`} style={L?.evBg ? { ["--evbg" as string]: `url(${a[L.evBg]})` } as CSSProperties : undefined}>
+          {L?.mover && <Reveal cls="wy-lk-move"><img src={a[L.mover]} alt="" aria-hidden /></Reveal>}
           <h2 className="wy-h2">{T.eventsTitle}</h2>
           <p className="wy-sub">{T.eventsSub(events.length, famShort)}</p>
           {events.map((e, i) => <EventCard key={e.id} site={site} kind={kind} e={e} i={i} />)}
@@ -454,6 +516,7 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
           {kind === "qaleen" && <img src={a.peacocks} alt="" className="wy-day-art wy-peacocks" aria-hidden />}
           {kind === "hala" && <img src={a.lattu} alt="" className="wy-day-art wy-spinning" aria-hidden />}
           {kind === "shiraz" && <img src={a.lantern} alt="" className="wy-day-art wy-hanging" aria-hidden />}
+          {L?.day && <img src={a[L.day]} alt="" className="wy-day-art wy-lk-day" aria-hidden />}
           <h2 className="wy-h2">The big day</h2>
           <p className="wy-body">{big.name} · {dayLine(big)}</p>
           <Countdown to={at(big)} label={`${T.countLabel} ${kind === "radio" ? "" : "the "}${big.name}`.replace("  ", " ")} />

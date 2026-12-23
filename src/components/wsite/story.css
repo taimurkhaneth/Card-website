@@ -389,3 +389,15 @@
 /* square pictures: show the whole opening scene, not a narrow slice */
 .kx-sea .kx-open-stage, .kx-fire .kx-open-stage, .kx-camp .kx-open-stage { height: auto; width: min(100vw, 520px); aspect-ratio: 4 / 5; }
 .kx-sea .kx-open { background: #0E3A5A; } .kx-fire .kx-open { background: #2B2B3A; } .kx-camp .kx-open { background: #221D14; }
+
+/* Lollipop Land: glossy candy */
+.kx-candy { --ink: #4A2E4E; --soft: #7A5E80; --accent: #E2588C; --accent2: #6FC3B2; --bg: #FFF4F8; --line: rgba(226, 88, 140, .22); --blend: normal;
+  --display: "Pacifico", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #E2588C, #F7A8C4 35%, #8ED8C8 60%, #E2588C 85%); --name-shadow: rgba(255, 255, 255, 1); }
+.kx-candy .kx-name, .kx-candy .kx-h2 { font-weight: 400; }
+.kx-candy .kx-card, .kx-candy .kx-sign { border-radius: 26px; border: 3px solid #FFD3E4; }
+.kx-candy .kx-trail { background: repeating-linear-gradient(90deg, #E2588C 0 14px, #FFF 14px 28px); height: 8px; border-radius: 4px; filter: none; }
+/* Mela: Pakistani fun fair */
+.kx-mela { --ink: #3A2418; --soft: #6E5240; --accent: #D8452B; --accent2: #1F8C8C; --bg: #FFF5E6; --line: rgba(216, 69, 43, .25); --blend: normal;
+  --display: "Baloo 2", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D8452B, #F2A33A 35%, #F7D046 50%, #1F8C8C 75%, #D8452B); --name-shadow: rgba(255, 255, 255, .95); }
+.kx-mela .kx-name, .kx-mela .kx-h2 { font-weight: 700; }
+.kx-mela .kx-card, .kx-mela .kx-sign { border-top: 8px solid; border-image: repeating-linear-gradient(90deg, #D8452B 0 18px, #F7D046 18px 36px, #1F8C8C 36px 54px) 8; }

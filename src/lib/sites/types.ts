@@ -6,15 +6,35 @@ export type SiteEvent = {
   urdu?: string; colours?: string[]; video?: { src: string; poster: string };
 };
 export type SiteFamily = { slug: string; name: string; contact: string; seats: number; events: string[] };
+/** A wedding Dawatnama described by data: which pictures make the opening, the names page, each
+ *  celebration, the reply and the ending. Keys refer to `art`. */
+export type Look = {
+  open: {
+    kind: "zoom" | "doors" | "dawn" | "dim";
+    bg: string; bg2?: string; left?: string; right?: string; doorAspect?: number;
+    props?: { img: string; x: number; y: number; w: number; idle?: string; go?: string; delay?: number }[];
+    thread?: boolean; focus?: [number, number]; zoom?: number;
+    hint: string; label: string; sound?: "sparkle" | "thread" | "beep" | "rumble";
+  };
+  hero: { bg: string; box: [number, number, number, number]; card?: boolean; dark?: boolean };
+  kicker: string; eventsTitle: string; eventsSub: string; eventTag: string;
+  ev: string[] | Record<string, string>; evBg?: string; mover?: string; day?: string;
+  gate: { img: string; bg?: string; anim: string }; replyTitle: string; replyHint: string;
+  endLine: string; fx?: "petals" | "gold" | "glitter" | "confetti" | "hearts" | "stars";
+  vars: Record<string, string>;
+};
+
 export type WeddingSite = {
   slug: string; sample: boolean;
   /** Hidden sites are kept in the code but not served or listed. */
   hidden?: boolean;
   bride: string; groom: string; brideFull: string; groomFull: string; urdu: string;
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
+  /** For theme "look": the data that dresses the Dawatnama. */
+  look?: Look;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain" | "look" | "candy" | "mela";
   /** Children's birthday sites. The couple fields are unused for these. */
   kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean;
     /** An Aqiqah website: no age, the name's meaning instead. */ aqiqah?: boolean; meaning?: string };

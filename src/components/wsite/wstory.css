@@ -390,3 +390,83 @@
 .wy-gbirds { position: absolute; left: 22%; right: 22%; top: 34%; width: 56%; opacity: .25; filter: grayscale(.8); transition: opacity 1s ease, filter 1s ease; }
 .wy-gate-shiraz.go .wy-gbirds { opacity: 1; filter: none drop-shadow(0 0 14px rgba(255, 220, 150, .8)); }
 .wy-shiraz .wy-end-line { font-size: clamp(46px, 13vw, 66px); }
+
+/* ================= Look: Dawatnamas dressed by data ================= */
+.wy-look { --ink: #2E2420; --soft: #6A5A50; --accent: #9C2F2A; --bg: #F6EFE3; --line: rgba(120, 90, 60, .25); --cover: #1A1410; --card: rgba(255, 252, 246, .94);
+  --display: "Great Vibes", cursive; --head: "Playfair Display", serif; --body: "Cormorant Garamond", serif; }
+/* opening */
+.wy-lk-open .wy-open-pic { transform-origin: var(--fx) var(--fy); }
+.wy-lk-open.go .wy-open-pic { animation: lk-zoom 2.4s .9s cubic-bezier(.5, 0, .7, 1) forwards; }
+@keyframes lk-zoom { 70% { opacity: 1; } to { transform: scale(var(--z)); opacity: 0; } }
+.wy-lk-prop { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.wy-lk-prop img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .35)); }
+.wy-lk-dawn .wy-lk-bg2 { opacity: 0; transition: opacity 1.4s ease .2s; }
+.wy-lk-dawn.go .wy-lk-bg2 { opacity: 1; }
+.wy-lk-dim .wy-lk-bg { filter: brightness(.32) saturate(.7); transition: filter 1.6s ease .1s; }
+.wy-lk-dim.go .wy-lk-bg { filter: brightness(1.05) saturate(1.05); }
+.wy-lk-doors .wy-lk-bg { filter: blur(4px) brightness(.6); transform: scale(1.08); transition: filter 1.6s ease .6s, transform 2.4s ease .4s; }
+.wy-lk-doors.go .wy-lk-bg { filter: none; transform: scale(1); }
+.wy-lk-doors.go .wy-open-pic { animation-delay: 1.4s; }
+span.wy-lk-doors { position: absolute; left: 50%; top: 50%; width: min(86%, 62svh); transform: translate(-50%, -50%); display: flex; perspective: 1200px; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
+span.wy-lk-doors img { width: 50%; height: 100%; object-fit: fill; transition: transform 1.8s cubic-bezier(.5, 0, .3, 1) .15s; }
+.wy-lk-dl { transform-origin: 0 50%; } .wy-lk-dr { transform-origin: 100% 50%; }
+.wy-lk-doors.go .wy-lk-dl { transform: rotateY(-105deg); } .wy-lk-doors.go .wy-lk-dr { transform: rotateY(105deg); }
+.wy-lk-thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wy-lk-thread path { fill: none; stroke: #B3262A; stroke-width: .7; stroke-dasharray: 3 1.6; stroke-dashoffset: 0; clip-path: inset(0 100% 0 0); }
+.wy-lk-open.go .wy-lk-thread path { animation: lk-thread 1.6s .1s linear forwards; }
+@keyframes lk-thread { to { clip-path: inset(0 0 0 0); } }
+/* idle movement of the opening pieces */
+.lk-idle-float { animation: lk-float 3s ease-in-out infinite; }
+.lk-idle-wobble { animation: lk-wobble 2.2s ease-in-out infinite; }
+.lk-idle-glow { animation: lk-glow 2.4s ease-in-out infinite; }
+.lk-idle-sway { transform-origin: 50% 0; animation: lk-sway 3.6s ease-in-out infinite; }
+@keyframes lk-float { 50% { transform: translateY(-4%); } }
+@keyframes lk-wobble { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes lk-glow { 50% { filter: drop-shadow(0 0 22px rgba(255, 210, 120, .9)) brightness(1.08); } }
+@keyframes lk-sway { 50% { transform: rotate(3deg); } }
+/* what the pieces do on tap */
+.wy-lk-open.go .lk-go-toss { animation: lk-toss 1.2s cubic-bezier(.3, .6, .4, 1) forwards; }
+@keyframes lk-toss { 30% { transform: translateY(-60%) rotate(260deg); } 60% { transform: translateY(0) rotate(470deg); } 80% { transform: translateY(-12%) rotate(520deg); } to { transform: rotate(540deg); } }
+.wy-lk-open.go .lk-go-drive { animation: lk-drive-in 1.6s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes lk-drive-in { from { transform: translateX(-140vw); } }
+.wy-lk-open.go .lk-go-sew { animation: lk-sew 1.6s .1s linear forwards; }
+@keyframes lk-sew { from { transform: translateX(-120%); } to { transform: translateX(260%); } }
+.wy-lk-open.go .lk-go-pop { animation: lk-pop .8s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lk-pop { 40% { transform: scale(1.18); } }
+.wy-lk-open.go .lk-go-glow { animation: lk-bright 1.4s ease forwards; }
+@keyframes lk-bright { to { filter: drop-shadow(0 0 34px rgba(255, 210, 120, 1)) brightness(1.15); } }
+.wy-lk-open.go .lk-go-fade { transition: opacity .9s ease .3s; opacity: 0; }
+/* names page */
+.wy-lk-hero { justify-content: center; padding: 22px 12px; background: var(--cover); }
+.wy-lk-pic { position: relative; width: min(100%, 430px); }
+.wy-lk-pic > img { display: block; width: 100%; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7); }
+.wy-lk-amb { position: absolute; inset: 0; pointer-events: none; }
+.wy-lk-amb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wy-lk-in { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; }
+.wy-lk-in .wy-names { font-size: clamp(40px, 12vw, 60px); }
+.wy-lk-in .wy-kicker { font-size: 11px; } .wy-lk-in .wy-urdu { font-size: 17px; } .wy-lk-in .wy-when { font-size: 11.5px; }
+.wy-lk-card .wy-names-box { padding: 14px 16px 12px; border-radius: 18px; background: rgba(255, 252, 245, .9); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.wy-lk-dark .wy-names, .wy-lk-dark .wy-urdu, .wy-lk-dark .wy-when { color: #FFF1D6; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.wy-lk-dark .wy-kicker { color: #F2CF86; }
+/* celebrations */
+.wy-lk-ev { display: block; width: auto; max-width: 140px; height: 108px; object-fit: contain; margin: 2px auto 10px; filter: drop-shadow(0 10px 12px rgba(40, 25, 10, .25)); }
+.wy-ev-r .wy-lk-ev { transform: rotate(3deg); } .wy-ev-l .wy-lk-ev { transform: rotate(-3deg); }
+.wy-lk-evbg { background: linear-gradient(color-mix(in srgb, var(--bg) 80%, transparent), color-mix(in srgb, var(--bg) 80%, transparent)), var(--evbg) center top / 100% auto repeat-y; }
+.wy-lk-move { overflow: hidden; height: 110px; }
+.wy-lk-move img { height: 100px; width: auto; transform: translateX(-120vw); }
+.wy-lk-move.on img { animation: lk-cross 6s cubic-bezier(.25, .6, .3, 1) forwards; }
+@keyframes lk-cross { to { transform: translateX(0); } }
+.wy-lk-day { width: 150px; animation: lk-float 4s ease-in-out infinite; }
+/* reply */
+.wy-lk-gate { position: relative; display: grid; place-items: center; width: min(78%, 300px); aspect-ratio: 1; margin: 0 auto; border-radius: 18px; background: center / cover; }
+.wy-lk-gate img { width: 78%; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, .3)); animation: lk-float 3s ease-in-out infinite; }
+.wy-gate.go .lk-g-spin img { animation: lk-spin-go 1.3s cubic-bezier(.3, .6, .3, 1); }
+@keyframes lk-spin-go { to { transform: rotate(720deg) scale(1.1); } }
+.wy-gate.go .lk-g-pop img { animation: lk-pop .9s cubic-bezier(.3, 1.6, .5, 1); }
+.wy-gate.go .lk-g-glow img { animation: lk-bright 1.2s ease forwards; }
+.wy-gate.go .lk-g-swing img { transform-origin: 50% 10%; animation: lk-swing-go 1.4s ease-in-out; }
+@keyframes lk-swing-go { 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.wy-gate.go .lk-g-punch img { animation: lk-punch .6s ease 2; }
+@keyframes lk-punch { 40% { transform: scale(.9) rotate(-4deg); } }
+.wy-gate.go .lk-g-toss img { animation: lk-toss 1.2s cubic-bezier(.3, .6, .4, 1); }
+@media (prefers-reduced-motion: reduce) { .lk-idle-float, .lk-idle-wobble, .lk-idle-glow, .lk-idle-sway, .wy-lk-day, .wy-lk-gate img { animation: none; } }

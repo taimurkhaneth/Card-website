@@ -216,6 +216,30 @@ const THEMES: Record<string, Theme> = {
     end: { img: "street", line: "Thank you for your duas" },
     amb: "glitter",
   },
+  candy: {
+    open: { kind: "pair", closed: "gate", open: "map", hints: ["Tap to open the candy gate"], done: "Welcome to Lollipop Land", focus: [50, 62], zoom: 2.2 },
+    hero: { img: "map", kicker: "Welcome to Lollipop Land" },
+    party: "a candy birthday party", dear: "Dear",
+    mover: { img: "car", kicker: f => (f ? `A candy car is zooming to the ${f.name}` : "A candy car is on its way"), line: "with a pocket full of sweets." },
+    details: { title: "Sweet details", sub: "Every treat holds one.", friends: ["tree", "house", "tree"] },
+    age: { img: "cake", title: "Who is the castle cake for?", hint: "Tap the cake", fx: "pop" },
+    child: { img: "gate", line: "The candy gates open soon…" },
+    reply: { img: "candy", title: "Unwrap your reply", hint: "Tap the sweet", fx: "burst", sound: "sparkle" },
+    end: { img: "sunset", line: "See you in Lollipop Land!" },
+    amb: "glitter",
+  },
+  mela: {
+    open: { kind: "pair", closed: "night", open: "fair", hints: ["Tap to switch on the fair"], done: "Welcome to the mela!", focus: [30, 45], zoom: 1.8 },
+    hero: { img: "fair", kicker: "Roll up, roll up, it's a birthday mela!" },
+    party: "a birthday mela", dear: "Dear",
+    mover: { img: "rickshaw", kicker: f => (f ? `The mela rickshaw is coming for the ${f.name}` : "The mela rickshaw is on its way"), line: "Beep beep, hop in!" },
+    details: { title: "Ride by ride", sub: "Every ride holds one detail.", friends: ["horse", "candy", "horse"] },
+    age: { img: "wheel", title: "Spin the Ferris wheel", hint: "Tap the wheel", fx: "spin" },
+    child: { img: "stalls", line: "The stalls are opening soon…" },
+    reply: { img: "balloons", title: "Grab a balloon", hint: "Tap the balloons", fx: "burst", sound: "pop" },
+    end: { img: "night", line: "See you at the mela!" },
+    amb: "confetti",
+  },
 };
 
 function Opening({ site, t, onFirst, onDone }: { site: Site; t: Theme; onFirst: () => void; onDone: () => void }) {
