@@ -229,7 +229,7 @@ export function ArtCard({ art, content, first, eventCount, still, bare }: { art:
       {art.style === "kids" && (content.ageText || art.sample?.age) && (
         <span className="aw-badge" style={{ background: art.accent }} aria-hidden>{(content.ageText || art.sample?.age || "").slice(0, 2)}</span>
       )}
-      <div className="art-slot" style={{ top: `${art.top}%`, height: `${art.bottom - art.top}%`, left: `${x - w / 2}%`, width: `${w}%` }}>
+      <div className={`art-slot ${art.plate ? `art-plate-${art.plate}` : ""}`} style={{ top: `${art.top}%`, height: `${art.bottom - art.top}%`, left: `${x - w / 2}%`, width: `${w}%` }}>
         {art.style ? <StyledWords art={art} content={content} first={first} eventCount={eventCount} /> : <Words content={content} first={first} eventCount={eventCount} art={art} card={false} />}
       </div>
       </>}

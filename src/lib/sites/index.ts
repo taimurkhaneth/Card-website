@@ -32,7 +32,6 @@ import { ibrahimSheikh } from "./ibrahim-sheikh";
 import { omerLaiba } from "./omer-laiba";
 import { jawadMarvi } from "./jawad-marvi";
 import { arhamDua } from "./arham-dua";
-import { fahadSara } from "./fahad-sara";
 import { ammarZoha } from "./ammar-zoha";
 import { mohsinFizza } from "./mohsin-fizza";
 import { danishAnum } from "./danish-anum";
@@ -40,13 +39,34 @@ import { abbasMasooma } from "./abbas-masooma";
 import { tahaIqra } from "./taha-iqra";
 import { mahnoorKhalid } from "./mahnoor-khalid";
 import { emaanShah } from "./emaan-shah";
+import { bilalHareem } from "./bilal-hareem";
+import { zainAleena } from "./zain-aleena";
+import { hamidRameen } from "./hamid-rameen";
+import { usamaMinahil } from "./usama-minahil";
+import { asadHiba } from "./asad-hiba";
+import { razaKinza } from "./raza-kinza";
+import { kamranSehar } from "./kamran-sehar";
+import { faizanAreesha } from "./faizan-areesha";
+import { haniyaZubair } from "./haniya-zubair";
+import { rohaanAsif } from "./rohaan-asif";
+import { ayaanQasim } from "./ayaan-qasim";
+import { shahmeerAli } from "./shahmeer-ali";
+import { zunairaBabar } from "./zunaira-babar";
+import { aizaRehman } from "./aiza-rehman";
+import { abdullahJaved } from "./abdullah-javed";
+import { fatimaNoman } from "./fatima-noman";
+import { maryamAdil } from "./maryam-adil";
+import { ahmadRauf } from "./ahmad-rauf";
+import { umarSaeed } from "./umar-saeed";
+import { hassanTahir } from "./hassan-tahir";
+import { alayaNadeem } from "./alaya-nadeem";
 import type { SiteReply, WeddingSite } from "./types";
 
 const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
   [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik,
   [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui,
   [farisNoor.slug]: farisNoor, [haiderSana.slug]: haiderSana, [saadMahira.slug]: saadMahira, [shayanAlizeh.slug]: shayanAlizeh, [usmanHira.slug]: usmanHira,
-  [anayaButt.slug]: anayaButt, [hoorainTariq.slug]: hoorainTariq, [zaydAnwar.slug]: zaydAnwar, [musaKareem.slug]: musaKareem, [yahyaNaveed.slug]: yahyaNaveed, [hadiaImran.slug]: hadiaImran, [rayanFarooq.slug]: rayanFarooq, [zoyaQureshi.slug]: zoyaQureshi, [ibrahimSheikh.slug]: ibrahimSheikh, [omerLaiba.slug]: omerLaiba, [jawadMarvi.slug]: jawadMarvi, [arhamDua.slug]: arhamDua, [mahnoorKhalid.slug]: mahnoorKhalid, [emaanShah.slug]: emaanShah, [fahadSara.slug]: fahadSara, [ammarZoha.slug]: ammarZoha, [mohsinFizza.slug]: mohsinFizza, [danishAnum.slug]: danishAnum, [abbasMasooma.slug]: abbasMasooma, [tahaIqra.slug]: tahaIqra };
+  [anayaButt.slug]: anayaButt, [hoorainTariq.slug]: hoorainTariq, [zaydAnwar.slug]: zaydAnwar, [musaKareem.slug]: musaKareem, [yahyaNaveed.slug]: yahyaNaveed, [hadiaImran.slug]: hadiaImran, [rayanFarooq.slug]: rayanFarooq, [zoyaQureshi.slug]: zoyaQureshi, [ibrahimSheikh.slug]: ibrahimSheikh, [omerLaiba.slug]: omerLaiba, [jawadMarvi.slug]: jawadMarvi, [arhamDua.slug]: arhamDua, [mahnoorKhalid.slug]: mahnoorKhalid, [emaanShah.slug]: emaanShah, [ammarZoha.slug]: ammarZoha, [mohsinFizza.slug]: mohsinFizza, [danishAnum.slug]: danishAnum, [abbasMasooma.slug]: abbasMasooma, [tahaIqra.slug]: tahaIqra, [bilalHareem.slug]: bilalHareem, [zainAleena.slug]: zainAleena, [hamidRameen.slug]: hamidRameen, [usamaMinahil.slug]: usamaMinahil, [asadHiba.slug]: asadHiba, [razaKinza.slug]: razaKinza, [kamranSehar.slug]: kamranSehar, [faizanAreesha.slug]: faizanAreesha, [haniyaZubair.slug]: haniyaZubair, [rohaanAsif.slug]: rohaanAsif, [ayaanQasim.slug]: ayaanQasim, [shahmeerAli.slug]: shahmeerAli, [zunairaBabar.slug]: zunairaBabar, [aizaRehman.slug]: aizaRehman, [abdullahJaved.slug]: abdullahJaved, [fatimaNoman.slug]: fatimaNoman, [maryamAdil.slug]: maryamAdil, [ahmadRauf.slug]: ahmadRauf, [umarSaeed.slug]: umarSaeed, [hassanTahir.slug]: hassanTahir, [alayaNadeem.slug]: alayaNadeem };
 /** Every site, hidden ones included, for the admin pages. */
 export const allSites = () => Object.values(SITES);
 export const anySite = (slug: string) => SITES[slug];

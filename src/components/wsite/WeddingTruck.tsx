@@ -12,15 +12,7 @@ const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** Chains and bells: a short bright jingle made in the browser. */
-function bells(ctx: AudioContext | null) {
-  if (!ctx) return;
-  [0, .07, .15, .26].forEach((d, i) => {
-    const t = ctx.currentTime + d, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "triangle"; o.frequency.value = [1980, 2350, 1760, 2640][i];
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .5);
-  });
-}
+function bells(_ctx: AudioContext | null) { /* tap sounds are off: only the song plays */ }
 
 /** The back of a painted truck with the couple's names on its panel. Tap and the dala drops open. */
 function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onDone: () => void }) {

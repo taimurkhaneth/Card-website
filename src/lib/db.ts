@@ -11,7 +11,8 @@ import { staticTemplates, STATIC_SLUGS } from "./art-templates-static";
 import { sceneTemplates, SCENE_SLUGS, SCENE_PRICES } from "./art-templates-scene";
 import { sceneTemplates2, SCENE2_SLUGS, SCENE2_PRICE } from "./art-templates-scene2";
 import { staticTemplates2, STATIC2_SLUGS } from "./art-templates-static2";
-const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates, ...sceneTemplates2, ...staticTemplates2];
+import { staticTemplates3, STATIC3_SLUGS } from "./art-templates-static3";
+const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates, ...sceneTemplates2, ...staticTemplates2, ...staticTemplates3];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -315,6 +316,12 @@ function seed(db: DatabaseSync) {
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static2_turban'").get()) {
     db.prepare("UPDATE templates SET active = 1, featured = 1, sort = -360 + 25, price_pkr = 1500, price_usd = 12 WHERE slug = 'st-groom-turban'").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_static2_turban', '1')").run();
+  }
+  // The 50 handmade still cards: always Static; switched on, placed first and priced once.
+  db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC3_SLUGS.map(() => "?").join(",")})`).run(...STATIC3_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_static3_v1'").get()) {
+    STATIC3_SLUGS.forEach((slug, i) => db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = 1500, price_usd = 12 WHERE slug = ?").run(-460 + i, slug));
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_static3_v1', '1')").run();
   }
   // Static cards (finished artworks) always sit in the Static format; switched on once, then admin decides.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC_SLUGS.map(() => "?").join(",")})`).run(...STATIC_SLUGS);

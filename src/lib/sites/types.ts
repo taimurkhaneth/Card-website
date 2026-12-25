@@ -34,7 +34,7 @@ export type WeddingSite = {
   look?: Look;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain" | "look" | "candy" | "mela";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain" | "look" | "candy" | "mela" | "bunny" | "robot" | "farm" | "planet" | "popup" | "islands" | "marble" | "ladybug" | "quilt" | "hoop" | "valley" | "puzzle" | "lace";
   /** Children's birthday sites. The couple fields are unused for these. */
   kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean;
     /** An Aqiqah website: no age, the name's meaning instead. */ aqiqah?: boolean; meaning?: string };

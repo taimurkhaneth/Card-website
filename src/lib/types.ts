@@ -16,6 +16,7 @@ export type ArtSpec = {
   dark?: boolean;             // light words on a dark ground
   nameColor?: string;         // names; default gold
   w?: number;                 // full: width of the words, % of the card (default 72)
+  plate?: "soft" | "card";    // full: a soft glow or a frosted card behind the words, for busy or textured artwork
   style?: "wedding" | "anniv" | "islamic" | "kids" | "adult" | "aqiqah" | "gender"; // word layout drawn on the artwork
   type?: string; // typography set for the words (see TYPE_SETS in Art.tsx)
   ink?: string;               // small text colour sampled from the artwork

@@ -55,7 +55,10 @@ export function useOpening(key: string) {
 
 /** Small sounds made in the browser, so there is nothing extra to download. */
 let ctx: AudioContext | null = null;
+/* Tap sound effects are switched off: the user asked for no extra sounds, only the song. */
+const SFX = false;
 function audio() {
+  if (!SFX) return null;
   try { ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(); return ctx; } catch { return null; }
 }
 function tone(freq: number, start: number, dur: number, vol: number, type: OscillatorType = "sine") {

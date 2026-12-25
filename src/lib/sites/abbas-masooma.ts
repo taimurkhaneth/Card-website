@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/abbas-masooma";
-const M = "/music/manqabat-zehra-b.mp3";
+const M = "/music/manqabat-zehra.mp3";
 
 export const abbasMasooma: WeddingSite = {
   slug: "abbas-masooma",
@@ -19,7 +19,7 @@ export const abbasMasooma: WeddingSite = {
   bismillah: true,
   hero: `${A}/arch.webp`,
   art: { pool: `${A}/pool.webp`, arch: `${A}/arch.webp`, night: `${A}/night.webp`, ending: `${A}/night.webp`, lamp: `${A}/lamp.webp`, hanging: `${A}/hanging.webp`, diya: `${A}/diya.webp`, bakhoor: `${A}/bakhoor.webp`, tray: `${A}/tray.webp` },
-  look: {"open": {"kind": "dim", "bg": "arch", "props": [{"img": "diya", "x": 50, "y": 86, "w": 40, "idle": "glow", "go": "glow"}], "focus": [50, 56], "zoom": 1.8, "hint": "Tap the diya to light the lamps", "label": "Light the lamps", "sound": "sparkle"}, "hero": {"bg": "arch", "box": [33, 43, 67, 70]}, "kicker": "Ya Ali Madad", "eventsTitle": "Five lamps, one path", "eventsSub": "{N} lamps lit {for}", "eventTag": "Lamp {i}", "ev": ["lamp", "hanging", "bakhoor", "diya"], "evBg": "pool", "day": "tray", "gate": {"img": "diya", "anim": "glow"}, "replyTitle": "Light a lamp", "replyHint": "Tap the diya to send your reply", "endLine": "Mubarak ho", "fx": "gold", "vars": {"--ink": "#2A2318", "--accent": "#9A6A1E", "--bg": "#F6EEDC", "--cover": "#120E08", "--line": "rgba(154,106,30,.3)", "--display": "\"Great Vibes\", cursive", "--head": "\"Marcellus\", serif"}},
+  look: {"open": {"kind": "dim", "bg": "arch", "props": [{"img": "diya", "x": 50, "y": 86, "w": 40, "idle": "glow", "go": "glow"}], "focus": [50, 56], "zoom": 1.8, "hint": "Tap the diya to light the lamps", "label": "Light the lamps", "sound": "sparkle"}, "hero": {"bg": "arch", "box": [24, 40, 76, 74], "card": true}, "kicker": "Ya Ali Madad", "eventsTitle": "Five lamps, one path", "eventsSub": "{N} lamps lit {for}", "eventTag": "Lamp {i}", "ev": ["lamp", "hanging", "bakhoor", "diya"], "evBg": "pool", "day": "tray", "gate": {"img": "diya", "anim": "glow"}, "replyTitle": "Light a lamp", "replyHint": "Tap the diya to send your reply", "endLine": "Mubarak ho", "fx": "gold", "vars": {"--ink": "#2A2318", "--accent": "#9A6A1E", "--bg": "#F6EEDC", "--cover": "#120E08", "--line": "rgba(154,106,30,.3)", "--display": "\"Great Vibes\", cursive", "--head": "\"Marcellus\", serif"}},
   bigDay: "nikah",
   intro: "Ya Ali Madad. With the blessings of Allah and the Panjtan Pak, the Jafri and Kazmi families invite you to the wedding of Abbas and Masooma.",
   groomParents: "Syed Mehdi Jafri and Syeda Rubab Jafri",

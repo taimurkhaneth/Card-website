@@ -401,3 +401,68 @@
   --display: "Baloo 2", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D8452B, #F2A33A 35%, #F7D046 50%, #1F8C8C 75%, #D8452B); --name-shadow: rgba(255, 255, 255, .95); }
 .kx-mela .kx-name, .kx-mela .kx-h2 { font-weight: 700; }
 .kx-mela .kx-card, .kx-mela .kx-sign { border-top: 8px solid; border-image: repeating-linear-gradient(90deg, #D8452B 0 18px, #F7D046 18px 36px, #1F8C8C 36px 54px) 8; }
+
+/* A handmade piece resting on the opening picture (folded quilt, puzzle piece, pressed rose); it floats up and away on tap. */
+.kx-prop { position: absolute; translate: -50% -50%; pointer-events: none; z-index: 2; }
+.kx-prop img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 16px rgba(40, 25, 10, .35)); animation: kx-prop-bob 3.4s ease-in-out infinite; }
+.kx-open.open .kx-prop { opacity: 0; transform: translateY(-30%) scale(1.25); transition: opacity .9s ease .2s, transform 1.2s cubic-bezier(.3, .6, .3, 1); }
+@keyframes kx-prop-bob { 50% { transform: translateY(-4%) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .kx-prop img { animation: none; } }
+
+/* ---- Handmade series (bunny, robot, farm, planet, popup, islands, marble, ladybug, quilt, hoop, valley, puzzle, lace) ---- */
+/* The child's name always fits on one line, and the words sit on a soft frosted card so they read on busy artwork. */
+.kx .kx-hero .kx-name { font-size: min(clamp(48px, 20cqw, 110px), calc(128cqw / var(--nlen, 6))); white-space: nowrap; }
+.kx-turning, .kx-kicker { text-wrap: balance; }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero-text {
+  left: 8%; right: 8%; top: 4.5%; padding: 4cqw 5cqw 4.5cqw; border-radius: 22px; color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 84%, transparent); box-shadow: 0 14px 34px -18px rgba(40, 25, 10, .45);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero .kx-kicker { color: var(--accent); font-size: 13.5px; text-wrap: balance; margin: 0; }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero .kx-turning,
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero .kx-urdu { color: var(--ink); }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero .kx-date { color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-hero .kx-bism { color: var(--accent); }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-name span { filter: none; }
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-h2,
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-end-line,
+:is(.kx-bunny, .kx-robot, .kx-farm, .kx-planet, .kx-popup, .kx-islands, .kx-marble, .kx-ladybug, .kx-quilt, .kx-hoop, .kx-valley, .kx-puzzle, .kx-lace) .kx-child-line { text-wrap: balance; }
+.kx-bunny { --ink: #4A3A2C; --soft: #7C6A58; --accent: #B0705A; --accent2: #7E9A6A; --bg: #F8F1E6; --line: rgba(176, 112, 90, .24); --blend: normal; --card: rgba(255, 251, 244, .95);
+  --display: "Gluten", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #A35E46, #D59A6E 40%, #7E9A6A 65%, #A35E46 90%); }
+.kx-robot { --ink: #1F3346; --soft: #50677D; --accent: #F07C2A; --accent2: #2E8BD8; --bg: #EEF4F9; --line: rgba(46, 139, 216, .24); --blend: normal; --card: rgba(255, 255, 255, .95);
+  --display: "Lilita One", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #2E8BD8, #57C1F0 35%, #F07C2A 65%, #2E8BD8 90%); }
+.kx-robot .kx-name, .kx-robot .kx-h2 { font-weight: 400; }
+.kx-farm { --ink: #3E3A2A; --soft: #6E6A56; --accent: #C2453A; --accent2: #5E9A52; --bg: #F7F3E6; --line: rgba(194, 69, 58, .22); --blend: normal; --card: rgba(255, 252, 244, .95);
+  --display: "Chewy", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #C2453A, #E68A5C 40%, #5E9A52 65%, #C2453A 90%); }
+.kx-farm .kx-name, .kx-farm .kx-h2 { font-weight: 400; }
+.kx-planet { --ink: #2C3550; --soft: #5E6888; --accent: #E2605A; --accent2: #3FA67C; --bg: #F2F7FB; --line: rgba(63, 166, 124, .22); --blend: normal; --card: rgba(255, 255, 255, .95);
+  --display: "Baloo 2", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #E2605A, #F5A65B 35%, #3FA67C 65%, #E2605A 90%); }
+.kx-planet .kx-name { font-weight: 700; }
+.kx-popup { --ink: #2E3340; --soft: #626878; --accent: #D9483B; --accent2: #2F86C9; --bg: #FBF7EF; --line: rgba(217, 72, 59, .2); --blend: normal; --card: rgba(255, 253, 248, .96);
+  --display: "Lilita One", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D9483B, #F2B43A 35%, #2F86C9 65%, #D9483B 90%); }
+.kx-popup .kx-name, .kx-popup .kx-h2 { font-weight: 400; }
+.kx-islands { --ink: #3E3656; --soft: #6F6888; --accent: #D9709A; --accent2: #6CB7C9; --bg: #FBF4F2; --line: rgba(217, 112, 154, .22); --blend: normal; --card: rgba(255, 252, 252, .95);
+  --display: "Comfortaa", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D9709A, #F2B07A 35%, #6CB7C9 65%, #D9709A 90%); }
+.kx-marble { --ink: #2A2E3A; --soft: #5C6272; --accent: #D23A2E; --accent2: #2C6FC2; --bg: #F8F4EC; --line: rgba(44, 111, 194, .22); --blend: normal; --card: rgba(255, 253, 248, .96);
+  --display: "Lilita One", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D23A2E, #F2B630 33%, #2C6FC2 66%, #3E9A4E 90%); }
+.kx-marble .kx-name, .kx-marble .kx-h2 { font-weight: 400; }
+.kx-ladybug { --ink: #2F3B28; --soft: #5F6C55; --accent: #D23C3C; --accent2: #E58AA6; --bg: #F5F8EE; --line: rgba(210, 60, 60, .2); --blend: normal; --card: rgba(253, 255, 248, .95);
+  --display: "Gluten", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #D23C3C, #E58AA6 40%, #6FA24E 65%, #D23C3C 90%); }
+.kx-quilt { --ink: #4A4048; --soft: #7A6E78; --accent: #C77A8E; --accent2: #7FA0BF; --bg: #FAF5EE; --line: rgba(199, 122, 142, .22); --blend: normal; --card: rgba(255, 252, 248, .96);
+  --display: "Comfortaa", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #C77A8E, #E0B66E 40%, #7FA0BF 65%, #C77A8E 90%); }
+.kx-hoop { --ink: #3E4038; --soft: #6E7066; --accent: #B8607A; --accent2: #6C9A7E; --bg: #F8F4EA; --line: rgba(184, 96, 122, .22); --blend: normal; --card: rgba(255, 253, 246, .96);
+  --display: "Parisienne", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #B8607A, #D9A15E 40%, #6C9A7E 65%, #B8607A 90%); }
+.kx-hoop .kx-name { font-weight: 400; } .kx-hoop .kx-h2, .kx-hoop .kx-end-line, .kx-hoop .kx-child-line { font-weight: 400; font-size: 40px; }
+.kx-valley { --ink: #33403E; --soft: #64706E; --accent: #C27A6A; --accent2: #6E9AB8; --bg: #F5F4EC; --line: rgba(110, 154, 184, .24); --blend: normal; --card: rgba(253, 253, 248, .96);
+  --display: "Gluten", cursive; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #6E9AB8, #9CBF8E 40%, #C27A6A 65%, #6E9AB8 90%); }
+.kx-puzzle { --ink: #2E3A44; --soft: #5E6A74; --accent: #E0705A; --accent2: #4C93C8; --bg: #FAF5EC; --line: rgba(76, 147, 200, .22); --blend: normal; --card: rgba(255, 253, 248, .96);
+  --display: "Baloo 2", system-ui, sans-serif; --ui: "Nunito", system-ui, sans-serif; --name-fill: linear-gradient(100deg, #4C93C8, #7FC1A6 35%, #F2B84E 60%, #E0705A 85%); }
+.kx-puzzle .kx-name { font-weight: 700; }
+.kx-lace { --ink: #4A3E44; --soft: #7C6E74; --accent: #B9727F; --accent2: #9A8BB8; --bg: #FAF5F0; --line: rgba(185, 114, 127, .22); --blend: normal; --card: rgba(255, 252, 250, .96);
+  --display: "Great Vibes", cursive; --ui: "EB Garamond", Georgia, serif; --name-fill: linear-gradient(100deg, #A45F6C, #D8A08A 40%, #9A8BB8 65%, #A45F6C 90%); }
+.kx-lace .kx-name { font-weight: 400; } .kx-lace .kx-h2, .kx-lace .kx-end-line, .kx-lace .kx-child-line { font-weight: 400; font-size: 42px; }
+/* The child's name and the tap hint on the opening stay readable on pale pictures too. */
+.kx-open-name { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 3px 16px rgba(0, 0, 0, .55); }
+.kx-open-hint { background: rgba(30, 20, 40, .48); }
+/* Keep the hero words clear of the language switch at the top of the screen. */
+.kx .kx-hero:not(.above) .kx-hero-text { top: 62px; }
+.kx .kx-hero.above .kx-hero-text { padding-top: 68px; }

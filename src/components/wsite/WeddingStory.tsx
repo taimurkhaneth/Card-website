@@ -408,7 +408,7 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
         <div className="wy-lk-pic">
           <img src={a[L.hero.bg]} alt="" aria-hidden />
           {L.fx && <div className="wy-lk-amb" aria-hidden><Ambient theme={L.fx} /></div>}
-          <div className={`wy-lk-in ${L.hero.card ? "wy-lk-card" : ""}`} style={{ left: `${L.hero.box[0]}%`, top: `${L.hero.box[1]}%`, right: `${100 - L.hero.box[2]}%`, bottom: `${100 - L.hero.box[3]}%` }}>
+          <div className={`wy-lk-in ${L.hero.card ? "wy-lk-card" : ""}`} style={{ left: `${L.hero.box[0]}%`, top: `${L.hero.box[1]}%`, right: `${100 - L.hero.box[2]}%`, bottom: `${100 - L.hero.box[3]}%`, ["--nlen" as string]: Math.max(site.groom.length, site.bride.length, 4) }}>
             <Names site={site} kicker={T.kicker} events={events} />
           </div>
         </div>
@@ -549,7 +549,7 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
           {kind === "album" ? (
             <div className="wy-closing-album"><img src={a.closed} alt="" aria-hidden /></div>
           ) : (
-            <div className="wy-end" style={{ backgroundImage: `url(${a.ending})` }}><p className="wy-end-line">{T.endLine}</p></div>
+            <div className={`wy-end ${kind === "look" ? "wy-lk-end" : ""}`} style={{ backgroundImage: `url(${a.ending})` }}><p className="wy-end-line">{T.endLine}</p></div>
           )}
           {kind === "album" && <p className="wy-end-line wy-end-dark">{T.endLine}</p>}
           {site.closing && <p className="wy-closing">{site.closing}</p>}

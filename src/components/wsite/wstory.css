@@ -443,8 +443,14 @@ span.wy-lk-doors img { width: 50%; height: 100%; object-fit: fill; transition: t
 .wy-lk-amb { position: absolute; inset: 0; pointer-events: none; }
 .wy-lk-amb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wy-lk-in { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; }
-.wy-lk-in .wy-names { font-size: clamp(40px, 12vw, 60px); }
-.wy-lk-in .wy-kicker { font-size: 11px; } .wy-lk-in .wy-urdu { font-size: 17px; } .wy-lk-in .wy-when { font-size: 11.5px; }
+.wy-lk-in { container-type: size; }
+.wy-lk-in .wy-names-box { width: 100%; max-height: 100%; }
+/* Names shrink to fit the space set aside for them in the picture, so they never spill onto the artwork. */
+.wy-lk-in .wy-names { font-size: min(calc(175cqw / var(--nlen)), 22cqh, 60px); margin-top: 4px; }
+.wy-lk-in .wy-kicker, .wy-lk-in .wy-when { text-wrap: balance; }
+.wy-lk-in:not(.wy-lk-card) .wy-names-box::before { content: ""; position: absolute; inset: -10% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 60%, transparent); }
+.wy-lk-dark .wy-lk-in:not(.wy-lk-card) .wy-names-box::before { background: radial-gradient(closest-side, rgba(10, 12, 24, .55), rgba(10, 12, 24, .25) 60%, transparent); }
+.wy-lk-in .wy-kicker { font-size: min(11px, 4.4cqw); } .wy-lk-in .wy-urdu { font-size: min(17px, 7cqw); } .wy-lk-in .wy-when { font-size: min(11.5px, 4.6cqw); }
 .wy-lk-card .wy-names-box { padding: 14px 16px 12px; border-radius: 18px; background: rgba(255, 252, 245, .9); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .wy-lk-dark .wy-names, .wy-lk-dark .wy-urdu, .wy-lk-dark .wy-when { color: #FFF1D6; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 .wy-lk-dark .wy-kicker { color: #F2CF86; }
@@ -470,3 +476,8 @@ span.wy-lk-doors img { width: 50%; height: 100%; object-fit: fill; transition: t
 @keyframes lk-punch { 40% { transform: scale(.9) rotate(-4deg); } }
 .wy-gate.go .lk-g-toss img { animation: lk-toss 1.2s cubic-bezier(.3, .6, .4, 1); }
 @media (prefers-reduced-motion: reduce) { .lk-idle-float, .lk-idle-wobble, .lk-idle-glow, .lk-idle-sway, .wy-lk-day, .wy-lk-gate img { animation: none; } }
+
+/* Look endings: a calmer title that sits low on the picture, clear of the language switch. */
+.wy-lk-end { align-items: flex-end; padding: 0 0 12%; }
+.wy-lk-end::before { background: linear-gradient(rgba(10, 8, 6, 0) 45%, rgba(10, 8, 6, .62)); }
+.wy-lk-end .wy-end-line { font-size: clamp(32px, 9vw, 46px); text-wrap: balance; max-width: 88%; text-align: center; }

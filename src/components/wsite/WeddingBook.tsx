@@ -11,19 +11,7 @@ import "./book.css";
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 /** A soft wooden knock, made in the browser so no sound file is needed. */
-function knockSound(ctx: AudioContext | null) {
-  if (!ctx) return;
-  const t = ctx.currentTime;
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(70, t + .12);
-  g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
-  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .2);
-  const n = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .05, ctx.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-  const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = .8;
-  const ng = ctx.createGain(); ng.gain.value = .35;
-  n.buffer = b; n.connect(f).connect(ng).connect(ctx.destination); n.start(t);
-}
+function knockSound(_ctx: AudioContext | null) { /* tap sounds are off: only the song plays */ }
 
 function Door({ src, onOpen, onKnock }: { src: string; onOpen: () => void; onKnock: () => void }) {
   const [n, setN] = useState(0);
