@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/mohsin-fizza";
-const M = "/music/manqabat-zehra.mp3";
+const M = "/music/manqabat-zehra-60.mp3";
 
 export const mohsinFizza: WeddingSite = {
   slug: "mohsin-fizza",
@@ -19,7 +19,7 @@ export const mohsinFizza: WeddingSite = {
   bismillah: true,
   hero: `${A}/arch.webp`,
   art: { court: `${A}/court.webp`, arch: `${A}/arch.webp`, night: `${A}/night.webp`, ending: `${A}/night.webp`, dl: `${A}/door-l.webp`, dr: `${A}/door-r.webp`, lantern: `${A}/lantern.webp`, zamin: `${A}/zamin.webp`, vase: `${A}/vase.webp`, doves: `${A}/doves.webp`, tile: `${A}/tile.webp` },
-  look: {"open": {"kind": "doors", "bg": "court", "left": "dl", "right": "dr", "doorAspect": 0.833, "focus": [50, 45], "zoom": 1.6, "hint": "Tap to open the doors", "label": "Open the doors", "sound": "sparkle"}, "hero": {"bg": "arch", "box": [28, 50, 72, 80]}, "kicker": "Bismillah, Shaadi Mubarak", "eventsTitle": "Courtyard to courtyard", "eventsSub": "{N} blessed gatherings {for}", "eventTag": "Courtyard {i}", "ev": ["lantern", "vase", "doves", "tile"], "day": "doves", "gate": {"img": "zamin", "anim": "swing"}, "replyTitle": "Tie an Imam Zamin", "replyHint": "Tap the Imam Zamin to send your reply", "endLine": "Mubarak ho", "fx": "gold", "vars": {"--ink": "#1E2A3A", "--accent": "#1F6E6A", "--bg": "#F4EFE4", "--cover": "#0F1A24", "--line": "rgba(31,110,106,.3)", "--display": "\"Great Vibes\", cursive", "--head": "\"Marcellus\", serif"}},
+  look: {"open": {"kind": "doors", "bg": "court", "left": "dl", "right": "dr", "doorAspect": 0.833, "focus": [50, 45], "zoom": 1.6, "hint": "Tap to open the doors", "label": "Open the doors", "sound": "sparkle"}, "hero": {"bg": "arch", "box": [28, 50, 72, 80]}, "kicker": "Bismillah, Shaadi Mubarak", "eventsTitle": "Courtyard to courtyard", "eventsSub": "{N} blessed gatherings {for}", "eventTag": "Courtyard {i}", "ev": ["lantern", "vase", "doves", "tile"], "day": "doves", "gate": {"img": "zamin", "anim": "swing"}, "replyTitle": "Tie an Imam Zamin", "replyHint": "Tap the Imam Zamin to send your reply", "endLine": "Mubarak ho", "fx": "gold", "vars": {"--ink": "#1E2A3A", "--accent": "#1F6E6A", "--bg": "#F4EFE4", "--cover": "#0F1A24", "--line": "rgba(31,110,106,.3)", "--display": "\"Cinzel\", serif", "--head": "\"Cormorant Garamond\", serif", "--nw": "0.66"}},
   bigDay: "nikah",
   intro: "With the blessings of Allah and the duas of the Ahl-e-Bayt, the Naqvi and Zaidi families invite you to the wedding of Mohsin and Fizza.",
   groomParents: "Syed Ali Raza Naqvi and Syeda Kaneez Fatima",

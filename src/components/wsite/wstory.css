@@ -446,7 +446,7 @@ span.wy-lk-doors img { width: 50%; height: 100%; object-fit: fill; transition: t
 .wy-lk-in { container-type: size; }
 .wy-lk-in .wy-names-box { width: 100%; max-height: 100%; }
 /* Names shrink to fit the space set aside for them in the picture, so they never spill onto the artwork. */
-.wy-lk-in .wy-names { font-size: min(calc(175cqw / var(--nlen)), 22cqh, 60px); margin-top: 4px; }
+.wy-lk-in .wy-names { font-size: min(calc(175cqw * var(--nw, 1) / var(--nlen)), 22cqh, 60px); margin-top: 4px; }
 .wy-lk-in .wy-kicker, .wy-lk-in .wy-when { text-wrap: balance; }
 .wy-lk-in:not(.wy-lk-card) .wy-names-box::before { content: ""; position: absolute; inset: -10% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 60%, transparent); }
 .wy-lk-dark .wy-lk-in:not(.wy-lk-card) .wy-names-box::before { background: radial-gradient(closest-side, rgba(10, 12, 24, .55), rgba(10, 12, 24, .25) 60%, transparent); }
@@ -481,3 +481,34 @@ span.wy-lk-doors img { width: 50%; height: 100%; object-fit: fill; transition: t
 .wy-lk-end { align-items: flex-end; padding: 0 0 12%; }
 .wy-lk-end::before { background: linear-gradient(rgba(10, 8, 6, 0) 45%, rgba(10, 8, 6, .62)); }
 .wy-lk-end .wy-end-line { font-size: clamp(32px, 9vw, 46px); text-wrap: balance; max-width: 88%; text-align: center; }
+
+/* Iris: a circle of light spreads out from where the guest tapped, turning the night picture into the day one. */
+.wy-lk-iris .wy-lk-bg2 { clip-path: circle(0% at var(--fx) var(--fy)); transition: clip-path 2s cubic-bezier(.6, 0, .3, 1) .15s; }
+.wy-lk-iris.go .wy-lk-bg2 { clip-path: circle(150% at var(--fx) var(--fy)); }
+.wy-lk-iris.go .wy-open-pic { animation: lk-fade-out .9s 2.3s ease forwards; }
+.wy-lk-iris .wy-open-pic::after { content: ""; position: absolute; left: var(--fx); top: var(--fy); width: 30px; height: 30px; margin: -15px; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 226, 160, .9), 0 0 40px 18px rgba(255, 210, 130, .45); opacity: 0; pointer-events: none; }
+.wy-lk-iris.go .wy-open-pic::after { animation: lk-ring 1.6s .1s ease-out forwards; }
+@keyframes lk-ring { 10% { opacity: 1; } to { opacity: 0; transform: scale(24); } }
+@keyframes lk-fade-out { to { opacity: 0; } }
+
+/* Split: the picture parts down the middle like two gates and slides away, showing the next picture behind. */
+.wy-lk-split .wy-lk-bg { visibility: hidden; }
+.wy-lk-split .wy-lk-bg2 { opacity: 1; transform: scale(1.06); transition: transform 2.6s ease .4s; }
+.wy-lk-split.go .wy-lk-bg2 { transform: scale(1); }
+.wy-lk-split.go .wy-open-pic { animation: lk-fade-out .9s 2.4s ease forwards; }
+span.wy-lk-split { position: absolute; inset: 0; perspective: 1400px; }
+.wy-lk-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform 1.9s cubic-bezier(.6, .02, .3, 1) .2s; box-shadow: 0 0 40px rgba(0, 0, 0, .35); }
+.wy-lk-half img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; object-fit: cover; }
+.wy-lk-half.l { left: 0; transform-origin: left center; } .wy-lk-half.l img { left: 0; }
+.wy-lk-half.r { right: 0; transform-origin: right center; } .wy-lk-half.r img { right: 0; }
+.wy-lk-split.go .wy-lk-half.l { transform: translateX(-102%) rotateY(18deg); }
+.wy-lk-split.go .wy-lk-half.r { transform: translateX(102%) rotateY(-18deg); }
+
+/* The couple's names wait on the opening picture until the guest taps. */
+.wy-lk-opnames { position: absolute; left: 0; right: 0; top: 13svh; z-index: 3; text-align: center; font-family: var(--display); font-size: clamp(34px, 10vw, 52px); line-height: 1.1;
+  color: #FFF6E6; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 4px 22px rgba(0, 0, 0, .55); pointer-events: none; padding: 0 16px; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .wy-lk-iris .wy-lk-bg2, .wy-lk-half { transition-duration: .01s; } }
+/* Even line lengths everywhere: no single word left alone on the last line of a heading, a name or a sentence. */
+.wy :is(h1, h2, h3, p) { text-wrap: balance; }
+.wy :is(.wy-body, .wy-intro, .wy-closing) { text-wrap: pretty; }

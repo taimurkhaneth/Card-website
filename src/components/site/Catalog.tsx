@@ -63,7 +63,8 @@ function colourOf(hex: string) {
 
 function Thumb({ t }: { t: TemplateRow }) {
   const d = useMemo(() => demoData(occasionForTemplate(t)), [t]);
-  if (t.art) return <img src={`/designs/show/${t.slug}.webp`} alt="" loading="lazy" decoding="async" style={{ background: phShow(t.slug) }} className="w-full h-full object-cover" />;
+  if (t.art) return <img src={`/designs/show/${t.slug}.webp`} alt="" loading="lazy" decoding="async" style={{ background: phShow(t.slug) }} className="w-full h-full object-cover"
+    onError={e => { const i = e.currentTarget; if (t.art && !i.dataset.fb) { i.dataset.fb = "1"; i.src = t.art.image; } }} />;
   return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
 }
 

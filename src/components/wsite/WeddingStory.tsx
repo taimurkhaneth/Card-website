@@ -26,6 +26,22 @@ import "@fontsource/italianno/400.css";
 import "@fontsource/great-vibes/400.css";
 import "@fontsource/playfair-display/500.css";
 import "@fontsource/playfair-display/500-italic.css";
+import "@fontsource/cinzel-decorative/700.css";
+import "@fontsource/cinzel/500.css";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/parisienne/400.css";
+import "@fontsource/lora/400.css";
+import "@fontsource/lora/500.css";
+import "@fontsource/bodoni-moda/500.css";
+import "@fontsource/bodoni-moda/500-italic.css";
+import "@fontsource/gilda-display/400.css";
+import "@fontsource/alex-brush/400.css";
+import "@fontsource/dm-serif-display/400.css";
+import "@fontsource/yeseva-one/400.css";
+import "@fontsource/tangerine/700.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/pinyon-script/400.css";
+import "@fontsource/allura/400.css";
 import "./wstory.css";
 
 export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "look";
@@ -275,7 +291,7 @@ function lookText(L: Look): ThemeText {
 const textOf = (site: Site, kind: StoryTheme) => kind === "look" ? lookText(site.look!) : THEMES[kind];
 
 /** Opening for a data-dressed Dawatnama: a picture with moving pieces; tap, they play, and the view moves in. */
-function LookOpening({ a, L, onStart, onDone }: { a: Record<string, string>; L: Look; onStart: () => void; onDone: () => void }) {
+function LookOpening({ a, L, names, onStart, onDone }: { a: Record<string, string>; L: Look; names?: string; onStart: () => void; onDone: () => void }) {
   const O = L.open, [go, setGo] = useState(false);
   const start = () => {
     if (go) return; setGo(true); (sound[O.sound ?? "sparkle"] ?? sound.sparkle)(); onStart();
@@ -288,6 +304,12 @@ function LookOpening({ a, L, onStart, onDone }: { a: Record<string, string>; L: 
       <span className="wy-open-pic">
         <img src={a[O.bg]} alt="" draggable={false} fetchPriority="high" className="wy-lk-bg" />
         {O.bg2 && <img src={a[O.bg2]} alt="" draggable={false} className="wy-lk-bg2" />}
+        {O.kind === "split" && (
+          <span className="wy-lk-split" aria-hidden>
+            <span className="wy-lk-half l"><img src={a[O.bg]} alt="" draggable={false} /></span>
+            <span className="wy-lk-half r"><img src={a[O.bg]} alt="" draggable={false} /></span>
+          </span>
+        )}
         {O.kind === "doors" && O.left && O.right && (
           <span className="wy-lk-doors" style={{ aspectRatio: String(O.doorAspect ?? .8) }} aria-hidden>
             <img src={a[O.left]} alt="" draggable={false} className="wy-lk-dl" /><img src={a[O.right]} alt="" draggable={false} className="wy-lk-dr" />
@@ -302,6 +324,7 @@ function LookOpening({ a, L, onStart, onDone }: { a: Record<string, string>; L: 
         {!go && <span className="wy-pulse" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden />}
       </span>
       {!go && <Hint text={O.hint} />}
+      {!go && names && <span className="wy-lk-opnames" aria-hidden>{names}</span>}
     </button>
   );
 }
@@ -464,7 +487,7 @@ export default function WeddingStory({ site, family, replies }: { site: Site; fa
 
   return (
     <div className={`wy wy-${kind} ${L ? `wy-lk-${site.slug}` : ""}`} style={{ ["--paper" as string]: a.paper ? `url(${a.paper})` : "none", ["--marble" as string]: `url(${a.marble ?? a.paper})`, ["--mirror" as string]: `url(${a.mirror})`, ...(L?.vars ?? {}) } as CSSProperties}>
-      {open && <div className="wy-cover">{Opening ? <Opening a={a} onStart={() => music.play()} onDone={done} /> : <LookOpening a={a} L={L!} onStart={() => music.play()} onDone={done} />}</div>}
+      {open && <div className="wy-cover">{Opening ? <Opening a={a} onStart={() => music.play()} onDone={done} /> : <LookOpening a={a} L={L!} names={`${site.groom} & ${site.bride}`} onStart={() => music.play()} onDone={done} />}</div>}
 
       <main className="wy-col">
         {hero}

@@ -1,10 +1,19 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Ambient } from "@/components/invite/Ambient";
 import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
 import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/pinyon-script/400.css";
+import "@fontsource/gilda-display/400.css";
+import "@fontsource/italiana/400.css";
+import "@fontsource/rozha-one/400.css";
+import "@fontsource/marcellus/400.css";
+import "@fontsource/allura/400.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/cormorant-garamond/500.css";
 import { markOpening, seenOpening } from "./kids";
 import "./map.css";
 
@@ -23,7 +32,8 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
         <span className="wm-half l"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
         <span className="wm-half r"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
       </button>
-      <p className="wm-open-hint">A map to our wedding<br /><span>Tap the seal to open</span></p>
+      <p className="wm-open-hint">{C.hint?.[0] ?? "A map to our wedding"}<br /><span>{C.hint?.[1] ?? "Tap the seal to open"}</span></p>
+      {C.cartBox && <p className="wm-open-names" aria-hidden>{site.groom} &amp; {site.bride}</p>}
     </div>
   );
 }
@@ -131,19 +141,20 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
   const by = site.rsvpBy && new Date(`${site.rsvpBy}T12:00:00+05:00`).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className="wm">
+    <div className={`wm ${C.cartBox ? "wm-tall" : ""}`} style={C.vars as CSSProperties | undefined}>
       {shut && <Opening site={site} onOpen={() => music.play()} onDone={() => { setShut(false); markOpening(`wm-in-${site.slug}`); }} />}
 
       <main className="wm-col">
         <section className="wm-hero">
           <div className="wm-cartouche">
             <img loading="lazy" decoding="async" src={C.cartouche} alt="" aria-hidden />
-            <div className="wm-cart-text">
+            {C.fx && <div className="wm-amb" aria-hidden><Ambient theme={C.fx} /></div>}
+            <div className="wm-cart-text" style={C.cartBox ? { left: `${C.cartBox[0]}%`, top: `${C.cartBox[1]}%`, right: `${100 - C.cartBox[2]}%`, bottom: `${100 - C.cartBox[3]}%`, ["--nlen" as string]: Math.max(site.groom.length + site.bride.length + 2, 8) } as CSSProperties : undefined}>
               <h1 className="wm-names"><span>{site.groom}</span><i>&amp;</i><span>{site.bride}</span></h1>
               <p className="wm-urdu" lang="ur">{site.urdu}</p>
             </div>
           </div>
-          <p className="wm-kicker">are getting married</p>
+          <p className="wm-kicker">{C.kicker ?? "are getting married"}</p>
           <p className="wm-when">{rangeLine(events)} · {site.city.split(",")[0]}</p>
           <div className="wm-hero-map"><img loading="lazy" decoding="async" src={C.map} alt="" aria-hidden /><img loading="lazy" decoding="async" src={C.balloon} alt="" className="wm-balloon" aria-hidden /></div>
         </section>

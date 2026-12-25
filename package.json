@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/alex-brush": "^6.0.0",
     "@fontsource/allura": "^5.3.1",
     "@fontsource/amiri": "^5.3.1",
     "@fontsource/baloo-2": "^5.3.1",
@@ -18,8 +19,10 @@
     "@fontsource/cinzel-decorative": "^5.3.1",
     "@fontsource/comfortaa": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-serif-display": "^6.0.0",
     "@fontsource/eb-garamond": "^5.3.1",
     "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/gilda-display": "^6.0.0",
     "@fontsource/gluten": "^5.3.1",
     "@fontsource/great-vibes": "^5.3.1",
     "@fontsource/hind": "^5.3.1",
@@ -38,6 +41,7 @@
     "@fontsource/parisienne": "^5.3.1",
     "@fontsource/pinyon-script": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rozha-one": "^6.0.0",
     "@fontsource/sniglet": "^5.3.1",
     "@fontsource/tangerine": "^5.3.1",
     "@fontsource/yeseva-one": "^5.3.1",

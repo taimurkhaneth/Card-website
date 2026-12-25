@@ -10,7 +10,7 @@ export type SiteFamily = { slug: string; name: string; contact: string; seats: n
  *  celebration, the reply and the ending. Keys refer to `art`. */
 export type Look = {
   open: {
-    kind: "zoom" | "doors" | "dawn" | "dim";
+    kind: "zoom" | "doors" | "dawn" | "dim" | "iris" | "split";
     bg: string; bg2?: string; left?: string; right?: string; doorAspect?: number;
     props?: { img: string; x: number; y: number; w: number; idle?: string; go?: string; delay?: number }[];
     thread?: boolean; focus?: [number, number]; zoom?: number;
@@ -52,6 +52,9 @@ export type WeddingSite = {
   truck?: { closed: string; open: string; road: string; truck: string; rickshaw: string; eyes: string; roses: string; peacock: string; border: string; panel: [number, number, number, number] };
   /** City-map theme. spots: venue positions on the map in %, landmarks: story places on the map. */
   cityMap?: { map: string; folded: string; cartouche: string; balloon: string; pin: string; compass: string;
+    /** Optional dressing: colours and fonts (CSS variables), where the names sit on the cartouche picture
+     *  ([left, top, right, bottom] in %), the opening words and the line under the names. */
+    vars?: Record<string, string>; cartBox?: [number, number, number, number]; hint?: [string, string]; kicker?: string; fx?: "petals" | "gold" | "glitter" | "stars";
     spots: Record<string, { x: number; y: number; icon: string; name: string }> };
   night?: { garden: string; frame: string; lit: string; unlit: string; sky: string; ending: string };
   /** Pieces of the royal scroll (farmaan theme). */

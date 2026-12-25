@@ -466,3 +466,4 @@
 /* Keep the hero words clear of the language switch at the top of the screen. */
 .kx .kx-hero:not(.above) .kx-hero-text { top: 62px; }
 .kx .kx-hero.above .kx-hero-text { padding-top: 68px; }
+.kx :is(h2, h3, p) { text-wrap: balance; }
