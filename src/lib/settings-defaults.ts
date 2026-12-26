@@ -22,7 +22,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   intl_instructions: "Pay by Wise or card. Message us on WhatsApp and we will send a payment link within the hour.",
   announcement: "",
   ga_id: "GTM-WDSMQMPZ",
-  gsc_verify: "",
+  gsc_verify: "Y6mgbmrV_c4S0yM2Ab7Ab0_FktHqr4Rl3bi5fo5t8cw",
 };
 
 export type Settings = typeof DEFAULT_SETTINGS;
