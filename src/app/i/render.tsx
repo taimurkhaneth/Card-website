@@ -1,3 +1,4 @@
+import { can } from "@/lib/roles";
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import Invitation from "@/components/invite/Invitation";
@@ -22,7 +23,7 @@ export async function renderInvite(slug: string, opts: { token?: string; only?: 
   if (t?.art?.image) preload(t.art.image, { as: "image", fetchPriority: "high" });
   if (!t) notFound();
   const user = await currentUser();
-  const isOwner = !!user && (user.id === inv.userId || user.role === "admin");
+  const isOwner = !!user && (user.id === inv.userId || can(user.role, "invitations"));
   const brand = getSetting("site_name");
 
   if (inv.plan === "none" || inv.status === "draft") {

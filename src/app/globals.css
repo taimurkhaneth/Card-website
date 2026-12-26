@@ -63,7 +63,7 @@ body {
 .phone-screen { border-radius: 44px; overflow: hidden; background: #F7EDE8; position: relative; }
 
 /* Admin + dashboard form controls */
-.field { display: grid; gap: 6px; font-size: 14px; }
+.field { display: grid; gap: 6px; font-size: 14px; min-width: 0; }
 .field > span { color: var(--color-ink-soft); font-weight: 500; }
 .input {
   width: 100%; border: 1px solid #DEC8C0; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--color-kohl);

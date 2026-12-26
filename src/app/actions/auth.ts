@@ -1,4 +1,5 @@
 "use server";
+import { isStaff } from "@/lib/roles";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { createUser, userByEmail } from "@/lib/repo";
@@ -18,7 +19,7 @@ export async function login(_: AuthState, fd: FormData): Promise<AuthState> {
   if (!u || !bcrypt.compareSync(password, u.password_hash)) return { error: "That email and password do not match. Check them and try again." };
   await startSession(u.id);
   const next = safeNext(fd.get("next"));
-  redirect(u.role === "admin" && next === "/dashboard" ? "/admin" : next);
+  redirect(isStaff(u.role) && next === "/dashboard" ? "/admin" : next);
 }
 
 export async function signup(_: AuthState, fd: FormData): Promise<AuthState> {

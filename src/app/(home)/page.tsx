@@ -1,3 +1,4 @@
+import { isStaff } from "@/lib/roles";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
@@ -63,7 +64,7 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-[#26301F] text-[#F8F5EF]">
         <img src="/home/hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-[30%_50%]" />
         <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(38,48,31,0) 30%, rgba(38,48,31,.38) 100%), linear-gradient(0deg, rgba(38,48,31,.55), transparent 30%), linear-gradient(180deg, rgba(38,48,31,.45), transparent 22%)" }} />
-        <SiteNav signedIn={!!user} isAdmin={user?.role === "admin"} />
+        <SiteNav signedIn={!!user} isAdmin={isStaff(user?.role)} />
 
         <div className="relative z-10 nr-wrap pt-10 lg:pt-6 pb-12 flex justify-center lg:justify-end">
           <div className="nr-glass w-full max-w-[480px] rounded-[28px] px-7 sm:px-11 py-9 sm:py-10 text-center" style={{ animation: "rise 1s cubic-bezier(.2,.7,.2,1) both" }}>

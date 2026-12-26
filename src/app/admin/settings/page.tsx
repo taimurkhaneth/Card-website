@@ -1,8 +1,10 @@
+import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/repo";
 import { PageHead } from "@/components/admin/PageHead";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 
-export default function Settings() {
+export default async function Settings() {
+  await requireAdmin();
   const s = getSettings();
   delete (s as Record<string, string>).auth_secret;
   return (

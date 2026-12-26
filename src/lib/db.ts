@@ -192,6 +192,29 @@ function migrate(db: DatabaseSync) {
     vid TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS clicks_day ON clicks(day);
+  CREATE TABLE IF NOT EXISTS audit (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts TEXT NOT NULL,
+    user_id TEXT,
+    user_name TEXT,
+    action TEXT NOT NULL,
+    detail TEXT
+  );
+  CREATE TABLE IF NOT EXISTS coupons (
+    id TEXT PRIMARY KEY,
+    code TEXT UNIQUE NOT NULL,
+    label TEXT,
+    kind TEXT NOT NULL DEFAULT 'percent',
+    value REAL NOT NULL,
+    applies TEXT NOT NULL DEFAULT 'all',
+    starts TEXT,
+    ends TEXT,
+    max_uses INTEGER,
+    used INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1,
+    auto INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -249,6 +272,9 @@ function seed(db: DatabaseSync) {
     artSync.run(JSON.stringify(t.art), t.music, t.occasion, t.slug);
   });
   try { db.exec("ALTER TABLE templates ADD COLUMN format TEXT NOT NULL DEFAULT 'static'"); } catch { /* exists */ }
+  for (const col of ["coupon TEXT", "discount REAL NOT NULL DEFAULT 0"]) {
+    try { db.exec(`ALTER TABLE orders ADD COLUMN ${col}`); } catch { /* already there */ }
+  }
   // The first-version sample designs are retired from the shop (kept so cards already made with them still work).
   const hid = db.prepare("SELECT value FROM settings WHERE key = 'migr_hide_samples'").get() as { value: string } | undefined;
   if (!hid) {

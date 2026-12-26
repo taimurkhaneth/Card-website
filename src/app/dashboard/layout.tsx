@@ -1,3 +1,4 @@
+import { isStaff } from "@/lib/roles";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getSetting } from "@/lib/repo";
@@ -16,7 +17,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
             <nav className="hidden sm:flex gap-6 text-[15px]">
               <Link href="/dashboard" className="hover:text-[#F1E2BE]">My invitations</Link>
               <Link href="/designs" className="hover:text-[#F1E2BE]">Designs</Link>
-              {u.role === "admin" && <Link href="/admin" className="hover:text-[#F1E2BE]">Admin</Link>}
+              {isStaff(u.role) && <Link href="/admin" className="hover:text-[#F1E2BE]">Admin</Link>}
             </nav>
           </div>
           <div className="flex items-center gap-4 text-[15px]">

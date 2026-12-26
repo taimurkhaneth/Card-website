@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState } from "react";
 import type { TemplateRow } from "@/lib/types";
-import { submitPayment, type CheckoutState } from "@/app/actions/invitations";
+import { previewCoupon, submitPayment, type CheckoutState } from "@/app/actions/invitations";
 import { money, waLink } from "@/lib/format";
 import type { EditorInv, EditorOrder, PayInfo } from "./types";
 
@@ -12,10 +12,24 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
   const [cur, setCur] = useState<"PKR" | "USD">("PKR");
   const [method, setMethod] = useState(cur === "USD" ? "intl" : "bank");
   const pendingOrder = orders.find(o => o.status === "pending");
+  const [code, setCode] = useState("");
+  const [applied, setApplied] = useState<{ code: string; off: number; label: string } | null>(null);
+  const [codeMsg, setCodeMsg] = useState("");
+  const tryCode = async () => {
+    setCodeMsg("");
+    const r = await previewCoupon(code, template.id, cur);
+    if (r.error) { setApplied(null); setCodeMsg(r.error); } else setApplied({ code: code.trim().toUpperCase(), off: r.off ?? 0, label: r.label ?? "Discount" });
+  };
 
   const P = cur === "USD" ? { design: template.priceUsd, guests: pay.guest_plan_usd, setup: pay.setup_usd } : { design: template.pricePkr, guests: pay.guest_plan_pkr, setup: pay.setup_pkr };
   const lines: [string, number][] = [];
-  if (inv.plan === "none") { lines.push([`${template.name} invitation`, P.design]); if (plan === "guests") lines.push(["Guest list", P.guests]); }
+  const saleOff = pay.sale ? (cur === "USD" ? pay.sale.usd : pay.sale.pkr) : 0;
+  if (inv.plan === "none") {
+    lines.push([`${template.name} invitation`, P.design]);
+    if (applied) lines.push([`Code ${applied.code} (${applied.label})`, -applied.off]);
+    else if (saleOff) lines.push([`Sale (${pay.sale!.code})`, -saleOff]);
+    if (plan === "guests") lines.push(["Guest list", P.guests]);
+  }
   else if (inv.plan === "basic" && plan === "guests") lines.push(["Upgrade to guest list", P.guests]);
   if (setup) lines.push(["Set up by our team", P.setup]);
   const total = lines.reduce((a, [, v]) => a + v, 0);
@@ -90,6 +104,16 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
 
           <section className="panel p-5 sm:p-6">
             <h2 className="font-semibold text-lg mb-4">Pay {money(total, cur)}</h2>
+            {inv.plan === "none" && (
+              <div className="mb-5">
+                <div className="flex gap-2 max-w-sm">
+                  <input value={code} onChange={e => setCode(e.target.value)} name="coupon" placeholder="Discount code" aria-label="Discount code" className="input uppercase" />
+                  <button type="button" onClick={tryCode} disabled={!code.trim()} className="btn btn-ghost btn-sm shrink-0">Apply</button>
+                </div>
+                {codeMsg && <p className="text-sm text-anaar mt-1.5" role="alert">{codeMsg}</p>}
+                {applied && <p className="text-sm text-emerald-700 mt-1.5" role="status">{applied.label}: {money(applied.off, cur)} off the design.</p>}
+              </div>
+            )}
             {cur === "PKR" ? (
               <>
                 <div className="grid sm:grid-cols-3 gap-2 mb-4" role="radiogroup" aria-label="Payment method">

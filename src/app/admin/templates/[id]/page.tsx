@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listTemplates, templateById, templateUsage } from "@/lib/repo";
@@ -6,6 +7,7 @@ import { TemplateForm } from "@/components/admin/TemplateForm";
 import { removeTemplate } from "@/app/actions/admin";
 
 export default async function EditTemplate({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; inuse?: string }> }) {
+  await requireStaff("designs");
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const t = templateById(id);
   if (!t) notFound();

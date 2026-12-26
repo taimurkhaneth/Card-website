@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { listInvitations } from "@/lib/repo";
 import { PageHead } from "@/components/admin/PageHead";
@@ -5,6 +6,7 @@ import { adminSetPlan, adminSetStatus } from "@/app/actions/admin";
 import { AutoSubmitSelect } from "@/components/admin/AutoSubmitSelect";
 
 export default async function Invitations({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  await requireStaff("invitations");
   const { q = "" } = await searchParams;
   const all = listInvitations();
   const list = q ? all.filter(i => `${i.title} ${i.owner} ${i.owner_email} ${i.slug}`.toLowerCase().includes(q.toLowerCase())) : all;

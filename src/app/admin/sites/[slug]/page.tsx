@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { anySite } from "@/lib/sites";
@@ -9,6 +10,7 @@ import { RepliesReport } from "@/components/admin/RepliesReport";
 export const dynamic = "force-dynamic";
 
 export default async function SiteReplies({ params }: { params: Promise<{ slug: string }> }) {
+  await requireStaff("sites");
   const { slug } = await params;
   const s = anySite(slug);
   if (!s) notFound();

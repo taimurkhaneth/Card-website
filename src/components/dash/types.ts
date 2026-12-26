@@ -9,4 +9,5 @@ export type EditorWish = { id: string; name: string; message: string; hidden: bo
 export type PayInfo = {
   bank_name: string; bank_title: string; bank_account: string; bank_iban: string; jazzcash: string; jazzcash_title: string; easypaisa: string; easypaisa_title: string;
   intl_instructions: string; whatsapp: string; guest_plan_pkr: number; guest_plan_usd: number; setup_pkr: number; setup_usd: number;
+  sale?: { code: string; pkr: number; usd: number } | null;
 };

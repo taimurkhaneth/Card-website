@@ -2,7 +2,8 @@
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, requireStaff } from "@/lib/auth";
+import { logAudit } from "@/lib/team";
 import {
   deleteTemplate, reviewOrder, saveSettings, saveTemplate, setInvitationPlan, setInvitationStatus, setUserPassword, setUserRole, templateBySlug,
 } from "@/lib/repo";
@@ -11,12 +12,14 @@ import { slugify } from "@/lib/format";
 import type { Fonts, Format, Kind, Layout, Palette, Plan, TemplateRow } from "@/lib/types";
 
 export async function approveOrder(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("orders");
+  logAudit(me, "Payments", `Approved order ${String(fd.get("id"))}`);
   reviewOrder(String(fd.get("id")), "approved", String(fd.get("note") || ""));
   revalidatePath("/admin", "layout");
 }
 export async function rejectOrder(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("orders");
+  logAudit(me, "Payments", `Rejected order ${String(fd.get("id"))}: ${String(fd.get("note") || "")}`);
   reviewOrder(String(fd.get("id")), "rejected", String(fd.get("note") || "We could not find this payment."));
   revalidatePath("/admin", "layout");
 }
@@ -25,7 +28,8 @@ export type TemplateFormState = { error?: string; ok?: boolean } | undefined;
 const LAYOUTS: Layout[] = ["mehrab", "curtain", "floral", "mehndi", "modern", "reel", "party", "art"];
 
 export async function upsertTemplate(_: TemplateFormState, fd: FormData): Promise<TemplateFormState> {
-  await requireAdmin();
+  const me = await requireStaff("designs");
+  logAudit(me, "Designs", `Saved design ${String(fd.get("name") || fd.get("slug") || "")}`);
   const id = String(fd.get("id") || "") || undefined;
   const name = String(fd.get("name") || "").trim();
   const slug = slugify(String(fd.get("slug") || "") || name);
@@ -55,14 +59,16 @@ export async function upsertTemplate(_: TemplateFormState, fd: FormData): Promis
 }
 
 export async function removeTemplate(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("designs");
+  logAudit(me, "Designs", `Deleted design ${String(fd.get("id"))}`);
   const ok = deleteTemplate(String(fd.get("id")));
   revalidatePath("/", "layout");
   redirect(ok ? "/admin/templates" : `/admin/templates/${fd.get("id")}?inuse=1`);
 }
 
 export async function toggleTemplate(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("designs");
+  logAudit(me, "Designs", `Switched design ${String(fd.get("id"))} on/off`);
   const slug = String(fd.get("slug"));
   const t = templateBySlug(slug);
   if (!t) return;
@@ -74,14 +80,16 @@ export async function toggleTemplate(fd: FormData) {
 }
 
 export async function adminSetPlan(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("invitations");
+  logAudit(me, "Cards", `Plan of ${String(fd.get("id"))} set to ${String(fd.get("plan"))}`);
   const plan = String(fd.get("plan")) as Plan;
   if (!["none", "basic", "guests"].includes(plan)) return;
   setInvitationPlan(String(fd.get("id")), plan);
   revalidatePath("/admin/invitations");
 }
 export async function adminSetStatus(fd: FormData) {
-  await requireAdmin();
+  const me = await requireStaff("invitations");
+  logAudit(me, "Cards", `Status of ${String(fd.get("id"))} set to ${String(fd.get("status"))}`);
   const status = String(fd.get("status"));
   if (!["draft", "live", "paused"].includes(status)) return;
   setInvitationStatus(String(fd.get("id")), status as "draft" | "live" | "paused");
@@ -107,7 +115,8 @@ export async function adminResetPassword(_: PwState, fd: FormData): Promise<PwSt
 
 export type SettingsState = { ok?: boolean } | undefined;
 export async function updateSettings(_: SettingsState, fd: FormData): Promise<SettingsState> {
-  await requireAdmin();
+  const me = await requireAdmin();
+  logAudit(me, "Settings", "Changed business settings");
   const values: Record<string, string> = {};
   for (const k of Object.keys(DEFAULT_SETTINGS)) {
     const v = fd.get(k);

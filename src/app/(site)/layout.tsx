@@ -1,3 +1,4 @@
+import { isStaff } from "@/lib/roles";
 import "@fontsource/great-vibes/400.css";
 import "../(home)/home.css";
 import { currentUser } from "@/lib/auth";
@@ -9,7 +10,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const user = await currentUser();
   return (
     <div className="nr">
-      <SiteNav solid signedIn={!!user} isAdmin={user?.role === "admin"} />
+      <SiteNav solid signedIn={!!user} isAdmin={isStaff(user?.role)} />
       <main>{children}</main>
       <SiteFooter />
       <WhatsAppButton />

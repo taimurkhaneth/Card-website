@@ -1,12 +1,12 @@
 import { listUsers } from "@/lib/repo";
-import { requireAdmin } from "@/lib/auth";
+import { requireStaff } from "@/lib/auth";
+import { roleName } from "@/lib/roles";
 import { money } from "@/lib/format";
 import { PageHead } from "@/components/admin/PageHead";
-import { adminSetRole } from "@/app/actions/admin";
 import { ResetPassword } from "@/components/admin/ResetPassword";
 
 export default async function Users() {
-  const me = await requireAdmin();
+  const me = await requireStaff("customers");
   const users = listUsers();
   return (
     <div className="p-5 sm:p-8 max-w-[1200px]">
@@ -27,15 +27,9 @@ export default async function Users() {
                 <td className="py-4">{money(Number(u.spent_pkr), "PKR")}</td>
                 <td className="py-4 text-sm text-ink-soft">{new Date(String(u.created_at)).toLocaleDateString("en-GB", { dateStyle: "medium" })}</td>
                 <td className="py-4">
-                  {u.id === me.id ? <span className="text-sm text-ink-soft">Admin (you)</span> : (
-                    <form action={adminSetRole}>
-                      <input type="hidden" name="id" value={String(u.id)} />
-                      <input type="hidden" name="role" value={u.role === "admin" ? "customer" : "admin"} />
-                      <button className="text-sm text-anaar hover:underline">{u.role === "admin" ? "Admin, remove" : "Make admin"}</button>
-                    </form>
-                  )}
+                  <span className="text-sm text-ink-soft">{u.id === me.id ? `${roleName(String(u.role))} (you)` : roleName(String(u.role))}</span>
                 </td>
-                <td className="py-4 pr-4"><ResetPassword id={String(u.id)} /></td>
+                <td className="py-4 pr-4">{me.role === "admin" && <ResetPassword id={String(u.id)} />}</td>
               </tr>
             ))}
           </tbody>

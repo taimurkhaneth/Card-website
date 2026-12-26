@@ -1,3 +1,4 @@
+import { isStaff } from "@/lib/roles";
 import { NextResponse } from "next/server";
 import { country, isBot, recordClick, recordLeave, recordView, visitorId } from "@/lib/analytics";
 import { currentUser } from "@/lib/auth";
@@ -11,7 +12,7 @@ export async function POST(req: Request) {
   const path = String(b.p || "/").replace(/^\/i\/[^/]+/, "/i/guest-link"); // never store private guest tokens
   if (!path.startsWith("/") || /^\/(admin|dashboard|api|_next)/.test(path)) return new NextResponse(null, { status: 204 });
   const u = await currentUser().catch(() => null);
-  if (u?.role === "admin") return new NextResponse(null, { status: 204 }); // the team's own visits don't count
+  if (isStaff(u?.role)) return new NextResponse(null, { status: 204 }); // the team's own visits don't count
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "0";
   const vid = visitorId(ip, ua);
   if (b.t === "pv") {

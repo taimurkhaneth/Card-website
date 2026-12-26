@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { allSites } from "@/lib/sites";
 import { siteTitle } from "@/lib/sites/names";
@@ -6,7 +7,8 @@ import { PageHead } from "@/components/admin/PageHead";
 
 export const dynamic = "force-dynamic";
 
-export default function Sites() {
+export default async function Sites() {
+  await requireStaff("sites");
   const sites = allSites();
   return (
     <div className="p-5 sm:p-8 max-w-[1300px]">

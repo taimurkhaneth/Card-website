@@ -1,3 +1,5 @@
+import { autoSale, discountFor } from "@/lib/team";
+import { can } from "@/lib/roles";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { eventsFor, getSettings, guestsFor, invitationById, listTemplates, ordersForInvitation, rsvpsFor, templateById, wishesFor } from "@/lib/repo";
@@ -9,7 +11,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const u = await requireUser(`/dashboard/invitations/${id}`);
   const inv = invitationById(id);
-  if (!inv || (inv.userId !== u.id && u.role !== "admin")) notFound();
+  if (!inv || (inv.userId !== u.id && !can(u.role, "invitations"))) notFound();
   const t = templateById(inv.templateId)!;
   const s = getSettings();
   const pay = {
@@ -17,6 +19,8 @@ export default async function EditPage({ params, searchParams }: { params: Promi
     jazzcash: s.jazzcash, jazzcash_title: s.jazzcash_title, easypaisa: s.easypaisa, easypaisa_title: s.easypaisa_title,
     intl_instructions: s.intl_instructions, whatsapp: s.whatsapp,
     guest_plan_pkr: +s.guest_plan_pkr, guest_plan_usd: +s.guest_plan_usd, setup_pkr: +s.setup_pkr, setup_usd: +s.setup_usd,
+    sale: (() => { const a = autoSale(t, t.pricePkr); if (!a) return null;
+      return { code: a.coupon.code, pkr: a.off, usd: a.coupon.kind === "amount" ? Math.round((a.coupon.value / Math.max(1, t.pricePkr)) * t.priceUsd) : discountFor(a.coupon, t.priceUsd) }; })(),
   };
   return (
     <Editor

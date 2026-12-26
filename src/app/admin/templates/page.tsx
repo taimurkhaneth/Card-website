@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { listTemplates, templateUsage } from "@/lib/repo";
 import { money } from "@/lib/format";
@@ -5,7 +6,8 @@ import { PageHead } from "@/components/admin/PageHead";
 import { toggleTemplate } from "@/app/actions/admin";
 import { TemplateSwatch } from "@/components/admin/TemplateSwatch";
 
-export default function Templates() {
+export default async function Templates() {
+  await requireStaff("designs");
   const list = listTemplates();
   const usage = templateUsage();
   return (

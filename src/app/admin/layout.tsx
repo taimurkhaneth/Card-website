@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { requireStaff } from "@/lib/auth";
+import { roleName } from "@/lib/roles";
 import { getSetting, stats } from "@/lib/repo";
 import { LogoMark } from "@/components/site/Logo";
 import { logout } from "@/app/actions/auth";
@@ -8,7 +9,7 @@ import { AdminNav } from "@/components/admin/AdminNav";
 export const metadata = { title: "Admin" };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const u = await requireAdmin();
+  const u = await requireStaff();
   const name = getSetting("site_name");
   const s = stats();
   return (
@@ -21,9 +22,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
           
         </div>
-        <AdminNav pending={s.pending} />
+        <AdminNav pending={s.pending} role={u.role} />
         <div className="mt-auto p-4 border-t border-white/10 hidden lg:block">
-          <p className="text-sm text-paper">{u.name}</p>
+          <p className="text-sm text-paper">{u.name} <span className="text-paper/50">· {roleName(u.role)}</span></p>
           <p className="text-xs text-paper/50 truncate">{u.email}</p>
           <div className="flex gap-2 mt-3">
             <Link href="/" className="text-xs px-3 py-1.5 rounded-full ring-1 ring-white/20 hover:ring-white/50">View site</Link>

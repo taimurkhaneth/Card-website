@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { report, pruneVisits } from "@/lib/analytics";
 import { getSetting } from "@/lib/repo";
@@ -12,6 +13,7 @@ const time = (s: number) => s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)
 const pct = (a: number, b: number) => (b ? Math.round(((a - b) / b) * 100) : a ? 100 : 0);
 
 export default async function Analytics({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+  await requireStaff("analytics");
   const d = Number((await searchParams).d) || 30;
   const days = (RANGES as readonly number[]).includes(d) ? d : 30;
   pruneVisits();

@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { listOrders } from "@/lib/repo";
 import { money } from "@/lib/format";
@@ -9,6 +10,7 @@ const TABS = [["pending", "To check"], ["approved", "Confirmed"], ["rejected", "
 const METHOD: Record<string, string> = { bank: "Bank transfer", jazzcash: "JazzCash", easypaisa: "Easypaisa", intl: "International" };
 
 export default async function Orders({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
+  await requireStaff("orders");
   const { s = "pending" } = await searchParams;
   const orders = listOrders(s || undefined);
   return (

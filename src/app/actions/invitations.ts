@@ -1,4 +1,6 @@
 "use server";
+import { autoSale, discountFor, findCoupon, redeemCoupon } from "@/lib/team";
+import { can } from "@/lib/roles";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { currentUser, requireUser } from "@/lib/auth";
@@ -13,7 +15,7 @@ import { saveUpload } from "@/lib/uploads";
 async function own(id: string) {
   const u = await requireUser();
   const inv = invitationById(id);
-  if (!inv || (inv.userId !== u.id && u.role !== "admin")) notFound();
+  if (!inv || (inv.userId !== u.id && !can(u.role, "invitations"))) notFound();
   return { u, inv };
 }
 
@@ -138,6 +140,25 @@ export async function submitPayment(_: CheckoutState, fd: FormData): Promise<Che
   else if (!setup) return { error: "This card is already on that plan." };
   if (setup) amount += P.setup;
 
+  // Discount: a code the customer typed, or else an automatic sale. Only on the design itself.
+  let coupon: string | null = null, discount = 0;
+  if (inv.plan === "none") {
+    const typed = String(fd.get("coupon") || "").trim();
+    if (typed) {
+      const r = findCoupon(typed, t);
+      if ("error" in r) return { error: r.error };
+      discount = discountFor(r.coupon, P.design); coupon = r.coupon.code;
+    } else {
+      const sale = autoSale(t, P.design);
+      if (sale) { discount = sale.off; coupon = sale.coupon.code; }
+    }
+    if (currency === "USD" && discount && coupon) { // rupee amounts don't apply to dollars: convert a fixed discount by the price ratio
+      const c = typed ? findCoupon(typed, t) : null; const cc = c && "coupon" in c ? c.coupon : autoSale(t, P.design)?.coupon;
+      if (cc?.kind === "amount") discount = Math.round((cc.value / Math.max(1, t.pricePkr)) * P.design);
+    }
+    amount = Math.max(0, amount - discount);
+  }
+
   let receipt = "";
   const f = fd.get("receipt");
   if (f instanceof File && f.size > 0) {
@@ -145,8 +166,20 @@ export async function submitPayment(_: CheckoutState, fd: FormData): Promise<Che
     if ("error" in saved) return { error: saved.error };
     receipt = saved.url;
   }
-  const ref = createOrder({ userId: u.id, invitationId: id, plan: inv.plan === "guests" ? "guests" : plan, setup, currency, amount, method, payerName, txnId, receipt });
+  const ref = createOrder({ userId: u.id, invitationId: id, plan: inv.plan === "guests" ? "guests" : plan, setup, currency, amount, method, payerName, txnId, receipt, coupon, discount });
+  if (coupon) redeemCoupon(coupon);
   revalidatePath(`/dashboard/invitations/${id}`);
   revalidatePath("/admin");
   return { ref };
+}
+
+/** Checks a discount code from the checkout form and says how much it takes off the design. */
+export async function previewCoupon(code: string, templateId: string, currency: "PKR" | "USD"): Promise<{ off?: number; label?: string; error?: string }> {
+  const t = templateById(templateId);
+  if (!t) return { error: "Design not found." };
+  const r = findCoupon(code, t);
+  if ("error" in r) return { error: r.error };
+  const price = currency === "USD" ? t.priceUsd : t.pricePkr;
+  const off = r.coupon.kind === "amount" && currency === "USD" ? Math.round((r.coupon.value / Math.max(1, t.pricePkr)) * price) : discountFor(r.coupon, price);
+  return { off, label: r.coupon.kind === "percent" ? `${r.coupon.value}% off` : "Discount" };
 }

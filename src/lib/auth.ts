@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import { getSetting, userById } from "./repo";
+import { can, isStaff, type Section } from "./roles";
 
 const COOKIE = "dn_session";
 
@@ -45,9 +46,19 @@ export async function requireUser(next = "/dashboard") {
   return u;
 }
 
+/** The owner only (settings, team, passwords). */
 export async function requireAdmin() {
   const u = await currentUser();
   if (!u) redirect("/login?next=/admin");
-  if (u.role !== "admin") redirect("/dashboard");
+  if (u.role !== "admin") redirect(isStaff(u.role) ? "/admin" : "/dashboard");
+  return u;
+}
+
+/** Any team member; with a section, only those whose role covers it. */
+export async function requireStaff(section?: Section) {
+  const u = await currentUser();
+  if (!u) redirect("/login?next=/admin");
+  if (!isStaff(u.role)) redirect("/dashboard");
+  if (section && !can(u.role, section)) redirect("/admin?denied=1");
   return u;
 }
