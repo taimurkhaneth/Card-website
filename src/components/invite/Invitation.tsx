@@ -414,7 +414,7 @@ function Wishes({ mode, slug, guest, initial, kind }: { mode: InviteMode; slug?:
   return (
     <section className="inv-sec inv-wishes rv">
       <h2 className="inv-h2">{title}</h2>
-      <p className="inv-small" style={{ marginTop: -16, marginBottom: 22 }}>Leave a message for the family. It stays on this invitation as a keepsake.</p>
+      <p className="inv-small" style={{ marginTop: 12, marginBottom: 22, position: "relative" }}>Leave a message for the family. It stays on this invitation as a keepsake.</p>
       {shown.length > 0 && (
         <ul className="inv-wish-list">
           {shown.map((w, i) => (

@@ -72,7 +72,7 @@
 
 /* props: pictures that move on a page */
 .ss-prop { position: absolute; display: block; transform: translate(-50%, -50%); pointer-events: none; }
-.ss-prop img { display: block; width: 100%; height: auto; -webkit-user-drag: none; animation-duration: 1.2s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.ss-prop img { display: block; width: 100%; height: auto; -webkit-user-drag: none; filter: drop-shadow(0 6px 9px rgba(20,10,5,.32)); animation-duration: 1.2s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 .ss-flipx { scale: -1 1; }
 .ss-a-fade { animation-name: pa-fade; }
 .ss-a-pop { animation-name: pa-pop; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1) !important; }
@@ -106,6 +106,8 @@
 @keyframes pa-bloom { from { opacity: 0; transform: scale(.6) rotate(-6deg); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes pa-float { from { translate: 0 -2%; } to { translate: 0 3%; } }
 @keyframes pa-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+.ss-a-dance { transform-origin: 50% 0; animation: pa-fade 1s both, pa-dance 3.6s ease-in-out infinite; }
+@keyframes pa-dance { 0%,100% { rotate: -5deg; translate: 0 0; } 25% { translate: 0 -2.5%; } 50% { rotate: 5deg; translate: 0 0; } 75% { translate: 0 -2.5%; } }
 @keyframes pa-swing { from { rotate: -9deg; } to { rotate: 9deg; } }
 @keyframes pa-rock { from { rotate: -5deg; } to { rotate: 5deg; } }
 @keyframes pa-walk-in { from { transform: translateX(-140cqw); } to { transform: none; } }

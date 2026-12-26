@@ -32,7 +32,7 @@ export type SceneFx = "petals" | "gold" | "stars" | "birds" | "doves" | "lantern
 /** A picture placed on a page that moves (see the ss-a-* animations in scene.css). x, y: centre, % of the picture; w: width, % of the picture. */
 export type SceneProp = {
   src: string; x: number; y: number; w: number;
-  anim?: "pop" | "float" | "sway" | "swing" | "walk" | "waddle" | "swim" | "fly" | "flyin" | "flutter" | "rise" | "drift" | "spin" | "launch" | "roll" | "bloom" | "fade" | "draw" | "twinkle" | "bounce" | "stamp" | "six" | "drop" | "flip" | "write" | "rock" | "hop";
+  anim?: "pop" | "float" | "sway" | "swing" | "walk" | "waddle" | "swim" | "fly" | "flyin" | "flutter" | "rise" | "drift" | "spin" | "launch" | "roll" | "bloom" | "fade" | "draw" | "twinkle" | "bounce" | "stamp" | "six" | "drop" | "flip" | "write" | "rock" | "hop" | "dance";
   delay?: number; dur?: number; z?: number; flip?: boolean;
 };
 export type ScenePage = {
