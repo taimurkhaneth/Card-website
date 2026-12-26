@@ -3,8 +3,8 @@ import { SAMPLES } from "@/lib/samples";
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Invitation from "@/components/invite/Invitation";
 import { Scaled } from "@/components/invite/Scaled";
 import { demoData } from "@/lib/demo";
@@ -68,27 +68,32 @@ function Thumb({ t }: { t: TemplateRow }) {
   return <Scaled height={760}><Invitation mode="cover" template={t} content={d.content} events={d.events} /></Scaled>;
 }
 
-export function Catalog({ templates, initialOcc, initialStyle, initialFormat }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string; initialFormat?: string }) {
+export function Catalog({ templates, initialOcc, initialStyle, initialFormat, initial = {} }: { templates: TemplateRow[]; initialOcc?: string; initialStyle?: string; initialFormat?: string; initial?: { s?: string; fn?: string; col?: string; q?: string; n?: string } }) {
   const router = useRouter();
   const all = useMemo(() => templates.map(t => ({ t, ...meta(t) })), [templates]);
   const styles = useMemo(() => { const c = new Map<string, number>(); all.forEach(a => c.set(a.style, (c.get(a.style) ?? 0) + (a.t.art ? 3 : 1))); return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 7); }, [all]);
   const [occ, setOcc] = useState<Occ>((OCC.find(o => o.id === initialOcc)?.id) ?? "all");
-  const [fn, setFn] = useState("All");
-  const [sty, setSty] = useState<string[]>(initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
-  const [cols, setCols] = useState<string[]>([]);
-  const [q, setQ] = useState("");
+  const [fn, setFn] = useState(initial.fn || "All");
+  const [sty, setSty] = useState<string[]>(initial.s ? initial.s.split(",").filter(x => styles.includes(x)) : initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
+  const [cols, setCols] = useState<string[]>(initial.col ? initial.col.split(",") : []);
+  const [q, setQ] = useState(initial.q ?? "");
   const [fmt, setFmt] = useState<Tab>(initialFormat === "website" ? "sample" : (TABS.find(f => f.id === initialFormat)?.id) ?? "animated");
+  const [limit, setLimit] = useState(Math.max(12, Number(initial.n) || 12));
   // Keep the chosen tab and occasion in the address, so the Back button returns to the same place.
   useEffect(() => {
     const u = new URL(window.location.href);
     if (fmt === "animated") u.searchParams.delete("f"); else u.searchParams.set("f", fmt);
     if (occ === "all") u.searchParams.delete("o"); else u.searchParams.set("o", occ);
+    const put = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+    // Every filter is kept too (style chips such as Kids, function, colours, search, how many shown),
+    // so coming back from a design or a demo lands on exactly the same section.
+    u.searchParams.delete("c");
+    put("s", sty.join(",")); put("fn", fn === "All" ? "" : fn); put("col", cols.join(",")); put("q", q.trim()); put("n", limit > 12 ? String(limit) : "");
     if (u.href !== window.location.href) router.replace(u.pathname + u.search + u.hash, { scroll: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fmt, occ]);
+  }, [fmt, occ, sty, fn, cols, q, limit]);
   const site = fmt === "website" || fmt === "sample";
   const [sort, setSort] = useState<"featured" | "az">("featured");
-  const [limit, setLimit] = useState(12);
   const [favs, setFavs] = useState<string[]>([]);
   useEffect(() => { try { setFavs(JSON.parse(localStorage.getItem("nr_favs") || "[]")); } catch { /* private mode */ } }, []);
   const toggleFav = (slug: string) => setFavs(f => { const n = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug]; try { localStorage.setItem("nr_favs", JSON.stringify(n)); } catch { /* ignore */ } return n; });

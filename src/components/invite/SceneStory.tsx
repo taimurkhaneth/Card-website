@@ -50,7 +50,7 @@ function readableName(color: string | undefined, dark: boolean) {
   if (!color) return "var(--gold)";
   const L = lum(color); if (L < 0) return color;
   if (dark && L < .4) return `color-mix(in srgb, ${color} 28%, #FFF1CF)`;
-  if (!dark && L > .45) return `color-mix(in srgb, ${color} 55%, #2A1E16)`;
+  if (!dark && L > .32) return `color-mix(in srgb, ${color} 52%, #22160E)`;
   return color;
 }
 

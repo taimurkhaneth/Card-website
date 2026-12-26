@@ -308,7 +308,9 @@ function seed(db: DatabaseSync) {
       db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = ?, price_usd = ? WHERE slug = ?").run(-380 + i, pk, pk >= 5000 ? 35 : pk >= 4500 ? 32 : 29, t.slug); });
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene2_v1', '1')").run();
   }
-  // The 26 handmade animated cards: always Animated; switched on, placed first and priced once.
+  // Shehnai Baraat was taken out of the collection.
+  db.prepare("UPDATE templates SET active = 0 WHERE slug = 'shehnai-baraat'").run();
+  // The handmade animated cards: always Animated; switched on, placed first and priced once.
   db.prepare(`UPDATE templates SET format = 'animated' WHERE slug IN (${SCENE3_SLUGS.map(() => "?").join(",")})`).run(...SCENE3_SLUGS);
   if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_scene3_v1'").get()) {
     sceneTemplates3.forEach((t, i) => { const pk = SCENE3_PRICE(t);

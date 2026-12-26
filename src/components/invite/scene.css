@@ -225,3 +225,10 @@
 }
 /* inside the editor's phone preview, the story is phone-shaped rather than screen-tall */
 .inv-embedded .ss { height: auto; min-height: 0; aspect-ratio: 390 / 844; }
+
+/* Words on light pages are drawn darker, with a soft light halo, so they read clearly on bright pictures. */
+.ss-words:not(.ss-dark) { color: color-mix(in srgb, var(--ink) 55%, #1C120A); text-shadow: 0 0 1px rgba(255, 250, 240, .9), 0 0 10px rgba(255, 250, 240, .75); }
+.ss-words:not(.ss-dark) .ss-names, .ss-words:not(.ss-dark) .ss-ev, .ss-words:not(.ss-dark) .ss-age { text-shadow: 0 0 2px rgba(255, 250, 240, .95), 0 0 14px rgba(255, 250, 240, .8); }
+.ss-dark { text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 12px rgba(0, 0, 0, .45); }
+.ss-fam { font-weight: 600; }
+.ss-words:not(.ss-dark) .ss-glow { background: radial-gradient(closest-side, rgba(255, 250, 240, .72), rgba(255, 250, 240, .4) 60%, transparent); }
