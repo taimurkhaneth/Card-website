@@ -111,8 +111,8 @@
 .wy-ev-urdu { margin: 4px 0 0; font-family: "Noto Nastaliq Urdu", serif; font-size: 22px; line-height: 2; color: var(--accent); }
 .wy-ev-name { margin: 0; font-family: var(--head); font-weight: 600; font-size: 38px; line-height: 1.1; }
 .wy-ev-line { margin: 8px 0 0; font-size: 19px; font-style: italic; color: var(--soft); }
-.wy-facts { display: grid; gap: 0; margin: 18px 0 0; text-align: left; border-top: 1px solid var(--line); }
-.wy-facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.wy-facts { display: grid; gap: 0; margin: 18px 0 0; text-align: left; }
+.wy-facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 11px 2px; }
 .wy-facts dt { font-family: var(--ui); font-size: 13px; color: var(--soft); padding-top: 3px; }
 .wy-facts dd { margin: 0; font-size: 19px; line-height: 1.35; }
 .wy-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
@@ -516,3 +516,9 @@ span.wy-lk-split { position: absolute; inset: 0; perspective: 1400px; }
 .wy-look .wy-sign { font-size: min(calc(13vw * var(--nw, 1)), 56px); padding: 0 12px; }
 .wy-look .wy-lk-end .wy-end-line { font-size: min(calc(10vw * var(--nw, 1)), 46px); }
 .wy-lk-opnames { padding: 22px 16px; background: radial-gradient(closest-side, rgba(20, 12, 8, .42), rgba(20, 12, 8, .18) 60%, transparent); }
+
+/* Event details: no rules between rows; each detail is a small label over its value, centred. */
+.wy-facts { text-align: center; gap: 12px; }
+.wy-facts div { display: block; padding: 0; }
+.wy-facts dt { padding: 0; font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+.wy-facts dd { margin-top: 2px; text-wrap: balance; }

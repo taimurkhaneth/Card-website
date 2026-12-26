@@ -100,7 +100,7 @@
 .kx-dear { margin: 0 0 10px; font-family: var(--display); font-size: 24px; color: var(--accent); }
 .kx-welcome-name { margin: 6px 0; font-family: var(--display); font-size: 62px; line-height: 1.1; color: var(--accent2); }
 .kx-welcome-line { margin: 14px 0 0; font-size: 18px; font-style: italic; color: var(--soft); }
-.kx-seats { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 15px; font-weight: 700; }
+.kx-seats { margin: 16px 0 0; padding-top: 14px; font-size: 15px; font-weight: 700; }
 .kx-label { margin: 0; font-family: var(--display); font-size: 17px; color: var(--accent2); }
 .kx-value { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.35; }
 .kx-extra { margin: 0; font-size: 14px; color: var(--soft); }
@@ -242,7 +242,7 @@
 .kx-end-cut .kx-end-img { width: min(70%, 320px); aspect-ratio: auto; margin: 0 auto; -webkit-mask: none; mask: none; mix-blend-mode: var(--blend); transform: translateY(-40px) rotate(-10deg); opacity: 0; transition: transform 1.2s cubic-bezier(.3, 1.3, .4, 1), opacity .6s; }
 .kx-end-cut.on .kx-end-img { transform: none; opacity: 1; }
 .kx-end-line { margin: 6px 20px 0; font-family: var(--display); font-size: 32px; line-height: 1.25; color: var(--accent); }
-.kx-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 26px 24px 0; padding: 22px 0 120px; border-top: 1px dashed var(--line); text-align: center; }
+.kx-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 26px 24px 0; padding: 22px 0 120px; text-align: center; }
 .kx-closing { margin: 0 0 4px; font-size: 18px; font-style: italic; }
 .kx-made { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
 .kx-sound { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: var(--ui); font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(40, 30, 60, .16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

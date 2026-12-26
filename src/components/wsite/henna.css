@@ -106,8 +106,8 @@
 .wh-ev-name { margin: -6px 0 0; font-family: var(--script); font-weight: 400; font-size: 60px; line-height: 1.1; color: var(--henna); }
 .wh-ev-date { margin: 2px 0 0; font-size: 21px; font-weight: 600; }
 .wh-ev-line { margin: 6px auto 0; max-width: 26em; font-size: 19px; font-style: italic; color: var(--soft); }
-.wh-facts { margin: 20px auto 0; max-width: 340px; border-top: 1px solid var(--line); }
-.wh-facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wh-facts { margin: 20px auto 0; max-width: 340px; }
+.wh-facts div { padding: 10px 0; }
 .wh-facts dt { font-size: 16px; font-style: italic; color: var(--gold); }
 .wh-facts dd { margin: 2px 0 0; font-size: 20px; line-height: 1.35; }
 .wh-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 20px; }
@@ -178,3 +178,4 @@
 .wh-dear { margin-bottom: 14px; }
 .wh-foot .wh-body { margin-top: 6px; }
 .wh-sign { margin-top: 18px; }
+.wh-facts { display: grid; gap: 12px; } .wh-facts div { padding: 0; }

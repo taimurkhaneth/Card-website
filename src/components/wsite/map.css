@@ -101,8 +101,8 @@
 .wm-ev-name { margin: 0; font-family: var(--script); font-weight: 400; font-size: 56px; line-height: 1.05; color: var(--navy); }
 .wm-ev-date { margin: 8px 0 0; font-size: 21px; font-weight: 600; }
 .wm-ev-line { margin: 8px auto 0; max-width: 26em; font-size: 19px; font-style: italic; color: var(--soft); text-wrap: balance; }
-.wm-facts { margin: 18px auto 0; max-width: 340px; border-top: 1px solid var(--line); }
-.wm-facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wm-facts { margin: 18px auto 0; max-width: 340px; }
+.wm-facts div { padding: 10px 0; }
 .wm-facts dt { font-size: 16px; font-style: italic; color: var(--gold); }
 .wm-facts dd { margin: 2px 0 0; font-size: 20px; line-height: 1.35; text-wrap: balance; }
 .wm-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 18px; }
@@ -184,3 +184,4 @@
 .wm .wm-body { text-wrap: pretty; }
 .wm-tall .wm-open-names { padding: 22px 16px; background: radial-gradient(closest-side, rgba(20, 12, 8, .42), rgba(20, 12, 8, .18) 60%, transparent); }
 .wm-tall .wm-open-hint { padding: 8px 18px; border-radius: 999px; background: rgba(20, 12, 8, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.wm-facts { display: grid; gap: 12px; } .wm-facts div { padding: 0; }

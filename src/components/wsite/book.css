@@ -122,8 +122,8 @@
 .wb-ev-name { margin: -6px 0 0; font-family: var(--serif); font-weight: 500; font-size: 46px; line-height: 1.1; color: var(--maroon); }
 .wb-ev-date { margin: 6px 0 0; font-size: 21px; font-weight: 600; }
 .wb-ev-line { margin: 6px 0 0; font-size: 20px; font-style: italic; color: var(--ink-soft); }
-.wb-facts { margin: 22px auto 0; max-width: 360px; border-top: 1px solid rgba(165, 126, 53, .35); }
-.wb-facts div { padding: 12px 0; border-bottom: 1px solid rgba(165, 126, 53, .35); }
+.wb-facts { margin: 22px auto 0; max-width: 360px; }
+.wb-facts div { padding: 12px 0; }
 .wb-facts dt { font-size: 16px; font-style: italic; color: var(--gold); }
 .wb-facts dd { margin: 2px 0 0; font-size: 21px; line-height: 1.35; }
 .wb-swatches { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
@@ -155,3 +155,4 @@
 @media (prefers-reduced-motion: reduce) {
   .wb *, .wb *::before, .wb *::after { animation: none !important; transition-duration: .01s !important; }
 }
+.wb-facts { display: grid; gap: 12px; } .wb-facts div { padding: 0; }

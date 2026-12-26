@@ -83,7 +83,7 @@
 .kf-dear { margin: 0 0 10px; font-family: var(--fun); font-size: 24px; color: var(--lilac); }
 .kf-welcome-name { margin: 6px 0; font-family: var(--fun); font-size: 64px; line-height: 1.05; color: #D27FA0; }
 .kf-welcome-line { margin: 14px 0 0; font-size: 18px; font-style: italic; color: var(--soft); }
-.kf-seats { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 15px; font-weight: 700; }
+.kf-seats { margin: 16px 0 0; padding-top: 14px; font-size: 15px; font-weight: 700; }
 
 /* Mushroom trail */
 .kf-trail-sec { padding: 54px 0 10px; text-align: center; }
@@ -171,7 +171,7 @@
 .kf-bye.on .kf-bye-open { opacity: 0; }
 .kf-bye-line { margin: 4px 20px 0; font-family: var(--fun); font-size: 34px; color: var(--lilac); }
 
-.kf-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 26px 24px 0; padding: 22px 0 120px; border-top: 1px dashed var(--line); text-align: center; }
+.kf-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 26px 24px 0; padding: 22px 0 120px; text-align: center; }
 .kf-closing { margin: 0 0 4px; font-size: 18px; font-style: italic; }
 .kf-made { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--lilac); }
 .kf-sound { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 252, 248, .94); color: var(--ink); font-family: var(--ui); font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(120, 80, 140, .16); }

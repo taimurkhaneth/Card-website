@@ -116,8 +116,8 @@
 .wl-ev-name { margin: -6px 0 0; font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1.1; color: #FCE7BC; }
 .wl-ev-date { margin: 6px 0 0; font-size: 21px; font-weight: 600; }
 .wl-ev-line { margin: 6px auto 0; max-width: 26em; font-size: 19px; font-style: italic; color: var(--soft); }
-.wl-facts { margin: 20px auto 0; max-width: 340px; border-top: 1px solid var(--line); }
-.wl-facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wl-facts { margin: 20px auto 0; max-width: 340px; }
+.wl-facts div { padding: 10px 0; }
 .wl-facts dt { font-size: 16px; font-style: italic; color: var(--gold); }
 .wl-facts dd { margin: 2px 0 0; font-size: 20px; line-height: 1.35; }
 .wl-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 20px; }
@@ -154,3 +154,4 @@
   .wl *, .wl *::before, .wl *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
   .wl-floaters { display: none; }
 }
+.wl-facts { display: grid; gap: 12px; } .wl-facts div { padding: 0; }
