@@ -17,9 +17,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="px-5 h-16 flex items-center justify-between lg:justify-start gap-2.5 border-b border-white/10">
           <Link href="/admin" className="flex items-center gap-2.5 text-paper">
             <LogoMark gold className="h-8 w-auto" />
-            <span className="font-display uppercase tracking-[0.14em] text-[15px] whitespace-nowrap">{name}</span>
+            <span className="font-display uppercase tracking-[0.12em] text-[14px] whitespace-nowrap">{name}</span>
           </Link>
-          <span className="text-xs bg-white/10 rounded-full px-2 py-0.5 lg:ml-auto">Admin</span>
+          
         </div>
         <AdminNav pending={s.pending} />
         <div className="mt-auto p-4 border-t border-white/10 hidden lg:block">

@@ -11,6 +11,7 @@ const GROUPS: { title: string; hint?: string; fields: [string, string, ("text" |
   ] },
   { title: "Bank transfer", fields: [["bank_name", "Bank"], ["bank_title", "Account title"], ["bank_account", "Account number"], ["bank_iban", "IBAN"]] },
   { title: "Mobile wallets", fields: [["jazzcash", "JazzCash number"], ["jazzcash_title", "JazzCash account title"], ["easypaisa", "Easypaisa number"], ["easypaisa_title", "Easypaisa account title"]] },
+  { title: "Google", hint: "Paste the Measurement ID from Google Analytics (starts with G-) and the code from Search Console's HTML tag method.", fields: [["ga_id", "Google Analytics Measurement ID (G-XXXXXXXXXX)"], ["gsc_verify", "Search Console verification code"]] },
   { title: "Customers abroad", fields: [["intl_instructions", "Payment instructions", "textarea"]] },
 ];
 

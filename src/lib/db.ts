@@ -165,6 +165,33 @@ function migrate(db: DatabaseSync) {
     updated_at TEXT NOT NULL,
     PRIMARY KEY (site, family, event)
   );
+  CREATE TABLE IF NOT EXISTS visits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    path TEXT NOT NULL,
+    ref TEXT,
+    utm TEXT,
+    country TEXT,
+    device TEXT,
+    browser TEXT,
+    os TEXT,
+    vid TEXT NOT NULL,
+    sid TEXT,
+    dur INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE INDEX IF NOT EXISTS visits_day ON visits(day);
+  CREATE INDEX IF NOT EXISTS visits_path ON visits(path, day);
+  CREATE TABLE IF NOT EXISTS clicks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    path TEXT NOT NULL,
+    label TEXT NOT NULL,
+    href TEXT,
+    vid TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS clicks_day ON clicks(day);
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

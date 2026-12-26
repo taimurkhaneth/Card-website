@@ -21,6 +21,8 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   easypaisa_title: "Your Name",
   intl_instructions: "Pay by Wise or card. Message us on WhatsApp and we will send a payment link within the hour.",
   announcement: "",
+  ga_id: "",
+  gsc_verify: "",
 };
 
 export type Settings = typeof DEFAULT_SETTINGS;

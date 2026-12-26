@@ -198,3 +198,8 @@ details > summary::-webkit-details-marker { display: none; }
 .dp-btn:focus-visible { outline: 2px solid #E9D3A0; outline-offset: 2px; }
 .dp-main { flex: 1.5; background: #E9D3A0; color: #1E2A1C; box-shadow: none; font-weight: 600; }
 .dp-main:hover { background: #F2E2BC; }
+
+/* WhatsApp button: one soft pulse a few seconds after the page opens */
+.wa-ping { animation: wa-ping 1.6s ease-out 3s 2 both; }
+@keyframes wa-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wa-ping { animation: none; opacity: 0; } }
