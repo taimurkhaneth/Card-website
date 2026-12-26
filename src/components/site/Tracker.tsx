@@ -21,12 +21,14 @@ export function Tracker({ gaId }: { gaId?: string }) {
   useEffect(() => {
     if (!gaId || PRIVATE.test(path) || window.gtag) return;
     const s = document.createElement("script");
-    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    s.async = true;
+    s.src = gaId.startsWith("GTM-") ? `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gaId)}` : `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
+    if (gaId.startsWith("GTM-")) window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     window.gtag = function () { window.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
     window.gtag("js", new Date());
-    window.gtag("config", gaId, { send_page_view: false });
+    if (!gaId.startsWith("GTM-")) window.gtag("config", gaId);
   }, [gaId, path]);
 
   useEffect(() => {
@@ -39,7 +41,6 @@ export function Tracker({ gaId }: { gaId?: string }) {
     send({ t: "pv", p: path, r: first.current ? document.referrer : "", u: utm, s: sid, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, l: navigator.language })
       .then(j => { if (j?.id) view.current.id = j.id; });
     first.current = false;
-    window.gtag?.("event", "page_view", { page_path: path, page_location: location.href, page_title: document.title });
     let sent = false;
     const leave = () => { if (sent) return; if (view.current.id) { sent = true; send({ t: "leave", p: path, id: view.current.id, ms: Date.now() - view.current.at }, true); } };
     const onHide = () => { if (document.visibilityState === "hidden") leave(); };

@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const ga = getSettings().ga_id;
   return (
     <html lang="en" data-theme={theme}>
-      <body>{children}<Tracker gaId={/^G-[A-Z0-9]+$/.test(ga || "") ? ga : undefined} /></body>
+      <body>{children}<Tracker gaId={/^(G|GT|GTM)-[A-Z0-9]+$/.test(ga || "") ? ga : undefined} /></body>
     </html>
   );
 }
