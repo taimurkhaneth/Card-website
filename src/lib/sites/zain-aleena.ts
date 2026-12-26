@@ -23,6 +23,11 @@ export const zainAleena: WeddingSite = {
     map: `${A}/map.webp`, folded: `${A}/night.webp`, cartouche: `${A}/pavilion.webp`, balloon: `${A}/lotus.webp`, pin: `${A}/baradari.webp`, compass: `${A}/compass.webp`,
     cartBox: [10, 7, 90, 40], hint: ["The plan of our garden", "Tap to unfold"], kicker: "are getting married", fx: "petals",
     vars: {"--ink": "#2F3A2C", "--soft": "#66705E", "--teal": "#4E7A5A", "--terra": "#8A6A2E", "--gold": "#A8843C", "--navy": "#2F4A3A", "--paper": "#F4EEDF", "--line": "rgba(78,122,90,.28)", "--script": "\"Alex Brush\", cursive", "--serif": "\"Cormorant Garamond\", Georgia, serif", "background": "radial-gradient(circle at 50% 0, #F6F1E4, #DDD3BC 80%)"},
+    openProps: [
+      { img: `${A}/compass.webp`, x: 50, y: 52, w: 42, idle: "orbit", go: "fade" },
+      { img: `${A}/lotus.webp`, x: 50, y: 78, w: 24, idle: "bloom", go: "burst", delay: 0.6 },
+    ],
+    openKind: "sweep",
     spots: {
       mehndi: { x: 24, y: 40, icon: `${A}/cypress.webp`, name: "Kirmani House" },
       nikah: { x: 76, y: 40, icon: `${A}/corner.webp`, name: "Faisal Masjid Lawn" },

@@ -23,6 +23,10 @@ export const usamaMinahil: WeddingSite = {
     map: `${A}/map.webp`, folded: `${A}/hill.webp`, cartouche: `${A}/clouds.webp`, balloon: `${A}/plane.webp`, pin: `${A}/pin.webp`, compass: `${A}/roses.webp`,
     cartBox: [10, 24, 90, 64], hint: ["A paper plane is flying our news", "Tap to open"], kicker: "are getting married", fx: "petals",
     vars: {"--ink": "#2E3442", "--soft": "#646A78", "--teal": "#5A7FA8", "--terra": "#C0506A", "--gold": "#B8946A", "--navy": "#3E4E78", "--paper": "#F8F3EE", "--line": "rgba(90,127,168,.28)", "--script": "\"Allura\", cursive", "--serif": "\"Gilda Display\", Georgia, serif", "background": "radial-gradient(circle at 50% 0, #FBF7F2, #E6DDD6 80%)"},
+    openProps: [
+      { img: `${A}/plane.webp`, x: 32, y: 34, w: 36, idle: "glide", go: "fly" },
+      { img: `${A}/roses.webp`, x: 78, y: 78, w: 26, idle: "bloom", go: "burst", delay: 0.8 },
+    ],
     spots: {
       mehndi: { x: 25, y: 50, icon: `${A}/haveli.webp`, name: "Javed House" },
       nikah: { x: 72, y: 55, icon: `${A}/masjid.webp`, name: "Masjid-e-Tooba Lawn" },

@@ -4,7 +4,7 @@
 .nr-lang button[lang="ur"] { font-family: "Noto Nastaliq Urdu", serif; font-size: 14px; line-height: 1.6; padding-bottom: 4px; }
 .nr-lang button.on { background: #2F3B2C; color: #fff; }
 .nr-lang button:focus-visible { outline: 2px solid #2F3B2C; outline-offset: 2px; }
-.ur-on [data-ur] { font-family: "Noto Nastaliq Urdu", serif !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; line-height: 2.05 !important; word-spacing: .05em; }
+.ur-on [data-ur] { font-family: "Noto Nastaliq Urdu", serif !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; line-height: 1.95; word-spacing: .05em; }
 .ur-on [data-ur] * { font-family: inherit !important; }
 
 /* Watermark on sample websites */
@@ -12,3 +12,11 @@
 .nr-mark span { position: fixed; bottom: 20px; left: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .42); color: #fff; font: 600 11px/1 "Manrope", system-ui, sans-serif; letter-spacing: .02em; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 /* Inside the desktop phone frame, keep clear of the camera notch */
 .nr-lang.in-phone { top: 14px; right: 16px; }
+
+/* In Urdu the names are already written in Urdu, so the extra Urdu name line under them is hidden. */
+.ur-on :is(.wy-urdu, .wm-urdu, .kx-urdu, .ws-urdu, .wb-urdu, .wf-urdu, .wh-urdu, .wl-urdu, .wt-urdu, .kf-urdu, .kp-urdu, .km-urdu) { display: none !important; }
+/* Urdu lines keep the same centring as the English ones, and long words never break out of their card. */
+.ur-on [data-ur] { overflow-wrap: anywhere; }
+.ur-on :is(dt, dd)[data-ur] { text-align: inherit; }
+/* The small Urdu event title duplicates the main title once that is in Urdu too. */
+.ur-on :is(.wy-ev-urdu, .wm-ev-urdu, .ws-ev-urdu, .wb-ev-urdu, .wh-ev-urdu, .wl-ev-urdu, .wf-ev-urdu, .wt-ev-urdu) { display: none !important; }

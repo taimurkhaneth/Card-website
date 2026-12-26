@@ -10,9 +10,10 @@ import { artTemplates2 } from "./art-templates-2";
 import { staticTemplates, STATIC_SLUGS } from "./art-templates-static";
 import { sceneTemplates, SCENE_SLUGS, SCENE_PRICES } from "./art-templates-scene";
 import { sceneTemplates2, SCENE2_SLUGS, SCENE2_PRICE } from "./art-templates-scene2";
+import { sceneTemplates3, SCENE3_SLUGS, SCENE3_PRICE } from "./art-templates-scene3";
 import { staticTemplates2, STATIC2_SLUGS } from "./art-templates-static2";
 import { staticTemplates3, STATIC3_SLUGS } from "./art-templates-static3";
-const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates, ...sceneTemplates2, ...staticTemplates2, ...staticTemplates3];
+const artTemplates = [...artTemplates1, ...artTemplates2, ...staticTemplates, ...sceneTemplates, ...sceneTemplates2, ...staticTemplates2, ...staticTemplates3, ...sceneTemplates3];
 import { DEFAULT_SETTINGS } from "./settings-defaults";
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -306,6 +307,13 @@ function seed(db: DatabaseSync) {
     sceneTemplates2.forEach((t, i) => { const pk = SCENE2_PRICE(t);
       db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = ?, price_usd = ? WHERE slug = ?").run(-380 + i, pk, pk >= 5000 ? 35 : pk >= 4500 ? 32 : 29, t.slug); });
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene2_v1', '1')").run();
+  }
+  // The 26 handmade animated cards: always Animated; switched on, placed first and priced once.
+  db.prepare(`UPDATE templates SET format = 'animated' WHERE slug IN (${SCENE3_SLUGS.map(() => "?").join(",")})`).run(...SCENE3_SLUGS);
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_scene3_v1'").get()) {
+    sceneTemplates3.forEach((t, i) => { const pk = SCENE3_PRICE(t);
+      db.prepare("UPDATE templates SET active = 1, featured = 1, sort = ?, price_pkr = ?, price_usd = ? WHERE slug = ?").run(-520 + i, pk, pk >= 5000 ? 35 : pk >= 4500 ? 32 : 29, t.slug); });
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_scene3_v1', '1')").run();
   }
   // The 39 new still cards: always Static; switched on, placed and priced once.
   db.prepare(`UPDATE templates SET format = 'static' WHERE slug IN (${STATIC2_SLUGS.map(() => "?").join(",")})`).run(...STATIC2_SLUGS);

@@ -185,3 +185,20 @@
 .wm-tall .wm-open-names { padding: 22px 16px; background: radial-gradient(closest-side, rgba(20, 12, 8, .42), rgba(20, 12, 8, .18) 60%, transparent); }
 .wm-tall .wm-open-hint { padding: 8px 18px; border-radius: 999px; background: rgba(20, 12, 8, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .wm-facts { display: grid; gap: 12px; } .wm-facts div { padding: 0; }
+
+/* Clear location markers on the dressed maps: each venue sits in a round medallion with a drop pin above it,
+   and the current stop gets a soft pulsing ring, so it never blends into the painted map. */
+.wm-tall .wm-spot { width: 13%; filter: none; opacity: .55; }
+.wm-tall .wm-spot.on { opacity: 1; }
+.wm-tall .wm-icon { aspect-ratio: 1; object-fit: contain; padding: 14%; border-radius: 50%; background: var(--paper); border: 2px solid var(--terra);
+  box-shadow: 0 6px 14px rgba(30, 20, 10, .35); box-sizing: border-box; }
+.wm-tall .wm-pin { display: none; }
+.wm-tall .wm-spot::before { content: ""; position: absolute; left: 50%; top: -46%; width: 34%; aspect-ratio: 1; background: var(--terra); border: 2px solid var(--paper);
+  border-radius: 50% 50% 50% 0; transform: translateX(-50%) rotate(-45deg) scale(0); transform-origin: 50% 50%; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); transition: transform .5s cubic-bezier(.2, .9, .3, 1.4); }
+.wm-tall .wm-spot.on::before { transform: translateX(-50%) rotate(-45deg) scale(.8); }
+.wm-tall .wm-spot.cur::before { transform: translateX(-50%) rotate(-45deg) scale(1); }
+.wm-tall .wm-spot.cur .wm-icon { animation: wm-ring 1.8s ease-out infinite; }
+@keyframes wm-ring { 0% { box-shadow: 0 6px 14px rgba(30, 20, 10, .35), 0 0 0 0 color-mix(in srgb, var(--terra) 55%, transparent); }
+  100% { box-shadow: 0 6px 14px rgba(30, 20, 10, .35), 0 0 0 14px color-mix(in srgb, var(--terra) 0%, transparent); } }
+.wm-tall .wm-label { top: calc(100% + 4px); font-size: 10px; background: var(--paper); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+@media (min-width: 520px) { .wm-tall .wm-label { font-size: 12px; } }

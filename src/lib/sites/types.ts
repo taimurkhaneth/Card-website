@@ -15,6 +15,8 @@ export type Look = {
     props?: { img: string; x: number; y: number; w: number; idle?: string; go?: string; delay?: number }[];
     thread?: boolean; focus?: [number, number]; zoom?: number;
     hint: string; label: string; sound?: "sparkle" | "thread" | "beep" | "rumble";
+    /** Something drifting over the opening picture: petals, stars, gold dust. */
+    fx?: "petals" | "gold" | "glitter" | "stars";
   };
   hero: { bg: string; box: [number, number, number, number]; card?: boolean; dark?: boolean };
   kicker: string; eventsTitle: string; eventsSub: string; eventTag: string;
@@ -55,6 +57,9 @@ export type WeddingSite = {
     /** Optional dressing: colours and fonts (CSS variables), where the names sit on the cartouche picture
      *  ([left, top, right, bottom] in %), the opening words and the line under the names. */
     vars?: Record<string, string>; cartBox?: [number, number, number, number]; hint?: [string, string]; kicker?: string; fx?: "petals" | "gold" | "glitter" | "stars";
+    /** Pieces that move on the opening picture (walk in, bloom, glide) and what each does when the guest taps;
+     *  sweep reveals the map like a compass drawing a circle. */
+    openProps?: { img: string; x: number; y: number; w: number; idle?: string; go?: string; delay?: number }[]; openKind?: "sweep";
     spots: Record<string, { x: number; y: number; icon: string; name: string }> };
   night?: { garden: string; frame: string; lit: string; unlit: string; sky: string; ending: string };
   /** Pieces of the royal scroll (farmaan theme). */

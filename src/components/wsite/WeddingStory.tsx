@@ -38,6 +38,7 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/pinyon-script/400.css";
 import "@fontsource/allura/400.css";
 import "./wstory.css";
+import "./openfx.css";
 
 export type StoryTheme = "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "look";
 
@@ -313,9 +314,10 @@ function LookOpening({ a, L, names, onStart, onDone }: { a: Record<string, strin
         {O.thread && <svg className="wy-lk-thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M-5 58 C 15 40, 25 70, 40 52 S 65 38, 75 55 S 95 62, 105 46" /></svg>}
         {O.props?.map((p, i) => (
           <span key={i} className="wy-lk-prop" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%` }}>
-            <img src={a[p.img]} alt="" draggable={false} className={`lk-idle-${p.idle ?? "none"} lk-go-${p.go ?? "none"}`} style={{ animationDelay: p.delay ? `${p.delay}s` : undefined }} />
+            <img src={a[p.img]} alt="" draggable={false} className={`lk-idle-${p.idle ?? "none"} lk-go-${p.go ?? "none"}`} style={p.delay ? (["enter", "glide", "bloom"].includes(p.idle ?? "") ? { ["--d" as string]: `${p.delay}s` } : { animationDelay: `${p.delay}s` }) as CSSProperties : undefined} />
           </span>
         ))}
+        {O.fx && <span className="wy-lk-ofx" aria-hidden><Ambient theme={O.fx} /></span>}
         {!go && <span className="wy-pulse" style={{ left: `${fx}%`, top: `${fy}%` }} aria-hidden />}
       </span>
       {!go && <Hint text={O.hint} />}

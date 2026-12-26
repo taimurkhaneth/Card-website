@@ -46,6 +46,14 @@ function translate(root: HTMLElement, names: Record<string, string>, miss?: Set<
     nodes.forEach((n, i) => { n.nodeValue = i === 0 ? out : ""; });
     el.dataset.ur = "1"; el.dataset.urOut = norm(out);
     el.setAttribute("lang", "ur"); el.setAttribute("dir", "rtl");
+    // Nastaliq letters stand much taller than English ones at the same size, so big display lines (names,
+    // titles) are drawn smaller in Urdu; that keeps them inside their boxes and in line with the rest.
+    if (!el.dataset.urFs) {
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+      el.dataset.urFs = String(fs);
+      if (fs > 26) { el.style.fontSize = `${Math.round(Math.max(24, fs * 0.6))}px`; el.style.lineHeight = "1.9"; }
+      else if (fs > 18) el.style.fontSize = `${Math.round(fs * 0.86)}px`;
+    }
   });
 }
 

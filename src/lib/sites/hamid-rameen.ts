@@ -21,8 +21,12 @@ export const hamidRameen: WeddingSite = {
   art: { baraat: `${A}/baraat.webp`, boat: `${A}/boat.webp`, bridehome: `${A}/bridehome.webp`, groomhome: `${A}/groomhome.webp`, map: `${A}/map.webp`, masjid: `${A}/masjid.webp`, night: `${A}/night.webp`, tent: `${A}/tent.webp`, terrace: `${A}/terrace.webp`, ending: `${A}/night.webp` },
   cityMap: {
     map: `${A}/map.webp`, folded: `${A}/night.webp`, cartouche: `${A}/terrace.webp`, balloon: `${A}/baraat.webp`, pin: "/sites/bilal-hareem/pin.webp", compass: `${A}/boat.webp`,
-    cartBox: [14, 26, 86, 62], hint: ["Our city, painted as a little kingdom", "Tap to open"], kicker: "are getting married", fx: "gold",
+    cartBox: [14, 26, 86, 62], hint: ["Our city, painted as a little kingdom", "Tap to open"], kicker: "are getting married", fx: "stars",
     vars: {"--ink": "#3A2416", "--soft": "#6E5442", "--teal": "#24508A", "--terra": "#A3341F", "--gold": "#B08A2E", "--navy": "#7A1E1A", "--paper": "#F5ECD8", "--line": "rgba(163,52,31,.28)", "--script": "\"Petit Formal Script\", cursive", "--serif": "\"Cormorant Garamond\", Georgia, serif", "background": "radial-gradient(circle at 50% 0, #F7EEDB, #E0CDA6 80%)"},
+    openProps: [
+      { img: `${A}/baraat.webp`, x: 30, y: 77, w: 56, idle: "enter", go: "walk" },
+      { img: `${A}/boat.webp`, x: 68, y: 60, w: 22, idle: "glide", go: "walk", delay: 0.8 },
+    ],
     spots: {
       mehndi: { x: 25, y: 38, icon: `${A}/bridehome.webp`, name: "Gilani Haveli" },
       nikah: { x: 72, y: 48, icon: `${A}/masjid.webp`, name: "Shah Rukn-e-Alam Lawn" },

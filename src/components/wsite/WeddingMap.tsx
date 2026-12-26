@@ -20,6 +20,7 @@ import "@fontsource/allura/400.css";
 import "@fontsource/cormorant-garamond/500.css";
 import { markOpening, seenOpening } from "./kids";
 import "./map.css";
+import "./openfx.css";
 
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -28,12 +29,19 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onDone: () => void }) {
   const C = site.cityMap!;
   const [stage, setStage] = useState<"shut" | "open" | "gone">("shut");
-  const open = () => { if (stage !== "shut") return; onOpen(); setStage("open"); setTimeout(() => setStage("gone"), 1700); setTimeout(onDone, 2500); };
+  const open = () => { if (stage !== "shut") return; onOpen(); setStage("open"); const t = C.cartBox ? 1000 : 0; setTimeout(() => setStage("gone"), 1700 + t); setTimeout(onDone, 2500 + t); };
   return (
-    <div className={`wm-open ${stage}`}>
+    <div className={`wm-open ${stage} ${C.openKind ? `wm-o-${C.openKind}` : ""}`}>
       <img loading="lazy" decoding="async" src={C.map} alt="" className="wm-open-under" aria-hidden />
       <button className="wm-folded" onClick={open} aria-label="Tap to open the map">
-        {C.cartBox ? <span className="wm-cover"><img src={C.folded} alt="" /></span> : <>
+        {C.cartBox ? <span className="wm-cover"><img src={C.folded} alt="" />
+          {C.fx && <span className="wm-amb" aria-hidden><Ambient theme={C.fx} /></span>}
+          {C.openProps?.map((p, i) => (
+            <span key={i} className="wy-lk-prop" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%` }}>
+              <img src={p.img} alt="" draggable={false} className={`lk-idle-${p.idle ?? "none"} lk-go-${p.go ?? "none"}`} style={p.delay ? (["enter", "glide", "bloom"].includes(p.idle ?? "") ? { ["--d" as string]: `${p.delay}s` } : { animationDelay: `${p.delay}s` }) as CSSProperties : undefined} />
+            </span>
+          ))}
+        </span> : <>
         <span className="wm-half l"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
         <span className="wm-half r"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span></>}
       </button>
