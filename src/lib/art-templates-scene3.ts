@@ -193,4 +193,4 @@ const aqiqahs: ArtSeed[] = [
 
 export const sceneTemplates3: ArtSeed[] = [...weddings, ...birthdays, ...aqiqahs];
 export const SCENE3_SLUGS = sceneTemplates3.map(t => t.slug);
-export const SCENE3_PRICE = (t: ArtSeed) => (t.kind === "birthday" ? 5000 : t.occasion === "Aqiqah" ? 4500 : 4000);
+export const SCENE3_PRICE = (_t: ArtSeed) => 2500;

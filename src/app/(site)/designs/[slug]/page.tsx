@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSettings, listTemplates, templateBySlug } from "@/lib/repo";
+import { listTemplates, templateBySlug } from "@/lib/repo";
 import { money } from "@/lib/format";
 import { DesignPreview } from "@/components/site/DesignPreview";
+import { PlanCards } from "@/components/site/PlanCards";
 import { ArchCard } from "@/components/site/ArchCard";
 import { startWithTemplate } from "@/app/actions/invitations";
 import { OCCASIONS, OCCASION_BY_KEY, isOccasion, occasionForTemplate } from "@/lib/occasions";
@@ -16,7 +17,6 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
   const [{ slug }, { o }] = await Promise.all([params, searchParams]);
   const t = templateBySlug(slug);
   if (!t || !t.active) notFound();
-  const s = getSettings();
   const pool = listTemplates({ activeOnly: true }).filter(x => x.id !== t.id);
   const others = [...pool.filter(x => x.art && x.kind === t.kind && x.category === t.category), ...pool.filter(x => x.art && x.kind === t.kind && x.category !== t.category), ...pool.filter(x => x.kind === t.kind && !x.art)].slice(0, 4);
   const occ = isOccasion(o) ? o : occasionForTemplate(t);
@@ -39,15 +39,14 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
           </div>
           <div>
             <p className="text-[12.5px] tracking-[.18em] text-[#4E5E4A]">{`${fn} · ${t.category} · ${t.format}`.toUpperCase()}</p>
-            <h1 className="font-display text-[48px] sm:text-[64px] leading-[1] mt-2">{t.name}</h1>
-            <p className="font-script text-[34px] text-[#9C7B45] leading-tight mt-1">{t.tagline}</p>
+            <h1 className="font-display text-[44px] sm:text-[64px] leading-[1.02] mt-2 text-balance">{t.name}</h1>
+            <p className="font-script text-[30px] sm:text-[34px] text-[#9C7B45] leading-tight mt-2 text-balance">{t.tagline}</p>
             <p className="text-[18px] mt-4 max-w-[50ch] leading-relaxed text-[#3E4D3A]">{t.description}</p>
 
-            <div className="mt-8 flex items-baseline gap-3">
-              <span className="text-3xl font-semibold">{t.format === "animated" && t.pricePkr === 4000 ? "From " : ""}{money(t.pricePkr, "PKR")}</span>
-              <span className="text-ink-soft">or {money(t.priceUsd, "USD")} from abroad</span>
+            <div className="mt-8">
+              <p className="text-[34px] sm:text-[38px] font-semibold leading-none">{money(t.pricePkr, "PKR")}</p>
+              <p className="text-ink-soft mt-2 text-[15px]">{money(t.priceUsd, "USD")} from abroad · one payment, no subscription</p>
             </div>
-            {t.format === "animated" && t.pricePkr === 4000 && <p className="text-sm text-ink-soft mt-1">Rs 4,000 to 6,000, depending on what you need. We confirm the price before we start.</p>}
 
             {!t.art?.fixed && <div className="mt-8">
               <p className="text-[12.5px] tracking-[.18em] font-semibold mb-3">SEE IT FOR YOUR OCCASION</p>
@@ -75,6 +74,12 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
             </div>
             {t.art?.fixed ? <p className="text-sm text-ink-soft mt-3">A finished card with music. Send us your names, date and venue and we prepare it for you.</p> : <p className="text-sm text-ink-soft mt-3">Starts with sample wording for {occLabel.toLowerCase() === "eid and religious" ? "Eid" : occLabel.toLowerCase()}, which you replace. No payment needed to try.</p>}
 
+            <section className="mt-10" aria-labelledby="plans">
+              <h2 id="plans" className="font-display text-[26px] sm:text-3xl">Choose how you send it</h2>
+              <p className="text-ink-soft mt-1 mb-5 text-[15px]">Any design can go out as a card or as a full Dawatnama.</p>
+              <PlanCards current={t.format === "static" ? "still" : "animated"} compact />
+            </section>
+
             <div className="thread my-12" />
 
             <h2 className="font-display text-3xl">What comes with it</h2>
@@ -88,7 +93,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
                 ["Wording", "Every line is yours to change, in English and Urdu."],
                 ["For guests", "Directions, add to calendar, countdown, RSVP and tap-to-call contacts."],
                 ["Music", t.music ? "Comes with a soundtrack in the demo. Use it, or upload your own." : "Upload your own track. It plays after the guest opens the card."],
-                ["Guest list", `Add personal guest links for ${money(+s.guest_plan_pkr, "PKR")} more, now or later.`],
+                ["Guest list", "Want a private link for every family? Choose the Dawatnama with guest list, Rs 10,000."],
                 ["Changes", "Edit any time. Cards you have already sent update by themselves."],
               ]).map(([k, v]) => (
                 <div key={k} className="py-4 border-t border-[#D8CBAE]">

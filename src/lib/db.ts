@@ -340,6 +340,12 @@ function seed(db: DatabaseSync) {
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_static_cards', '1')").run();
   }
   // Show the illustrated collection first: older designs move after it, once.
+  // December 2026 prices: every still card Rs 1,500 ($12), every animated card Rs 2,500 ($19).
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_prices_2026_12'").get()) {
+    db.prepare("UPDATE templates SET price_pkr = 1500, price_usd = 12 WHERE format = 'static'").run();
+    db.prepare("UPDATE templates SET price_pkr = 2500, price_usd = 19 WHERE format = 'animated'").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_prices_2026_12', '1')").run();
+  }
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {
     db.prepare("UPDATE templates SET featured = 0 WHERE layout != 'art'").run();
