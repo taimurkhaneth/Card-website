@@ -10,7 +10,7 @@ export const PLANS: Plan[] = [
     short: "A card that opens and moves as guests tap it, with music.",
     points: ["Everything in the still card", "Moving pieces and page turns", "Directions and add to calendar", "RSVP replies to your dashboard"] },
   { key: "dawatnama", name: "Dawatnama", pkr: 6000, usd: 45, days: "2 to 3 days", href: "/designs?f=sample",
-    short: "A full invitation website for every function, shared as one link.",
+    short: "Your own invitation pages for every function, shared as one link.",
     points: ["Every function, each with its own page", "Story opening, music and countdown", "Directions, calendar and RSVP", "English and Urdu, with a replies page"] },
   { key: "guests", name: "Dawatnama with guest list", pkr: 10000, usd: 75, days: "3 to 4 days", href: "/designs?f=sample",
     short: "The Dawatnama, with a private link for every family.",
