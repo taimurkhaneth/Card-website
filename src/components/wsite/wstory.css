@@ -512,3 +512,7 @@ span.wy-lk-split { position: absolute; inset: 0; perspective: 1400px; }
 /* Even line lengths everywhere: no single word left alone on the last line of a heading, a name or a sentence. */
 .wy :is(h1, h2, h3, p) { text-wrap: balance; }
 .wy :is(.wy-body, .wy-intro, .wy-closing) { text-wrap: pretty; }
+/* Look weddings: the signature and ending line scale with how wide the script is, so they never touch the edges. */
+.wy-look .wy-sign { font-size: min(calc(13vw * var(--nw, 1)), 56px); padding: 0 12px; }
+.wy-look .wy-lk-end .wy-end-line { font-size: min(calc(10vw * var(--nw, 1)), 46px); }
+.wy-lk-opnames { padding: 22px 16px; background: radial-gradient(closest-side, rgba(20, 12, 8, .42), rgba(20, 12, 8, .18) 60%, transparent); }

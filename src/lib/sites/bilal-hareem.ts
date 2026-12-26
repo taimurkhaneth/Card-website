@@ -20,9 +20,9 @@ export const bilalHareem: WeddingSite = {
   hero: `${A}/map.webp`,
   art: { arch: `${A}/arch.webp`, iris: `${A}/iris.webp`, jaali: `${A}/jaali.webp`, map: `${A}/map.webp`, medallion: `${A}/medallion.webp`, panel: `${A}/panel.webp`, pin: `${A}/pin.webp`, terrace: `${A}/terrace.webp`, tulips: `${A}/tulips.webp`, ending: `${A}/terrace.webp` },
   cityMap: {
-    map: `${A}/map.webp`, folded: `${A}/panel.webp`, cartouche: `${A}/panel.webp`, balloon: `${A}/medallion.webp`, pin: `${A}/pin.webp`, compass: `${A}/jaali.webp`,
+    map: `${A}/map.webp`, folded: `${A}/terrace.webp`, cartouche: `${A}/panel.webp`, balloon: `${A}/medallion.webp`, pin: `${A}/pin.webp`, compass: `${A}/jaali.webp`,
     cartBox: [18, 26, 82, 74], hint: ["Inlaid in marble, our wedding map", "Tap to open"], kicker: "are getting married", fx: "gold",
-    vars: {"--ink": "#24302E", "--soft": "#5E6866", "--teal": "#1F4E8C", "--terra": "#A3262A", "--gold": "#A8843C", "--navy": "#1F3A6E", "--paper": "#F7F4EE", "--line": "rgba(31,78,140,.25)", "--script": "\"Pinyon Script\", cursive", "--serif": "\"Gilda Display\", Georgia, serif", "background": "radial-gradient(circle at 50% 0, #FBFAF7, #E6E1D8 80%)"},
+    vars: {"--ink": "#24302E", "--soft": "#5E6866", "--teal": "#1F4E8C", "--terra": "#A3262A", "--gold": "#A8843C", "--navy": "#1F3A6E", "--paper": "#F7F4EE", "--line": "rgba(31,78,140,.25)", "--script": "\"Imperial Script\", cursive", "--serif": "\"Gilda Display\", Georgia, serif", "background": "radial-gradient(circle at 50% 0, #FBFAF7, #E6E1D8 80%)"},
     spots: {
       mehndi: { x: 28, y: 45, icon: `${A}/tulips.webp`, name: "Abbasi House" },
       nikah: { x: 70, y: 42, icon: `${A}/iris.webp`, name: "Badshahi Masjid Lawn" },

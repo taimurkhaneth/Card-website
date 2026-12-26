@@ -5,14 +5,18 @@ import { Ambient } from "@/components/invite/Ambient";
 import Link from "next/link";
 import type { SiteEvent, SiteFamily, SiteReply, WeddingSite as Site } from "@/lib/sites/types";
 import { at, Countdown, dayLine, downloadIcs, rangeLine, Rsvp, timeLine, useMusic } from "./WeddingSite";
+import "@fontsource/imperial-script/400.css";
+import "@fontsource/petit-formal-script/400.css";
+import "@fontsource/rouge-script/400.css";
+import "@fontsource/luxurious-script/400.css";
+import "@fontsource/alex-brush/400.css";
+import "@fontsource/parisienne/400.css";
+import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/pinyon-script/400.css";
 import "@fontsource/gilda-display/400.css";
-import "@fontsource/italiana/400.css";
-import "@fontsource/rozha-one/400.css";
 import "@fontsource/marcellus/400.css";
 import "@fontsource/allura/400.css";
-import "@fontsource/instrument-serif/400.css";
 import "@fontsource/cormorant-garamond/500.css";
 import { markOpening, seenOpening } from "./kids";
 import "./map.css";
@@ -28,9 +32,10 @@ function Opening({ site, onOpen, onDone }: { site: Site; onOpen: () => void; onD
   return (
     <div className={`wm-open ${stage}`}>
       <img loading="lazy" decoding="async" src={C.map} alt="" className="wm-open-under" aria-hidden />
-      <button className="wm-folded" onClick={open} aria-label="Tap the seal to open the map">
+      <button className="wm-folded" onClick={open} aria-label="Tap to open the map">
+        {C.cartBox ? <span className="wm-cover"><img src={C.folded} alt="" /></span> : <>
         <span className="wm-half l"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
-        <span className="wm-half r"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span>
+        <span className="wm-half r"><img loading="lazy" decoding="async" src={C.folded} alt="" /></span></>}
       </button>
       <p className="wm-open-hint">{C.hint?.[0] ?? "A map to our wedding"}<br /><span>{C.hint?.[1] ?? "Tap the seal to open"}</span></p>
       {C.cartBox && <p className="wm-open-names" aria-hidden>{site.groom} &amp; {site.bride}</p>}
