@@ -5,6 +5,7 @@ import type { EventItem } from "@/lib/types";
 import { editGuest, importGuests, removeGuest } from "@/app/actions/invitations";
 import { waLink } from "@/lib/format";
 import type { EditorGuest, EditorInv } from "./types";
+import { WaSender } from "./WaSender";
 
 export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: EditorInv; events: EventItem[]; guests: EditorGuest[]; goActivate: () => void; dirty: boolean }) {
   const router = useRouter();
@@ -96,6 +97,9 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
         </div>
       </section>
 
+      {inv.plan === "guests" && guests.length > 0 && (
+        <WaSender invId={inv.id} wording={template} setWording={setTemplate} companyAllowed={!!inv.waCompany} live={inv.status === "live"} withPhone={guests.filter(g => g.phone.replace(/\D/g, "").length >= 10).length} />
+      )}
       <section className="panel p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="font-semibold text-lg">Guest list</h2>
@@ -129,6 +133,8 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
                     <td className="py-3 text-sm">
                       {g.rsvp ? (g.rsvp.attending === "yes" ? <span className="text-mehndi font-medium">Coming, {g.rsvp.count}</span> : <span className="text-anaar font-medium">Not coming</span>)
                         : g.opens > 0 ? <span className="text-ink-soft">Opened {g.opens}×</span> : <span className="text-ink-soft/70">Not opened</span>}
+                      {g.wa && <span className={`block text-xs mt-0.5 ${g.wa.status === "sent" ? "text-emerald-700" : g.wa.status === "failed" ? "text-anaar" : "text-ink-soft"}`} title={g.wa.error ?? ""}>
+                        {g.wa.status === "sent" ? "✓ Sent on WhatsApp" : g.wa.status === "failed" ? `Not delivered${g.wa.error ? `: ${g.wa.error}` : ""}` : "WhatsApp waiting…"}</span>}
                     </td>
                     <td className="py-3 pr-5 sm:pr-6">
                       <div className="flex justify-end gap-1.5">

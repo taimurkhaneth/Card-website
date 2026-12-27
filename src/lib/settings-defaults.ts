@@ -21,6 +21,9 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   easypaisa_title: "Your Name",
   intl_instructions: "Pay by Wise or card. Message us on WhatsApp and we will send a payment link within the hour.",
   announcement: "",
+  wa_company_for_customers: "on",
+  wa_daily_cap: "200",
+  wa_gap_seconds: "20",
   ga_id: "GTM-WDSMQMPZ",
   gsc_verify: "Y6mgbmrV_c4S0yM2Ab7Ab0_FktHqr4Rl3bi5fo5t8cw",
 };

@@ -45,3 +45,4 @@ next-env.d.ts
 /deploy.log
 /.domain-done-*
 /.domain-last-try
+wa-data

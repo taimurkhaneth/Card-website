@@ -1,3 +1,4 @@
+import { guestSendStatus } from "@/lib/wa";
 import { linkFor } from "@/lib/links";
 import { autoSale, discountFor } from "@/lib/team";
 import { can } from "@/lib/roles";
@@ -25,11 +26,11 @@ export default async function EditPage({ params, searchParams }: { params: Promi
   };
   return (
     <Editor
-      inv={{ id: inv.id, slug: inv.slug, link: linkFor("card", inv.slug), title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
+      inv={{ id: inv.id, slug: inv.slug, link: linkFor("card", inv.slug), waCompany: s.wa_company_for_customers === "on", title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
       template={t}
       templates={listTemplates({ activeOnly: true })}
       events={eventsFor(inv.id)}
-      guests={guestsFor(inv.id)}
+      guests={(() => { const gs = guestsFor(inv.id); const st = guestSendStatus(gs.map(g => g.id)); return gs.map(g => ({ ...g, wa: st[g.id] ? { status: st[g.id].status, error: st[g.id].error } : undefined })); })()}
       rsvps={rsvpsFor(inv.id)}
       wishes={wishesFor(inv.id, true)}
       orders={ordersForInvitation(inv.id).map(o => ({ ref: o.ref, status: o.status, amount: o.amount, currency: o.currency, plan: o.plan, setup: !!o.setup, created_at: o.created_at, admin_note: o.admin_note }))}

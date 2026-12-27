@@ -222,6 +222,35 @@ function migrate(db: DatabaseSync) {
     created_at TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS links_target ON links(kind, target);
+  CREATE TABLE IF NOT EXISTS wa_messages (
+    id TEXT PRIMARY KEY,
+    session TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    ref TEXT,
+    owner_id TEXT,
+    to_phone TEXT NOT NULL,
+    to_name TEXT,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued',
+    error TEXT,
+    created_at TEXT NOT NULL,
+    sent_at TEXT
+  );
+  CREATE INDEX IF NOT EXISTS wa_q ON wa_messages(status, session, created_at);
+  CREATE INDEX IF NOT EXISTS wa_ref ON wa_messages(kind, ref);
+  CREATE TABLE IF NOT EXISTS wa_campaigns (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    audience TEXT NOT NULL,
+    body TEXT NOT NULL,
+    total INTEGER NOT NULL DEFAULT 0,
+    created_by TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS wa_optout (
+    phone TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

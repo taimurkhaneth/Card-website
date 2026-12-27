@@ -21,6 +21,10 @@ const GROUPS: { title: string; items: { href: string; label: string; sec: Sectio
     { href: "/admin/sites", label: "Dawatnamas", sec: "sites", icon: I("M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18") },
     { href: "/admin/users", label: "Customers", sec: "customers", icon: I("M16 19v-1a4 4 0 00-8 0v1M12 11a3 3 0 100-6 3 3 0 000 6M20 19v-1a3 3 0 00-2-2.8M17 5.2a3 3 0 010 5.6") },
   ] },
+  { title: "Marketing", items: [
+    { href: "/admin/marketing", label: "Marketing", sec: "marketing", icon: I("M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM16 8a5 5 0 010 8M19 5a9 9 0 010 14") },
+    { href: "/admin/whatsapp", label: "WhatsApp", sec: "marketing", icon: I("M20 12a8 8 0 01-11.8 7L4 20l1-4.1A8 8 0 1120 12z") },
+  ] },
   { title: "Admin", items: [
     { href: "/admin/team", label: "Team", sec: "team", icon: I("M12 12a4 4 0 100-8 4 4 0 000 8M4 21a8 8 0 0116 0") },
     { href: "/admin/activity", label: "Activity", sec: "team", icon: I("M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18") },

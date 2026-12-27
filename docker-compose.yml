@@ -12,6 +12,9 @@ services:
     ports:
       # Only reachable from the server itself; Nginx/Caddy forwards the public traffic.
       - "127.0.0.1:${APP_PORT:-3100}:3000"
+    environment:
+      WA_URL: http://whatsapp:3200
+      WA_SECRET: ${WA_SECRET:-noorerasm-wa-internal}
     volumes:
       - ./data:/data              # database + uploaded photos, music and receipts
     networks:
@@ -24,6 +27,30 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # WhatsApp Web sessions (company number + customers who connect their own). Never exposed to the internet:
+  # only the web container can reach it, with the shared key.
+  whatsapp:
+    build: ./wa-service
+    image: dawatnama-whatsapp:latest
+    container_name: dawatnama-whatsapp
+    restart: unless-stopped
+    environment:
+      WA_SECRET: ${WA_SECRET:-noorerasm-wa-internal}
+      APP_URL: http://web:3000
+      WA_DATA: /wa-data
+    volumes:
+      - ./wa-data:/wa-data        # saved WhatsApp logins
+    networks:
+      - dawatnama
+    mem_limit: 1200m
+    shm_size: 256m
+    cpus: 1.0
     logging:
       driver: json-file
       options:
