@@ -6,7 +6,7 @@ const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 /** The four plans side by side (two by two on a phone). The plan of the design being viewed is marked. */
 export function PlanCards({ current, compact = false }: { current?: PlanKey; compact?: boolean }) {
   return (
-    <div className={`grid gap-3 ${compact ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-4"}`}>
+    <div className={`grid gap-3 ${compact ? "grid-cols-1 min-[360px]:grid-cols-2" : "grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4"}`}>
       {PLANS.map(p => {
         const on = p.key === current;
         return (

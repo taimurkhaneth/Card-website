@@ -24,6 +24,9 @@
 /* words */
 .ss-words { position: absolute; left: 50%; z-index: 5; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; color: var(--ink); pointer-events: none; }
 .ss-words a, .ss-words button { pointer-events: auto; }
+/* On thin phones the picture is wider than the screen (cropped at the sides): keep every line of text on screen */
+.ss-words { max-width: calc(100vw - 24px); }
+.ss-words .ss-names, .ss-words .ss-ev { overflow-wrap: anywhere; }
 /* every line keeps a soft halo of the page colour so it reads over busy pictures */
 .ss-words { text-shadow: 0 1px 1px rgba(255, 250, 240, .9), 0 0 10px rgba(255, 250, 240, .85), 0 0 22px rgba(255, 250, 240, .6); }
 .ss-words.ss-dark { text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 12px rgba(0, 0, 0, .6), 0 0 24px rgba(0, 0, 0, .45); }

@@ -42,7 +42,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
   const msgFor = (g: EditorGuest) => template.replaceAll("{name}", g.name).replaceAll("{title}", inv.title).replaceAll("{link}", linkFor(g));
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[["Families", totals.families], ["Seats", totals.seats], ["Opened", totals.opened], ["Replied", totals.replied]].map(([l, v]) => (
           <div key={l} className="panel p-4"><p className="text-sm text-ink-soft">{l}</p><p className="font-display text-3xl leading-none mt-1">{v}</p></div>

@@ -21,7 +21,7 @@ export function SharePanel({ inv, events, content, goActivate }: { inv: EditorIn
   const message = `${content.kind === "wedding" ? "You are invited to the wedding of" : "You are invited to"} ${inv.title}.\n\n${main}`;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {inv.plan === "none" && (
         <div className="panel p-5 border-l-4 border-l-gota flex flex-wrap items-center justify-between gap-4">
           <p className="text-[15px]">These links only open for you until the card is activated. Guests will see a &ldquo;not live yet&rdquo; page.</p>

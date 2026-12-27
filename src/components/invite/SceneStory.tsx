@@ -113,9 +113,17 @@ function Words({ s, content, spec, family }: { s: Slide; content: Content; spec:
   const outer = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const o = outer.current, n = inner.current; if (!o || !n) return;
-    const fit = () => { n.style.transform = ""; const k = o.clientHeight / Math.max(1, n.scrollHeight); n.style.transform = k < 1 ? `scale(${Math.max(.55, k)})` : ""; };
+    const fit = () => {
+      n.style.transform = ""; const k = o.clientHeight / Math.max(1, n.scrollHeight); n.style.transform = k < 1 ? `scale(${Math.max(.55, k)})` : "";
+      // On thin phones the picture is cropped at the sides; move the words back inside the screen if they spill over.
+      o.style.marginLeft = "0px";
+      const r = o.getBoundingClientRect(), W = window.innerWidth, pad = 12;
+      const dx = r.left < pad ? pad - r.left : r.right > W - pad ? W - pad - r.right : 0;
+      if (dx) o.style.marginLeft = `${dx}px`;
+    };
     fit(); const ro = new ResizeObserver(fit); ro.observe(o); document.fonts?.ready.then(fit).catch(() => {});
-    return () => ro.disconnect();
+    window.addEventListener("resize", fit);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
   }, []);
   let i = 0;
   const L = (cls: string, children: ReactNode, extra?: object) => <div className={`ss-l ${cls}`} style={{ animationDelay: `${.35 + (i++) * .32}s` }} {...extra}>{children}</div>;

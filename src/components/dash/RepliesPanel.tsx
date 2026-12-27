@@ -37,7 +37,7 @@ export function RepliesPanel({ invId, events, rsvps, guests, wishes }: { invId: 
   }
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <div className="grid sm:grid-cols-3 gap-3">
         {perEvent.map(({ e, people, invited }) => (
           <div key={e.id} className="panel p-5">

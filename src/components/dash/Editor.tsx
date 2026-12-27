@@ -61,7 +61,7 @@ export function Editor(p: Props) {
   const notice = p.inv.plan === "none" ? "Preview. Activate the card to share it." : undefined;
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 sm:px-5 py-6 grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8">
+    <div className="mx-auto max-w-[1400px] px-4 sm:px-5 py-6 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_420px] gap-8">
       <div className="min-w-0">
         {/* Title bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -73,8 +73,8 @@ export function Editor(p: Props) {
               {p.inv.plan === "none" ? "Draft, not shared yet." : p.inv.status === "paused" ? "Paused." : `Live, opened ${p.inv.views} times.`}
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-ink-soft min-w-[110px] text-right" aria-live="polite">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-ink-soft sm:min-w-[110px] sm:text-right" aria-live="polite">
               {pending ? "Saving" : dirty ? "Unsaved changes" : savedAt ? "All changes saved" : ""}
             </span>
             <button type="button" onClick={save} disabled={!dirty || pending} className="btn btn-primary btn-sm">Save changes</button>
@@ -104,7 +104,7 @@ export function Editor(p: Props) {
         </div>
 
         {tab === "card" && (
-          <div className="grid gap-6">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <Section title={isWedding ? "The couple" : content.kind === "birthday" ? "Who is it for" : "The occasion"}>
               {isWedding ? (
                 <div className="grid sm:grid-cols-2 gap-4">

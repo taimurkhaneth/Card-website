@@ -165,3 +165,12 @@
 .ws-facts div { display: block; padding: 0; text-align: center; }
 .ws-facts dt { padding: 0; font-size: 12px; letter-spacing: .06em; }
 .ws-facts dd { margin-top: 2px; text-wrap: balance; }
+
+/* Countdown fits the thinnest phones (Galaxy Fold, 280px) */
+.ws-count-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ws-count-cell { min-width: 0; }
+@media (max-width: 340px) {
+  .ws-count-row { gap: 5px; }
+  .ws-count-l { font-size: 10px !important; letter-spacing: .03em !important; }
+  .ws-count-n { font-size: 26px !important; }
+}

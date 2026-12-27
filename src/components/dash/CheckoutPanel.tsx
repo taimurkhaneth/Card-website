@@ -36,7 +36,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
   const canBuy = inv.plan !== "guests" || setup;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {orders.length > 0 && (
         <section className="panel p-5 sm:p-6">
           <h2 className="font-semibold text-lg mb-3">Your payments</h2>
@@ -74,7 +74,7 @@ export function CheckoutPanel({ inv, template, pay, orders }: { inv: EditorInv; 
           <p className="text-ink-soft mt-1">The card goes live as soon as it is confirmed. You can keep editing in the meantime.</p>
         </section>
       ) : (
-        <form action={action} className="grid gap-6">
+        <form action={action} className="grid grid-cols-[minmax(0,1fr)] gap-6">
           <input type="hidden" name="id" value={inv.id} />
           <input type="hidden" name="plan" value={plan} />
           <input type="hidden" name="currency" value={cur} />

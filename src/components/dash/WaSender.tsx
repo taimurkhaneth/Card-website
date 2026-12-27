@@ -40,7 +40,7 @@ export function WaSender({ invId, wording, setWording, companyAllowed, withPhone
       <p className="text-xs text-ink-soft mt-1">{"{name}"} becomes the guest&apos;s name and {"{link}"} their own card.</p>
       <div className="flex flex-wrap items-center gap-2 mt-4 text-sm">
         <span className="text-ink-soft">Send to</span>
-        <select value={who} onChange={e => setWho(e.target.value as typeof who)} className="input !w-auto !py-1.5 text-sm">
+        <select value={who} onChange={e => setWho(e.target.value as typeof who)} className="input !w-auto max-w-full min-w-0 !py-1.5 text-sm">
           <option value="new">Guests not sent yet</option><option value="noreply">Guests who haven&apos;t replied (reminder)</option><option value="all">Everyone again</option>
         </select>
         <button type="button" className="btn btn-primary btn-sm" disabled={pending || !live || active}

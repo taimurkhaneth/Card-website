@@ -208,3 +208,10 @@ details > summary::-webkit-details-marker { display: none; }
 .admin-page { width: 100%; max-width: 2200px; margin-inline: auto; padding: 18px 14px 40px; }
 @media (min-width: 640px) { .admin-page { padding: 28px 24px 48px; } }
 @media (min-width: 1280px) { .admin-page { padding: 32px 40px 56px; } }
+
+/* Safety net: no page should ever scroll sideways on a phone (sticky headers keep working with clip) */
+html, body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+/* Long buttons wrap instead of running off very thin phones */
+@media (max-width: 359px) { .btn { white-space: normal; text-align: center; } }
+select, .input { max-width: 100%; }

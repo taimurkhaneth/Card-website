@@ -171,7 +171,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
           <div role="group" aria-label="Style" className="flex flex-wrap gap-1.5">
             {styles.map(s => <button key={s} aria-pressed={sty.includes(s)} onClick={() => tog(sty, s, setSty)} className={`min-h-[40px] px-3.5 rounded-[10px] border text-[13px] transition-colors ${chip(sty.includes(s))}`}>{s}</button>)}
           </div>
-          <div role="group" aria-label="Colour" className="flex gap-1.5 items-center">
+          <div role="group" aria-label="Colour" className="flex flex-wrap gap-1.5 items-center">
             {COLS.map(([id, hex]) => (
               <button key={id} aria-label={`${id} colours`} aria-pressed={cols.includes(id)} onClick={() => tog(cols, id, setCols)}
                 className="w-9 h-9 sm:w-[30px] sm:h-[30px] rounded-full border-2 border-[#F8F5EF]" style={{ background: hex, boxShadow: cols.includes(id) ? "0 0 0 2px #2F3B2C" : "0 0 0 1px #C9BFA8" }} />

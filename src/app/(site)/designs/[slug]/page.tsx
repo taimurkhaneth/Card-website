@@ -30,7 +30,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
         <nav className="text-[13px] text-[#4E5E4A] mb-8" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link> <span aria-hidden>/</span> <Link href="/designs" className="hover:underline">Invitations</Link> <span aria-hidden>/</span> <span aria-current="page">{t.name}</span>
         </nav>
-        <div className="grid lg:grid-cols-[minmax(0,420px)_1fr] gap-14 items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
           <div className="lg:sticky lg:top-24">
             <DesignPreview t={t} occasion={occ} primary={t.art?.fixed
               ? <Link href="/contact" className="dp-btn dp-main">Order this card</Link>
@@ -67,7 +67,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
                 <form action={startWithTemplate}>
                   <input type="hidden" name="slug" value={t.slug} />
                   <input type="hidden" name="o" value={occ} />
-                  <button className="btn btn-primary text-lg px-7 py-3.5">Try it free with your details</button>
+                  <button className="btn btn-primary text-[16px] min-[360px]:text-lg px-5 min-[360px]:px-7 py-3.5 w-full sm:w-auto whitespace-normal text-center">Try it free with your details</button>
                 </form>
               )}
               <Link href={`/demo/${t.slug}?o=${occ}`} target="_blank" className="btn btn-ghost text-lg px-7 py-3.5">Open full screen</Link>

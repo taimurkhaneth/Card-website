@@ -21,10 +21,10 @@ export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolea
   const active = LINKS.filter(l => !l.href.includes("#")).map(l => l.href).filter(h => h === "/" ? path === "/" : path.startsWith(h)).pop() ?? "";
   return (
     <header className={solid ? "sticky top-0 z-40 bg-[#34432F] border-b border-[rgba(232,212,168,.3)]" : "relative z-20"}>
-      <nav aria-label="Main" className={`nr-wrap ${solid ? "py-3" : "py-5"} flex items-center justify-between gap-6`}>
-        <Link href="/" className="flex items-center gap-3 text-[#F8F5EF] [text-shadow:0_2px_12px_rgba(0,0,0,.45)]" aria-label="Noor-e-Rasm home">
-          <img src="/home/monogram.webp" alt="" width={78} height={33} className="w-[54px] sm:w-[78px] h-auto [filter:drop-shadow(0_2px_8px_rgba(0,0,0,.45))_brightness(1.15)]" />
-          <span className="nr-serif text-[21px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
+      <nav aria-label="Main" className={`nr-wrap ${solid ? "py-3" : "py-5"} flex items-center justify-between gap-3 sm:gap-6`}>
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 text-[#F8F5EF] [text-shadow:0_2px_12px_rgba(0,0,0,.45)]" aria-label="Noor-e-Rasm home">
+          <img src="/home/monogram.webp" alt="" width={78} height={33} className="w-[40px] min-[360px]:w-[54px] sm:w-[78px] h-auto shrink-0 [filter:drop-shadow(0_2px_8px_rgba(0,0,0,.45))_brightness(1.15)]" />
+          <span className="nr-serif text-[17px] min-[360px]:text-[21px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
           <span aria-hidden className="hidden xl:block w-px h-6 bg-[#F1E2BE]/50" />
           <span className="hidden xl:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
         </Link>
@@ -35,20 +35,20 @@ export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolea
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2 shrink-0">
           <Link href="/designs" aria-label="Search designs" className="hidden sm:flex w-11 h-11 items-center justify-center text-[#F8F5EF]">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           </Link>
           {signedIn ? (
             <>
               {isAdmin && <Link href="/admin" className="hidden sm:inline text-[#F8F5EF] text-[14.5px] px-3">Admin</Link>}
-              <Link href="/dashboard" className="nr-btn nr-btn-gold !min-h-[44px] !px-5 text-[14px]">My invitations</Link>
+              <Link href="/dashboard" className="nr-btn nr-btn-gold !min-h-[44px] !px-3 min-[360px]:!px-5 text-[13px] min-[360px]:text-[14px] whitespace-nowrap">My invitations</Link>
             </>
           ) : (
-            <Link href="/login" className="nr-btn nr-btn-gold !min-h-[44px] !px-5 text-[14px]">Sign in</Link>
+            <Link href="/login" className="nr-btn nr-btn-gold !min-h-[44px] !px-3.5 min-[360px]:!px-5 text-[13px] min-[360px]:text-[14px] whitespace-nowrap">Sign in</Link>
           )}
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Menu"
-            className="lg:hidden w-11 h-11 rounded-full nr-glass flex items-center justify-center text-[#F8F5EF]">
+            className="lg:hidden w-11 h-11 shrink-0 rounded-full nr-glass flex items-center justify-center text-[#F8F5EF]">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
           </button>
         </div>
