@@ -101,3 +101,101 @@ export function pruneVisits() {
   db().prepare("DELETE FROM visits WHERE day < ?").run(cut);
   db().prepare("DELETE FROM clicks WHERE day < ?").run(cut);
 }
+
+/* ---------- Customer journey: sessions, sources and the buying steps ---------- */
+
+/** The buying steps, in order. A session's "stage" is the furthest step it reached. */
+export const STEPS = [
+  { key: "land", label: "Arrived on the site" },
+  { key: "view_design", label: "Opened a design" },
+  { key: "start_order", label: "Pressed Order" },
+  { key: "details", label: "Filled in their details" },
+  { key: "whatsapp_receipt", label: "Sent receipt on WhatsApp" },
+  { key: "paid", label: "Payment confirmed" },
+] as const;
+const RANK: Record<string, number> = Object.fromEntries(STEPS.map((s, i) => [s.key, i]));
+/** Other things worth counting that aren't a step in the line. */
+export const SIDE_EVENTS: Record<string, string> = {
+  try_free: "Tried a design free", whatsapp_chat: "Opened a WhatsApp chat", plan_selected: "Chose a plan", copy_account: "Copied a payment account",
+  view_plans: "Looked at prices", play_preview: "Played a preview", order_back: "Went back from the order page",
+};
+
+/** Where a visit came from, in plain words. */
+export function classifySource(s: { utm_source?: string; utm_medium?: string; fbclid?: boolean; gclid?: boolean; ref?: string }) {
+  const u = (s.utm_source || "").toLowerCase(), m = (s.utm_medium || "").toLowerCase();
+  const r = (() => { try { return s.ref ? new URL(s.ref).hostname.replace(/^www\./, "") : ""; } catch { return ""; } })();
+  const paid = /paid|cpc|ads?|sponsored/.test(m);
+  if (s.fbclid || /^(fb|facebook|ig|instagram|meta)$/.test(u)) {
+    const ig = /ig|instagram/.test(u) || /instagram/.test(r);
+    return (s.fbclid || paid || u === "meta") ? (ig ? "Instagram ads" : "Meta ads") : (ig ? "Instagram" : "Facebook");
+  }
+  if (s.gclid || (u === "google" && paid)) return "Google ads";
+  if (u) return u.charAt(0).toUpperCase() + u.slice(1);
+  if (/instagram/.test(r)) return "Instagram";
+  if (/facebook|fb\.|messenger/.test(r)) return "Facebook";
+  if (/google\./.test(r)) return "Google search";
+  if (/bing|yahoo|duckduckgo/.test(r)) return "Other search";
+  if (/whatsapp|wa\.me/.test(r)) return "WhatsApp";
+  if (/tiktok/.test(r)) return "TikTok";
+  if (/youtube/.test(r)) return "YouTube";
+  if (r && !/noorerasm|localhost/.test(r)) return r;
+  return "Direct";
+}
+
+export function touchSession(v: { sid: string; vid: string; path: string; source?: string; campaign?: string; country: string; ua: string }) {
+  const t = Date.now();
+  const have = db().prepare("SELECT sid FROM sessions WHERE sid = ?").get(v.sid);
+  if (!have) {
+    db().prepare("INSERT INTO sessions (sid, vid, day, first_ts, last_ts, source, campaign, landing, device, country, pages, last_path) VALUES (?,?,?,?,?,?,?,?,?,?,1,?)")
+      .run(v.sid, v.vid, day(t), t, t, v.source || "Direct", v.campaign || null, v.path, parseUa(v.ua).device, v.country, v.path);
+    recordEvent({ sid: v.sid, vid: v.vid, name: "land", path: v.path, label: v.source || "Direct" });
+  } else {
+    db().prepare("UPDATE sessions SET last_ts = ?, pages = pages + 1, last_path = ? WHERE sid = ?").run(t, v.path, v.sid);
+  }
+  const m = /^\/designs\/([^/?#]+)$/.exec(v.path);
+  if (m) recordEvent({ sid: v.sid, vid: v.vid, name: "view_design", path: v.path, label: m[1] });
+  const o = /^\/order\/(?:dawatnama\/)?([^/?#]+)/.exec(v.path);
+  if (o) recordEvent({ sid: v.sid, vid: v.vid, name: "start_order", path: v.path, label: o[1] });
+  const w = /^\/w\/([^/?#]+)$/.exec(v.path);
+  if (w) recordEvent({ sid: v.sid, vid: v.vid, name: "view_design", path: v.path, label: `Dawatnama: ${w[1]}` });
+}
+
+export function recordEvent(e: { sid?: string | null; vid: string; name: string; path?: string; label?: string }) {
+  const name = e.name.slice(0, 40);
+  if (!(name in RANK) && !(name in SIDE_EVENTS)) return;
+  db().prepare("INSERT INTO track_events (ts, day, sid, vid, name, path, label) VALUES (?,?,?,?,?,?,?)").run(Date.now(), day(), e.sid ?? null, e.vid, name, e.path?.slice(0, 200) ?? null, e.label?.slice(0, 120) ?? null);
+  if (e.sid && name in RANK) db().prepare("UPDATE sessions SET stage = MAX(stage, ?) WHERE sid = ?").run(RANK[name], e.sid);
+}
+
+export function funnel(days: number, source?: string) {
+  const from = day(Date.now() - (days - 1) * 864e5);
+  const where = source ? "AND s.source = ?" : "";
+  const args = (source ? [from, source] : [from]) as string[];
+  const total = Number((db().prepare(`SELECT COUNT(*) c FROM sessions s WHERE s.day >= ? ${where}`).get(...args) as { c: number }).c);
+  const steps = STEPS.map((st, i) => ({ ...st, n: Number((db().prepare(`SELECT COUNT(*) c FROM sessions s WHERE s.day >= ? ${where} AND s.stage >= ?`).get(...args, i) as { c: number }).c) }));
+  const bySource = db().prepare(`SELECT source, COUNT(*) n, SUM(stage >= 1) designs, SUM(stage >= 2) orders, SUM(stage >= 3) details, SUM(stage >= 4) receipts, SUM(stage >= 5) paid, AVG(pages) pages
+    FROM sessions WHERE day >= ? GROUP BY source ORDER BY n DESC LIMIT 15`).all(from) as { source: string; n: number; designs: number; orders: number; details: number; receipts: number; paid: number; pages: number }[];
+  const side = db().prepare(`SELECT e.name, COUNT(DISTINCT e.sid) n FROM track_events e JOIN sessions s ON s.sid = e.sid WHERE e.day >= ? ${where} GROUP BY e.name`).all(...args) as { name: string; n: number }[];
+  // Where people left: the last page of sessions that never reached "details"
+  const exits = db().prepare(`SELECT last_path k, COUNT(*) n, AVG(stage) st FROM sessions s WHERE s.day >= ? ${where} AND s.stage < 3 GROUP BY last_path ORDER BY n DESC LIMIT 12`).all(...args) as { k: string; n: number; st: number }[];
+  const exitByStep = STEPS.slice(0, -1).map((st, i) => ({ step: st.label, left: steps[i].n - steps[i + 1].n }));
+  const designs = db().prepare(`SELECT label k, COUNT(DISTINCT e.sid) n FROM track_events e JOIN sessions s ON s.sid = e.sid WHERE e.day >= ? ${where} AND e.name = 'view_design' GROUP BY label ORDER BY n DESC LIMIT 10`).all(...args) as { k: string; n: number }[];
+  const ordered = new Map((db().prepare(`SELECT label k, COUNT(DISTINCT e.sid) n FROM track_events e JOIN sessions s ON s.sid = e.sid WHERE e.day >= ? ${where} AND e.name = 'start_order' GROUP BY label`).all(...args) as { k: string; n: number }[]).map(r => [r.k, r.n]));
+  const sources = (db().prepare("SELECT DISTINCT source FROM sessions WHERE day >= ? ORDER BY source").all(from) as { source: string }[]).map(r => r.source);
+  return { total, steps, bySource, side, exits, exitByStep, designs: designs.map(d => ({ ...d, ordered: ordered.get(d.k) ?? 0 })), sources };
+}
+
+/** The latest visits, each with every page and step in order: to see exactly what people did before they left. */
+export function journeys(limit: number, source?: string, onlyReached?: number) {
+  const w: string[] = [], a: (string | number)[] = [];
+  if (source) { w.push("source = ?"); a.push(source); }
+  if (onlyReached != null) { w.push("stage >= ?"); a.push(onlyReached); }
+  a.push(limit);
+  const ss = db().prepare(`SELECT * FROM sessions ${w.length ? "WHERE " + w.join(" AND ") : ""} ORDER BY last_ts DESC LIMIT ?`).all(...a) as { sid: string; source: string; campaign: string | null; landing: string; device: string; country: string; pages: number; last_path: string; stage: number; first_ts: number; last_ts: number }[];
+  return ss.map(s => {
+    const pv = db().prepare("SELECT ts, path, dur FROM visits WHERE sid = ? ORDER BY ts LIMIT 60").all(s.sid) as { ts: number; path: string; dur: number }[];
+    const ev = db().prepare("SELECT ts, name, label FROM track_events WHERE sid = ? AND name NOT IN ('land','view_design','start_order') ORDER BY ts LIMIT 60").all(s.sid) as { ts: number; name: string; label: string | null }[];
+    const steps = [...pv.map(p => ({ ts: p.ts, kind: "page" as const, text: p.path, dur: p.dur })), ...ev.map(e => ({ ts: e.ts, kind: "event" as const, text: SIDE_EVENTS[e.name] ?? STEPS.find(x => x.key === e.name)?.label ?? e.name, dur: 0, label: e.label }))].sort((x, y) => x.ts - y.ts);
+    return { ...s, steps };
+  });
+}

@@ -4,13 +4,13 @@ import { PLANS, type PlanKey } from "@/lib/plans";
 const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 
 /** The four plans side by side (two by two on a phone). The plan of the design being viewed is marked. */
-export function PlanCards({ current, compact = false }: { current?: PlanKey; compact?: boolean }) {
+export function PlanCards({ current, compact = false, orderSlug }: { current?: PlanKey; compact?: boolean; orderSlug?: string }) {
   return (
     <div className={`grid gap-3 ${compact ? "grid-cols-1 min-[360px]:grid-cols-2" : "grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4"}`}>
       {PLANS.map(p => {
         const on = p.key === current;
         return (
-          <Link key={p.key} href={p.href} aria-current={on ? "true" : undefined}
+          <Link key={p.key} href={orderSlug && (p.key === current || p.key === "dawatnama" || p.key === "guests") ? `/order/${orderSlug}${p.key === current ? "" : `?plan=${p.key}`}` : p.href} aria-current={on ? "true" : undefined}
             className={`relative flex flex-col rounded-[18px] p-4 sm:p-5 transition ${on ? "bg-kohl text-paper shadow-[0_24px_50px_-28px_rgba(30,40,28,.9)]" : "bg-white ring-1 ring-[#E2D8C2] hover:ring-kohl"}`}>
             {on && <span className="absolute -top-2.5 left-4 rounded-full bg-gota px-2.5 py-0.5 text-[11.5px] font-semibold text-kohl">This design</span>}
             <span className="font-display text-[19px] sm:text-[21px] leading-tight">{p.name}</span>

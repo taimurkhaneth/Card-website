@@ -1,0 +1,182 @@
+"use client";
+import { useActionState, useEffect, useState } from "react";
+import Link from "next/link";
+import { placeOrder, receiptSent, type OrderPlan, type OrderState } from "@/app/actions/order";
+import { DesignThumb } from "@/components/admin/DesignThumb";
+
+export type PayAccount = { key: string; label: string; lines: [string, string][] };
+type PlanOpt = { key: OrderPlan; name: string; pkr: number; usd: number; was: number; days: string; points: string[] };
+
+const rs = (n: number, c: "PKR" | "USD") => (c === "USD" ? `$${n}` : `Rs ${n.toLocaleString("en-PK")}`);
+const sid = () => { try { return sessionStorage.getItem("nr_sid") || ""; } catch { return ""; } };
+const wa = (n: string, text: string) => `https://wa.me/${n.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+const track = (name: string, label?: string) => window.nrTrack?.(name, label);
+
+export function OrderFlow({ design, plans, startPlan, occasions, occasion, accounts, intl, whatsapp, email, backHref }: {
+  design: { id: string; slug: string; name: string; image: string | null; kind: string };
+  plans: PlanOpt[]; startPlan: OrderPlan; occasions: { key: string; label: string }[]; occasion: string;
+  accounts: PayAccount[]; intl: string; whatsapp: string; email: string; backHref?: string;
+}) {
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [plan, setPlan] = useState<OrderPlan>(startPlan);
+  const [cur, setCur] = useState<"PKR" | "USD">("PKR");
+  const [state, run, pending] = useActionState<OrderState, FormData>(placeOrder, undefined);
+  const [method, setMethod] = useState(accounts[0]?.key ?? "abroad");
+  const [copied, setCopied] = useState("");
+  const [sent, setSent] = useState(false);
+  const [s, setS] = useState("");
+  const p = plans.find(x => x.key === plan)!;
+  const price = cur === "USD" ? p.usd : p.pkr;
+
+  useEffect(() => { setS(sid()); document.body.classList.add("has-sticky"); return () => document.body.classList.remove("has-sticky"); }, []);
+  useEffect(() => { if (state?.ref) { setStep(3); window.scrollTo({ top: 0, behavior: "smooth" }); } }, [state?.ref]);
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
+
+  const ask = wa(whatsapp, `Assalam o alaikum! I'm looking at the ${design.name} on Noor-e-Rasm and have a question: `);
+  const receiptText = state?.ref ? [
+    "Assalam o alaikum! I've paid for my Noor-e-Rasm order.",
+    `Order: ${state.ref}`, `Design: ${design.name} (${p.key === "card" ? design.kind : p.name})`, `Amount: ${rs(state.amount ?? price, (state.currency as "PKR" | "USD") ?? cur)}`,
+    "I'm sending the payment screenshot with this message.",
+  ].join("\n") : "";
+
+  return (
+    <div className="mx-auto max-w-[680px] px-4 sm:px-6 pt-6 pb-36 sm:pb-16">
+      {/* The design being ordered */}
+      <div className="flex items-center gap-3 mb-5">
+        <DesignThumb slug={design.slug} image={design.image} className="w-12 h-[72px] rounded-lg shrink-0 bg-[#EFE8DA]" />
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] text-ink-soft">{design.kind}</p>
+          <p className="font-display text-[22px] leading-tight truncate">{design.name}</p>
+        </div>
+        <Link href={backHref ?? `/designs/${design.slug}`} onClick={() => track("order_back", `step ${step}`)} className="text-sm underline shrink-0">Change design</Link>
+      </div>
+
+      {/* Progress */}
+      <ol className="grid grid-cols-3 gap-2 mb-7" aria-label="Order steps">
+        {["Choose", "Your details", "Pay"].map((l, i) => (
+          <li key={l} aria-current={step === i + 1 ? "step" : undefined} className="text-center">
+            <span className={`block h-1.5 rounded-full ${step > i ? "bg-anaar" : "bg-[#E6DCCA]"}`} />
+            <span className={`block mt-1.5 text-[12.5px] ${step === i + 1 ? "font-semibold text-kohl" : "text-ink-soft"}`}>{i + 1}. {l}</span>
+          </li>
+        ))}
+      </ol>
+
+      {step === 1 && (
+        <section aria-labelledby="s1">
+          <h1 id="s1" className="font-display text-[28px] sm:text-[34px] leading-tight">How would you like to send it?</h1>
+          <p className="text-ink-soft mt-1 mb-5">You can change your wording any time after ordering.</p>
+          <div className="flex justify-end mb-3">
+            <div className="inline-flex rounded-full bg-[#F1EADC] p-1 text-sm" role="group" aria-label="Currency">
+              {(["PKR", "USD"] as const).map(c => <button key={c} type="button" onClick={() => setCur(c)} aria-pressed={cur === c} className={`px-3 py-1 rounded-full ${cur === c ? "bg-kohl text-white" : "text-ink-soft"}`}>{c === "PKR" ? "In Pakistan (Rs)" : "Abroad ($)"}</button>)}
+            </div>
+          </div>
+          <div className="grid gap-3" role="radiogroup" aria-label="What to order">
+            {plans.map(x => {
+              const on = x.key === plan, pr = cur === "USD" ? x.usd : x.pkr;
+              return (
+                <button key={x.key} type="button" role="radio" aria-checked={on} onClick={() => { setPlan(x.key); track("plan_selected", x.key); }}
+                  className={`text-left rounded-2xl p-4 sm:p-5 transition ${on ? "bg-white ring-2 ring-kohl shadow-[0_12px_30px_-18px_rgba(30,40,28,.6)]" : "bg-[#FBF8F2] ring-1 ring-[#E2D8C2] hover:ring-kohl/50"}`}>
+                  <div className="flex items-start gap-3">
+                    <span className={`mt-1 grid place-items-center h-5 w-5 rounded-full ring-2 shrink-0 ${on ? "ring-kohl" : "ring-[#C9BC9F]"}`}>{on && <span className="h-2.5 w-2.5 rounded-full bg-kohl" />}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span className="font-semibold text-[17px]">{x.name}</span>
+                        <span className="text-[19px] font-semibold">{rs(pr, cur)}{cur === "PKR" && x.was > pr && <s className="ml-2 text-sm font-normal text-ink-soft">{rs(x.was, "PKR")}</s>}</span>
+                      </div>
+                      <p className="text-[13px] text-ink-soft">Ready in {x.days}</p>
+                      <ul className="mt-2 grid gap-1 text-[14.5px]">{x.points.map(pt => <li key={pt} className="flex gap-2"><span className="text-gota" aria-hidden>✓</span>{pt}</li>)}</ul>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          <Sticky>
+            <button type="button" onClick={() => setStep(2)} data-ev="plan_selected" data-ev-label={plan} className="btn btn-primary w-full text-[17px] py-3.5">Continue · {rs(price, cur)}</button>
+            {whatsapp && <a href={ask} target="_blank" rel="noreferrer" className="block text-center text-sm mt-2.5 underline">Have a question first? Ask us on WhatsApp</a>}
+          </Sticky>
+        </section>
+      )}
+
+      {step === 2 && (
+        <form action={run} aria-labelledby="s2">
+          <h1 id="s2" className="font-display text-[28px] sm:text-[34px] leading-tight">Your details</h1>
+          <p className="text-ink-soft mt-1 mb-5">So we know whose card it is and where to send it. We only use your number for this order.</p>
+          <input type="hidden" name="template" value={design.id} /><input type="hidden" name="plan" value={plan} /><input type="hidden" name="currency" value={cur} /><input type="hidden" name="sid" value={s} />
+          <div className="grid gap-4">
+            <label className="field"><span>Your name</span><input className="input text-[16px]" name="name" autoComplete="name" required minLength={2} /></label>
+            <label className="field"><span>Your WhatsApp number</span><input className="input text-[16px]" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" required /></label>
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4">
+              <label className="field"><span>Occasion</span><select className="input text-[16px]" name="occasion" defaultValue={occasions.find(o => o.key === occasion)?.label ?? ""}><option value="">Choose…</option>{occasions.map(o => <option key={o.key}>{o.label}</option>)}</select></label>
+              <label className="field"><span>Event date (if you know it)</span><input className="input text-[16px]" name="event_date" type="date" /></label>
+            </div>
+            <label className="field"><span>Names on the card (optional)</span><input className="input text-[16px]" name="names_on_card" placeholder="e.g. Ali & Mahnoor" /></label>
+            <label className="field"><span>Anything we should know? (optional)</span><textarea className="input text-[16px]" name="notes" rows={2} placeholder="Functions, venue, language…" /></label>
+          </div>
+          {state?.error && <p className="text-anaar mt-4" role="alert">{state.error}</p>}
+          <Sticky>
+            <button disabled={pending} className="btn btn-primary w-full text-[17px] py-3.5">{pending ? "Saving…" : "Continue to payment"}</button>
+            <button type="button" onClick={() => setStep(1)} className="block mx-auto text-sm mt-2.5 underline">Back</button>
+          </Sticky>
+        </form>
+      )}
+
+      {step === 3 && state?.ref && (
+        <section aria-labelledby="s3">
+          <h1 id="s3" className="font-display text-[28px] sm:text-[34px] leading-tight">Pay {rs(state.amount ?? price, (state.currency as "PKR" | "USD") ?? cur)}</h1>
+          <p className="text-ink-soft mt-1">Your order number is <b className="text-kohl tracking-wide">{state.ref}</b>. Pay any way below, then send us the screenshot on WhatsApp.</p>
+
+          <div className="flex flex-wrap gap-2 mt-5" role="tablist" aria-label="How to pay">
+            {[...accounts.map(a => [a.key, a.label] as const), ["abroad", "From abroad"] as const].map(([k, l]) => (
+              <button key={k} type="button" role="tab" aria-selected={method === k} onClick={() => setMethod(k)} className={`px-4 py-2 rounded-full text-[14.5px] ${method === k ? "bg-kohl text-white" : "bg-[#F1EADC] text-kohl"}`}>{l}</button>
+            ))}
+          </div>
+          <div className="panel p-4 sm:p-5 mt-3">
+            {method === "abroad" || !accounts.length ? (
+              <p className="text-[15px]">{accounts.length ? intl : "Send us a message on WhatsApp with your order number, and we'll reply with the account to pay into."}</p>
+            ) : (
+              <dl className="grid gap-2.5">
+                {accounts.find(a => a.key === method)!.lines.map(([k, v]) => (
+                  <div key={k} className="flex items-center justify-between gap-3">
+                    <div className="min-w-0"><dt className="text-[12.5px] text-ink-soft">{k}</dt><dd className="font-semibold text-[16px] break-all">{v}</dd></div>
+                    <button type="button" className="btn btn-ghost btn-sm shrink-0" onClick={() => { navigator.clipboard?.writeText(v.replace(/\s/g, k === "Account title" ? " " : "")); setCopied(k); track("copy_account", method); setTimeout(() => setCopied(""), 1500); }}>{copied === k ? "Copied" : "Copy"}</button>
+                  </div>
+                ))}
+                <p className="text-[13px] text-ink-soft mt-1">Tip: write {state.ref} in the payment note, so we match it quickly.</p>
+              </dl>
+            )}
+          </div>
+
+          <div className="panel p-4 sm:p-5 mt-4">
+            <h2 className="font-semibold mb-3">What happens next</h2>
+            <ol className="grid gap-3 text-[15px]">
+              {["You send the payment screenshot on WhatsApp.", "We check the payment and reply to confirm.", "We send you a preview link to check the names and details.", "Your card goes live with its own link, ready to share."].map((x, i) => (
+                <li key={x} className="flex gap-3"><span className="grid place-items-center h-6 w-6 rounded-full bg-[#F1EADC] text-[13px] font-semibold shrink-0">{i + 1}</span>{x}</li>
+              ))}
+            </ol>
+          </div>
+
+          <Sticky>
+            {whatsapp ? (
+              <a href={wa(whatsapp, receiptText)} target="_blank" rel="noreferrer" onClick={() => { setSent(true); receiptSent(state.ref!, s); }}
+                className="btn w-full text-[17px] py-3.5 bg-[#1FAF5A] text-white hover:bg-[#178a47]">
+                <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden><path d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.6 4.43 1.72 6.36L3.2 29l7.13-1.86a12.8 12.8 0 0 0 5.7 1.33c7.03 0 12.74-5.7 12.74-12.72C28.78 8.7 23.07 3 16.04 3Z" /></svg>
+                Send receipt on WhatsApp
+              </a>
+            ) : <a href={`mailto:${email}?subject=${encodeURIComponent(`Payment for ${state.ref}`)}&body=${encodeURIComponent(receiptText)}`} className="btn btn-primary w-full text-[17px] py-3.5">Email us the receipt</a>}
+            {sent && <p className="text-center text-sm text-emerald-700 mt-2.5" role="status">Thank you! We&apos;ll confirm on WhatsApp. Keep your order number: {state.ref}</p>}
+          </Sticky>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** On phones the main button stays at the bottom of the screen; on larger screens it sits under the form. */
+function Sticky({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="fixed sm:static inset-x-0 bottom-0 z-40 sm:z-auto bg-[#F6F2EA]/95 sm:bg-transparent backdrop-blur sm:backdrop-blur-none px-4 sm:px-0 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:pb-0 sm:mt-7 border-t border-[#E6DCCA] sm:border-0 shadow-[0_-10px_30px_-20px_rgba(0,0,0,.4)] sm:shadow-none">
+      {children}
+    </div>
+  );
+}

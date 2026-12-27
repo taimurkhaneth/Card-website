@@ -12,7 +12,7 @@ const GROUPS: { title: string; hint?: string; fields: [string, string, ("text" |
   ] },
   { title: "Bank transfer", fields: [["bank_name", "Bank"], ["bank_title", "Account title"], ["bank_account", "Account number"], ["bank_iban", "IBAN"]] },
   { title: "Mobile wallets", fields: [["jazzcash", "JazzCash number"], ["jazzcash_title", "JazzCash account title"], ["easypaisa", "Easypaisa number"], ["easypaisa_title", "Easypaisa account title"]] },
-  { title: "Google", hint: "Paste the Google tag ID from Google Analytics (starts with GTM- or G-) and the code from Search Console's HTML tag method.", fields: [["ga_id", "Google tag ID (GTM-… or G-…)"], ["gsc_verify", "Search Console verification code"]] },
+  { title: "Google", hint: "Paste the Google tag ID from Google Analytics (starts with GTM- or G-) and the code from Search Console's HTML tag method.", fields: [["ga_id", "Google tag ID (GTM-… or G-…)"], ["gsc_verify", "Search Console verification code"], ["fb_pixel_id", "Meta Pixel ID (numbers only, from Meta Events Manager)"]] },
   { title: "Customers abroad", fields: [["intl_instructions", "Payment instructions", "textarea"]] },
 ];
 
@@ -22,7 +22,7 @@ const HELP: Record<string, string> = {
   "Add-on prices": "Extra services added at checkout. Each design's own price is set on the design, or in Prices and offers.",
   "Bank transfer": "Shown to customers at checkout when they choose bank transfer. Double-check the account number and IBAN.",
   "Mobile wallets": "JazzCash and Easypaisa numbers and account titles customers send money to.",
-  Google: "Connects Google Analytics (visitor numbers) and Search Console (how you appear in Google search). These are already filled in; only change them if you make a new Google account.",
+  Google: "Connects Google Analytics (visitor numbers) and Search Console (how you appear in Google search); these are already filled in. Paste your Meta Pixel ID to tell Meta which ad visitors opened a design, pressed Order, left their details or sent a receipt, so Meta shows your ads to people who buy.",
   "Customers abroad": "What customers outside Pakistan see at checkout, for example how to pay by Wise or card.",
 };
 

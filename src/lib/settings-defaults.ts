@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   wa_company_for_customers: "on",
   wa_daily_cap: "200",
   wa_gap_seconds: "20",
+  fb_pixel_id: "",
   ga_id: "GTM-WDSMQMPZ",
   gsc_verify: "Y6mgbmrV_c4S0yM2Ab7Ab0_FktHqr4Rl3bi5fo5t8cw",
 };

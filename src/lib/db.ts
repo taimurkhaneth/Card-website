@@ -252,6 +252,55 @@ function migrate(db: DatabaseSync) {
     phone TEXT PRIMARY KEY,
     created_at TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS sessions (
+    sid TEXT PRIMARY KEY,
+    vid TEXT NOT NULL,
+    day TEXT NOT NULL,
+    first_ts INTEGER NOT NULL,
+    last_ts INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    campaign TEXT,
+    landing TEXT,
+    device TEXT,
+    country TEXT,
+    pages INTEGER NOT NULL DEFAULT 0,
+    last_path TEXT,
+    stage INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE INDEX IF NOT EXISTS sessions_day ON sessions(day);
+  CREATE TABLE IF NOT EXISTS track_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    sid TEXT,
+    vid TEXT NOT NULL,
+    name TEXT NOT NULL,
+    path TEXT,
+    label TEXT
+  );
+  CREATE INDEX IF NOT EXISTS track_events_day ON track_events(day, name);
+  CREATE INDEX IF NOT EXISTS track_events_sid ON track_events(sid);
+  CREATE TABLE IF NOT EXISTS order_requests (
+    id TEXT PRIMARY KEY,
+    ref TEXT UNIQUE NOT NULL,
+    template_id TEXT NOT NULL,
+    plan TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'PKR',
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    occasion TEXT,
+    event_date TEXT,
+    names_on_card TEXT,
+    notes TEXT,
+    status TEXT NOT NULL DEFAULT 'new',
+    admin_note TEXT,
+    sid TEXT,
+    source TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS order_requests_status ON order_requests(status, created_at);
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

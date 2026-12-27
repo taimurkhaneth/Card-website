@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listTemplates, templateBySlug } from "@/lib/repo";
-import { money } from "@/lib/format";
+import { getSettings, listTemplates, templateBySlug } from "@/lib/repo";
+import { money, waLink } from "@/lib/format";
 import { DesignPreview } from "@/components/site/DesignPreview";
 import { PlanCards } from "@/components/site/PlanCards";
+import { DesignOrderBar } from "@/components/site/DesignOrderBar";
+
+const BASE = (process.env.SITE_URL || "https://noorerasm.com").replace(/\/$/, "");
 import { ArchCard } from "@/components/site/ArchCard";
 import { startWithTemplate } from "@/app/actions/invitations";
 import { OCCASIONS, OCCASION_BY_KEY, isOccasion, occasionForTemplate } from "@/lib/occasions";
@@ -22,6 +25,7 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
   const occ = isOccasion(o) ? o : occasionForTemplate(t);
   const fn = t.occasion || OCCASION_BY_KEY[occ].label;
   const occLabel = OCCASION_BY_KEY[occ].label;
+  const st = getSettings();
   const isWedding = occ === "wedding";
 
   return (
@@ -60,24 +64,30 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
               </div>
             </div>}
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              {t.art?.fixed ? (
-                <Link href="/contact" className="btn btn-primary text-lg px-7 py-3.5">Order this design</Link>
-              ) : (
-                <form action={startWithTemplate}>
-                  <input type="hidden" name="slug" value={t.slug} />
-                  <input type="hidden" name="o" value={occ} />
-                  <button className="btn btn-primary text-[16px] min-[360px]:text-lg px-5 min-[360px]:px-7 py-3.5 w-full sm:w-auto whitespace-normal text-center">Try it free with your details</button>
-                </form>
-              )}
-              <Link href={`/demo/${t.slug}?o=${occ}`} target="_blank" className="btn btn-ghost text-lg px-7 py-3.5">Open full screen</Link>
+            <div className="mt-7 grid gap-3 sm:max-w-[460px]">
+              <Link href={`/order/${t.slug}?o=${occ}`} className="btn btn-primary w-full text-[17px] py-4 whitespace-normal text-center">Order this design · {money(t.pricePkr, "PKR")}</Link>
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
+                {!t.art?.fixed && (
+                  <form action={startWithTemplate}>
+                    <input type="hidden" name="slug" value={t.slug} />
+                    <input type="hidden" name="o" value={occ} />
+                    <button data-ev="try_free" data-ev-label={t.slug} className="btn btn-ghost w-full py-3 whitespace-normal text-center">Try it free with your names</button>
+                  </form>
+                )}
+                <Link href={`/demo/${t.slug}?o=${occ}`} target="_blank" data-ev="play_preview" data-ev-label={t.slug} className="btn btn-ghost w-full py-3">Open full screen</Link>
+              </div>
+              {st.whatsapp && <a href={waLink(st.whatsapp, `Assalam o alaikum! I like the ${t.name} design on Noor-e-Rasm (${BASE}/designs/${t.slug}). Can you tell me more?`)} target="_blank" rel="noreferrer" className="text-[15px] underline text-center sm:text-left">Have a question? Ask about this design on WhatsApp</a>}
             </div>
-            {t.art?.fixed ? <p className="text-sm text-ink-soft mt-3">A finished card with music. Send us your names, date and venue and we prepare it for you.</p> : <p className="text-sm text-ink-soft mt-3">Starts with sample wording for {occLabel.toLowerCase() === "eid and religious" ? "Eid" : occLabel.toLowerCase()}, which you replace. No payment needed to try.</p>}
+            <ol className="mt-6 grid gap-2 text-[14.5px] text-ink-soft sm:max-w-[460px]" aria-label="How ordering works">
+              <li className="flex gap-2.5"><b className="text-kohl">1.</b> Press Order and choose a card or a Dawatnama.</li>
+              <li className="flex gap-2.5"><b className="text-kohl">2.</b> Pay by JazzCash, Easypaisa or bank, and send the screenshot on WhatsApp.</li>
+              <li className="flex gap-2.5"><b className="text-kohl">3.</b> We add your details and send you a preview, then your own link to share.</li>
+            </ol>
 
             <section className="mt-10" aria-labelledby="plans">
               <h2 id="plans" className="font-display text-[26px] sm:text-3xl">Choose how you send it</h2>
               <p className="text-ink-soft mt-1 mb-5 text-[15px]">Any design can go out as a card or as a full Dawatnama.</p>
-              <PlanCards current={t.format === "static" ? "still" : "animated"} compact />
+              <PlanCards current={t.format === "static" ? "still" : "animated"} compact orderSlug={t.slug} />
             </section>
 
             <div className="thread my-12" />
@@ -114,6 +124,8 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
           </div>
         </section>
       )}
+      <DesignOrderBar slug={t.slug} occ={occ} price={money(t.pricePkr, "PKR")} was={t.comparePkr ? money(t.comparePkr, "PKR") : undefined}
+        whatsappHref={st.whatsapp ? waLink(st.whatsapp, `Assalam o alaikum! I like the ${t.name} design on Noor-e-Rasm (${BASE}/designs/${t.slug}). Can you tell me more?`) : undefined} />
     </>
   );
 }

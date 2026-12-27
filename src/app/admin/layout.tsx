@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { roleName } from "@/lib/roles";
+import { requestCounts } from "@/lib/orders";
 import { getSetting, stats } from "@/lib/repo";
 import { LogoMark } from "@/components/site/Logo";
 import { logout } from "@/app/actions/auth";
@@ -22,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
           
         </div>
-        <AdminNav pending={s.pending} role={u.role} />
+        <AdminNav pending={s.pending} role={u.role} openOrders={(() => { const c = requestCounts(); return c.new + c.receipt_sent; })()} />
         <div className="mt-auto p-4 border-t border-white/10 hidden lg:block">
           <p className="text-sm text-paper">{u.name} <span className="text-paper/50">· {roleName(u.role)}</span></p>
           <p className="text-xs text-paper/50 truncate">{u.email}</p>

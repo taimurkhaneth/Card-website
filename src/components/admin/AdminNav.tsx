@@ -9,8 +9,10 @@ const I = (d: string): ReactNode => <svg viewBox="0 0 24 24" width="18" height="
 const GROUPS: { title: string; items: { href: string; label: string; sec: Section; icon: ReactNode }[] }[] = [
   { title: "Business", items: [
     { href: "/admin", label: "Overview", sec: "overview", icon: I("M3 12l9-8 9 8M5 10v10h14V10") },
+    { href: "/admin/requests", label: "Orders", sec: "orders", icon: I("M6 2l-2 4v14a2 2 0 002 2h12a2 2 0 002-2V6l-2-4zM4 6h16M16 10a4 4 0 01-8 0") },
+    { href: "/admin/funnel", label: "Customer journey", sec: "analytics", icon: I("M3 4h18l-7 8v6l-4 2v-8z") },
     { href: "/admin/analytics", label: "Visitors", sec: "analytics", icon: I("M4 19V9M10 19V5M16 19v-7M22 19H2") },
-    { href: "/admin/orders", label: "Payments", sec: "orders", icon: I("M3 7h18v12H3zM3 11h18M7 15h3") },
+    { href: "/admin/orders", label: "Card payments", sec: "orders", icon: I("M3 7h18v12H3zM3 11h18M7 15h3") },
   ] },
   { title: "Shop", items: [
     { href: "/admin/templates", label: "Designs", sec: "designs", icon: I("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z") },
@@ -32,7 +34,7 @@ const GROUPS: { title: string; items: { href: string; label: string; sec: Sectio
   ] },
 ];
 
-export function AdminNav({ pending, role }: { pending: number; role: string }) {
+export function AdminNav({ pending, role, openOrders = 0 }: { pending: number; role: string; openOrders?: number }) {
   const path = usePathname();
   return (
     <nav className="flex lg:flex-col gap-1 lg:gap-5 p-3 lg:py-5 overflow-x-auto" aria-label="Admin">
@@ -49,6 +51,7 @@ export function AdminNav({ pending, role }: { pending: number; role: string }) {
                   className={`flex items-center gap-3 px-3 py-2 rounded-lg text-[14.5px] whitespace-nowrap transition ${on ? "bg-white/12 text-white shadow-[inset_2px_0_0_#E9D3A0]" : "text-paper/75 hover:bg-white/6 hover:text-white"}`}>
                   <span className={on ? "text-[#E9D3A0]" : "text-paper/50"}>{i.icon}</span>
                   <span className="flex-1">{i.label}</span>
+                  {i.href === "/admin/requests" && openOrders > 0 && <span className="text-[11px] font-semibold bg-[#E9D3A0] text-kohl rounded-full px-2 py-0.5">{openOrders}</span>}
                   {i.href === "/admin/orders" && pending > 0 && <span className="text-[11px] font-semibold bg-[#E9D3A0] text-kohl rounded-full px-2 py-0.5">{pending}</span>}
                 </Link>
               );

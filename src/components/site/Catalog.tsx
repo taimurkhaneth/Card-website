@@ -197,17 +197,18 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
               return (
                 <article key={a.t.slug} className="relative bg-[#FBF8F2] border-2 rounded-t-[130px] rounded-b-[16px] p-2 pb-4 transition-shadow"
                   style={{ borderColor: "#E2D8C2", boxShadow: "0 14px 30px rgba(47,59,44,.06)" }}>
-                  <Link href={`/demo/${a.t.slug}`} aria-label={`Open the live demo of ${a.t.name}`} className="nr-zoom block w-full h-[250px] sm:h-[380px] rounded-t-[122px] rounded-b-[10px] overflow-hidden bg-[#E9E2D3]"><Thumb t={a.t} /></Link>
+                  <Link href={`/designs/${a.t.slug}`} aria-label={`See ${a.t.name}`} className="nr-zoom block w-full h-[250px] sm:h-[380px] rounded-t-[122px] rounded-b-[10px] overflow-hidden bg-[#E9E2D3]"><Thumb t={a.t} /></Link>
                   <button onClick={() => toggleFav(a.t.slug)} aria-pressed={fav} aria-label={`${fav ? "Remove" : "Save"} ${a.t.name} ${fav ? "from" : "to"} favourites`}
                     className="nr-glass-light absolute right-3 top-[200px] sm:right-4 sm:top-[328px] w-11 h-11 rounded-full grid place-items-center text-[#2F3B2C]">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill={fav ? "#2F3B2C" : "none"} stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg>
                   </button>
                   <div className="px-1.5 pt-3 text-center">
-                    <h2 className="nr-serif text-[17px] sm:text-[20px]">{a.t.name}</h2>
-                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {FORMATS.find(f => f.id === a.t.format)?.label}<span className="hidden sm:inline"> · {money(a.t.pricePkr, "PKR")}</span></p>
+                    <h2 className="nr-serif text-[17px] sm:text-[20px]"><Link href={`/designs/${a.t.slug}`}>{a.t.name}</Link></h2>
+                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {FORMATS.find(f => f.id === a.t.format)?.label}</p>
+                    <p className="mt-1 text-[15px] font-semibold text-[#2F3B2C]">{money(a.t.pricePkr, "PKR")}{a.t.comparePkr ? <s className="ml-1.5 text-[12px] font-normal text-[#4E5E4A]">{money(a.t.comparePkr, "PKR")}</s> : null}</p>
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
-                      <Link href={`/demo/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center border border-[#2F3B2C] rounded-[10px] text-[13px] font-semibold">Preview</Link>
-                      <Link href={a.t.art?.fixed ? "/contact" : `/start/${a.t.slug}`} className="flex-1 min-h-[40px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13px] font-semibold">{a.t.art?.fixed ? "Order" : "Try free"}</Link>
+                      <Link href={`/order/${a.t.slug}`} className="flex-1 min-h-[42px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13.5px] font-semibold">Order</Link>
+                      <Link href={`/designs/${a.t.slug}`} className="flex-1 min-h-[42px] grid place-items-center border border-[#2F3B2C] rounded-[10px] text-[13.5px] font-semibold">See it play</Link>
                     </div>
                   </div>
                 </article>
@@ -270,7 +271,10 @@ function SitePanel() {
             <div>
               <h3 className="nr-serif text-[28px] leading-tight">{x.name}</h3>
               <p className="text-[15.5px] leading-relaxed text-[#3E4D3A] mt-2">{x.line}</p>
-              <Link href={`/w/${x.slug}`} className="nr-btn nr-btn-dark mt-4 inline-flex">Open the Dawatnama</Link>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <Link href={`/order/dawatnama/${x.slug}`} className="nr-btn nr-btn-dark inline-flex">Order one like this</Link>
+                <Link href={`/w/${x.slug}`} className="nr-btn nr-btn-line !text-[#2F3B2C] !border-[#2F3B2C] inline-flex">Open it</Link>
+              </div>
               <p className="text-[14px] font-semibold mt-5">Or open it as an invited family</p>
               <ul className="mt-2 grid gap-2">
                 {x.families.map(([slug, fam, what]) => (

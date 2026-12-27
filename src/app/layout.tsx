@@ -36,10 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const theme = await currentTheme();
-  const ga = getSettings().ga_id;
+  const st = getSettings(); const ga = st.ga_id;
   return (
     <html lang="en" data-theme={theme}>
-      <body>{children}<Tracker gaId={/^(G|GT|GTM)-[A-Z0-9]+$/.test(ga || "") ? ga : undefined} /></body>
+      <body>{children}<Tracker gaId={/^(G|GT|GTM)-[A-Z0-9]+$/.test(ga || "") ? ga : undefined} pixelId={/^\d{8,20}$/.test(st.fb_pixel_id || "") ? st.fb_pixel_id : undefined} /></body>
     </html>
   );
 }

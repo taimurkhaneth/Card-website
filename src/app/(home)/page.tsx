@@ -1,6 +1,8 @@
 import { isStaff } from "@/lib/roles";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { getSettings } from "@/lib/repo";
+import { waLink } from "@/lib/format";
 import { currentUser } from "@/lib/auth";
 import { SiteNav } from "@/components/home/SiteNav";
 import { Journey } from "@/components/home/Journey";
@@ -32,9 +34,9 @@ const RASMS = [
 ];
 
 const STEPS = [
-  { t: "Choose a design", d: "Browse by occasion and style. Open any design and try it with your own names, free.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><rect x="10" y="6" width="44" height="30" rx="3" /><path d="M4 42h56M24 22l6 6 10-12" /></svg> },
-  { t: "Personalise it", d: "Add names, functions, dates and venues in English or Urdu, with music and a photo.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><path d="M14 46l4-12 26-26 8 8-26 26zM40 12l8 8" /><path d="M44 40c4-4 10-4 14-8" /></svg> },
-  { t: "Preview and pay", d: "See the finished invitation on your phone first. Pay once, by bank transfer, JazzCash or Easypaisa.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><rect x="20" y="4" width="24" height="46" rx="4" /><path d="M28 10h8M29 27l3 3 6-7" /></svg> },
+  { t: "Choose a design", d: "Browse by occasion and style, open any design and watch it play. Press Order when you find the one.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><rect x="10" y="6" width="44" height="30" rx="3" /><path d="M4 42h56M24 22l6 6 10-12" /></svg> },
+  { t: "Pay and send the receipt", d: "Pay by JazzCash, Easypaisa or bank transfer, then send the screenshot to us on WhatsApp.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><path d="M14 46l4-12 26-26 8 8-26 26zM40 12l8 8" /><path d="M44 40c4-4 10-4 14-8" /></svg> },
+  { t: "Check your preview", d: "We add your names, functions, dates and venues in English or Urdu, and send you a preview to check.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><rect x="20" y="4" width="24" height="46" rx="4" /><path d="M28 10h8M29 27l3 3 6-7" /></svg> },
   { t: "Share and track replies", d: "Send one link to a group or a personal link to each family, and watch replies arrive.", icon: <svg width="60" height="50" viewBox="0 0 64 54" fill="none" stroke="#4E5E4A" strokeWidth="1.6" aria-hidden="true"><rect x="8" y="10" width="48" height="34" rx="3" /><path d="M8 12l24 18 24-18" /></svg> },
 ];
 
@@ -57,6 +59,7 @@ const FAQ: [string, string][] = [
 
 export default async function Home() {
   const user = await currentUser();
+  const wa = getSettings().whatsapp;
 
   return (
     <>
@@ -77,13 +80,18 @@ export default async function Home() {
             <p className="mt-3 mb-7 text-[16.5px] leading-[1.65] text-[#F1F3EC]">
               Animated invitations for weddings, Milad, Aqiqah, birthdays and every celebration. Your guests open them on their phone, see every detail and reply in one tap.
             </p>
-            <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/designs" className="nr-btn nr-btn-gold">Explore designs</Link>
-              <Link href="#journey" className="nr-btn nr-btn-line">
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-                See it in action
-              </Link>
+            <div className="grid gap-3 max-w-[340px] mx-auto">
+              <Link href="/designs" className="nr-btn nr-btn-gold w-full !min-h-[52px] text-[16px]">Choose your design</Link>
+              {wa ? (
+                <a href={waLink(wa, "Assalam o alaikum! I'd like to order an invitation from Noor-e-Rasm.")} target="_blank" rel="noreferrer" className="nr-btn nr-btn-line w-full">Ask us on WhatsApp</a>
+              ) : (
+                <Link href="#journey" className="nr-btn nr-btn-line w-full">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                  See it in action
+                </Link>
+              )}
             </div>
+            <p className="mt-4 text-[13.5px] text-[#E3E8DD]">Cards from Rs 1,500 · Pay by JazzCash, Easypaisa or bank</p>
           </div>
         </div>
 
@@ -189,7 +197,7 @@ export default async function Home() {
               <span className="block nr-serif text-[44px] sm:text-[52px] leading-none">How it all</span>
               <span className="block nr-script text-[66px] sm:text-[84px] leading-[1.15]">Comes Together</span>
             </h2>
-            <p className="nr-serif text-[19px] text-[#3E4D3A] max-w-[46ch] mx-auto">From choosing a design to sharing it with every guest, in four simple steps.</p>
+            <p className="nr-serif text-[19px] text-[#3E4D3A] max-w-[46ch] mx-auto">From choosing a design to sharing it with every guest, in four simple steps. No account needed to order.</p>
             <svg aria-hidden="true" width="120" height="16" viewBox="0 0 120 16" className="mx-auto mt-5 mb-14 text-[#B8955A]"><path d="M4 8h42M74 8h42" stroke="currentColor" /><path d="M60 2l6 6-6 6-6-6z" fill="none" stroke="currentColor" /></svg>
           </InView>
           <ol className="mx-auto max-w-[1080px] grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
