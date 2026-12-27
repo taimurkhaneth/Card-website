@@ -11,7 +11,7 @@ import { DesignThumb } from "@/components/admin/DesignThumb";
 import { updateRequest } from "@/app/actions/order";
 
 export const dynamic = "force-dynamic";
-const TABS: [string, string][] = [["open", "Need action"], ["new", "Not paid yet"], ["receipt_sent", "Receipt sent"], ["paid", "Paid"], ["done", "Delivered"], ["cancelled", "Cancelled"], ["all", "All"]];
+const TABS: [string, string][] = [["open", "Need action"], ["new", "Not paid yet"], ["receipt_sent", "On WhatsApp"], ["paid", "Paid"], ["done", "Delivered"], ["cancelled", "Cancelled"], ["all", "All"]];
 const when = (d: string) => new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export default async function Requests({ searchParams }: { searchParams: Promise<{ s?: string }> }) {

@@ -7,7 +7,7 @@ import { token } from "./db";
    and sends the receipt on WhatsApp. No account needed. The team confirms the payment in the admin. */
 
 export type OrderStatus = "new" | "receipt_sent" | "paid" | "done" | "cancelled";
-export const STATUS_LABEL: Record<OrderStatus, string> = { new: "Details left, not paid yet", receipt_sent: "Says they sent a receipt", paid: "Payment confirmed", done: "Card delivered", cancelled: "Cancelled" };
+export const STATUS_LABEL: Record<OrderStatus, string> = { new: "Details left, not paid yet", receipt_sent: "Opened WhatsApp with their order", paid: "Payment confirmed", done: "Card delivered", cancelled: "Cancelled" };
 
 export type OrderRequest = { id: string; ref: string; template_id: string; plan: string; amount: number; currency: string; name: string; phone: string; occasion: string | null; event_date: string | null;
   names_on_card: string | null; notes: string | null; status: OrderStatus; admin_note: string | null; sid: string | null; source: string | null; created_at: string; updated_at: string };

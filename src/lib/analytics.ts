@@ -110,7 +110,7 @@ export const STEPS = [
   { key: "view_design", label: "Opened a design" },
   { key: "start_order", label: "Pressed Order" },
   { key: "details", label: "Filled in their details" },
-  { key: "whatsapp_receipt", label: "Sent receipt on WhatsApp" },
+  { key: "whatsapp_receipt", label: "Went to WhatsApp with their order" },
   { key: "paid", label: "Payment confirmed" },
 ] as const;
 const RANK: Record<string, number> = Object.fromEntries(STEPS.map((s, i) => [s.key, i]));

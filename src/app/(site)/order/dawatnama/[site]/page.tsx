@@ -7,6 +7,7 @@ import { PLAN } from "@/lib/plans";
 import { OrderFlow, type PayAccount } from "@/components/site/OrderFlow";
 
 export const dynamic = "force-dynamic";
+const BASE = (process.env.SITE_URL || "https://noorerasm.com").replace(/\/$/, "");
 export const metadata = { title: "Order a Dawatnama", robots: { index: false } };
 const real = (v?: string) => !!v && !/0000|your (name|business)/i.test(v);
 
@@ -27,6 +28,7 @@ export default async function OrderDawatnama({ params, searchParams }: { params:
       design={{ id: `site:${w.slug}`, slug: `w-${w.slug}`, name: `Dawatnama like ${siteTitle(w)}`, image: `/sites/thumbs/${w.slug}.webp`, kind: "Dawatnama, made again with your names" }}
       backHref={`/w/${w.slug}`} plans={plans} startPlan={plan === "guests" ? "guests" : "dawatnama"}
       occasions={OCCASIONS.map(x => ({ key: x.key, label: x.label }))} occasion={OCCASIONS.find(o => o.label === kind)?.key ?? ""}
-      accounts={accounts} intl={s.intl_instructions} whatsapp={s.whatsapp} email={s.support_email} />
+      accounts={accounts} intl={s.intl_instructions} whatsapp={s.whatsapp} email={s.support_email}
+      mode={s.order_pay_mode === "accounts" ? "accounts" : "whatsapp"} link={`${BASE}/w/${w.slug}`} />
   );
 }

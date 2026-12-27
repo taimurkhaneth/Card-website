@@ -6,6 +6,7 @@ import { priceFor } from "@/app/actions/order";
 import { OrderFlow, type PayAccount } from "@/components/site/OrderFlow";
 
 export const dynamic = "force-dynamic";
+const BASE = (process.env.SITE_URL || "https://noorerasm.com").replace(/\/$/, "");
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const t = templateBySlug((await params).slug);
@@ -34,6 +35,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       design={{ id: t.id, slug: t.slug, name: t.name, image: t.art?.image ?? null, kind: t.format === "animated" ? "Animated card" : "Still card" }}
       plans={plans} startPlan={plan === "dawatnama" || plan === "guests" ? plan : "card"}
       occasions={OCCASIONS.map(x => ({ key: x.key, label: x.label }))} occasion={o || t.occasion || ""}
-      accounts={accounts} intl={s.intl_instructions} whatsapp={s.whatsapp} email={s.support_email} />
+      accounts={accounts} intl={s.intl_instructions} whatsapp={s.whatsapp} email={s.support_email}
+      mode={s.order_pay_mode === "accounts" ? "accounts" : "whatsapp"} link={`${BASE}/designs/${t.slug}`} />
   );
 }
