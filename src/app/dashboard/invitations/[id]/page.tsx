@@ -1,3 +1,4 @@
+import { linkFor } from "@/lib/links";
 import { autoSale, discountFor } from "@/lib/team";
 import { can } from "@/lib/roles";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
   };
   return (
     <Editor
-      inv={{ id: inv.id, slug: inv.slug, title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
+      inv={{ id: inv.id, slug: inv.slug, link: linkFor("card", inv.slug), title: inv.title, plan: inv.plan, status: inv.status, views: inv.views, content: inv.content }}
       template={t}
       templates={listTemplates({ activeOnly: true })}
       events={eventsFor(inv.id)}

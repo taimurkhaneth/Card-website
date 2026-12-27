@@ -37,7 +37,7 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
     );
   }
 
-  const linkFor = (g: EditorGuest) => `${origin}/i/${inv.slug}/${g.token}`;
+  const linkFor = (g: EditorGuest) => inv.link ? `${origin}/${inv.link}/${g.token}` : `${origin}/i/${inv.slug}/${g.token}`;
   const msgFor = (g: EditorGuest) => template.replaceAll("{name}", g.name).replaceAll("{title}", inv.title).replaceAll("{link}", linkFor(g));
 
   return (
@@ -51,6 +51,23 @@ export function GuestsPanel({ inv, events, guests, goActivate, dirty }: { inv: E
       <section className="panel p-5 sm:p-6">
         <h2 className="font-semibold text-lg">Add guests</h2>
         <p className="text-sm text-ink-soft mb-3">One guest or family per line. Add the seats and a phone number after a comma if you like, for example: <code className="bg-[#F6EBE6] px-1.5 rounded">Rehman family, 4, 0300 1234567</code></p>
+        <label className="inline-flex items-center gap-2 mb-3 text-sm text-anaar font-medium cursor-pointer">
+          <input type="file" accept=".xlsx,.csv,.txt" className="sr-only" onChange={async e => {
+            const f = e.target.files?.[0]; if (!f) return;
+            try {
+              let rows: string[][];
+              if (/\.xlsx$/i.test(f.name)) { const { readSheet } = await import("read-excel-file/browser"); rows = (await readSheet(f)).map(r => r.map(c => (c == null ? "" : String(c)))); }
+              else rows = (await f.text()).split(/\r?\n/).map(l => l.split(/[,\t;]/));
+              const lines = rows.map(r => r.map(c => c.trim()).filter(Boolean)).map(r => { const i = r.findIndex(c => /[a-z\u0600-\u06ff]/i.test(c)); return i > 0 ? [r[i], ...r.filter((_, k) => k !== i)] : r; }).filter(r => r.length && !/^(name|guest|family|guests)$/i.test(r[0])).map(r => r.join(", "));
+              setText(t => (t.trim() ? t.trim() + "\n" : "") + lines.join("\n"));
+              setMsg(`Read ${lines.length} rows from ${f.name}. Check them, then press Add to list.`);
+            } catch { setMsg("Couldn't read that file. Save it as .xlsx or .csv and try again."); }
+            e.target.value = "";
+          }} />
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
+          Upload an Excel or CSV file
+        </label>
+        <p className="text-xs text-ink-soft -mt-2 mb-3">Columns in any order: name, seats, phone. A header row is skipped.</p>
         <textarea className="input font-mono text-sm" rows={5} value={text} onChange={e => setText(e.target.value)} placeholder={"Rehman family, 4, 03001234567\nKhala Nasreen, 2\nUsman & Hira"} />
         {savedEvents.length > 1 && (
           <fieldset className="mt-3">

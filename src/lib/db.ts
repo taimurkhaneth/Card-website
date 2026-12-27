@@ -215,6 +215,13 @@ function migrate(db: DatabaseSync) {
     auto INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS links (
+    name TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    target TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS links_target ON links(kind, target);
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -404,6 +411,19 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE settings SET value = 'GTM-WDSMQMPZ' WHERE key = 'ga_id' AND value = ''").run();
     db.prepare("UPDATE settings SET value = 'Y6mgbmrV_c4S0yM2Ab7Ab0_FktHqr4Rl3bi5fo5t8cw' WHERE key = 'gsc_verify' AND value = ''").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_google_ids', '1')").run();
+  }
+  // Short links for cards that are already live.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_links_v1'").get()) {
+    const clean = (t: string) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+    const rows = db.prepare("SELECT slug, title FROM invitations WHERE status = 'live' AND plan != 'none'").all() as { slug: string; title: string }[];
+    for (const r of rows) {
+      const base = clean(r.title) || r.slug;
+      for (let i = 1; i < 50; i++) {
+        const name = i === 1 ? base : `${base}-${i}`;
+        if (name.length >= 3 && !db.prepare("SELECT 1 FROM links WHERE name = ?").get(name)) { db.prepare("INSERT INTO links (name, kind, target, created_at) VALUES (?, 'card', ?, ?)").run(name, r.slug, now()); break; }
+      }
+    }
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_links_v1', '1')").run();
   }
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

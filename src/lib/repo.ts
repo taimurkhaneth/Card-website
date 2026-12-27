@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS } from "./settings-defaults";
 import { mergeContent } from "./defaults";
 import { occasionContent, occasionEvents, occasionForTemplate, type OccasionKey } from "./occasions";
 import { applyArtSample } from "./art-sample";
+import { ensureLink } from "./links";
 
 type R = Record<string, unknown>;
 const J = <T,>(s: unknown, fb: T): T => { try { return JSON.parse(String(s)) as T; } catch { return fb; } };
@@ -280,6 +281,7 @@ export function reviewOrder(id: string, status: "approved" | "rejected", note: s
   db().prepare("UPDATE orders SET status = ?, admin_note = ?, reviewed_at = ? WHERE id = ?").run(status, note, now(), id);
   if (status === "approved") {
     const inv = invitationById(o.invitation_id);
+    if (inv) ensureLink("card", inv.slug, inv.title);
     const rank = { none: 0, basic: 1, guests: 2 } as const;
     if (inv && rank[o.plan] >= rank[inv.plan]) setInvitationPlan(o.invitation_id, o.plan);
   }

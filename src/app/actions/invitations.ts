@@ -1,5 +1,6 @@
 "use server";
 import { autoSale, discountFor, findCoupon, redeemCoupon } from "@/lib/team";
+import { cleanName, setLink } from "@/lib/links";
 import { can } from "@/lib/roles";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -182,4 +183,13 @@ export async function previewCoupon(code: string, templateId: string, currency: 
   const price = currency === "USD" ? t.priceUsd : t.pricePkr;
   const off = r.coupon.kind === "amount" && currency === "USD" ? Math.round((r.coupon.value / Math.max(1, t.pricePkr)) * price) : discountFor(r.coupon, price);
   return { off, label: r.coupon.kind === "percent" ? `${r.coupon.value}% off` : "Discount" };
+}
+
+/** The customer picks their own short link: noorerasm.com/<name>. */
+export async function saveCardLink(id: string, name: string): Promise<{ ok?: string; error?: string }> {
+  const { inv } = await own(id);
+  const err = setLink("card", inv.slug, cleanName(name));
+  if (err) return { error: err };
+  revalidatePath(`/dashboard/invitations/${id}`);
+  return { ok: cleanName(name) };
 }

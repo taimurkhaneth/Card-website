@@ -3,13 +3,19 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import type { Content, EventItem } from "@/lib/types";
 import type { EditorInv } from "./types";
+import { saveCardLink } from "@/app/actions/invitations";
+import { useRouter } from "next/navigation";
 
 export function SharePanel({ inv, events, content, goActivate }: { inv: EditorInv; events: EventItem[]; content: Content; goActivate: () => void }) {
   const [origin, setOrigin] = useState("");
   const [qr, setQr] = useState("");
   const [copied, setCopied] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
-  const main = `${origin}/i/${inv.slug}`;
+  const router = useRouter();
+  const [name, setName] = useState(inv.link ?? "");
+  const [linkMsg, setLinkMsg] = useState<{ ok?: string; error?: string }>({});
+  const main = inv.link ? `${origin}/${inv.link}` : `${origin}/i/${inv.slug}`;
+  const saveName = async () => { const r = await saveCardLink(inv.id, name); setLinkMsg(r); if (r.ok) { setName(r.ok); router.refresh(); } };
   useEffect(() => { if (origin) QRCode.toDataURL(main, { width: 520, margin: 1, color: { dark: "#2F3B2C", light: "#FFFFFF" } }).then(setQr); }, [main, origin]);
   const copy = (t: string, k: string) => navigator.clipboard.writeText(t).then(() => { setCopied(k); setTimeout(() => setCopied(""), 1800); });
   const message = `${content.kind === "wedding" ? "You are invited to the wedding of" : "You are invited to"} ${inv.title}.\n\n${main}`;
@@ -41,6 +47,17 @@ export function SharePanel({ inv, events, content, goActivate }: { inv: EditorIn
           {qr && <a href={qr} download={`${inv.slug}-qr.png`} className="text-sm text-anaar font-medium inline-block mt-2">Download QR code</a>}
           <p className="text-xs text-ink-soft mt-1">Print it on a few paper cards for elders</p>
         </div>
+      </section>
+      <section className="panel p-5 sm:p-6">
+        <h2 className="font-semibold text-lg">Your own short link</h2>
+        <p className="text-sm text-ink-soft mb-3">Pick a name that&apos;s easy to say out loud, like your names. Old links keep working.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[15px] text-ink-soft">{origin.replace(/^https?:\/\//, "") || "noorerasm.com"}/</span>
+          <input value={name} onChange={e => setName(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} placeholder="ali-mahnoor" aria-label="Short link name" className="input !w-56 font-mono text-sm" />
+          <button type="button" className="btn btn-dark btn-sm" onClick={saveName} disabled={name.length < 3}>Save link</button>
+        </div>
+        {linkMsg.error && <p className="text-sm text-anaar mt-2" role="alert">{linkMsg.error}</p>}
+        {linkMsg.ok && <p className="text-sm text-emerald-700 mt-2" role="status">Saved. Your card is now at {origin.replace(/^https?:\/\//, "")}/{linkMsg.ok}</p>}
       </section>
       <section className="panel p-5 sm:p-6">
         <h2 className="font-semibold text-lg">A link for each function</h2>

@@ -1,6 +1,6 @@
 import type { Content, Plan } from "@/lib/types";
 
-export type EditorInv = { id: string; slug: string; title: string; plan: Plan; status: "draft" | "live" | "paused"; views: number; content: Content };
+export type EditorInv = { id: string; slug: string; link?: string | null; title: string; plan: Plan; status: "draft" | "live" | "paused"; views: number; content: Content };
 export type EditorGuest = { id: string; token: string; name: string; phone: string; seats: number; eventIds: string[]; opens: number; lastOpenedAt: string | null;
   rsvp?: { attending: string; count: number; message: string; createdAt: string } };
 export type EditorRsvp = { id: string; guestId: string | null; name: string; attending: string; count: number; eventIds: string[]; message: string; createdAt: string };
