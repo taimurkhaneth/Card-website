@@ -399,6 +399,12 @@ function seed(db: DatabaseSync) {
     db.prepare("UPDATE templates SET price_pkr = 2500, price_usd = 19 WHERE format = 'animated'").run();
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_prices_2026_12', '1')").run();
   }
+  // Google tag and Search Console code: fill them in once if they were saved empty.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_google_ids'").get()) {
+    db.prepare("UPDATE settings SET value = 'GTM-WDSMQMPZ' WHERE key = 'ga_id' AND value = ''").run();
+    db.prepare("UPDATE settings SET value = 'Y6mgbmrV_c4S0yM2Ab7Ab0_FktHqr4Rl3bi5fo5t8cw' WHERE key = 'gsc_verify' AND value = ''").run();
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_google_ids', '1')").run();
+  }
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {
     db.prepare("UPDATE templates SET featured = 0 WHERE layout != 'art'").run();
