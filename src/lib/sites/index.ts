@@ -1,4 +1,5 @@
 import { db, now } from "@/lib/db";
+import { dec, enc } from "../crypto";
 import { hamzaAyesha } from "./hamza-ayesha";
 import { rayyanZara } from "./rayyan-zara";
 import { aliZahra } from "./ali-zahra";
@@ -74,7 +75,7 @@ export const siteBySlug = (slug: string) => (SITES[slug]?.hidden ? undefined : S
 
 export function repliesFor(site: string, family: string): SiteReply[] {
   return (db().prepare("SELECT event, status, count, message FROM site_replies WHERE site = ? AND family = ?").all(site, family) as unknown[])
-    .map(r => { const x = r as Record<string, unknown>; return { event: String(x.event), status: x.status === "yes" ? "yes" : "no", count: Number(x.count), message: String(x.message) }; });
+    .map(r => { const x = r as Record<string, unknown>; return { event: String(x.event), status: x.status === "yes" ? "yes" : "no", count: Number(x.count), message: dec(x.message) }; });
 }
 
 /** Saves one family's replies, keeping only events they are invited to and counts within their seats. */
@@ -88,7 +89,7 @@ export function saveReplies(site: WeddingSite, familySlug: string, replies: Site
     if (!fam.events.includes(r.event)) continue;
     const yes = r.status === "yes";
     const count = yes ? Math.max(1, Math.min(fam.seats, Math.round(Number(r.count) || 1))) : 0;
-    st.run(site.slug, fam.slug, r.event, yes ? "yes" : "no", count, String(r.message || "").slice(0, 500), now());
+    st.run(site.slug, fam.slug, r.event, yes ? "yes" : "no", count, enc(String(r.message || "").slice(0, 500)), now());
     saved++;
   }
   return saved ? { ok: true } : { error: "Choose a reply for at least one event." };

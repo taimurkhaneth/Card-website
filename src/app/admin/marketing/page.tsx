@@ -1,6 +1,6 @@
 import { requireStaff } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { listOptOuts, waStatus } from "@/lib/wa";
+import { optOutCount, waStatus } from "@/lib/wa";
 import { PageHead } from "@/components/admin/PageHead";
 import { MsgForm } from "@/components/admin/MsgForm";
 import { CampaignForm } from "@/components/admin/CampaignForm";
@@ -14,7 +14,7 @@ export default async function Marketing() {
   const wa = await waStatus("company");
   const camps = db().prepare(`SELECT c.*, SUM(m.status = 'sent') sent, SUM(m.status = 'failed') failed, SUM(m.status IN ('queued','sending')) waiting
     FROM wa_campaigns c LEFT JOIN wa_messages m ON m.owner_id = c.id GROUP BY c.id ORDER BY c.created_at DESC LIMIT 50`).all() as { id: string; name: string; audience: string; total: number; created_by: string; created_at: string; sent: number; failed: number; waiting: number }[];
-  const opts = listOptOuts();
+  const opts = optOutCount();
   return (
     <div className="p-5 sm:p-8 max-w-[1100px]">
       <PageHead title="Marketing" sub="Send offers and news to your customers on WhatsApp, from the business number." />
@@ -37,7 +37,7 @@ export default async function Marketing() {
         <h2 className="font-semibold mb-1">People who asked not to be messaged</h2>
         <p className="text-sm text-ink-soft mb-3">They&apos;re left out of every campaign. Add a number by hand if someone asks you directly.</p>
         <MsgForm action={addOptOut} button="Add" className="flex flex-wrap items-end gap-3"><label className="field"><span>Phone</span><input className="input !w-56" name="phone" placeholder="0300 1234567" /></label></MsgForm>
-        {opts.length > 0 && <ul className="mt-4 flex flex-wrap gap-2 text-sm">{opts.map(o => <li key={o.phone} className="rounded-full bg-[#F1E8DA] px-3 py-1">+{o.phone}</li>)}</ul>}
+        <p className="mt-3 text-sm">{opts} {opts === 1 ? "person has" : "people have"} asked not to be messaged. For privacy their numbers are stored scrambled, so they can be checked but not listed.</p>
       </section>
     </div>
   );

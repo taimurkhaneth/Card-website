@@ -6,6 +6,7 @@ import { mergeContent } from "./defaults";
 import { occasionContent, occasionEvents, occasionForTemplate, type OccasionKey } from "./occasions";
 import { applyArtSample } from "./art-sample";
 import { ensureLink } from "./links";
+import { dec, enc } from "./crypto";
 
 type R = Record<string, unknown>;
 const J = <T,>(s: unknown, fb: T): T => { try { return JSON.parse(String(s)) as T; } catch { return fb; } };
@@ -32,19 +33,20 @@ export function userByEmail(email: string) {
   return db().prepare("SELECT * FROM users WHERE email = ?").get(email.toLowerCase().trim()) as User | undefined;
 }
 export function userById(id: string) {
-  return db().prepare("SELECT * FROM users WHERE id = ?").get(id) as User | undefined;
+  const u = db().prepare("SELECT * FROM users WHERE id = ?").get(id) as User | undefined;
+  return u ? { ...u, phone: u.phone ? dec(u.phone) : u.phone } : undefined;
 }
 export function createUser(u: { email: string; name: string; phone?: string; passwordHash: string }) {
   const id = uid();
   db().prepare("INSERT INTO users (id, email, name, phone, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, 'customer', ?)")
-    .run(id, u.email.toLowerCase().trim(), u.name.trim(), u.phone ?? null, u.passwordHash, now());
+    .run(id, u.email.toLowerCase().trim(), u.name.trim(), u.phone ? enc(u.phone) : null, u.passwordHash, now());
   return id;
 }
 export function listUsers() {
-  return db().prepare(`SELECT u.id, u.email, u.name, u.phone, u.role, u.created_at,
+  return (db().prepare(`SELECT u.id, u.email, u.name, u.phone, u.role, u.created_at,
       (SELECT COUNT(*) FROM invitations i WHERE i.user_id = u.id) AS invitations,
       (SELECT COALESCE(SUM(amount),0) FROM orders o WHERE o.user_id = u.id AND o.status='approved' AND o.currency='PKR') AS spent_pkr
-    FROM users u ORDER BY u.created_at DESC`).all() as R[];
+    FROM users u ORDER BY u.created_at DESC`).all() as R[]).map(r => ({ ...r, phone: r.phone ? dec(r.phone) : null }) as R);
 }
 export function setUserRole(id: string, role: "customer" | "admin") {
   db().prepare("UPDATE users SET role = ? WHERE id = ?").run(role, id);
@@ -197,26 +199,26 @@ export function guestsFor(invitationId: string): GuestRow[] {
   for (const r of rsvps) latest.set(String(r.guest_id), r);
   return rows.map(r => {
     const rs = latest.get(String(r.id));
-    return { id: String(r.id), token: String(r.token), name: String(r.name), phone: String(r.phone), seats: Number(r.seats),
+    return { id: String(r.id), token: String(r.token), name: dec(r.name), phone: dec(r.phone), seats: Number(r.seats),
       eventIds: J<string[]>(r.event_ids, []), opens: Number(r.opens), lastOpenedAt: (r.last_opened_at as string) ?? null,
-      rsvp: rs ? { attending: String(rs.attending), count: Number(rs.count), message: String(rs.message), createdAt: String(rs.created_at) } : undefined };
+      rsvp: rs ? { attending: String(rs.attending), count: Number(rs.count), message: dec(rs.message), createdAt: String(rs.created_at) } : undefined };
   });
 }
 export function guestByToken(invitationId: string, tok: string) {
   const r = db().prepare("SELECT * FROM guests WHERE invitation_id = ? AND token = ?").get(invitationId, tok) as R | undefined;
-  return r ? { id: String(r.id), token: String(r.token), name: String(r.name), seats: Number(r.seats), eventIds: J<string[]>(r.event_ids, []) } : undefined;
+  return r ? { id: String(r.id), token: String(r.token), name: dec(r.name), seats: Number(r.seats), eventIds: J<string[]>(r.event_ids, []) } : undefined;
 }
 export function addGuests(invitationId: string, list: { name: string; phone?: string; seats?: number; eventIds?: string[] }[]) {
   const ins = db().prepare("INSERT INTO guests (id, invitation_id, token, name, phone, seats, event_ids, created_at) VALUES (?,?,?,?,?,?,?,?)");
   for (const g of list) {
     let tk = token(6);
     while (db().prepare("SELECT 1 FROM guests WHERE token = ?").get(tk)) tk = token(6);
-    ins.run(uid(), invitationId, tk, g.name.trim(), g.phone?.trim() ?? "", Math.max(1, g.seats ?? 1), JSON.stringify(g.eventIds ?? []), now());
+    ins.run(uid(), invitationId, tk, enc(g.name.trim()), enc(g.phone?.trim() ?? ""), Math.max(1, g.seats ?? 1), JSON.stringify(g.eventIds ?? []), now());
   }
 }
 export function updateGuest(invitationId: string, id: string, g: { name: string; phone: string; seats: number; eventIds: string[] }) {
   db().prepare("UPDATE guests SET name=?, phone=?, seats=?, event_ids=? WHERE id=? AND invitation_id=?")
-    .run(g.name.trim(), g.phone.trim(), Math.max(1, g.seats), JSON.stringify(g.eventIds), id, invitationId);
+    .run(enc(g.name.trim()), enc(g.phone.trim()), Math.max(1, g.seats), JSON.stringify(g.eventIds), id, invitationId);
 }
 export function deleteGuest(invitationId: string, id: string) {
   db().prepare("DELETE FROM guests WHERE id = ? AND invitation_id = ?").run(id, invitationId);
@@ -228,12 +230,12 @@ export function markGuestOpened(id: string) {
 /* ---------------- rsvps ---------------- */
 export function addRsvp(r: { invitationId: string; guestId?: string; name: string; attending: string; count: number; eventIds: string[]; message: string }) {
   db().prepare("INSERT INTO rsvps (id, invitation_id, guest_id, name, attending, count, event_ids, message, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
-    .run(uid(), r.invitationId, r.guestId ?? null, r.name.slice(0, 120), r.attending, Math.max(0, Math.min(50, r.count)), JSON.stringify(r.eventIds), r.message.slice(0, 600), now());
+    .run(uid(), r.invitationId, r.guestId ?? null, enc(r.name.slice(0, 120)), r.attending, Math.max(0, Math.min(50, r.count)), JSON.stringify(r.eventIds), enc(r.message.slice(0, 600)), now());
 }
 export function rsvpsFor(invitationId: string) {
   return (db().prepare("SELECT * FROM rsvps WHERE invitation_id = ? ORDER BY created_at DESC").all(invitationId) as R[]).map(r => ({
-    id: String(r.id), guestId: (r.guest_id as string) ?? null, name: String(r.name), attending: String(r.attending), count: Number(r.count),
-    eventIds: J<string[]>(r.event_ids, []), message: String(r.message), createdAt: String(r.created_at),
+    id: String(r.id), guestId: (r.guest_id as string) ?? null, name: dec(r.name), attending: String(r.attending), count: Number(r.count),
+    eventIds: J<string[]>(r.event_ids, []), message: dec(r.message), createdAt: String(r.created_at),
   }));
 }
 
@@ -242,12 +244,12 @@ export type WishRow = { id: string; name: string; message: string; hidden: boole
 export function addWish(w: { invitationId: string; guestId?: string; name: string; message: string }) {
   const id = uid();
   db().prepare("INSERT INTO wishes (id, invitation_id, guest_id, name, message, hidden, created_at) VALUES (?,?,?,?,?,0,?)")
-    .run(id, w.invitationId, w.guestId ?? null, w.name.slice(0, 80), w.message.slice(0, 500), now());
+    .run(id, w.invitationId, w.guestId ?? null, enc(w.name.slice(0, 80)), enc(w.message.slice(0, 500)), now());
   return id;
 }
 export function wishesFor(invitationId: string, includeHidden = false): WishRow[] {
   const rows = db().prepare(`SELECT * FROM wishes WHERE invitation_id = ? ${includeHidden ? "" : "AND hidden = 0"} ORDER BY created_at DESC LIMIT 300`).all(invitationId) as R[];
-  return rows.map(r => ({ id: String(r.id), name: String(r.name), message: String(r.message), hidden: !!r.hidden, createdAt: String(r.created_at) }));
+  return rows.map(r => ({ id: String(r.id), name: dec(r.name), message: dec(r.message), hidden: !!r.hidden, createdAt: String(r.created_at) }));
 }
 export function setWishHidden(invitationId: string, id: string, hidden: boolean) {
   db().prepare("UPDATE wishes SET hidden = ? WHERE id = ? AND invitation_id = ?").run(hidden ? 1 : 0, id, invitationId);
@@ -260,20 +262,22 @@ export function createOrder(o: { userId: string; invitationId: string; plan: Pla
   const id = uid();
   const ref = "NR-" + token(6).toUpperCase();
   db().prepare("INSERT INTO orders (id, ref, user_id, invitation_id, plan, setup, currency, amount, method, payer_name, txn_id, receipt, status, created_at, coupon, discount) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'pending',?,?,?)")
-    .run(id, ref, o.userId, o.invitationId, o.plan, o.setup ? 1 : 0, o.currency, o.amount, o.method, o.payerName, o.txnId, o.receipt, now(), o.coupon ?? null, o.discount ?? 0);
+    .run(id, ref, o.userId, o.invitationId, o.plan, o.setup ? 1 : 0, o.currency, o.amount, o.method, enc(o.payerName), enc(o.txnId), o.receipt, now(), o.coupon ?? null, o.discount ?? 0);
   return ref;
 }
 export function ordersForInvitation(invitationId: string) {
-  return db().prepare("SELECT * FROM orders WHERE invitation_id = ? ORDER BY created_at DESC").all(invitationId) as unknown as OrderRow[];
+  return (db().prepare("SELECT * FROM orders WHERE invitation_id = ? ORDER BY created_at DESC").all(invitationId) as unknown as OrderRow[]).map(o => ({ ...o, payer_name: dec(o.payer_name), txn_id: dec(o.txn_id) }));
 }
 export function listOrders(status?: string) {
   const where = status ? "WHERE o.status = ?" : "";
   const st = db().prepare(`SELECT o.*, u.name AS user_name, u.email AS user_email, u.phone AS user_phone, i.title AS invitation_title, i.slug AS invitation_slug
     FROM orders o JOIN users u ON u.id = o.user_id JOIN invitations i ON i.id = o.invitation_id ${where} ORDER BY o.created_at DESC`);
-  return (status ? st.all(status) : st.all()) as (OrderRow & { user_name: string; user_email: string; user_phone: string | null; invitation_title: string; invitation_slug: string })[];
+  return ((status ? st.all(status) : st.all()) as (OrderRow & { user_name: string; user_email: string; user_phone: string | null; invitation_title: string; invitation_slug: string })[])
+    .map(o => ({ ...o, user_phone: o.user_phone ? dec(o.user_phone) : null, payer_name: dec(o.payer_name), txn_id: dec(o.txn_id) }));
 }
 export function orderById(id: string) {
-  return db().prepare("SELECT * FROM orders WHERE id = ?").get(id) as OrderRow | undefined;
+  const o = db().prepare("SELECT * FROM orders WHERE id = ?").get(id) as OrderRow | undefined;
+  return o ? { ...o, payer_name: dec(o.payer_name), txn_id: dec(o.txn_id) } : undefined;
 }
 export function reviewOrder(id: string, status: "approved" | "rejected", note: string) {
   const o = orderById(id);

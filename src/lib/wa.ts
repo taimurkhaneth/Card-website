@@ -1,6 +1,7 @@
 import "server-only";
 import { db, now, uid } from "./db";
 import { getSettings } from "./repo";
+import { dec, enc, fingerprint } from "./crypto";
 
 /* Talks to the WhatsApp service and keeps the outgoing message queue.
    Sessions: "company" (Noor-e-Rasm's own number) and "u_<userId>" (a customer's own number). */
@@ -35,14 +36,15 @@ export function normalPhone(p: string) {
 }
 
 export function isOptedOut(phone: string) {
-  return !!db().prepare("SELECT 1 FROM wa_optout WHERE phone = ?").get(phone);
+  return !!db().prepare("SELECT 1 FROM wa_optout WHERE phone = ?").get(fingerprint(normalPhone(phone) || phone));
 }
 export function optOut(phone: string) {
   const p = normalPhone(phone);
-  if (p) db().prepare("INSERT OR IGNORE INTO wa_optout (phone, created_at) VALUES (?, ?)").run(p, now());
+  if (p) db().prepare("INSERT OR IGNORE INTO wa_optout (phone, created_at) VALUES (?, ?)").run(fingerprint(p), now());
 }
-export function listOptOuts() {
-  return db().prepare("SELECT * FROM wa_optout ORDER BY created_at DESC").all() as { phone: string; created_at: string }[];
+/** How many people asked not to be messaged (their numbers are stored only as fingerprints). */
+export function optOutCount() {
+  return (db().prepare("SELECT COUNT(*) c FROM wa_optout").get() as { c: number }).c;
 }
 
 export function enqueue(m: { session: string; kind: "guest" | "campaign" | "test"; ref?: string; ownerId?: string; phone: string; name?: string; body: string }) {
@@ -52,7 +54,7 @@ export function enqueue(m: { session: string; kind: "guest" | "campaign" | "test
   // don't queue the same guest twice while one is still waiting
   if (m.ref && db().prepare("SELECT 1 FROM wa_messages WHERE kind = ? AND ref = ? AND status IN ('queued','sending')").get(m.kind, m.ref)) return "already-queued";
   db().prepare("INSERT INTO wa_messages (id, session, kind, ref, owner_id, to_phone, to_name, body, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
-    .run(uid(), m.session, m.kind, m.ref ?? null, m.ownerId ?? null, phone, m.name ?? null, m.body, now());
+    .run(uid(), m.session, m.kind, m.ref ?? null, m.ownerId ?? null, enc(phone), m.name ? enc(m.name) : null, enc(m.body), now());
   return "queued";
 }
 
@@ -71,8 +73,9 @@ export function recentMessages(limit = 100, filter: { session?: string; ownerId?
   if (filter.session) { w.push("session = ?"); p.push(filter.session); }
   if (filter.ownerId) { w.push("owner_id = ?"); p.push(filter.ownerId); }
   p.push(limit);
-  return db().prepare(`SELECT * FROM wa_messages ${w.length ? "WHERE " + w.join(" AND ") : ""} ORDER BY created_at DESC LIMIT ?`).all(...p) as {
-    id: string; session: string; kind: string; ref: string | null; to_phone: string; to_name: string | null; body: string; status: string; error: string | null; created_at: string; sent_at: string | null }[];
+  return (db().prepare(`SELECT * FROM wa_messages ${w.length ? "WHERE " + w.join(" AND ") : ""} ORDER BY created_at DESC LIMIT ?`).all(...p) as {
+    id: string; session: string; kind: string; ref: string | null; to_phone: string; to_name: string | null; body: string; status: string; error: string | null; created_at: string; sent_at: string | null }[])
+    .map(r => ({ ...r, to_phone: dec(r.to_phone), to_name: r.to_name ? dec(r.to_name) : null, body: dec(r.body) }));
 }
 /** Latest message status for each guest of a card, for the guest list. */
 export function guestSendStatus(guestIds: string[]) {
@@ -115,11 +118,12 @@ export async function tick() {
       if (sentToday >= cap) continue;
       const m = db().prepare("SELECT * FROM wa_messages WHERE session = ? AND status = 'queued' ORDER BY created_at LIMIT 1").get(session) as { id: string; to_phone: string; body: string; kind: string } | undefined;
       if (!m) continue;
-      if (m.kind === "campaign" && isOptedOut(m.to_phone)) { db().prepare("UPDATE wa_messages SET status = 'failed', error = 'Asked not to get messages' WHERE id = ?").run(m.id); continue; }
+      const to = dec(m.to_phone), text = dec(m.body);
+      if (m.kind === "campaign" && isOptedOut(to)) { db().prepare("UPDATE wa_messages SET status = 'failed', error = 'Asked not to get messages' WHERE id = ?").run(m.id); continue; }
       db().prepare("UPDATE wa_messages SET status = 'sending' WHERE id = ?").run(m.id);
       last.set(session, Date.now());
       let r: { ok?: boolean; wait?: boolean; error?: string } = {};
-      try { r = await call(`/s/${session}/send`, "POST", { to: m.to_phone, text: m.body }) as typeof r; } catch { r = { wait: true }; }
+      try { r = await call(`/s/${session}/send`, "POST", { to, text }) as typeof r; } catch { r = { wait: true }; }
       if (r.ok) db().prepare("UPDATE wa_messages SET status = 'sent', error = NULL, sent_at = ? WHERE id = ?").run(now(), m.id);
       else if (r.wait) db().prepare("UPDATE wa_messages SET status = 'queued', error = ? WHERE id = ?").run(r.error || "Waiting for WhatsApp to connect", m.id);
       else db().prepare("UPDATE wa_messages SET status = 'failed', error = ? WHERE id = ?").run(r.error || "Could not send", m.id);

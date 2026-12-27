@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
+import { enc, fingerprint } from "./crypto";
 import { seedTemplates } from "./seed-templates";
 import { artTemplates as artTemplates1, ART_FONTS } from "./art-templates";
 import { artTemplates2 } from "./art-templates-2";
@@ -453,6 +454,28 @@ function seed(db: DatabaseSync) {
       }
     }
     db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_links_v1', '1')").run();
+  }
+  // Encrypt personal details that were saved before encryption existed. Runs once; values already encrypted are skipped.
+  if (!db.prepare("SELECT value FROM settings WHERE key = 'migr_encrypt_v1'").get()) {
+    const plan: [string, string, string[]][] = [
+      ["guests", "id", ["name", "phone"]], ["users", "id", ["phone"]], ["rsvps", "id", ["name", "message"]], ["wishes", "id", ["name", "message"]],
+      ["orders", "id", ["payer_name", "txn_id"]], ["wa_messages", "id", ["to_phone", "to_name", "body"]], ["site_replies", "rowid", ["message"]],
+    ];
+    db.exec("BEGIN");
+    try {
+      for (const [table, idc, cols] of plan) {
+        const rows = db.prepare(`SELECT ${idc} AS k, ${cols.join(", ")} FROM ${table}`).all() as Record<string, unknown>[];
+        const up = db.prepare(`UPDATE ${table} SET ${cols.map(c => `${c} = ?`).join(", ")} WHERE ${idc} = ?`);
+        for (const r of rows) {
+          const vals = cols.map(c => (r[c] == null ? null : enc(String(r[c]))));
+          up.run(...(vals as (string | null)[]), r.k as string);
+        }
+      }
+      const outs = db.prepare("SELECT phone FROM wa_optout").all() as { phone: string }[];
+      for (const o of outs) if (/^\d+$/.test(o.phone)) { db.prepare("DELETE FROM wa_optout WHERE phone = ?").run(o.phone); db.prepare("INSERT OR IGNORE INTO wa_optout (phone, created_at) VALUES (?, ?)").run(fingerprint(o.phone), now()); }
+      db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_encrypt_v1', '1')").run();
+      db.exec("COMMIT");
+    } catch (e) { db.exec("ROLLBACK"); console.error("Encryption step failed, will retry on next start:", e); }
   }
   const moved = db.prepare("SELECT value FROM settings WHERE key = 'migr_art_first'").get() as { value: string } | undefined;
   if (!moved) {

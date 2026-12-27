@@ -1,4 +1,5 @@
 import "server-only";
+import { dec } from "../crypto";
 import { createHmac } from "node:crypto";
 import { db } from "@/lib/db";
 import { getSetting } from "@/lib/repo";
@@ -22,7 +23,7 @@ export function siteReport(site: WeddingSite) {
     const replies: FamilyLine["replies"] = {};
     mine.forEach(r => { replies[r.event] = { status: r.status === "yes" ? "yes" : "no", count: Number(r.count) }; });
     return { slug: f.slug, name: f.name, contact: f.contact ?? "", seats: f.seats, events: f.events, replies,
-      message: mine.map(r => r.message).find(Boolean) ?? "", updated: mine.map(r => r.updated_at).sort().pop() ?? "" };
+      message: mine.map(r => dec(r.message)).find(Boolean) ?? "", updated: mine.map(r => r.updated_at).sort().pop() ?? "" };
   });
   const events: EventLine[] = site.events.map(e => {
     const inv = fams.filter(f => f.events.includes(e.id));

@@ -7,7 +7,8 @@ import { db, now, uid } from "@/lib/db";
 import { getSettings, guestsFor, invitationById, saveSettings } from "@/lib/repo";
 import { linkFor } from "@/lib/links";
 import { logAudit } from "@/lib/team";
-import { cancelQueued, enqueue, normalPhone, optOut, retryFailed, sessionFor, waLogout, waStart, waStatus, type WaState } from "@/lib/wa";
+import { dec } from "@/lib/crypto";
+import { cancelQueued, enqueue, isOptedOut, normalPhone, optOut, retryFailed, sessionFor, waLogout, waStart, waStatus, type WaState } from "@/lib/wa";
 
 const BASE = (process.env.SITE_URL || "https://noorerasm.com").replace(/\/$/, "");
 
@@ -112,13 +113,13 @@ export async function addOptOut(_: Msg, fd: FormData): Promise<Msg> {
   if (!p) return { error: "That doesn't look like a phone number." };
   optOut(p);
   revalidatePath("/admin/marketing");
-  return { ok: `${p} won't get marketing messages.` };
+  return { ok: `+${p} won't get marketing messages.` };
 }
 
 /* ---------- Marketing campaigns to customers ---------- */
 type Person = { name: string; phone: string };
 function audience(kind: string, custom: string): Person[] {
-  const q = (sql: string) => (db().prepare(sql).all() as { name: string; phone: string | null }[]).filter(r => r.phone).map(r => ({ name: r.name, phone: String(r.phone) }));
+  const q = (sql: string) => (db().prepare(sql).all() as { name: string; phone: string | null }[]).filter(r => r.phone).map(r => ({ name: r.name, phone: dec(r.phone) }));
   switch (kind) {
     case "all": return q("SELECT name, phone FROM users WHERE role = 'customer'");
     case "paid": return q("SELECT DISTINCT u.name, u.phone FROM users u JOIN orders o ON o.user_id = u.id AND o.status = 'approved' WHERE u.role = 'customer'");
@@ -135,7 +136,7 @@ export async function previewAudience(kind: string, custom: string) {
   await requireStaff("marketing");
   const list = audience(kind, custom);
   const uniq = new Map(list.map(p => [normalPhone(p.phone), p]));
-  const opted = [...uniq.keys()].filter(p => db().prepare("SELECT 1 FROM wa_optout WHERE phone = ?").get(p)).length;
+  const opted = [...uniq.keys()].filter(p => isOptedOut(p)).length;
   return { total: uniq.size - opted, opted };
 }
 export async function createCampaign(_: Msg, fd: FormData): Promise<Msg> {

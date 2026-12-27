@@ -1,5 +1,5 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import { getSetting, userById } from "./repo";
@@ -19,7 +19,8 @@ export async function startSession(userId: string) {
     .sign(secret());
   (await cookies()).set(COOKIE, jwt, {
     httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30,
-    secure: process.env.COOKIE_SECURE === "true",
+    // Sent only over HTTPS on the live site; plain http is allowed only on the local test machine.
+    secure: process.env.COOKIE_SECURE === "true" || ((await headers()).get("x-forwarded-proto") === "https"),
   });
 }
 
