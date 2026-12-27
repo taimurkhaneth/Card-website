@@ -4,6 +4,7 @@ import { requireAdmin, requireStaff } from "@/lib/auth";
 import { isStaff, roleName } from "@/lib/roles";
 import { deleteCoupon, logAudit, ownerCount, saveCoupon, setPrice, setPriceByFormat, setRole, userByEmail } from "@/lib/team";
 import { userById } from "@/lib/repo";
+import { cleanName, setLink } from "@/lib/links";
 
 export type Msg = { ok?: string; error?: string } | undefined;
 
@@ -81,4 +82,14 @@ export async function removeCoupon(fd: FormData) {
   deleteCoupon(String(fd.get("id")));
   logAudit(me, "Offers", `Deleted code ${String(fd.get("code"))}`);
   revalidatePath("/admin/pricing");
+}
+
+export async function saveSiteLink(_: Msg, fd: FormData): Promise<Msg> {
+  const me = await requireStaff("sites");
+  const site = String(fd.get("site")), name = cleanName(String(fd.get("name") || ""));
+  const err = setLink("site", site, name);
+  if (err) return { error: err };
+  logAudit(me, "Dawatnamas", `${site} short link set to /${name}`);
+  revalidatePath(`/admin/sites/${site}`);
+  return { ok: `Saved: noorerasm.com/${name}` };
 }
