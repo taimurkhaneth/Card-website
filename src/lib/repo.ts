@@ -143,7 +143,7 @@ export function invitationsForUser(userId: string) {
   return (db().prepare("SELECT * FROM invitations WHERE user_id = ? ORDER BY updated_at DESC").all(userId) as R[]).map(mapInv);
 }
 export function listInvitations() {
-  return db().prepare(`SELECT i.id, i.slug, i.title, i.plan, i.status, i.views, i.created_at, i.updated_at, u.name AS owner, u.email AS owner_email, t.name AS template,
+  return db().prepare(`SELECT i.id, i.slug, i.title, i.plan, i.status, i.views, i.created_at, i.updated_at, u.name AS owner, u.email AS owner_email, t.name AS template, t.slug AS template_slug,
       (SELECT COUNT(*) FROM guests g WHERE g.invitation_id = i.id) AS guests,
       (SELECT COUNT(*) FROM rsvps r WHERE r.invitation_id = i.id) AS rsvps
     FROM invitations i JOIN users u ON u.id = i.user_id JOIN templates t ON t.id = i.template_id ORDER BY i.updated_at DESC`).all() as R[];

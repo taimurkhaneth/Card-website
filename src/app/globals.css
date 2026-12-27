@@ -203,3 +203,8 @@ details > summary::-webkit-details-marker { display: none; }
 .wa-ping { animation: wa-ping 1.6s ease-out 3s 2 both; }
 @keyframes wa-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wa-ping { animation: none; opacity: 0; } }
+
+/* Admin pages use the whole screen, from phones to wide curved monitors */
+.admin-page { width: 100%; max-width: 2200px; margin-inline: auto; padding: 18px 14px 40px; }
+@media (min-width: 640px) { .admin-page { padding: 28px 24px 48px; } }
+@media (min-width: 1280px) { .admin-page { padding: 32px 40px 56px; } }

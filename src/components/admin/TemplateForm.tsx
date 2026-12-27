@@ -6,6 +6,8 @@ import { demoData } from "@/lib/demo";
 import { slugify } from "@/lib/format";
 import type { Kind, Layout, Palette, TemplateRow } from "@/lib/types";
 import { upsertTemplate, type TemplateFormState } from "@/app/actions/admin";
+import { SectionHead } from "./PageHead";
+import { DesignThumb } from "./DesignThumb";
 
 const LAYOUTS: { v: Layout; l: string; d: string }[] = [
   { v: "mehrab", l: "Mehrab", d: "Arch frame, jaali doors open" },
@@ -34,6 +36,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
   const [previewKey, setPreviewKey] = useState(0);
   const demo = demoData(kind);
   const cats = Array.from(new Set(all.map(x => x.category)));
+  const isArt = layout === "art";
 
   function copyFrom(id: string) {
     const src = all.find(x => x.id === id);
@@ -42,7 +45,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
   }
 
   return (
-    <div className="grid xl:grid-cols-[minmax(0,1fr)_404px] gap-8">
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] 2xl:grid-cols-[minmax(0,1fr)_420px] gap-6 xl:gap-10">
       <form action={action} className="grid gap-5 min-w-0">
       <input type="hidden" name="id" value={t?.id ?? ""} />
       <input type="hidden" name="layout" value={layout} />
@@ -56,8 +59,18 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
             </label>
           </section>
         )}
+        {t && (
+          <section className="panel p-4 flex gap-4 items-center">
+            <DesignThumb slug={t.slug} image={t.art?.image} colors={[t.palette.bg, t.palette.accent, t.palette.ink]} className="w-20 h-[120px] rounded-lg shrink-0 bg-[#EFE8DA]" />
+            <div className="min-w-0 text-[15px]">
+              <p className="font-semibold">{t.name}</p>
+              <p className="text-ink-soft text-sm">{t.format === "animated" ? "Animated card" : "Still card"}{t.occasion ? ` · drawn for ${t.occasion}` : ""} · shop address /designs/{t.slug}</p>
+              <p className="text-sm mt-1">{isArt ? "This is a picture design: its artwork, music and animation are built in. Here you change how it's named, described and priced in the shop." : "This design is built from colours, fonts and a layout, which you can change below."}</p>
+            </div>
+          </section>
+        )}
         <section className="panel p-5 grid gap-4">
-          <h2 className="font-semibold text-lg">Shop listing</h2>
+          <SectionHead title="How it appears in the shop" sub="The name and words customers read on the design page and in search results." help={<>The <b>name</b> and <b>one-line description</b> show on the design card in the shop and in Google results, so make them clear and specific, for example &ldquo;Lily Arch: white lilies and lanterns for a Nikah&rdquo;. The <b>web address</b> is the end of the link, noorerasm.com/designs/&hellip;. Changing it breaks links people already shared, so only change it before a design is popular. <b>Order in shop</b>: smaller numbers show first.</>} />
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="field"><span>Name</span><input name="name" className="input" required value={name} onChange={e => { setName(e.target.value); if (!slugTouched) setSlug(slugify(e.target.value)); }} /></label>
             <label className="field"><span>Web address</span>
@@ -83,7 +96,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
         </section>
 
         <section className="panel p-5 grid gap-4">
-          <h2 className="font-semibold text-lg">Price</h2>
+          <SectionHead title="Price and visibility" help={<><b>Price</b> is what customers pay in Pakistan (Rs) and abroad ($). <b>Was</b> is optional: fill it to show the old price crossed out, like a sale. <b>Show in shop</b> off hides the design from customers but keeps cards already made with it working. <b>Feature on home page</b> puts it in the featured row on the front page.</>} />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <label className="field"><span>Price (Rs)</span><input name="price_pkr" type="number" min={0} className="input" defaultValue={t?.pricePkr ?? 5000} required /></label>
             <label className="field"><span>Was (Rs)</span><input name="compare_pkr" type="number" min={0} className="input" defaultValue={t?.comparePkr ?? ""} /></label>
@@ -96,8 +109,13 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
           </div>
         </section>
 
+        {isArt && <>
+          {(Object.keys(palette) as (keyof Palette)[]).map(k => <input key={k} type="hidden" name={k} value={palette[k]} />)}
+          <input type="hidden" name="f_display" value={fonts.display} /><input type="hidden" name="f_script" value={fonts.script} /><input type="hidden" name="f_body" value={fonts.body} />
+        </>}
+        {!isArt && <>
         <section className="panel p-5">
-          <h2 className="font-semibold text-lg mb-4">Layout</h2>
+          <SectionHead title="Layout" sub="How the card opens and is arranged." />
           <div className="grid sm:grid-cols-2 gap-2" role="radiogroup" aria-label="Layout">
             {LAYOUTS.map(l => (
               <button key={l.v} type="button" role="radio" aria-checked={layout === l.v} onClick={() => { setLayout(l.v); setPreviewKey(k => k + 1); }}
@@ -109,7 +127,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
         </section>
 
         <section className="panel p-5">
-          <h2 className="font-semibold text-lg mb-4">Colours</h2>
+          <SectionHead title="Colours" sub="Pick each colour, or paste a colour code like #2F3B2C." />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {COLOR_LABELS.map(([k, l]) => (
               <label key={k} className="field">
@@ -124,7 +142,7 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
         </section>
 
         <section className="panel p-5">
-          <h2 className="font-semibold text-lg mb-4">Fonts</h2>
+          <SectionHead title="Fonts" sub="Headings, the couple's names, and the body text." />
           <div className="grid sm:grid-cols-3 gap-4">
             {([["display", "Headings", "f_display"], ["script", "Names", "f_script"], ["body", "Text", "f_body"]] as const).map(([k, l, n]) => (
               <label key={k} className="field"><span>{l}</span>
@@ -136,7 +154,8 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
           </div>
         </section>
 
-        <div className="flex items-center gap-4 sticky bottom-0 bg-[#F6F2EA]/90 backdrop-blur py-4">
+        </>}
+        <div className="flex flex-wrap items-center gap-4 sticky bottom-0 bg-[#F6F2EA]/90 backdrop-blur py-4 z-10">
           <button className="btn btn-primary" disabled={pending}>{pending ? "Saving" : t ? "Save design" : "Create design"}</button>
           {state?.error && <p className="text-anaar" role="alert">{state.error}</p>}
           {state?.ok && <p className="text-mehndi" aria-live="polite">Saved. It is live in the shop{t?.active === false ? " once you switch it on" : ""}.</p>}
@@ -145,13 +164,17 @@ export function TemplateForm({ t, all }: { t?: TemplateRow; all: TemplateRow[] }
 
       <aside>
         <div className="xl:sticky xl:top-6">
-          <div className="phone mx-auto w-[404px] max-w-full">
-            <div className="phone-screen h-[min(760px,calc(100svh-120px))] overflow-y-auto overscroll-contain">
-              <Invitation key={`${layout}-${kind}-${previewKey}`} mode="editor" template={{ layout, palette, fonts }} content={demo.content} events={demo.events} />
+          <p className="text-sm text-ink-soft text-center mb-2">Live preview, as customers see it</p>
+          <div className="phone mx-auto w-full max-w-[min(390px,calc((100svh-150px)*.462))]">
+            <div className="phone-screen aspect-[390/844] overflow-y-auto overscroll-contain">
+              {isArt && t
+                ? <iframe key={previewKey} src={`/demo/${t.slug}?embed=1`} title={`${t.name} preview`} className="w-full h-full border-0" />
+                : <Invitation key={`${layout}-${kind}-${previewKey}`} mode="editor" template={{ layout, palette, fonts }} content={demo.content} events={demo.events} />}
             </div>
           </div>
-          <div className="flex justify-center mt-3">
-            <button type="button" className="btn btn-ghost btn-sm bg-white" onClick={() => setPreviewKey(k => k + 1)}>Back to top</button>
+          <div className="flex justify-center gap-2 mt-3">
+            <button type="button" className="btn btn-ghost btn-sm bg-white" onClick={() => setPreviewKey(k => k + 1)}>Play again</button>
+            {t && <a href={`/designs/${t.slug}`} target="_blank" className="btn btn-ghost btn-sm bg-white">Open shop page</a>}
           </div>
         </div>
       </aside>

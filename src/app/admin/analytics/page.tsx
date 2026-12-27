@@ -25,8 +25,8 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const maxV = Math.max(1, ...r.series.map(x => x.v));
 
   return (
-    <div className="p-5 sm:p-8 max-w-[1300px]">
-      <PageHead title="Visitors" sub={`Who visits the site, what they open and where they come from. ${r.from} to ${r.to}, Pakistan time.`}
+    <div className="admin-page">
+      <PageHead title="Visitors" help={<>Who comes to the site. <b>Visitors</b> are different people, <b>page views</b> every page they open. <b>Pages going up / down</b> compares with the same number of days before, so you see what is getting popular. <b>Where they come from</b> shows Instagram, Google and so on. Your own team&apos;s visits are not counted.</>} sub={`Who visits the site, what they open and where they come from. ${r.from} to ${r.to}, Pakistan time.`}
         action={<div className="inline-flex rounded-full bg-white ring-1 ring-[#E4DCCB] p-1">
           {RANGES.map(x => <Link key={x} href={`/admin/analytics?d=${x}`} className={`px-4 py-1.5 rounded-full text-sm ${x === days ? "bg-kohl text-white" : "text-ink-soft hover:text-kohl"}`}>{x === 1 ? "Today" : `${x} days`}</Link>)}
         </div>} />

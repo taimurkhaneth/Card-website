@@ -9,8 +9,9 @@ export default async function Team() {
   const me = await requireAdmin();
   const team = listTeam();
   return (
-    <div className="p-5 sm:p-8 max-w-[1000px]">
-      <PageHead title="Team" sub="Give people on your team access to the admin, each with only the parts they need." />
+    <div className="admin-page">
+      <PageHead title="Team" help={<>Give staff their own login instead of sharing yours. Each role only sees its own pages: <b>Manager</b> runs the shop, <b>Designer</b> works on designs and Dawatnamas, <b>Support</b> handles payments and customers. Only the Owner sees Settings, Team and Activity.</>} sub="Give people on your team access to the admin, each with only the parts they need." />
+      <div className="grid xl:grid-cols-2 gap-4 items-start">
       <section className="panel p-5">
         <h2 className="font-semibold mb-1">Add someone</h2>
         <p className="text-sm text-ink-soft mb-4">They sign up on the site with their own email and password first. Then add that email here.</p>
@@ -39,10 +40,11 @@ export default async function Team() {
           ))}
         </ul>
       </section>
-      <section className="panel p-5 mt-4">
+      <section className="panel p-5">
         <h2 className="font-semibold mb-3">What each role can do</h2>
         <dl className="grid gap-3 text-[15px]">{ROLES.map(r => <div key={r.key}><dt className="font-medium">{r.name}</dt><dd className="text-ink-soft">{r.about}</dd></div>)}</dl>
       </section>
+      </div>
     </div>
   );
 }

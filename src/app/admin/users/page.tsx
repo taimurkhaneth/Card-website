@@ -9,8 +9,8 @@ export default async function Users() {
   const me = await requireStaff("customers");
   const users = listUsers();
   return (
-    <div className="p-5 sm:p-8 max-w-[1200px]">
-      <PageHead title="Customers" sub={`${users.length} accounts.`} />
+    <div className="admin-page">
+      <PageHead title="Customers" help={<>Everyone who made an account. You see their contact details, how many cards they made and how much they paid. The owner can reset a customer&apos;s password here if they forget it. To give someone admin access, use Team instead.</>} sub={`${users.length} accounts.`} />
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[860px]">
           <thead>

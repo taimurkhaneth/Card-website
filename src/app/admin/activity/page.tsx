@@ -6,8 +6,8 @@ export default async function Activity() {
   await requireAdmin();
   const rows = listAudit(300);
   return (
-    <div className="p-5 sm:p-8 max-w-[1100px]">
-      <PageHead title="Activity" sub="Every change made in the admin, and who made it. The latest 300." />
+    <div className="admin-page">
+      <PageHead title="Activity" help={<>A diary of the admin. Every confirmed payment, price change, offer, design edit, team change and settings change is written here with the person&apos;s name and the time, so you always know who did what.</>} sub="Every change made in the admin, and who made it. The latest 300." />
       <section className="panel p-5 overflow-x-auto">
         {rows.length === 0 ? <p className="text-ink-soft">Nothing yet. Changes to payments, designs, prices, offers, team and settings show up here.</p> : (
           <table className="w-full text-[14.5px] min-w-[620px]">

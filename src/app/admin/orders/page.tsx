@@ -14,8 +14,8 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
   const { s = "pending" } = await searchParams;
   const orders = listOrders(s || undefined);
   return (
-    <div className="p-5 sm:p-8 max-w-[1100px]">
-      <PageHead title="Payments" sub="Check each payment against your bank or wallet, then confirm it. The card goes live straight away." />
+    <div className="admin-page">
+      <PageHead title="Payments" help={<>When a customer pays by bank, JazzCash or Easypaisa, they send the transaction ID or a receipt. Check that the money really arrived in your account, then press <b>Confirm</b>: their card goes live and gets its short link. If you can&apos;t find the money, <b>Reject</b> it with a short note; the customer sees the note.</>} sub="Check each payment against your bank or wallet, then confirm it. The card goes live straight away." />
       <div className="flex gap-2 mb-6 flex-wrap">
         {TABS.map(([k, l]) => (
           <Link key={k} href={`/admin/orders?s=${k}`} className={`px-4 py-2 rounded-full text-[15px] ${s === k ? "bg-kohl text-white" : "bg-white ring-1 ring-[#E6D0C9]"}`}>{l}</Link>

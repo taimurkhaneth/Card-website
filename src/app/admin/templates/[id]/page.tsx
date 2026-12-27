@@ -13,8 +13,9 @@ export default async function EditTemplate({ params, searchParams }: { params: P
   if (!t) notFound();
   const used = templateUsage()[t.id] || 0;
   return (
-    <div className="p-5 sm:p-8 max-w-[1400px]">
-      <PageHead title={t.name} sub={used ? `Used by ${used} ${used === 1 ? "card" : "cards"}.` : "Not used by any card yet."}
+    <div className="admin-page">
+      <p className="text-sm mb-3"><Link href="/admin/templates" className="underline">All designs</Link></p>
+      <PageHead title={t.name} help={<>This design&apos;s own page. On the right you see it exactly as customers do. Change its name, words, price and whether it shows in the shop, then press <b>Save design</b>. A design used by customer cards can&apos;t be deleted, so hide it instead.</>} sub={used ? `Used by ${used} ${used === 1 ? "card" : "cards"}.` : "Not used by any card yet."}
         action={<div className="flex gap-2">
           <Link href={`/designs/${t.slug}`} target="_blank" className="btn btn-ghost btn-sm">View in shop</Link>
           {used === 0 && <form action={removeTemplate}><input type="hidden" name="id" value={t.id} /><button className="btn btn-ghost btn-sm text-anaar">Delete design</button></form>}

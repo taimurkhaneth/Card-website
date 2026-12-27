@@ -18,7 +18,7 @@ export default async function SiteReplies({ params }: { params: Promise<{ slug: 
   const s = anySite(slug);
   if (!s) notFound();
   return (
-    <div className="p-5 sm:p-8 max-w-[1300px]">
+    <div className="admin-page">
       <p className="text-sm mb-3"><Link href="/admin/sites" className="underline">All Dawatnamas</Link></p>
       <PageHead title={siteTitle(s)} sub="Replies from every invited family."
         action={<div className="flex gap-2 flex-wrap">

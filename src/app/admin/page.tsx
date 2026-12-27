@@ -16,8 +16,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const maxSign = Math.max(1, ...sign.map(r => r.c));
 
   return (
-    <div className="p-5 sm:p-8 max-w-[1300px]">
-      <PageHead title="Overview" sub="How the business is doing today." />
+    <div className="admin-page">
+      <PageHead title="Overview" help={<>Your daily summary. <b>Revenue</b> counts payments you have confirmed. <b>Payments to check</b> are customers who say they paid and are waiting for you: open Payments and confirm or reject them. <b>Live cards</b> are cards guests can open now. The chart shows confirmed money per day.</>} sub="How the business is doing today." />
       {denied && <p className="panel p-4 mb-4 text-[15px] ring-2 ring-anaar/40">Your role doesn&apos;t include that page. Ask the owner if you need it.</p>}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         <Tile label="Revenue, last 30 days" value={money(s.revenue30Pkr, "PKR")} note={`${money(s.revenuePkr, "PKR")} all time${s.revenueUsd ? `, plus ${money(s.revenueUsd, "USD")}` : ""}`} />

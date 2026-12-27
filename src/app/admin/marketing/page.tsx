@@ -16,8 +16,8 @@ export default async function Marketing() {
     FROM wa_campaigns c LEFT JOIN wa_messages m ON m.owner_id = c.id GROUP BY c.id ORDER BY c.created_at DESC LIMIT 50`).all() as { id: string; name: string; audience: string; total: number; created_by: string; created_at: string; sent: number; failed: number; waiting: number }[];
   const opts = optOutCount();
   return (
-    <div className="p-5 sm:p-8 max-w-[1100px]">
-      <PageHead title="Marketing" sub="Send offers and news to your customers on WhatsApp, from the business number." />
+    <div className="admin-page">
+      <PageHead title="Marketing" help={<>Send a WhatsApp message to a group of customers from your business number, for example an Eid offer to everyone who started a card but didn&apos;t pay. Messages go out slowly, one at a time, to keep your number safe. Anyone who replies STOP is removed for good.</>} sub="Send offers and news to your customers on WhatsApp, from the business number." />
       {wa.state !== "ready" && <p className="panel p-4 mb-4 text-[15px] ring-2 ring-gota/60">The business WhatsApp isn&apos;t connected. Messages you send here will wait until you <Link href="/admin/whatsapp" className="underline">connect it</Link>.</p>}
       <section className="panel p-5"><h2 className="font-semibold mb-4">New message</h2><CampaignForm /></section>
       <section className="panel p-5 mt-4 overflow-x-auto">

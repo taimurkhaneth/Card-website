@@ -15,8 +15,8 @@ export default async function WhatsApp() {
   const all = queueStats(), company = queueStats({ session: "company" });
   const rows = recentMessages(80);
   return (
-    <div className="p-5 sm:p-8 max-w-[1200px]">
-      <PageHead title="WhatsApp" sub="The business number that sends invitations for customers and your marketing messages." />
+    <div className="admin-page">
+      <PageHead title="WhatsApp" help={<>Link your business WhatsApp once by scanning a code with your phone, like WhatsApp Web. After that the site can send invitations for customers who choose &ldquo;send from Noor-e-Rasm&rdquo;, and your marketing messages. The limits stop WhatsApp from blocking your number for sending too fast.</>} sub="The business number that sends invitations for customers and your marketing messages." />
       <div className="grid lg:grid-cols-[1.3fr_1fr] gap-4">
         <section className="panel p-5">
           <h2 className="font-semibold mb-1">Business number</h2>

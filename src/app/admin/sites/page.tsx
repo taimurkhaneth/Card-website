@@ -11,8 +11,8 @@ export default async function Sites() {
   await requireStaff("sites");
   const sites = allSites();
   return (
-    <div className="p-5 sm:p-8 max-w-[1300px]">
-      <PageHead title="Websites" sub="Wedding and birthday websites, and who has replied to each." />
+    <div className="admin-page">
+      <PageHead title="Dawatnamas" help={<>Dawatnamas are the full invitation pages made for a family, with every function, a map, music and replies. Open one to see which families replied, download the list for Excel, send the family their private replies link, and give it a short link like noorerasm.com/ali-mahnoor.</>} sub="Full invitation pages for families, and who has replied to each." />
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px] min-w-[760px]">
           <thead><tr className="text-left text-sm text-ink-soft border-b border-[#E2D8C2]"><th className="font-medium p-4">Website</th><th className="font-medium">Type</th><th className="font-medium">Families</th><th className="font-medium">Replied</th><th /></tr></thead>

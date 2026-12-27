@@ -1,4 +1,5 @@
 "use client";
+import { Help } from "./Help";
 import { useActionState } from "react";
 import { updateSettings, type SettingsState } from "@/app/actions/admin";
 
@@ -15,13 +16,23 @@ const GROUPS: { title: string; hint?: string; fields: [string, string, ("text" |
   { title: "Customers abroad", fields: [["intl_instructions", "Payment instructions", "textarea"]] },
 ];
 
+const HELP: Record<string, string> = {
+  Business: "Your business name shows in the header, emails and browser tab. The announcement bar is a thin strip at the top of every page, good for offers like 'Eid sale: 20% off'. Leave it empty to hide it.",
+  Contact: "Write the WhatsApp number with the country code and no + or spaces, like 923001234567. It turns on the green chat button on every page and the WhatsApp links in the footer.",
+  "Add-on prices": "Extra services added at checkout. Each design's own price is set on the design, or in Prices and offers.",
+  "Bank transfer": "Shown to customers at checkout when they choose bank transfer. Double-check the account number and IBAN.",
+  "Mobile wallets": "JazzCash and Easypaisa numbers and account titles customers send money to.",
+  Google: "Connects Google Analytics (visitor numbers) and Search Console (how you appear in Google search). These are already filled in; only change them if you make a new Google account.",
+  "Customers abroad": "What customers outside Pakistan see at checkout, for example how to pay by Wise or card.",
+};
+
 export function SettingsForm({ s }: { s: Record<string, string> }) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(updateSettings, undefined);
   return (
-    <form action={action} className="grid gap-5">
+    <form action={action} className="grid xl:grid-cols-2 gap-5 items-start">
       {GROUPS.map(g => (
         <section key={g.title} className="panel p-5 sm:p-6">
-          <h2 className="font-semibold text-lg">{g.title}</h2>
+          <h2 className="font-semibold text-lg flex items-center gap-2">{g.title}{HELP[g.title] && <Help label={`About ${g.title}`}>{HELP[g.title]}</Help>}</h2>
           {g.hint && <p className="text-sm text-ink-soft">{g.hint}</p>}
           <div className="grid sm:grid-cols-2 gap-4 mt-4">
             {g.fields.map(([k, l, type]) => (
@@ -33,7 +44,7 @@ export function SettingsForm({ s }: { s: Record<string, string> }) {
           </div>
         </section>
       ))}
-      <div className="flex items-center gap-4 sticky bottom-0 bg-[#F6F2EA]/90 backdrop-blur py-4">
+      <div className="xl:col-span-2 flex items-center gap-4 sticky bottom-0 bg-[#F6F2EA]/90 backdrop-blur py-4 z-10">
         <button className="btn btn-primary" disabled={pending}>{pending ? "Saving" : "Save settings"}</button>
         {state?.ok && <p className="text-mehndi" aria-live="polite">Saved.</p>}
       </div>
