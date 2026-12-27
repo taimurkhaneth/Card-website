@@ -3,7 +3,7 @@ export type PlanKey = "still" | "animated" | "dawatnama" | "guests";
 export type Plan = { key: PlanKey; name: string; pkr: number; usd: number; days: string; short: string; points: string[]; href: string };
 
 export const PLANS: Plan[] = [
-  { key: "still", name: "Still card", pkr: 1500, usd: 12, days: "1 day", href: "/designs?f=static",
+  { key: "still", name: "Picture card", pkr: 1500, usd: 12, days: "1 day", href: "/designs?f=static",
     short: "A finished illustrated card with your names, shared as a picture and a link.",
     points: ["Your names, date and venue on the artwork", "Plays music when opened", "One link for WhatsApp", "English or Urdu wording"] },
   { key: "animated", name: "Animated card", pkr: 2500, usd: 19, days: "2 days", href: "/designs?f=animated",

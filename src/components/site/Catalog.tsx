@@ -13,20 +13,20 @@ import { phShow } from "@/lib/ph";
 import { money } from "@/lib/format";
 import { FORMATS, type Format, type TemplateRow } from "@/lib/types";
 
-type Occ = "all" | "wedding" | "islamic" | "birthday" | "baby" | "anniversary" | "corporate";
-const OCC: { id: Occ; label: string; img: string }[] = [
-  { id: "all", label: "All occasions", img: "/designs/show/royal-mughal.webp" },
-  { id: "wedding", label: "Weddings", img: "/designs/show/lily-arch.webp" },
-  { id: "islamic", label: "Islamic", img: "/designs/show/olive-blessing.webp" },
-  { id: "birthday", label: "Birthdays", img: "/designs/show/petal-cake.webp" },
-  { id: "baby", label: "Baby & family", img: "/designs/show/little-lilac-bear.webp" },
-  { id: "anniversary", label: "Anniversaries", img: "/designs/show/golden-bands.webp" },
-  { id: "corporate", label: "Corporate", img: "/designs/show/sealed-with-grace.webp" },
+type Occ = "all" | "wedding" | "birthday" | "aqiqah" | "baby" | "other";
+const OCC: { id: Occ; label: string; line: string }[] = [
+  { id: "wedding", label: "Weddings", line: "Dholki, Mayun, Mehndi, Baraat, Nikah, Walima" },
+  { id: "birthday", label: "Birthdays", line: "For kids and grown-ups" },
+  { id: "aqiqah", label: "Aqiqah", line: "Welcoming a new baby" },
+  { id: "baby", label: "Baby & gender reveal", line: "Gender reveals and baby showers" },
+  { id: "other", label: "Other events", line: "Dinners and gatherings" },
 ];
+/** Wedding functions in the order they happen. */
+const FN_ORDER = ["Dholki", "Mayun", "Mehndi", "Baraat", "Nikah", "Walima", "Engagement", "Other functions"];
 type Tab = Format | "website" | "sample";
 const TABS: { id: Tab; label: string; blurb: string }[] = [
   ...FORMATS,
-  { id: "sample", label: "Dawatnama", blurb: "Weddings, Aqiqah and birthdays to explore" },
+  { id: "sample", label: "Dawatnamas", blurb: "Your own invitation pages for every function, on one link" },
 ];
 const SITE_FEATURES: [string, string][] = [
   ["A link for every family", "Each invitation opens with the family's own name, for example “Rehman family, you are invited”."],
@@ -42,11 +42,13 @@ const SITE_FEATURES: [string, string][] = [
 const COLS: [string, string][] = [["sage", "#71816B"], ["ivory", "#EFE7D6"], ["blush", "#D9A8B4"], ["lilac", "#B9A3CC"], ["plum", "#4A2C55"], ["gold", "#C9A45C"], ["midnight", "#1F2A44"]];
 
 /** Which occasion group, function, style and colour a design belongs to. */
+const WEDDING_FNS: Record<string, string> = { dholki: "Dholki", mayun: "Mayun", mayon: "Mayun", mehndi: "Mehndi", baraat: "Baraat", nikah: "Nikah", walima: "Walima", mangni: "Engagement", engagement: "Engagement", wedding: "Other functions", destination: "Other functions" };
 function meta(t: TemplateRow) {
-  const o = occasionForTemplate(t);
-  const occ: Occ = ["milad", "eid"].includes(o) ? "islamic" : o === "birthday" ? "birthday" : ["baby", "bridal", "aqiqah"].includes(o) ? "baby"
-    : o === "anniversary" ? "anniversary" : o === "corporate" ? "corporate" : t.kind === "birthday" ? "birthday" : "wedding";
-  const fn = t.occasion || (t.kind === "birthday" ? "Birthday" : t.kind === "event" ? "Celebration" : "Wedding");
+  const o = (t.occasion || "").toLowerCase();
+  const wfn = WEDDING_FNS[o];
+  const occ: Occ = wfn || (!o && t.kind === "wedding") ? "wedding" : o === "birthday" || (!o && t.kind === "birthday") ? "birthday" : o === "aqiqah" ? "aqiqah"
+    : ["gender reveal", "baby shower"].includes(o) ? "baby" : "other";
+  const fn = wfn || t.occasion || (t.kind === "birthday" ? "Birthday" : "Celebration");
   const style = t.category;
   return { occ, fn, style, col: colourOf(t.palette.bg) };
 }
@@ -72,7 +74,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
   const router = useRouter();
   const all = useMemo(() => templates.map(t => ({ t, ...meta(t) })), [templates]);
   const styles = useMemo(() => { const c = new Map<string, number>(); all.forEach(a => c.set(a.style, (c.get(a.style) ?? 0) + (a.t.art ? 3 : 1))); return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 7); }, [all]);
-  const [occ, setOcc] = useState<Occ>((OCC.find(o => o.id === initialOcc)?.id) ?? "all");
+  const [occ, setOcc] = useState<Occ>((OCC.find(o => o.id === initialOcc)?.id) ?? (initialOcc === "baby" ? "baby" : "all"));
   const [fn, setFn] = useState(initial.fn || "All");
   const [sty, setSty] = useState<string[]>(initial.s ? initial.s.split(",").filter(x => styles.includes(x)) : initialStyle && styles.includes(initialStyle) ? [initialStyle] : []);
   const [cols, setCols] = useState<string[]>(initial.col ? initial.col.split(",") : []);
@@ -93,13 +95,16 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fmt, occ, sty, fn, cols, q, limit]);
   const site = fmt === "website" || fmt === "sample";
+  // Arriving for one occasion (from an ad, or the home page): go straight to its designs.
+  useEffect(() => { if (initialOcc && initialOcc !== "all") setTimeout(() => document.getElementById("designs")?.scrollIntoView({ block: "start" }), 120); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [sort, setSort] = useState<"featured" | "az">("featured");
   const [favs, setFavs] = useState<string[]>([]);
   useEffect(() => { try { setFavs(JSON.parse(localStorage.getItem("nr_favs") || "[]")); } catch { /* private mode */ } }, []);
   const toggleFav = (slug: string) => setFavs(f => { const n = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug]; try { localStorage.setItem("nr_favs", JSON.stringify(n)); } catch { /* ignore */ } return n; });
 
   const inOcc = all.filter(a => (occ === "all" || a.occ === occ) && a.t.format === fmt);
-  const fns = ["All", ...Array.from(new Set(inOcc.map(a => a.fn)))];
+  const fns = ["All", ...FN_ORDER.filter(f => all.some(a => a.occ === "wedding" && a.fn === f))];
+  const occs = OCC.map(o => ({ ...o, items: all.filter(a => a.occ === o.id) })).filter(o => o.items.length);
   let list = inOcc.filter(a => (fn === "All" || a.fn === fn) && (!sty.length || sty.includes(a.style)) && (!cols.length || cols.includes(a.col))
     && (!q || `${a.t.name} ${a.fn} ${a.style}`.toLowerCase().includes(q.toLowerCase())));
   if (sort === "az") list = [...list].sort((a, b) => a.t.name.localeCompare(b.t.name));
@@ -116,34 +121,44 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
         <img src="/home/leaves-dark-right.webp" alt="" aria-hidden className="hidden sm:block pointer-events-none absolute right-0 top-0 w-[420px] h-[300px] object-cover opacity-85 nr-fade-corner-tr" />
         <div className="relative nr-wrap pt-12 pb-24 text-center">
           <p className="text-[13px] text-[#E3E8DD]"><Link href="/" className="hover:underline">Home</Link>  /  Invitations</p>
-          <h1 className="nr-serif text-[42px] sm:text-[58px] leading-[1.05] mt-3">Invitation collections</h1>
-          <p className="nr-script text-[34px] sm:text-[40px] text-[#F1E2BE] leading-tight">for every rasm and every celebration</p>
-          <label className="flex items-center gap-3 max-w-[540px] mx-auto mt-6 mb-9 bg-[#F8F5EF] rounded-full px-5 h-[54px] text-[#2F3B2C]">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-            <span className="sr-only">Search designs</span>
-            <input type="search" value={q} onChange={e => { setQ(e.target.value); setLimit(12); }} placeholder="Search designs, e.g. Lily Arch" className="flex-1 bg-transparent border-0 outline-none text-[16px] h-[50px] placeholder:text-[#6E7A68]" />
-          </label>
-          <div role="tablist" aria-label="Occasions" className="-mx-6 px-6 overflow-x-auto">
-            <div className="grid grid-cols-7 gap-3.5 min-w-[760px]">
-              {OCC.filter(o => o.id === "all" || all.some(a => a.occ === o.id)).map(o => (
-                <button key={o.id} role="tab" aria-selected={occ === o.id} onClick={() => { setOcc(o.id); setFn("All"); setLimit(12); }} className="group text-[#F8F5EF]">
-                  <span className="block h-[128px] rounded-t-[70px] rounded-b-[10px] overflow-hidden p-[3px] transition-colors" style={{ background: occ === o.id ? "linear-gradient(180deg,#F1E2BE,#B8955A)" : "rgba(248,245,239,.25)" }}>
-                    <img src={o.img} alt="" className="w-full h-full object-cover object-top rounded-t-[67px] rounded-b-[7px] transition-opacity group-hover:opacity-100" style={{ opacity: occ === o.id ? 1 : .85 }} />
+          <h1 className="nr-serif text-[38px] sm:text-[54px] leading-[1.05] mt-3">What are you celebrating?</h1>
+          <p className="text-[16px] sm:text-[17px] text-[#E3E8DD] mt-2 mb-8">Choose your occasion, and we&apos;ll show you the designs made for it.</p>
+          <div role="tablist" aria-label="Occasions" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 max-w-[1080px] mx-auto">
+            {occs.map(o => {
+              const on = occ === o.id, pic = o.items.find(a => a.t.featured && a.t.art) ?? o.items.find(a => a.t.art) ?? o.items[0];
+              return (
+                <button key={o.id} role="tab" aria-selected={on} onClick={() => { setOcc(o.id); setFn("All"); setLimit(12); setTimeout(() => document.getElementById("designs")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); }}
+                  className={`group text-left rounded-[18px] p-2 transition ${on ? "bg-[#F1E2BE] text-[#2F3B2C]" : "bg-white/10 hover:bg-white/15 text-[#F8F5EF]"}`}>
+                  <span className="block aspect-[4/3] rounded-[12px] overflow-hidden bg-[#3E4D3A]">
+                    {pic && <img src={`/designs/show/${pic.t.slug}.webp`} alt="" loading="lazy" className="w-full h-full object-cover object-top" onError={e => { const i = e.currentTarget; if (pic.t.art && !i.dataset.fb) { i.dataset.fb = "1"; i.src = pic.t.art.image; } }} />}
                   </span>
-                  <span className={`block mt-2 nr-serif text-[16px] ${occ === o.id ? "font-semibold" : ""}`}>{o.label}</span>
+                  <span className="block px-1.5 pt-2.5 pb-1">
+                    <span className="flex items-baseline justify-between gap-2"><span className="nr-serif text-[18px] sm:text-[20px] leading-tight">{o.label}</span><span className={`text-[12.5px] ${on ? "text-[#4E5E4A]" : "text-[#F1E2BE]"}`}>{o.items.length}</span></span>
+                    <span className={`block text-[12.5px] mt-0.5 leading-snug ${on ? "text-[#4E5E4A]" : "text-[#E3E8DD]"}`}>{o.line}</span>
+                  </span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
+          {occ !== "all" && <button onClick={() => { setOcc("all"); setFn("All"); }} className="mt-5 text-[14px] underline text-[#F1E2BE]">Show every occasion</button>}
         </div>
         <svg aria-hidden viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute left-0 -bottom-px w-full h-[70px]"><path d="M0 45 C240 0 480 80 720 40 C960 0 1200 70 1440 28 L1440 70 L0 70 Z" fill="#F6F2EA" /></svg>
       </section>
 
       {/* Formats: static, animated and Dawatnama */}
-      <section aria-label="Invitation formats" className="nr-wrap pt-8">
+      <section id="designs" aria-label="Kind of invitation" className="nr-wrap pt-8 scroll-mt-20">
+        {occ === "wedding" && fmt !== "sample" && fns.length > 2 && (
+          <div className="mb-6">
+            <p className="nr-serif text-[20px] mb-2.5">Which function?</p>
+            <div role="group" aria-label="Function" className="flex flex-wrap gap-2">
+              {fns.map(f => <button key={f} aria-pressed={fn === f} onClick={() => { setFn(f); setLimit(12); }} className={`min-h-[42px] px-4 rounded-full border text-[14.5px] transition-colors ${chip(fn === f)}`}>{f === "All" ? "All functions" : f}</button>)}
+            </div>
+          </div>
+        )}
+        <p className="nr-serif text-[20px] mb-2.5">Which kind of invitation?</p>
         <div role="tablist" aria-label="Format" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {TABS.map(f => {
-            const n = all.filter(a => a.t.format === f.id).length, on = fmt === f.id;
+            const n = all.filter(a => a.t.format === f.id && (occ === "all" || a.occ === occ) && (fn === "All" || a.fn === fn)).length, on = fmt === f.id;
             const count = f.id === "website" ? "Made to order" : f.id === "sample" ? `${SAMPLES.length} to explore` : n ? `${n} design${n === 1 ? "" : "s"}` : "Coming soon";
             return (
               <button key={f.id} role="tab" aria-selected={on} onClick={() => { setFmt(f.id); setLimit(12); }}
@@ -152,7 +167,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
                   <span className="nr-serif text-[19px] sm:text-[21px] leading-tight">{f.label}</span>
                   <span className={`text-[12.5px] sm:text-[13px] whitespace-nowrap ${on ? "text-[#F1E2BE]" : "text-[#9C7B45]"}`}>{count}</span>
                 </span>
-                <span className={`hidden sm:block text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
+                <span className={`block text-[13px] sm:text-[13.5px] mt-1 ${on ? "text-[#E3E8DD]" : "text-[#4E5E4A]"}`}>{f.blurb}</span>
               </button>
             );
           })}
@@ -160,36 +175,11 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
       </section>
 
       {site ? <SitePanel /> : <>
-      {/* Filters */}
-      <div className="lg:sticky lg:top-[80px] z-30 bg-[#F6F2EA]/95 backdrop-blur border-b border-[#E2D8C2] mt-4">
-        <div className="nr-wrap py-3 flex flex-wrap gap-x-6 gap-y-3 items-center">
-          {occ !== "all" && fns.length > 2 && (
-            <div role="group" aria-label="Function" className="flex flex-wrap gap-1.5">
-              {fns.map(f => <button key={f} aria-pressed={fn === f} onClick={() => { setFn(f); setLimit(12); }} className={`min-h-[40px] px-4 rounded-full border text-[14px] transition-colors ${chip(fn === f)}`}>{f}</button>)}
-            </div>
-          )}
-          <div role="group" aria-label="Style" className="flex flex-wrap gap-1.5">
-            {styles.map(s => <button key={s} aria-pressed={sty.includes(s)} onClick={() => tog(sty, s, setSty)} className={`min-h-[40px] px-3.5 rounded-[10px] border text-[13px] transition-colors ${chip(sty.includes(s))}`}>{s}</button>)}
-          </div>
-          <div role="group" aria-label="Colour" className="flex flex-wrap gap-1.5 items-center">
-            {COLS.map(([id, hex]) => (
-              <button key={id} aria-label={`${id} colours`} aria-pressed={cols.includes(id)} onClick={() => tog(cols, id, setCols)}
-                className="w-9 h-9 sm:w-[30px] sm:h-[30px] rounded-full border-2 border-[#F8F5EF]" style={{ background: hex, boxShadow: cols.includes(id) ? "0 0 0 2px #2F3B2C" : "0 0 0 1px #C9BFA8" }} />
-            ))}
-          </div>
-        </div>
-      </div>
-
       <section className="nr-wrap pt-8 pb-20 flex flex-wrap gap-9 items-start">
         <div className="flex-[1_1_640px] min-w-0">
           <div className="flex flex-wrap gap-3 justify-between items-center mb-5">
-            <p className="text-[15px] text-[#3E4D3A]">Showing {Math.min(list.length, limit)} of {list.length} designs
+            <p className="text-[15px] text-[#3E4D3A]">{list.length} {fmt === "animated" ? "animated cards" : "picture cards"}{fn !== "All" ? ` for ${fn}` : occ !== "all" ? ` for ${OCC.find(o => o.id === occ)?.label}` : ""}
               {filtered && <button onClick={reset} className="ml-2 underline text-[14px]">Clear filters</button>}</p>
-            <label className="flex gap-2 items-center text-[14px]">Sort
-              <select value={sort} onChange={e => setSort(e.target.value as "featured" | "az")} className="h-10 border border-[#C9BFA8] rounded-[10px] bg-[#FBF8F2] px-2.5 text-[14px]">
-                <option value="featured">Featured</option><option value="az">Name A–Z</option>
-              </select>
-            </label>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-3 sm:gap-x-5 gap-y-6 sm:gap-y-7">
             {list.slice(0, limit).map(a => {
@@ -204,7 +194,7 @@ export function Catalog({ templates, initialOcc, initialStyle, initialFormat, in
                   </button>
                   <div className="px-1.5 pt-3 text-center">
                     <h2 className="nr-serif text-[17px] sm:text-[20px]"><Link href={`/designs/${a.t.slug}`}>{a.t.name}</Link></h2>
-                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {FORMATS.find(f => f.id === a.t.format)?.label}</p>
+                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#4E5E4A]">{a.fn} · {a.t.format === "animated" ? "Animated card" : "Picture card"}</p>
                     <p className="mt-1 text-[15px] font-semibold text-[#2F3B2C]">{money(a.t.pricePkr, "PKR")}{a.t.comparePkr ? <s className="ml-1.5 text-[12px] font-normal text-[#4E5E4A]">{money(a.t.comparePkr, "PKR")}</s> : null}</p>
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
                       <Link href={`/order/${a.t.slug}`} className="flex-1 min-h-[42px] grid place-items-center bg-[#2F3B2C] text-[#F8F5EF] rounded-[10px] text-[13.5px] font-semibold">Order</Link>

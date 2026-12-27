@@ -17,7 +17,8 @@ export function OrderFlow({ design, plans, startPlan, occasions, occasion, accou
   plans: PlanOpt[]; startPlan: OrderPlan; occasions: { key: string; label: string }[]; occasion: string;
   accounts: PayAccount[]; intl: string; whatsapp: string; email: string; backHref?: string; mode?: "whatsapp" | "accounts"; link?: string;
 }) {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const single = plans.length === 1; // a card order: no choice to make, start at the details
+  const [step, setStep] = useState<1 | 2 | 3>(single ? 2 : 1);
   const [plan, setPlan] = useState<OrderPlan>(startPlan);
   const [cur, setCur] = useState<"PKR" | "USD">("PKR");
   const [state, run, pending] = useActionState<OrderState, FormData>(placeOrder, undefined);
@@ -72,13 +73,16 @@ export function OrderFlow({ design, plans, startPlan, occasions, occasion, accou
       </div>
 
       {/* Progress */}
-      <ol className="grid grid-cols-3 gap-2 mb-7" aria-label="Order steps">
-        {["Choose", "Your details", showAccounts ? "Pay" : "WhatsApp"].map((l, i) => (
-          <li key={l} aria-current={step === i + 1 ? "step" : undefined} className="text-center">
-            <span className={`block h-1.5 rounded-full ${step > i ? "bg-anaar" : "bg-[#E6DCCA]"}`} />
-            <span className={`block mt-1.5 text-[12.5px] ${step === i + 1 ? "font-semibold text-kohl" : "text-ink-soft"}`}>{i + 1}. {l}</span>
-          </li>
-        ))}
+      <ol className={`grid ${single ? "grid-cols-2" : "grid-cols-3"} gap-2 mb-7`} aria-label="Order steps">
+        {(single ? ["Your details", showAccounts ? "Pay" : "WhatsApp"] : ["Choose", "Your details", showAccounts ? "Pay" : "WhatsApp"]).map((l, i) => {
+          const n = single ? i + 2 : i + 1;
+          return (
+            <li key={l} aria-current={step === n ? "step" : undefined} className="text-center">
+              <span className={`block h-1.5 rounded-full ${step >= n ? "bg-anaar" : "bg-[#E6DCCA]"}`} />
+              <span className={`block mt-1.5 text-[12.5px] ${step === n ? "font-semibold text-kohl" : "text-ink-soft"}`}>{i + 1}. {l}</span>
+            </li>
+          );
+        })}
       </ol>
 
       {step === 1 && (
@@ -121,6 +125,7 @@ export function OrderFlow({ design, plans, startPlan, occasions, occasion, accou
       {step === 2 && (
         <form action={run} aria-labelledby="s2" onSubmit={e => { const f = new FormData(e.currentTarget); setInfo({ name: String(f.get("name") || ""), names: String(f.get("names_on_card") || ""), date: String(f.get("event_date") || ""), occasion: String(f.get("occasion") || "") }); }}>
           <h1 id="s2" className="font-display text-[28px] sm:text-[34px] leading-tight">Your details</h1>
+          {single && <p className="mt-2 text-[17px]"><b>{p.name}</b> · {rs(price, cur)}{cur === "PKR" && p.was > price && <s className="ml-2 text-sm text-ink-soft">{rs(p.was, "PKR")}</s>} <span className="text-ink-soft text-[14px]">· ready in {p.days}</span></p>}
           <p className="text-ink-soft mt-1 mb-5">So we know whose card it is and where to send it. We only use your number for this order.</p>
           <input type="hidden" name="template" value={design.id} /><input type="hidden" name="plan" value={plan} /><input type="hidden" name="currency" value={cur} /><input type="hidden" name="sid" value={s} />
           <div className="grid gap-4">
@@ -136,7 +141,8 @@ export function OrderFlow({ design, plans, startPlan, occasions, occasion, accou
           {state?.error && <p className="text-anaar mt-4" role="alert">{state.error}</p>}
           <Sticky>
             <button disabled={pending} className="btn btn-primary w-full text-[17px] py-3.5">{pending ? "Saving…" : showAccounts ? "Continue to payment" : "Send my order on WhatsApp"}</button>
-            <button type="button" onClick={() => setStep(1)} className="block mx-auto text-sm mt-2.5 underline">Back</button>
+            {!single && <button type="button" onClick={() => setStep(1)} className="block mx-auto text-sm mt-2.5 underline">Back</button>}
+            {single && whatsapp && <a href={ask} target="_blank" rel="noreferrer" className="block text-center text-sm mt-2.5 underline">Have a question first? Ask us on WhatsApp</a>}
           </Sticky>
         </form>
       )}

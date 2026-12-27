@@ -15,8 +15,7 @@ export function DesignPreview({ t, occasion, primary }: { t: TemplateRow; occasi
           <iframe key={`${k}-${src}`} src={src} title={`${t.name} live preview`} className="block w-full aspect-[390/844] border-0 bg-paper" loading="lazy" />
           <div className="dp-bar">
             {primary}
-            <Link href={`/demo/${t.slug}${occasion ? `?o=${occasion}` : ""}`} target="_blank" className="dp-btn">Full screen</Link>
-            <button type="button" onClick={() => setK(x => x + 1)} className="dp-btn">Replay</button>
+            <button type="button" onClick={() => setK(x => x + 1)} className="dp-btn">Play again</button>
           </div>
         </div>
       </div>

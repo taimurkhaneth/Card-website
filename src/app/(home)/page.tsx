@@ -11,12 +11,10 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 
 const ic = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, "aria-hidden": true } as const;
 const OCCASIONS = [
-  { href: "/invitations/wedding", label: "Weddings", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><circle cx="9" cy="14" r="5" /><circle cx="15" cy="14" r="5" /><path d="M10 6l2-3 2 3" /></svg> },
-  { href: "/invitations/birthday", label: "Birthdays", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><rect x="4" y="11" width="16" height="9" rx="1" /><path d="M4 15h16M8 11V8M12 11V7M16 11V8" /></svg> },
-  { href: "/invitations/aqiqah", label: "Aqiqah", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><path d="M5 20V11a7 7 0 0 1 14 0v9M3.5 20h17M9 20v-5a3 3 0 0 1 6 0v5" /></svg> },
-  { href: "/invitations/baby", label: "Baby & Family", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><circle cx="12" cy="13" r="6" /><circle cx="8" cy="6" r="2.5" /><circle cx="16" cy="6" r="2.5" /></svg> },
-  { href: "/invitations/anniversary", label: "Anniversaries", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg> },
-  { href: "/invitations/corporate", label: "Corporate", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><rect x="3" y="8" width="18" height="12" rx="1.5" /><path d="M9 8V5h6v3" /></svg> },
+  { href: "/designs?o=wedding", label: "Weddings", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><circle cx="9" cy="14" r="5" /><circle cx="15" cy="14" r="5" /><path d="M10 6l2-3 2 3" /></svg> },
+  { href: "/designs?o=birthday", label: "Birthdays", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><rect x="4" y="11" width="16" height="9" rx="1" /><path d="M4 15h16M8 11V8M12 11V7M16 11V8" /></svg> },
+  { href: "/designs?o=aqiqah", label: "Aqiqah", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><path d="M5 20V11a7 7 0 0 1 14 0v9M3.5 20h17M9 20v-5a3 3 0 0 1 6 0v5" /></svg> },
+  { href: "/designs?o=baby", label: "Baby & gender reveal", icon: <svg width="24" height="24" viewBox="0 0 24 24" {...ic}><circle cx="12" cy="13" r="6" /><circle cx="8" cy="6" r="2.5" /><circle cx="16" cy="6" r="2.5" /></svg> },
 ];
 
 const COLLECTIONS = [
@@ -96,8 +94,8 @@ export default async function Home() {
         </div>
 
         <div className="relative z-10 nr-wrap pb-9">
-          <nav aria-label="Browse by occasion" className="nr-glass-light mx-auto max-w-[1080px] rounded-[20px] p-2 sm:p-2.5 text-[#2F3B2C]">
-            <ul className="grid grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
+          <nav aria-label="Browse by occasion" className="nr-glass-light mx-auto max-w-[820px] rounded-[20px] p-2 sm:p-2.5 text-[#2F3B2C]">
+            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
               {OCCASIONS.map(o => (
                 <li key={o.href}>
                   <Link href={o.href} className="group flex h-full flex-col items-center justify-center gap-2 rounded-[14px] px-1.5 py-3.5 sm:py-4 text-center transition-colors hover:bg-white/70 focus-visible:bg-white/70">
