@@ -23,8 +23,10 @@ export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolea
     <header className={solid ? "sticky top-0 z-40 bg-[#34432F] border-b border-[rgba(232,212,168,.3)]" : "relative z-20"}>
       <nav aria-label="Main" className={`nr-wrap ${solid ? "py-3" : "py-5"} flex items-center justify-between gap-3 sm:gap-6`}>
         <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 text-[#F8F5EF] [text-shadow:0_2px_12px_rgba(0,0,0,.45)]" aria-label="Noor-e-Rasm home">
-          <img src="/home/monogram.webp" alt="" width={78} height={33} className="w-[40px] min-[360px]:w-[54px] sm:w-[78px] h-auto shrink-0 [filter:drop-shadow(0_2px_8px_rgba(0,0,0,.45))_brightness(1.15)]" />
-          <span className="nr-serif text-[17px] min-[360px]:text-[21px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
+          <span className="shrink-0 grid place-items-center rounded-full bg-[rgba(38,49,35,.82)] border border-[rgba(232,212,168,.6)] shadow-[0_4px_16px_rgba(0,0,0,.35)] backdrop-blur-[6px] px-1.5 py-1 min-[360px]:px-2 min-[360px]:py-1.5 sm:px-3.5 sm:py-2">
+            <img src="/home/monogram-nav.webp" alt="" width={92} height={39} className="w-[38px] min-[360px]:w-[44px] sm:w-[76px] h-auto" />
+          </span>
+          <span className="nr-serif text-[16px] min-[360px]:text-[19px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
           <span aria-hidden className="hidden xl:block w-px h-6 bg-[#F1E2BE]/50" />
           <span className="hidden xl:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
         </Link>

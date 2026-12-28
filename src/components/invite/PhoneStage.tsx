@@ -13,7 +13,7 @@ export function PhoneStage({ children, stage, top, design, kind, backdrop, site 
   /** A picture shown softly blurred behind the phone. */
   backdrop?: string;
   /** For invitation websites: the title, and whether it is one of our samples. */
-  site?: { title: string; sample: boolean };
+  site?: { title: string; sample: boolean; slug?: string };
 }) {
   const [wide, setWide] = useState<boolean | null>(null);
   const [src, setSrc] = useState("");
@@ -51,7 +51,7 @@ export function PhoneStage({ children, stage, top, design, kind, backdrop, site 
           <p className="ps-name"><span>Dawatnama</span>{site.title}</p>
           <div className="ps-actions">
             <Link href="/designs?f=sample" className="ps-btn ps-btn-ghost">All samples</Link>
-            <Link href="/contact" className="ps-btn">Order a Dawatnama like this</Link>
+            <Link href={site.slug ? `/order/dawatnama/${site.slug}` : "/contact"} className="ps-btn">Order a Dawatnama like this</Link>
           </div>
         </header>
       )}

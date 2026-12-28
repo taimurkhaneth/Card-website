@@ -7,6 +7,7 @@ import { currentUser } from "@/lib/auth";
 import { SiteNav } from "@/components/home/SiteNav";
 import { Journey } from "@/components/home/Journey";
 import { InView } from "@/components/home/InView";
+import { Deco, Divider, LanternCorner } from "@/components/home/Deco";
 import { SiteFooter } from "@/components/home/SiteFooter";
 
 const ic = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, "aria-hidden": true } as const;
@@ -157,11 +158,15 @@ export default async function Home() {
       </section>
 
       {/* ───────────── Every rasm ───────────── */}
-      <section className="nr-wrap pt-24 pb-20 text-center">
+      <section className="relative overflow-hidden">
+      <LanternCorner className="hidden md:block left-0 top-0 w-[170px] lg:w-[230px] xl:w-[270px]" />
+      <LanternCorner flip className="hidden md:block right-0 top-0 w-[170px] lg:w-[230px] xl:w-[270px]" />
+      <div className="nr-wrap pt-24 pb-20 text-center relative">
         <InView>
           <p className="nr-script text-[46px] leading-none text-[#6B5A33]">One invitation for</p>
           <h2 className="nr-serif text-[40px] sm:text-[50px] leading-[1.1]">Every rasm of the shaadi</h2>
-          <p className="mt-4 mx-auto max-w-[620px] text-[17px] leading-[1.65] text-[#3E4D3A]">Each function gets its own date, time, venue and guest list, all under one design. Send the Mehndi only to your Mehndi guests.</p>
+          <Divider className="mt-3" />
+          <p className="mt-3 mx-auto max-w-[620px] text-[17px] leading-[1.65] text-[#3E4D3A]">Each function gets its own date, time, venue and guest list, all under one design. Send the Mehndi only to your Mehndi guests.</p>
         </InView>
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {RASMS.map((r, n) => (
@@ -175,6 +180,7 @@ export default async function Home() {
             </InView>
           ))}
         </div>
+      </div>
       </section>
 
       {/* ───────────── Live demo ───────────── */}
@@ -242,8 +248,11 @@ export default async function Home() {
       </section>
 
       {/* ───────────── FAQ ───────────── */}
-      <section id="faq" className="mx-auto max-w-[880px] px-6 md:px-10 pt-24 pb-20 scroll-mt-6">
-        <InView><h2 className="nr-serif text-[38px] sm:text-[44px] text-center mb-8">Questions, answered</h2></InView>
+      <section id="faq" className="relative overflow-hidden scroll-mt-6">
+      <Deco src="/home/deco/gazebo-vignette.webp" className="hidden xl:block left-[1%] bottom-[18%] w-[230px] 2xl:w-[290px]" from="left" speed={.05} />
+      <Deco src="/home/deco/tree-gazebo.webp" className="hidden xl:block right-0 top-[8%] w-[280px] 2xl:w-[330px]" from="right" sway="tr" speed={.08} />
+      <div className="relative mx-auto max-w-[880px] px-6 md:px-10 pt-24 pb-20">
+        <InView><h2 className="nr-serif text-[38px] sm:text-[44px] text-center">Questions, answered</h2><Divider className="mt-2 mb-6" /></InView>
         {FAQ.map(([q, a]) => (
           <details key={q} className="border-b border-[#D8CBAE] py-5 px-1">
             <summary className="flex items-center justify-between gap-6 nr-serif text-[20px] sm:text-[21px]">
@@ -254,6 +263,8 @@ export default async function Home() {
           </details>
         ))}
         <p className="text-center mt-8 text-[15px]"><Link href="/faq" className="underline decoration-[#B8955A] underline-offset-4">More questions</Link></p>
+        <Deco src="/home/deco/tree-vignette.webp" className="xl:hidden !relative mx-auto mt-8 w-[220px] sm:w-[260px]" speed={0} />
+      </div>
       </section>
 
       <SiteFooter />

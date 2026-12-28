@@ -4,6 +4,8 @@ export type SiteEvent = {
   /** City-map theme: which venue on the illustrated map. */
   spot?: string;
   urdu?: string; colours?: string[]; video?: { src: string; poster: string };
+  /** Optional running order for the evening: [time, what happens]. */
+  plan?: [string, string][];
 };
 export type SiteFamily = { slug: string; name: string; contact: string; seats: number; events: string[] };
 /** A wedding Dawatnama described by data: which pictures make the opening, the names page, each
@@ -32,11 +34,15 @@ export type WeddingSite = {
   hidden?: boolean;
   bride: string; groom: string; brideFull: string; groomFull: string; urdu: string;
   groomFamily: string; brideFamily: string; city: string; bismillah: boolean;
+  /** For theme "film": one scroll-played film. Each part of the page plays its own stretch of the film
+   *  ([start, end] in seconds); events take the stretches in `events` in order. */
+  film?: { src?: string; seal: string; stills: [number, string][]; hero: [number, number]; letter: [number, number];
+    count: [number, number]; events: [number, number][]; end: [number, number]; tagline?: string; note?: string };
   /** For theme "look": the data that dresses the Dawatnama. */
   look?: Look;
   hero: string; music: string;
   /** "window": arched window layout. "book": door, hold-to-meet, painted chapters. */
-  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain" | "look" | "candy" | "mela" | "bunny" | "robot" | "farm" | "planet" | "popup" | "islands" | "marble" | "ladybug" | "quilt" | "hoop" | "valley" | "puzzle" | "lace";
+  theme?: "window" | "book" | "farmaan" | "lanterns" | "henna" | "truck" | "map" | "princess" | "fairy" | "mermaid" | "unicorn" | "ballerina" | "space" | "dino" | "safari" | "pirate" | "shalimar" | "phulkari" | "radio" | "sheesh" | "album" | "qaleen" | "hala" | "shiraz" | "tea" | "painter" | "sea" | "fire" | "camp" | "origami" | "felt" | "bulbul" | "rain" | "look" | "candy" | "mela" | "bunny" | "robot" | "farm" | "planet" | "popup" | "islands" | "marble" | "ladybug" | "quilt" | "hoop" | "valley" | "puzzle" | "lace" | "film";
   /** Children's birthday sites. The couple fields are unused for these. */
   kid?: { name: string; full: string; urdu: string; age: number; hosts: string; welcome?: string; note?: string; son?: boolean;
     /** An Aqiqah website: no age, the name's meaning instead. */ aqiqah?: boolean; meaning?: string };

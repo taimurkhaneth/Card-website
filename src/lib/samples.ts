@@ -1,5 +1,8 @@
 /** Sample invitation websites shown in the shop and on the live demos page. */
 export const SAMPLES = [
+  { slug: "ayesha-ibrahim", name: "Ayesha & Ibrahim", img: "/sites/ayesha-ibrahim/s_0.webp",
+    line: "The Royal Film. Guests break a gold wax seal, a palace film plays as they scroll through every celebration, and they reply on the last card.",
+    families: [["ayesha-ibrahim-01", "Amin family", "All three celebrations, 4 seats"], ["ayesha-ibrahim-04", "Mir family", "Mehndi and Baraat, 3 seats"]] },
   { slug: "zavian-inaya", name: "Zavian & Inaya", img: "/sites/zavian-inaya/closed.webp",
     line: "Truck Art Shaadi. Guests tap to drop open a painted truck's dala, follow the shaadi route stop by stop, and hop on a rickshaw to reply.",
     families: [["zavian-inaya-01", "Dar family", "All six stops, 4 seats"], ["zavian-inaya-10", "Rashid family", "Four stops, 2 seats"]] },

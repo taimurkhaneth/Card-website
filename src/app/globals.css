@@ -217,3 +217,22 @@ img, video, iframe { max-width: 100%; }
 select, .input { max-width: 100%; }
 /* Pages with their own bottom bar (design page on phones, order page) hide the floating WhatsApp button so they don't overlap */
 @media (max-width: 1023px) { body.has-sticky .wa-fab { display: none; } body.has-sticky { padding-bottom: 84px; } }
+
+/* Hand-drawn decorations on the home page (components/home/Deco.tsx) */
+.nr-deco{position:absolute;transform:translateY(var(--drift,0));will-change:transform}
+.nr-deco-in{opacity:0;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.nr-deco-in.from-up{transform:translateY(40px) scale(.97)}
+.nr-deco-in.from-left{transform:translateX(-40px) rotate(-2deg)}
+.nr-deco-in.from-right{transform:translateX(40px) rotate(2deg)}
+.nr-deco-in.on{opacity:1;transform:none}
+.nr-sway{animation:nrSway 7s ease-in-out infinite}
+.nr-sway-tl{transform-origin:0 0}.nr-sway-tr{transform-origin:100% 0}.nr-sway-bl{transform-origin:0 100%}.nr-sway-br{transform-origin:100% 100%}
+@keyframes nrSway{0%,100%{rotate:0deg}50%{rotate:1.2deg}}
+.nr-lantern{transform-origin:50% 2%;animation:nrLamp 4.5s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(120,80,20,.25))}
+.nr-lantern-hit{animation:nrLampHit 2.6s cubic-bezier(.3,.6,.3,1) both,nrGlow 2.6s ease both}
+@keyframes nrLamp{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+@keyframes nrLampHit{0%{rotate:0}12%{rotate:14deg}30%{rotate:-10deg}48%{rotate:6deg}66%{rotate:-3.5deg}84%{rotate:1.5deg}100%{rotate:0}}
+@keyframes nrGlow{0%,100%{filter:drop-shadow(0 6px 10px rgba(120,80,20,.25))}20%{filter:drop-shadow(0 0 18px rgba(255,200,110,.95)) brightness(1.18)}}
+.nr-divider img{clip-path:inset(0 50% 0 50%);transition:clip-path 1.4s cubic-bezier(.3,.7,.2,1) .2s}
+.nr-divider.on img{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.nr-deco-in{transition:none;opacity:1;transform:none}.nr-sway,.nr-lantern{animation:none}.nr-divider img{clip-path:none;transition:none}}
