@@ -64,11 +64,22 @@ export default function WeddingFilm({ site, family, replies }: { site: Site; fam
   const [active, setActive] = useState(0);
   const [shownStill, setShownStill] = useState(film.stills[0][1]);
   const [prevStill, setPrevStill] = useState<string | null>(null);
+  const [vOn, setVOn] = useState(false);
   const vRef = useRef<HTMLVideoElement>(null);
   const ambRef = useRef<HTMLCanvasElement>(null);
   const secs = useRef<(HTMLElement | null)[]>([]);
   const ready = useRef(false);
   const stillRef = useRef(film.stills[0][1]);
+
+  // The film can finish loading before this script runs, so check its state as well as listening for it.
+  useEffect(() => {
+    const v = vRef.current; if (!v || !film.src) return;
+    const ok = () => { ready.current = true; setVOn(true); };
+    const bad = () => { ready.current = false; setVOn(false); };
+    if (v.readyState >= 2) ok();
+    v.addEventListener("loadeddata", ok); v.addEventListener("error", bad);
+    return () => { v.removeEventListener("loadeddata", ok); v.removeEventListener("error", bad); };
+  }, [film.src]);
 
   const next = useMemo(() => events.find(e => at(e).getTime() > Date.now()) ?? events[events.length - 1], [events]);
 
@@ -136,8 +147,7 @@ export default function WeddingFilm({ site, family, replies }: { site: Site; fam
       <div className="wf-stage" aria-hidden>
         {prevStill && <img key={`p-${prevStill}`} src={prevStill} alt="" className="wf-still off" />}
         <img key={shownStill} src={shownStill} alt="" className="wf-still on" />
-        {film.src && <video ref={vRef} src={film.src} muted playsInline preload="auto" disablePictureInPicture
-          onLoadedData={e => { ready.current = true; e.currentTarget.classList.add("on"); }} onError={() => { ready.current = false; }} />}
+        {film.src && <video ref={vRef} src={film.src} muted playsInline preload="auto" disablePictureInPicture className={vOn ? "on" : ""} />}
         <div className={`wf-shade all ${sh === "all" ? "on" : ""}`} /><div className={`wf-shade top ${sh === "top" ? "on" : ""}`} /><div className={`wf-shade bot ${sh === "bot" ? "on" : ""}`} />
         <div className="wf-grain" />
       </div>

@@ -23,17 +23,18 @@ export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolea
     <header className={solid ? "sticky top-0 z-40 bg-[#34432F] border-b border-[rgba(232,212,168,.3)]" : "relative z-20"}>
       <nav aria-label="Main" className={`nr-wrap ${solid ? "py-3" : "py-5"} flex items-center justify-between gap-3 sm:gap-6`}>
         <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 text-[#F8F5EF] [text-shadow:0_2px_12px_rgba(0,0,0,.45)]" aria-label="Noor-e-Rasm home">
-          <span className="shrink-0 grid place-items-center rounded-full bg-[rgba(38,49,35,.82)] border border-[rgba(232,212,168,.6)] shadow-[0_4px_16px_rgba(0,0,0,.35)] backdrop-blur-[6px] px-1.5 py-1 min-[360px]:px-2 min-[360px]:py-1.5 sm:px-3.5 sm:py-2">
-            <img src="/home/monogram-nav.webp" alt="" width={92} height={39} className="w-[38px] min-[360px]:w-[44px] sm:w-[76px] h-auto" />
+          <span className="relative shrink-0 grid place-items-center">
+            <span aria-hidden className="absolute -inset-x-3 -inset-y-2 rounded-full bg-[radial-gradient(closest-side,rgba(24,32,22,.6),rgba(24,32,22,.25)_60%,transparent)]" />
+            <img src="/home/monogram-nav.webp" alt="" width={92} height={39} className="relative w-[42px] min-[360px]:w-[50px] sm:w-[84px] h-auto [filter:drop-shadow(0_1px_3px_rgba(0,0,0,.6))]" />
           </span>
           <span className="nr-serif text-[16px] min-[360px]:text-[19px] sm:text-[26px] leading-none whitespace-nowrap">Noor-e-Rasm</span>
-          <span aria-hidden className="hidden xl:block w-px h-6 bg-[#F1E2BE]/50" />
-          <span className="hidden xl:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
+          <span aria-hidden className="hidden 2xl:block w-px h-6 bg-[#F1E2BE]/50" />
+          <span className="hidden 2xl:block nr-urdu text-[17px] leading-none text-[#F1E2BE] translate-y-[3px]" lang="ur">نورِ رسم</span>
         </Link>
 
-        <div className="nr-glass hidden lg:flex items-center gap-1 p-1.5 rounded-full text-[14.5px] text-[#F8F5EF]">
+        <div className="nr-glass hidden min-[1200px]:flex items-center gap-0.5 xl:gap-1 p-1.5 rounded-full text-[14px] xl:text-[14.5px] text-[#F8F5EF] whitespace-nowrap">
           {LINKS.map(l => (
-            <Link key={l.href} href={l.href} aria-current={l.href === active ? "page" : undefined} className={`px-4 xl:px-5 py-2.5 rounded-full transition-colors hover:bg-white/10 ${l.href === active ? "bg-[rgba(248,245,239,.18)]" : ""}`}>{l.label}</Link>
+            <Link key={l.href} href={l.href} aria-current={l.href === active ? "page" : undefined} className={`whitespace-nowrap px-3 xl:px-4 2xl:px-5 py-2.5 rounded-full transition-colors hover:bg-white/10 ${l.href === active ? "bg-[rgba(248,245,239,.18)]" : ""}`}>{l.label}</Link>
           ))}
         </div>
 
@@ -43,20 +44,20 @@ export function SiteNav({ signedIn, isAdmin, solid = false }: { signedIn: boolea
           </Link>
           {signedIn ? (
             <>
-              {isAdmin && <Link href="/admin" className="hidden sm:inline text-[#F8F5EF] text-[14.5px] px-3">Admin</Link>}
+              {isAdmin && <Link href="/admin" className="hidden sm:inline text-[#F8F5EF] text-[14.5px] px-2 xl:px-3 whitespace-nowrap">Admin</Link>}
               <Link href="/dashboard" className="nr-btn nr-btn-gold !min-h-[44px] !px-3 min-[360px]:!px-5 text-[13px] min-[360px]:text-[14px] whitespace-nowrap">My invitations</Link>
             </>
           ) : (
             <Link href="/login" className="nr-btn nr-btn-gold !min-h-[44px] !px-3.5 min-[360px]:!px-5 text-[13px] min-[360px]:text-[14px] whitespace-nowrap">Sign in</Link>
           )}
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Menu"
-            className="lg:hidden w-11 h-11 shrink-0 rounded-full nr-glass flex items-center justify-center text-[#F8F5EF]">
+            className="min-[1200px]:hidden w-11 h-11 shrink-0 rounded-full nr-glass flex items-center justify-center text-[#F8F5EF]">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
           </button>
         </div>
       </nav>
       {open && (
-        <div className="lg:hidden nr-wrap -mt-2 pb-4">
+        <div className="min-[1200px]:hidden nr-wrap -mt-2 pb-4">
           <div className="nr-glass rounded-2xl p-2 grid text-[#F8F5EF]">
             {LINKS.map(l => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="px-4 py-3 rounded-xl hover:bg-white/10">{l.label}</Link>)}
           </div>

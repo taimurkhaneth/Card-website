@@ -70,3 +70,30 @@ export function Divider({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+/** A lantern hanging on a long chain from the top of a band. Sways, and swings when touched. */
+export function HangingLantern({ className = "", chain = 70, delay = 0 }: { className?: string; chain?: number; delay?: number }) {
+  const [hit, setHit] = useState(0);
+  return (
+    <button type="button" aria-label="Swing the lantern" onPointerEnter={() => setHit(h => h + 1)} onClick={() => setHit(h => h + 1)}
+      className={`absolute top-0 z-10 bg-transparent border-0 p-0 cursor-pointer [-webkit-tap-highlight-color:transparent] ${className}`}>
+      <span key={hit} className={`block nr-lantern ${hit ? "nr-lantern-hit" : ""}`} style={{ transformOrigin: "50% 0", animationDelay: hit ? "0s" : `${delay}ms` }}>
+        <span aria-hidden className="block mx-auto w-px bg-gradient-to-b from-[#B8955A]/30 to-[#D9B56C]" style={{ height: chain }} />
+        <img src="/home/deco/lantern.webp" alt="" draggable={false} className="block w-full h-auto -mt-1" />
+      </span>
+    </button>
+  );
+}
+
+/** A small garden scene that closes inner pages, just above the footer. */
+export function PageGarden() {
+  return (
+    <div aria-hidden className="relative overflow-hidden pt-6 -mb-px">
+      <div className="nr-wrap flex items-end justify-center gap-4 sm:gap-10">
+        <Deco src="/home/deco/gazebo-vignette.webp" className="!relative hidden sm:block w-[200px] lg:w-[260px] -scale-x-100" from="left" speed={.03} />
+        <Deco src="/home/deco/tree-vignette.webp" className="!relative w-[190px] sm:w-[230px] lg:w-[260px]" speed={.02} />
+        <Deco src="/home/deco/gazebo-vignette.webp" className="!relative hidden sm:block w-[200px] lg:w-[260px]" from="right" speed={.03} />
+      </div>
+    </div>
+  );
+}

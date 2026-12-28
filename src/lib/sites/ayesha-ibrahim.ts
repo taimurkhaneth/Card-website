@@ -2,7 +2,7 @@
 import type { WeddingSite } from "./types";
 
 const A = "/sites/ayesha-ibrahim";
-const M = "/music/bismillah.mp3";
+const M = "/music/aaj-sajeya.mp3";
 
 export const ayeshaIbrahim: WeddingSite = {
   slug: "ayesha-ibrahim",
@@ -19,7 +19,7 @@ export const ayeshaIbrahim: WeddingSite = {
   bismillah: true,
   hero: `${A}/s_0.webp`,
   film: {
-    seal: `${A}/s_5.webp`, // add src: `${A}/film.mp4` once the film is uploaded
+    src: `${A}/film.mp4`, seal: `${A}/s_5.webp`,
     stills: [[0, `${A}/s_0.webp`], [5.3, `${A}/s_5.webp`], [10.7, `${A}/s_10.webp`], [15, `${A}/s_15.webp`], [19.45, `${A}/s_19.webp`], [25.45, `${A}/s_25.webp`]],
     hero: [0, 4.85], letter: [5.3, 9.2], count: [9.2, 10.7], events: [[10.7, 14.85], [15, 19.3], [19.45, 20.95]], end: [25.45, 29],
     tagline: "A new chapter in our dastaan",
