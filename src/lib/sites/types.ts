@@ -66,6 +66,8 @@ export type WeddingSite = {
     /** Pieces that move on the opening picture (walk in, bloom, glide) and what each does when the guest taps;
      *  sweep reveals the map like a compass drawing a circle. */
     openProps?: { img: string; x: number; y: number; w: number; idle?: string; go?: string; delay?: number }[]; openKind?: "sweep";
+    /** The opening picture is light paper: dark ink names and hint instead of white on a shadow. */
+    openLight?: boolean;
     spots: Record<string, { x: number; y: number; icon: string; name: string }> };
   night?: { garden: string; frame: string; lit: string; unlit: string; sky: string; ending: string };
   /** Pieces of the royal scroll (farmaan theme). */

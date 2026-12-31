@@ -62,17 +62,6 @@ function CityMap({ site, events, active, showAll }: { site: Site; events: SiteEv
   }, [events]);
   const cur = events[active]?.spot;
   const reached = cur ? stops.indexOf(cur) : -1;
-  const pts = stops.map(k => C.spots[k]);
-  const d = pts.map((p, i) => {
-    if (!i) return `M${p.x} ${p.y}`;
-    const q = pts[i - 1], mx = (p.x + q.x) / 2 + (i % 2 ? 9 : -9), my = (p.y + q.y) / 2;
-    return `Q${mx} ${my} ${p.x} ${p.y}`;
-  }).join(" ");
-  const seg = useRef<SVGPathElement>(null);
-  const [len, setLen] = useState(0);
-  useEffect(() => { if (seg.current) setLen(seg.current.getTotalLength()); }, [d]);
-  // fraction of the route drawn, by the venue reached
-  const frac = showAll || reached < 0 ? 1 : stops.length < 2 ? 1 : reached / (stops.length - 1);
   const focus = !showAll && cur ? C.spots[cur] : null;
   const z = focus ? 1.7 : 1;
   const lim = (1 - 1 / z) * 50 - 1, clamp = (v: number) => Math.max(-lim, Math.min(lim, v));
@@ -81,10 +70,6 @@ function CityMap({ site, events, active, showAll }: { site: Site; events: SiteEv
     <div className="wm-map">
       <div className="wm-cam" style={{ transform: `scale(${z}) translate(${tx}%, ${ty}%)` }}>
         <img loading="lazy" decoding="async" src={C.map} alt="An illustrated map of the city with the wedding venues marked" className="wm-map-img" />
-        <svg className="wm-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          <path ref={seg} d={d} fill="none" stroke="transparent" />
-          <path d={d} fill="none" className="wm-route-line" style={{ strokeDasharray: `${len * frac} ${len}`, transition: "stroke-dasharray 1.2s ease" }} vectorEffect="non-scaling-stroke" />
-        </svg>
         {stops.map((k, i) => {
           const s = C.spots[k], on = showAll || i <= reached;
           return (
@@ -154,7 +139,7 @@ export default function WeddingMap({ site, family, replies }: { site: Site; fami
   const by = site.rsvpBy && new Date(`${site.rsvpBy}T12:00:00+05:00`).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className={`wm ${C.cartBox ? "wm-tall" : ""}`} style={C.vars as CSSProperties | undefined}>
+    <div className={`wm ${C.cartBox ? "wm-tall" : ""} ${C.openLight ? "wm-light" : ""}`} style={C.vars as CSSProperties | undefined}>
       {shut && <Opening site={site} onOpen={() => music.play()} onDone={() => { setShut(false); markOpening(`wm-in-${site.slug}`); }} />}
 
       <main className="wm-col">

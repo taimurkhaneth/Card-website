@@ -202,3 +202,8 @@
   100% { box-shadow: 0 6px 14px rgba(30, 20, 10, .35), 0 0 0 14px color-mix(in srgb, var(--terra) 0%, transparent); } }
 .wm-tall .wm-label { top: calc(100% + 4px); font-size: 10px; background: var(--paper); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
 @media (min-width: 520px) { .wm-tall .wm-label { font-size: 12px; } }
+
+/* Light paper opening (openLight): ink names and hint on a soft paper glow */
+.wm-light .wm-open-names { color: var(--navy); text-shadow: none; background: radial-gradient(closest-side, rgba(244, 238, 223, .94), rgba(244, 238, 223, .7) 55%, transparent); }
+.wm-light .wm-open-hint { color: var(--ink); text-shadow: none; background: rgba(244, 238, 223, .9); border: 1px solid var(--line); }
+.wm-light .wm-open-hint span { color: var(--teal); opacity: 1; }
