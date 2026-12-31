@@ -1,7 +1,6 @@
 import { db, now } from "@/lib/db";
 import { dec, enc } from "../crypto";
 import { hamzaAyesha } from "./hamza-ayesha";
-import { ayeshaIbrahim } from "./ayesha-ibrahim";
 import { rayyanZara } from "./rayyan-zara";
 import { aliZahra } from "./ali-zahra";
 import { daniyalHania } from "./daniyal-hania";
@@ -64,7 +63,7 @@ import { hassanTahir } from "./hassan-tahir";
 import { alayaNadeem } from "./alaya-nadeem";
 import type { SiteReply, WeddingSite } from "./types";
 
-const SITES: Record<string, WeddingSite> = { [ayeshaIbrahim.slug]: ayeshaIbrahim, [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
+const SITES: Record<string, WeddingSite> = { [hamzaAyesha.slug]: hamzaAyesha, [rayyanZara.slug]: rayyanZara, [aliZahra.slug]: aliZahra, [daniyalHania.slug]: daniyalHania, [areebMahnoor.slug]: areebMahnoor, [zavianInaya.slug]: zavianInaya, [shahveerEshal.slug]: shahveerEshal,
   [aylaAhmed.slug]: aylaAhmed, [inayaHassan.slug]: inayaHassan, [mehreenMalik.slug]: mehreenMalik,
   [areebaKhan.slug]: areebaKhan, [mairaAhmed.slug]: mairaAhmed, [rayyanMalik.slug]: rayyanMalik, [zayanHussain.slug]: zayanHussain, [inayaRaza.slug]: inayaRaza, [hamzaSiddiqui.slug]: hamzaSiddiqui,
   [farisNoor.slug]: farisNoor, [haiderSana.slug]: haiderSana, [saadMahira.slug]: saadMahira, [shayanAlizeh.slug]: shayanAlizeh, [usmanHira.slug]: usmanHira,
